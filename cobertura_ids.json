@@ -1,0 +1,316 @@
+{
+ "_doc": "Sidecar gerado por fontes.documentos.resolve_ids. cod_cvm (CVM) e cik (SEC) resolvidos do cadastro CVM e do company_tickers.json da SEC. `pendente` lista o que não resolveu.",
+ "resolvido_em": "2026-11-25T18:57:39",
+ "ids": {
+  "RDOR3": {
+   "nome": "Rede D'Or São Luiz",
+   "setor": "Saúde",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "24821",
+   "cik": null,
+   "cnpj": "06.047.087/0001-39",
+   "pendente": [],
+   "cod_cvm_fonte": "cobertura.json"
+  },
+  "MATD3": {
+   "nome": "Mater Dei",
+   "setor": "Saúde",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "25690",
+   "cik": null,
+   "cnpj": "16.676.520/0001-59",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "SAUD3": {
+   "nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+   "setor": "Saúde",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "20125",
+   "cik": null,
+   "cnpj": null,
+   "pendente": [],
+   "cod_cvm_fonte": "cobertura.json"
+  },
+  "RENT3": {
+   "nome": "Localiza Rent a Car",
+   "setor": "Locação/Mobilidade",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "19739",
+   "cik": null,
+   "cnpj": "16.670.085/0001-55",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "SMFT3": {
+   "nome": "Smartfit",
+   "setor": "Consumo/Serviços",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "24260",
+   "cik": null,
+   "cnpj": "07.594.978/0001-78",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "TIMS3": {
+   "nome": "TIM Brasil",
+   "setor": "Telecom",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "24929",
+   "cik": null,
+   "cnpj": "02.421.421/0001-11",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "VIVT3": {
+   "nome": "Telefônica Brasil (Vivo)",
+   "setor": "Telecom",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "17671",
+   "cik": null,
+   "cnpj": "02.558.157/0001-62",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "BBAS3": {
+   "nome": "Banco do Brasil",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "1023",
+   "cik": null,
+   "cnpj": "00.000.000/0001-91",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "ITUB4": {
+   "nome": "Itaú Unibanco",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "19348",
+   "cik": null,
+   "cnpj": "60.872.504/0001-23",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "BBDC4": {
+   "nome": "Bradesco",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "906",
+   "cik": null,
+   "cnpj": "60.746.948/0001-12",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "SANB11": {
+   "nome": "Santander Brasil",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "20532",
+   "cik": null,
+   "cnpj": "90.400.888/0001-42",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "BPAC11": {
+   "nome": "BTG Pactual",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "22616",
+   "cik": null,
+   "cnpj": "30.306.294/0001-45",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "CEF": {
+   "nome": "Caixa Econômica Federal",
+   "setor": "Bancos",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": null,
+   "cik": null,
+   "cnpj": "00.360.305/0001-04",
+   "pendente": [
+    "cod_cvm"
+   ],
+   "sem_acao": true
+  },
+  "PSSA3": {
+   "nome": "Porto Seguro",
+   "setor": "Seguros",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "16659",
+   "cik": null,
+   "cnpj": "02.149.205/0001-69",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "BBSE3": {
+   "nome": "BB Seguridade",
+   "setor": "Seguros",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "23159",
+   "cik": null,
+   "cnpj": "17.344.597/0001-94",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "CXSE3": {
+   "nome": "Caixa Seguridade",
+   "setor": "Seguros",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "23795",
+   "cik": null,
+   "cnpj": "22.543.331/0001-00",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "IRBR3": {
+   "nome": "IRB (Re)",
+   "setor": "Seguros",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "24180",
+   "cik": null,
+   "cnpj": "33.376.989/0001-91",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
+  },
+  "NU": {
+   "nome": "Nubank (Nu Holdings)",
+   "setor": "Bancos",
+   "ambiente": [
+    "SEC",
+    "CVM"
+   ],
+   "cod_cvm": null,
+   "cik": 1691493,
+   "cnpj": null,
+   "pendente": [
+    "cod_cvm"
+   ],
+   "cik_fonte": "company_tickers"
+  },
+  "XP": {
+   "nome": "XP Inc.",
+   "setor": "Bancos",
+   "ambiente": [
+    "SEC",
+    "CVM"
+   ],
+   "cod_cvm": null,
+   "cik": 1787425,
+   "cnpj": null,
+   "pendente": [
+    "cod_cvm"
+   ],
+   "cik_fonte": "company_tickers"
+  },
+  "INTR": {
+   "nome": "Inter & Co",
+   "setor": "Bancos",
+   "ambiente": [
+    "SEC",
+    "CVM"
+   ],
+   "cod_cvm": null,
+   "cik": 1864163,
+   "cnpj": null,
+   "pendente": [
+    "cod_cvm"
+   ],
+   "cik_fonte": "company_tickers"
+  },
+  "V": {
+   "nome": "Visa",
+   "setor": "Pagamentos",
+   "ambiente": [
+    "SEC"
+   ],
+   "cod_cvm": null,
+   "cik": 1403161,
+   "cnpj": null,
+   "pendente": [],
+   "cik_fonte": "company_tickers"
+  },
+  "MA": {
+   "nome": "Mastercard",
+   "setor": "Pagamentos",
+   "ambiente": [
+    "SEC"
+   ],
+   "cod_cvm": null,
+   "cik": 1141391,
+   "cnpj": null,
+   "pendente": [],
+   "cik_fonte": "company_tickers"
+  },
+  "VZ": {
+   "nome": "Verizon",
+   "setor": "Telecom",
+   "ambiente": [
+    "SEC"
+   ],
+   "cod_cvm": null,
+   "cik": 732712,
+   "cnpj": null,
+   "pendente": [],
+   "cik_fonte": "company_tickers"
+  },
+  "TEF": {
+   "nome": "Telefónica S.A.",
+   "setor": "Telecom",
+   "ambiente": [
+    "SEC"
+   ],
+   "cod_cvm": null,
+   "cik": 814052,
+   "cnpj": null,
+   "pendente": [],
+   "cik_fonte": "override"
+  },
+  "TIT": {
+   "nome": "Telecom Italia",
+   "setor": "Telecom",
+   "ambiente": [
+    "EU"
+   ],
+   "cod_cvm": null,
+   "cik": null,
+   "cnpj": null,
+   "pendente": []
+  }
+ }
+}
