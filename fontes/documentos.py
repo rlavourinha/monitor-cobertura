@@ -2,10 +2,13 @@
 
 Dois ambientes, dedup por ledger:
 
-- CVM  -> índice IPE do Portal de Dados Abertos (ipe_cia_aberta_<ano>.csv). Filtra pelos
-          cod_cvm da cobertura e pelas categorias que importam (fato relevante, comunicado,
-          aviso aos acionistas, atas de assembleia/reunião, resultado). ENTREGA METADADOS +
-          LINK (não baixa o PDF nem a quantidade/conteúdo).
+- CVM  -> dois caminhos, deduplicados pelo id (protocolo de entrega):
+          (a) RAD/ENET em tempo real (frmConsultaExternaCVM/ListarDocumentos): pega o
+              protocolo no mesmo dia da entrega, cobrindo o atraso do dados abertos;
+          (b) índice IPE do Portal de Dados Abertos (ipe_cia_aberta_<ano>.csv): histórico.
+          Filtra pelos cod_cvm da cobertura e pelas categorias que importam (fato relevante,
+          comunicado, aviso aos acionistas, atas de assembleia/reunião, resultado).
+          ENTREGA METADADOS + LINK (não baixa o PDF nem a quantidade/conteúdo).
 - SEC  -> submissions de cada CIK (data.sec.gov). Filtra os formulários recentes relevantes
           (8-K, 6-K, 10-Q, 10-K, 20-F, 424B*, SC 13D/G) e monta a URL do documento primário.
 
@@ -31,11 +34,12 @@ import csv
 import html
 import io
 import json
+import re
 import sys
 import time
 import unicodedata
 import zipfile
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -60,6 +64,22 @@ SEC_DOC = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"
 # User-Agent genérico exigido pela SEC — NÃO usar e-mail/nome do usuário (regra do projeto).
 UA = "monitor-cobertura research contact@example.com"
 HDR_SEC = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate"}
+
+# --- CVM RAD em tempo real (complementa o IPE do dados abertos, que atrasa dias) ---
+# O índice IPE do Portal de Dados Abertos é regerado só de tempos em tempos (às vezes
+# congela por vários dias); o RAD (sistema ENET da própria CVM) expõe o protocolo no
+# mesmo dia da entrega. Mesma identidade de documento: o protocolo do RAD é o
+# Protocolo_Entrega do IPE, então os dois caminhos deduplicam sozinhos pelo `id`.
+# Endpoint WebMethod (JSON), sem captcha. A assinatura e os valores abaixo foram
+# capturados da própria página de consulta; mudar qualquer um reintroduz o erro
+# "Data no formato incorreto" / "missing value for parameter".
+RAD_BASE = "https://www.rad.cvm.gov.br/ENETWeb/frmConsultaExternaCVM.aspx"
+RAD_LISTAR = RAD_BASE + "/ListarDocumentos"
+RAD_VIEW = "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega={prot}"
+RAD_HDR = {"User-Agent": UA, "Content-Type": "application/json; charset=UTF-8",
+           "X-Requested-With": "XMLHttpRequest", "Referer": RAD_BASE,
+           "Origin": "https://www.rad.cvm.gov.br"}
+RAD_DIAS = 10   # janela retroativa por rodada; o ledger deduplica, então reconsultar é barato
 
 # Override de CIK quando o ticker não bate no company_tickers.json: TEF é ADR na NYSE,
 # listada lá só como TEFOF/TELFY; o emissor Telefónica S.A. tem CIK 814052 (arquiva 20-F/6-K).
@@ -238,13 +258,117 @@ def _coleta_cvm(ids: dict) -> list[dict]:
             tipo = (x.get("Tipo") or "").strip()
             assunto = (x.get("Assunto") or "").strip()
             titulo = assunto or (f"{rotulo} · {tipo}" if tipo else rotulo)
-            prot = (x.get("Protocolo_Entrega") or "").strip()
+            # id pelo protocolo numérico do link (numProtocolo=…) — o MESMO NumeroProtocoloEntrega
+            # do RAD, então as duas fontes CVM deduplicam. Protocolo_Entrega do bulk é uma string
+            # composta (024821IPE…-31), não serve de chave comum. Fallback: composta, depois link.
+            mprot = re.search(r"numProtocolo=(\d+)", link)
+            prot = mprot.group(1) if mprot else (x.get("Protocolo_Entrega") or "").strip()
             docs.append({
                 "id": "CVM:" + (prot or f"{cod}:{link}"),
-                "ticker": tk, "nome": nome, "ambiente": "CVM",
-                "data": (x.get("Data_Entrega") or x.get("Data_Referencia") or "")[:10],
+                "ticker": tk, "nome": nome, "ambiente": "CVM", "fonte": "ipe",
+                "data": (x.get("Data_Entrega") or x.get("Data_Referencia") or "")[:10], "hora": "",
                 "categoria": rotulo, "form": None, "titulo": titulo, "link": link,
             })
+    return docs
+
+
+# --------------------------------------------- coletor CVM em tempo real (RAD/ENET)
+def _rad_body(cod6: str, de: str, ate: str) -> dict:
+    """Corpo exato do ListarDocumentos (capturado da página). Não mexer nos valores fixos."""
+    return {
+        "dataDe": de, "dataAte": ate, "empresa": "," + cod6,
+        "setorAtividade": "-1", "categoriaEmissor": "-1", "situacaoEmissor": "-1",
+        "tipoParticipante": "-1", "dataReferencia": "", "categoria": "EST_-1,IPE_-1_-1_-1",
+        "periodo": "2", "horaIni": "", "horaFim": "", "palavraChave": "",
+        "ultimaDtRef": "false", "tipoEmpresa": "0", "token": "", "versaoCaptcha": "",
+    }
+
+
+def _rad_limpa(campo: str) -> str:
+    """Remove o <spanOrder>…</spanOrder> (chave de ordenação) e as demais tags, sobra o texto."""
+    s = re.sub(r"<spanOrder>.*?</spanOrder>", " ", campo or "", flags=re.S)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", s).strip(" - ")
+
+
+def _rad_data_iso(campo_entrega: str) -> tuple[str, str]:
+    """Campo de data de entrega do RAD -> (YYYY-MM-DD, HH:MM). Ex.: '…</spanOrder> 26/11/2026 14:31'."""
+    txt = _rad_limpa(campo_entrega)
+    m = re.search(r"(\d{2})/(\d{2})/(\d{4})(?:\s+(\d{2}:\d{2}))?", txt)
+    if not m:
+        return "", ""
+    d, mo, y, hhmm = m.group(1), m.group(2), m.group(3), m.group(4) or ""
+    return f"{y}-{mo}-{d}", hhmm
+
+
+def _rad_sessao() -> requests.Session | None:
+    """Session com cookie de sessão ASP.NET (GET prévio na página). None se não abrir."""
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA})
+    try:
+        s.get(RAD_BASE, timeout=TIMEOUT)
+    except requests.RequestException:
+        return None
+    return s
+
+
+def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
+    """Documentos recentes via RAD/ENET (tempo real), cobrindo o atraso do índice IPE do
+    dados abertos. Uma consulta por empresa coberta (ambiente CVM, cod_cvm resolvido),
+    janela [hoje-dias, hoje]. Mesmo filtro de categorias do bulk; id = protocolo (dedup com o bulk)."""
+    por_cod: dict[str, tuple[str, str]] = {}
+    for tk, r in ids.get("ids", {}).items():
+        cod = r.get("cod_cvm")
+        if "CVM" in r.get("ambiente", []) and cod and str(cod).isdigit():
+            por_cod[_cod(cod)] = (tk, r.get("nome") or tk)
+    if not por_cod:
+        return []
+
+    sess = _rad_sessao()
+    if sess is None:
+        return []
+    hoje = date.today()
+    ate = hoje.strftime("%d/%m/%Y")
+    de = (hoje - timedelta(days=dias)).strftime("%d/%m/%Y")
+
+    docs: list[dict] = []
+    for cod, (tk, nome) in por_cod.items():
+        body = _rad_body(f"{int(cod):06d}", de, ate)
+        try:
+            resp = sess.post(RAD_LISTAR, data=json.dumps(body), headers=RAD_HDR, timeout=TIMEOUT)
+            if resp.status_code != 200:
+                continue
+            d = resp.json().get("d", {})
+        except (requests.RequestException, ValueError):
+            continue
+        if d.get("temErro"):
+            continue
+        for reg in (d.get("dados") or "").split("$&&"):
+            if not reg.strip():
+                continue
+            campos = reg.split("$&")
+            if len(campos) < 12:
+                continue
+            m = re.search(r"NumeroProtocoloEntrega=(\d+)", campos[10])
+            if not m:
+                continue
+            prot = m.group(1)
+            categoria = _rad_limpa(campos[2])
+            rotulo = CATEGORIAS_CVM.get(_norm(categoria))
+            if not rotulo:
+                continue
+            tipo = _rad_limpa(campos[3])
+            assunto = _rad_limpa(campos[11]) or tipo
+            data_iso, hora = _rad_data_iso(campos[6])
+            titulo = assunto or (f"{rotulo} · {tipo}" if tipo else rotulo)
+            docs.append({
+                "id": "CVM:" + prot,
+                "ticker": tk, "nome": nome, "ambiente": "CVM", "fonte": "rad",
+                "data": data_iso, "hora": hora,
+                "categoria": rotulo, "form": None, "titulo": titulo,
+                "link": RAD_VIEW.format(prot=prot),
+            })
+        time.sleep(0.2)   # folga no RAD; ~20 empresas por rodada
     return docs
 
 
@@ -296,11 +420,20 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
 
 
 # --------------------------------------------------- coleta + ledger de delta (passo 4)
-def coleta_atual(ids: dict | None = None) -> list[dict]:
-    """Todos os documentos atuais (CVM + SEC) das empresas cobertas, mais recentes primeiro."""
+def coleta_atual(ids: dict | None = None, rad: bool = True) -> list[dict]:
+    """Todos os documentos atuais das empresas cobertas, mais recentes primeiro.
+    CVM: RAD em tempo real (recente) + índice IPE do dados abertos (histórico). SEC: submissions.
+    RAD e IPE compartilham o id (protocolo), então a dedup por id elimina a sobreposição."""
     ids = ids or resolve_ids()
-    docs = _coleta_cvm(ids) + _coleta_sec(ids)
-    docs.sort(key=lambda d: (d.get("data") or ""), reverse=True)
+    cvm_rad = _coleta_rad(ids) if rad else []
+    brutos = cvm_rad + _coleta_cvm(ids) + _coleta_sec(ids)   # RAD antes do IPE: fica com a hora
+    docs, vistos = [], set()
+    for d in brutos:
+        if d["id"] in vistos:
+            continue
+        vistos.add(d["id"])
+        docs.append(d)
+    docs.sort(key=lambda d: (d.get("data") or "", d.get("hora") or ""), reverse=True)
     return docs
 
 
@@ -325,7 +458,8 @@ def atualiza() -> str:
             continue
         novos.append({**d, "novo": True})
         ledger[d["id"]] = {"visto_em": hoje, "ticker": d["ticker"], "ambiente": d["ambiente"],
-                           "data": d.get("data"), "form": d.get("form"), "categoria": d.get("categoria")}
+                           "fonte": d.get("fonte"), "data": d.get("data"), "hora": d.get("hora"),
+                           "form": d.get("form"), "categoria": d.get("categoria")}
 
     LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=0), encoding="utf-8")
     NOVOS.write_text(json.dumps({"atualizado": datetime.now().isoformat(timespec="seconds"),
@@ -368,7 +502,8 @@ def fragmento(novos: list[dict] | None = None) -> str:
         ".doc-li{display:flex;gap:.55rem;align-items:baseline;padding:.2rem 0;font-size:.9rem;}"
         ".doc-tag{font-size:.66rem;font-weight:600;letter-spacing:.03em;color:#fff;border-radius:3px;"
         "padding:.08rem .34rem;white-space:nowrap;flex:0 0 auto;}"
-        ".doc-dt{color:#6b6b6b;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:5.2rem;}"
+        ".doc-dt{color:#6b6b6b;font-variant-numeric:tabular-nums;flex:0 0 auto;"
+        "min-width:5.2rem;white-space:nowrap;}"
         ".doc-tt{flex:1 1 auto;}"
         ".doc-tt a{color:#1a1a1a;text-decoration:none;border-bottom:1px solid #c9c9c9;}"
         ".doc-tt a:hover{border-bottom-color:#1a1a1a;}"
@@ -396,7 +531,8 @@ def fragmento(novos: list[dict] | None = None) -> str:
                 amb = d.get("ambiente")
                 cor = cor_cvm if amb == "CVM" else cor_sec
                 tag = html.escape(d.get("form") or amb or "")
-                dt = html.escape(d.get("data") or "")
+                dt_txt = (d.get("data") or "") + (f" {d['hora']}" if d.get("hora") else "")
+                dt = html.escape(dt_txt)
                 titulo = html.escape(d.get("titulo") or "(sem título)")
                 cat = html.escape(d.get("categoria") or "")
                 link = d.get("link") or ""
@@ -420,7 +556,9 @@ def _amostra(docs: list[dict], tk: str, n: int = 4) -> None:
     print(f"\n  {tk} ({nome}) — {len([d for d in docs if d['ticker']==tk])} doc(s):")
     for d in ds:
         marca = d.get("form") or d.get("categoria") or d["ambiente"]
-        print(f"    {d['data']}  [{d['ambiente']}/{marca}]  {(d['titulo'] or '')[:70]}")
+        quando = (d.get("data") or "") + (f" {d['hora']}" if d.get("hora") else "")
+        origem = d.get("fonte") or d["ambiente"].lower()
+        print(f"    {quando}  [{d['ambiente']}/{marca}·{origem}]  {(d['titulo'] or '')[:70]}")
         print(f"        {d['link']}")
 
 
@@ -432,6 +570,14 @@ if __name__ == "__main__":
     ok = [tk for tk, (c, k, p) in res.items() if not p]
     pend = {tk: p for tk, (c, k, p) in res.items() if p}
     print(f"  resolvidos: {len(ok)}/{len(res)}  |  pendentes: {pend or 'nenhum'}")
+
+    print("\n== RAD tempo real (CVM) — prova do caminho intraday ==")
+    rad = _coleta_rad(doc_ids)
+    empresas_rad = sorted({d["ticker"] for d in rad})
+    print(f"  {len(rad)} doc(s) recentes via RAD, {len(empresas_rad)} empresa(s): {', '.join(empresas_rad) or '—'}")
+    for d in sorted(rad, key=lambda x: (x.get("data") or "", x.get("hora") or ""), reverse=True)[:8]:
+        quando = (d.get("data") or "") + (f" {d['hora']}" if d.get("hora") else "")
+        print(f"    {quando}  {d['ticker']:7} {d['categoria']:24} {(d['titulo'] or '')[:46]}  prot={d['link'].rsplit('=',1)[-1]}")
 
     print("\n== atualiza (1ª vez) ==")
     print(" ", atualiza())
