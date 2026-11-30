@@ -35,8 +35,9 @@ CASAS_TAREFA = {"Monitor BTG relatorios": ("BTG Pactual", 14), "Monitor JPM rela
                 "Monitor UBS relatorios": ("UBS", 12), "Monitor Santander relatorios": ("Santander", 12)}
 # (edição, nome, previsto até, só dia útil, marcador do fim da rodada no data/leitura_headless.log)
 # 30/11/2026: a leitura da manhã (jornais + sell-side) passou a rodar também sábado e domingo; a da noite segue só em dia útil.
+# 30/11/2026 (2): jornais saem de madrugada (coleta 05:05, edição 05:25); complemento das 08:48 é opcional, não entra aqui.
 LEITURAS = [("manha", "Digest sell-side · manhã", time(9, 30), False, "MANHÃ fim"), ("noite", "Digest sell-side · noite", time(19, 45), True, "DIA fim"),
-            ("jornais", "Resumo dos jornais (digest)", time(9, 30), False, "MANHÃ fim")]
+            ("jornais", "Resumo dos jornais (madrugada)", time(6, 15), False, "JORNAIS fim")]
 
 
 def _dia_util(d: date) -> bool:
@@ -99,7 +100,7 @@ def jornais(agora: datetime) -> list[tuple]:
     cont: dict[str, int] = {}
     for x in itens:
         cont[x.get("jornal")] = cont.get(x.get("jornal"), 0) + 1
-    velha = quando.date() < agora.date() and agora.time() > time(8, 15)
+    velha = quando.date() < agora.date() and agora.time() > time(5, 45)      # coleta ResumoJornais às 05:05 (era 07:30)
     for nome, pay in fontes:
         n = cont.get(nome, 0)
         if velha:

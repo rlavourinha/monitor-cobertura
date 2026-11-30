@@ -580,6 +580,11 @@ def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False) -> dict
     digest.setdefault("edicao", "manhã" if datetime.now().hour < 13 else "noite")   # duas edições por dia, arquivos separados
     ed = digest["edicao"]
     nome = f"{digest['data']}-{'manha' if ed.startswith('manh') else 'noite' if ed == 'noite' else re.sub(r'[^a-z0-9]+', '-', ed.lower())}"
+    # 30/11/2026: 2ª rodada no mesmo dia gravava por cima (a manhã das 06:26, com os 37 relatórios do fim de semana, sumiu
+    # sob a das 08:48). Cada rodada lê relatórios diferentes (janela desde a última), então vira edição própria: -2, -3...
+    base, k = nome, 2
+    while (LEIT / f"{nome}.json").exists():
+        nome, k = f"{base}-{k}", k + 1
     pngs, enviados, falhas = {}, 0, []
     cab = f"<b>Leitura da {digest['edicao']} · {digest['data'][8:]}/{digest['data'][5:7]}</b>\n{digest.get('cabecalho', '')}".strip()
     if not sem_telegram and not telegram.enviar(cab, bot=_bot()):
@@ -707,14 +712,17 @@ def enviar_jornais(arq: str, sem_telegram: bool = False, sem_push: bool = False)
     its = _itens_jornais()
     digest = json.loads(Path(arq).read_text(encoding="utf-8"))
     digest.setdefault("data", date.today().isoformat())
-    extra = digest.get("edicao") == "evento"            # edição extra (12h30) em dia de evento: só o que é novo
+    # edição extra (12h30, dia de evento) e complemento (08:48, o que saiu depois da edição das 05h): só o que é novo
+    extra = digest.get("edicao") in ("evento", "complemento")
     if extra:
         vistos = _vistos_hoje()
         its = [it for it in its if it["url"] not in vistos]
-    nome = f"{digest['data']}-jornais" + ("-evento" if extra else "")
+    nome = f"{digest['data']}-jornais" + (f"-{digest['edicao']}" if extra else "")
     pngs, enviados, falhas = {}, 0, []
-    cab = f"<b>Jornais · {digest['data'][8:]}/{digest['data'][5:7]}{' · edição extra' if extra else ''}</b>\n{digest.get('cabecalho', '')}".strip()
-    if not sem_telegram and not telegram.enviar(cab, bot=_bot()):
+    rot = {"evento": " · edição extra", "complemento": " · complemento"}.get(digest.get("edicao"), "")
+    cab = f"<b>Jornais · {digest['data'][8:]}/{digest['data'][5:7]}{rot}</b>\n{digest.get('cabecalho', '')}".strip()
+    # 30/11/2026: a edição da manhã sai ~05:30; antes das 07h o cabeçalho vai sem som (os blocos já vão silenciosos)
+    if not sem_telegram and not telegram.enviar(cab, silencioso=datetime.now().hour < 7, bot=_bot()):
         falhas.append("cabeçalho")
     for i, b in enumerate(digest["blocos"]):
         try:

@@ -32,8 +32,9 @@ SAIDA = config.DATA / "pesquisa_cifrada.json"
 ESTADO = config.DATA / "pesquisa_cifrada_estado.json"     # gitignored: hash do texto já cifrado
 ITER = 600_000
 DIAS = 3
-ORDEM = {"manha": 0, "jornais": 1, "jornais-evento": 2, "extra": 3, "dia": 4, "noite": 5}
-NOME = {"manha": "Sell-side · manhã", "jornais": "Jornais · manhã", "jornais-evento": "Jornais · meio-dia",
+ORDEM = {"manha": 0, "jornais": 1, "jornais-complemento": 2, "jornais-evento": 3, "extra": 4, "dia": 5, "noite": 6}
+NOME = {"manha": "Sell-side · manhã", "jornais": "Jornais · madrugada", "jornais-complemento": "Jornais · complemento (08h)",
+        "jornais-evento": "Jornais · meio-dia",
         "extra": "Sell-side · extra", "dia": "Sell-side · tarde", "noite": "Sell-side · noite"}
 
 
@@ -50,14 +51,18 @@ def _edicoes() -> list[tuple[str, str, dict]]:
     out = []
     for a in arqs:
         dia, ed = a.name[:10], a.stem[11:]
-        if dia not in dias or ed not in ORDEM:
+        m = re.fullmatch(r"(.+?)-(\d+)", ed)               # 2ª rodada do dia: 2026-11-30-manha-2 (leitura.enviar, 30/11/2026)
+        base, n = (m.group(1), int(m.group(2))) if m and m.group(1) in ORDEM else (ed, 1)
+        if dia not in dias or base not in ORDEM:
             continue
         try:
-            out.append((dia, ed, json.loads(a.read_text(encoding="utf-8"))))
+            d = json.loads(a.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-    out.sort(key=lambda x: (x[0], ORDEM[x[1]]), reverse=True)     # dia mais novo primeiro; dentro do dia, edição mais nova primeiro
-    return out
+        d["_nome"] = NOME[base] + (f" ({n}ª rodada)" if n > 1 else "")
+        out.append((dia, base, d, a.stat().st_mtime))
+    out.sort(key=lambda x: (x[0], x[3]), reverse=True)          # dia mais novo primeiro; dentro do dia, a rodada mais recente primeiro
+    return [(dia, ed, d) for dia, ed, d, _ in out]
 
 
 def conteudo() -> str:
@@ -76,7 +81,7 @@ def conteudo() -> str:
         extra = (f'<p class="nota">{len(fora)} notícia(s) fora do escopo, só títulos no WhatsApp.</p>'
                  if ed.startswith("jornais") and fora else "")
         aberto = " open" if i < 1 else ""      # só a edição mais recente aberta (o quadro de rotinas vem antes)
-        partes.append(f'<details class="ned"{aberto}><summary>{NOME[ed]}<small>{len(d.get("blocos") or [])} itens</small></summary>'
+        partes.append(f'<details class="ned"{aberto}><summary>{html.escape(d.get("_nome") or NOME[ed])}<small>{len(d.get("blocos") or [])} itens</small></summary>'
                       f'<p class="ncab">{_limpa(d.get("cabecalho"))}</p>{blocos}{extra}</details>')
     return "".join(partes)
 

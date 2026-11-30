@@ -4,7 +4,8 @@
 Tarefa Agendada do Windows (ver agendar_leituras.ps1) no lugar dos crons de sessão.
 
 Modos (um por rotina):
-    python leitura_headless.py --manha   # jornais + sell-side (ex-cron 48 8)
+    python leitura_headless.py --jornais # jornais da madrugada (05:25, depois da coleta ResumoJornais das 05:05)
+    python leitura_headless.py --manha   # complemento dos jornais (se houver novidade) + sell-side (08:48)
     python leitura_headless.py --dia      # só sell-side, edição noite (ex-cron 4 19)
     python leitura_headless.py --extra    # edição extra dos jornais em dia de evento (ex-cron 33 12)
 
@@ -106,6 +107,7 @@ Ao terminar de gravar o arquivo, responda apenas "ok"."""
 
 def _prompt_jornais(digest: Path, edicao: str, extra: str = "") -> str:
     cab = ("2-4 linhas: o evento e o que mudou desde a manhã" if edicao == "evento"
+           else "2-3 linhas: o que saiu depois da edição das 05h" if edicao == "complemento"
            else "4-6 linhas: o dia em um parágrafo")
     return PROMPT_JORNAIS.format(MATERIAL=leitura.JORNAIS_MD, DIGEST=digest, EDICAO=edicao,
                                  CAB=cab, GRAFICO=_REGRAS_GRAFICO, EXTRA=extra, COBERTURA=escopo.lista_texto())
@@ -274,9 +276,50 @@ def _tenta(fn, rotulo: str) -> str:
         return f"{rotulo}: erro ({type(e).__name__})"
 
 
+COMPLEMENTO_MIN = 6   # complemento dos jornais às 08:48 só com pelo menos isso de matérias novas desde a edição das 05h
+
+
+def jornais(sem_claude: bool, sem_telegram: bool) -> None:
+    """Edição dos jornais da madrugada (30/11/2026: as edições do Valor, Globo e Estadão saem ~04-05h; a coleta ResumoJornais
+    roda às 05:05 e esta às 05:25). O sell-side continua às 08:48 (casas publicam depois e os coletores rodam 08:15-08:40)."""
+    _log("=== JORNAIS ===")
+    a = _tenta(lambda: parte_jornais("manhã", novos=False, extra_prompt="", sem_claude=sem_claude, sem_telegram=sem_telegram), "jornais/manhã")
+    _log(f"JORNAIS fim · {a}")
+
+
+def _coleta_jornais() -> bool:
+    run_daily = JORNAIS_DIR / "run_daily.py"
+    if not run_daily.exists():
+        return False
+    try:
+        cr = subprocess.run([sys.executable, "run_daily.py"], cwd=str(JORNAIS_DIR),
+                            capture_output=True, text=True, encoding="utf-8", timeout=2700)
+        _log(f"run_daily rc={cr.returncode}")
+        return cr.returncode == 0
+    except subprocess.TimeoutExpired:
+        _log("run_daily TIMEOUT")
+        return False
+
+
+def complemento_jornais(sem_claude: bool, sem_telegram: bool) -> str:
+    """08:48: coleta de novo e, se houver matérias novas suficientes desde a edição das 05h, manda só elas."""
+    hoje = datetime.now().strftime("%Y-%m-%d")
+    if not (leitura.LEIT / f"{hoje}-jornais.json").exists():
+        # a edição das 05h não saiu (laptop desligado de madrugada): faz a edição completa agora, como antes
+        return parte_jornais("manhã", novos=False, extra_prompt="", sem_claude=sem_claude, sem_telegram=sem_telegram)
+    if not _coleta_jornais():
+        return "Jornais (complemento): coleta falhou"
+    n = leitura.montar_jornais(novos=True).get("n", 0)
+    if n < COMPLEMENTO_MIN:
+        return f"Jornais (complemento): só {n} matéria(s) nova(s), sem edição"
+    regra = ("COMPLEMENTO da edição das 05h: só matérias publicadas depois dela (o material já vem filtrado). Não repita "
+             "o que a edição da madrugada já cobriu; diga o que mudou ou é novo. Poucos blocos (1 a 5).")
+    return parte_jornais("complemento", novos=True, extra_prompt=regra, sem_claude=sem_claude, sem_telegram=sem_telegram)
+
+
 def manha(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== MANHÃ ===")
-    a = _tenta(lambda: parte_jornais("manhã", novos=False, extra_prompt="", sem_claude=sem_claude, sem_telegram=sem_telegram), "jornais/manhã")
+    a = _tenta(lambda: complemento_jornais(sem_claude, sem_telegram), "jornais/complemento")
     b = _tenta(lambda: parte_sellside("manhã", "2 a 5", sem_claude, sem_telegram), "sellside/manhã")
     _log(f"MANHÃ fim · {a} · {b}")
 
@@ -319,7 +362,9 @@ if __name__ == "__main__":
     sem_telegram = "--sem-telegram" in args
     _SILENCIO = sem_telegram
     try:
-        if "--manha" in args:
+        if "--jornais" in args:
+            jornais(sem_claude, sem_telegram)
+        elif "--manha" in args:
             manha(sem_claude, sem_telegram)
         elif "--dia" in args:
             dia(sem_claude, sem_telegram)
