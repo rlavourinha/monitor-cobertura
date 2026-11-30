@@ -24,6 +24,8 @@ on:
       - "data/recompra_cobertura.json"    # recompra da cobertura (CVM, público) -> aba Recompra
       - "data/recompra_programas.json"
       - "data/recompra_diaria.json"       # execução diária da recompra (formulários VLMO individuais) -> gráficos da aba Recompra
+      - "data/tesouro_ntnb.json"          # NTN-B calculada no laptop: o Tesouro derruba a conexão do runner (30/11/2026)
+      - "data/curva_tesouro.json"
   schedule:
     - cron: "0 13,15,17,19,21 * * 1-5"   # intraday
     - cron: "45 22 * * 1-5"              # diario (19:45 BRT; o COTAHIST_D ainda não saiu: a B3 publica ~20h30–21h)

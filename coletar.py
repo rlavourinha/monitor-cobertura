@@ -140,6 +140,10 @@ def diario_acoes():
 def diario_tesouro():
     c = tesouro.ntnb()
     d10 = tesouro.ntnb_duration(10)       # juro real com duration constante de 10 anos (NTN-B interpolada)
+    if not c.get("curva") or not d10:
+        # 30/11/2026: o Tesouro derruba a conexão do runner e isto gravou as três séries VAZIAS no macro.json. Sem dado, não
+        # grava nada; o painel usa data/tesouro_ntnb.json, calculado no laptop (tesouro_local.py).
+        raise RuntimeError("Tesouro Direto indisponível (CSV não baixou); séries anteriores mantidas, vale data/tesouro_ntnb.json do laptop")
     _atualiza_macro(ntnb=c, ntnb_2035=tesouro.ntnb_historico("2035"), ntnb_d10=d10)
     return f"curva {c.get('data')} ({len(c.get('curva', []))} venc.); duration 10a {d10[-1][0] if d10 else '—'} {d10[-1][1] if d10 else ''}%"
 

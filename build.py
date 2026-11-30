@@ -171,9 +171,28 @@ def _comp_tempo_real(C: dict) -> dict:
     return C
 
 
+def _ntnb_laptop(M: dict) -> dict:
+    """NTN-B (curva de hoje, 2035 e duration 10a) calculada no LAPTOP (tesouro_local.py -> data/tesouro_ntnb.json). O Tesouro
+    Transparente derruba a conexão do runner do GitHub (30/11/2026: "connection reset"); o CSV de 15 MB ia no git só para
+    contornar isso e congelou a série em 30/10. Vale a versão com o pregão mais recente (laptop ou runner)."""
+    p = config.DATA / "tesouro_ntnb.json"
+    try:
+        T = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except (OSError, ValueError):
+        return M
+    ult = lambda s: (s[-1][0] if s else "")
+    if T.get("ntnb_d10") and ult(T["ntnb_d10"]) >= ult(M.get("ntnb_d10") or []):
+        M = dict(M)
+        for k in ("ntnb", "ntnb_2035", "ntnb_d10"):
+            if T.get(k):
+                M[k] = T[k]
+    return M
+
+
 def _macro_tempo_real(M: dict) -> dict:
     """Ibovespa de hoje pelo vigia (data/intraday_hoje.json: BOVA11 reescalado ou IND$) sobre o macro.json: "Último",
     variação do dia e ponto provisório de hoje na série diária (gráfico do Painel, tabela e coluna Janela)."""
+    M = _ntnb_laptop(M)
     ph = config.DATA / "intraday_hoje.json"
     if not ph.exists():
         return M
