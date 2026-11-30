@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T12:34",
+"atualizado": "2026-11-30T12:36",
 "documentos": [
 {
 "id": "CVM:1594757",
@@ -507,6 +507,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:162848",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-25",
+"hora": "16:15",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 4",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162848&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1593555",
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
@@ -773,6 +787,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:162820",
+"ticker": "BPAC11",
+"nome": "BTG Pactual",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-23",
+"hora": "18:48",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162820&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "SEC:0001403161-26-000143",
 "ticker": "V",
 "nome": "Visa",
@@ -983,6 +1011,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:162807",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-19",
+"hora": "20:06",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 8",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162807&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1591960",
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
@@ -1053,6 +1095,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:162786",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-18",
+"hora": "18:21",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 5",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162786&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1591101",
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
@@ -1065,6 +1121,20 @@
 "titulo": "Mudança na composição do comitê de auditoria estatutário",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1591101",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:162774",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-18",
+"hora": "13:11",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 9",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162774&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1590908",
@@ -1445,6 +1515,34 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162649",
+"ticker": "BPAC11",
+"nome": "BTG Pactual",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-13",
+"hora": "20:43",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026 · versão 2",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162649&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
+"id": "CVM:SEQ:162599",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-13",
+"hora": "18:14",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 3",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162599&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1589347",
 "ticker": "SANB11",
 "nome": "Santander Brasil",
@@ -1585,6 +1683,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162482",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-12",
+"hora": "20:01",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162482&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "SEC:0001403161-26-000140",
 "ticker": "V",
 "nome": "Visa",
@@ -1681,6 +1793,20 @@
 "titulo": "Resultado do trimestre · Financial Results Credit portfolio growth remains strong, supported by disciplined underwriting Total Portfoli",
 "link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005275/nu20261112_6k.htm",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:162401",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-12",
+"hora": "18:12",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162401&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "SEC:0002070979-26-000296",
@@ -1851,6 +1977,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162364",
+"ticker": "BPAC11",
+"nome": "BTG Pactual",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-12",
+"hora": "05:59",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162364&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1588089",
 "ticker": "BPAC11",
 "nome": "BTG Pactual",
@@ -1921,6 +2061,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:162335",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-11",
+"hora": "19:40",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 8",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162335&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1587989",
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
@@ -1961,6 +2115,20 @@
 "titulo": "Remuneração aos acionistas para 2026 e 2027",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1587981",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:162333",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-11",
+"hora": "19:34",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162333&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1587980",
@@ -2185,6 +2353,20 @@
 "titulo": "Apresentação de Resultados 3T26",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1587193",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:162224",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-10",
+"hora": "18:10",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162224&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1587189",
@@ -2495,6 +2677,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162194",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "22:24",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162194&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1586617",
 "ticker": "CXSE3",
 "nome": "Caixa Seguridade",
@@ -2579,6 +2775,34 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162176",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "19:22",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162176&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
+"id": "CVM:SEQ:162175",
+"ticker": "CXSE3",
+"nome": "Caixa Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "19:22",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162175&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1586551",
 "ticker": "SMFT3",
 "nome": "Smartfit",
@@ -2605,6 +2829,34 @@
 "titulo": "Posição Individual - Cia, Controladas e Coligadas",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1586547",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:SEQ:162171",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "19:00",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162171&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
+"id": "CVM:SEQ:162169",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "18:45",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 3",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162169&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1586514",
@@ -2759,6 +3011,20 @@
 "titulo": "Posição Individual - Cia, Controladas e Coligadas",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1586321",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:SEQ:162140",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-09",
+"hora": "17:48",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 3",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162140&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1586226",
@@ -3055,6 +3321,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162080",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-05",
+"hora": "20:21",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162080&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1584935",
 "ticker": "BPAC11",
 "nome": "BTG Pactual",
@@ -3237,6 +3517,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:162028",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-05",
+"hora": "06:46",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162028&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1584156",
 "ticker": "SMFT3",
 "nome": "Smartfit",
@@ -3263,6 +3557,20 @@
 "titulo": "Release do 3T26",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1584149",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161993",
+"ticker": "SMFT3",
+"nome": "Smartfit",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-04",
+"hora": "19:16",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161993&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1584142",
@@ -3377,6 +3685,20 @@
 "visto_em": "2026-11-30T12:31"
 },
 {
+"id": "CVM:SEQ:161960",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-04",
+"hora": "16:00",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 10",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161960&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1583713",
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
@@ -3445,6 +3767,20 @@
 "titulo": "Política de Gerenciamento de Riscos",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1583550",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:SEQ:161948",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-03",
+"hora": "18:59",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 7",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161948&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "SEC:0001403161-26-000130",
@@ -3517,6 +3853,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161946",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-03",
+"hora": "18:41",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 5",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161946&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1583339",
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
@@ -3529,6 +3879,20 @@
 "titulo": "Informações Intermediárias 3ºITR 2026 - Inglês",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1583339",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161945",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-03",
+"hora": "18:40",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161945&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1583332",
@@ -3557,6 +3921,20 @@
 "titulo": "Relatório de Análise do Desempenho do 3T26",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1583316",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161944",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-03",
+"hora": "18:36",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161944&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1583286",
@@ -3669,6 +4047,20 @@
 "titulo": "Apresentação com a Imprensa sobre os Resultados do 3º Trimestre de 2026.",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1583276",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161943",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-03",
+"hora": "18:30",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161943&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1583275",
@@ -3965,6 +4357,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161930",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-30",
+"hora": "19:47",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161930&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1582516",
 "ticker": "TIMS3",
 "nome": "TIM Brasil",
@@ -4105,6 +4511,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161923",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-30",
+"hora": "18:01",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 8",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161923&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1582428",
 "ticker": "SANB11",
 "nome": "Santander Brasil",
@@ -4203,6 +4623,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161895",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-29",
+"hora": "12:09",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 2",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161895&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "SEC:0001141391-26-000124",
 "ticker": "MA",
 "nome": "Mastercard",
@@ -4285,6 +4719,20 @@
 "titulo": "Demonstrações Financeiras BRGAAP - Português",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1581124",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161875",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-28",
+"hora": "16:50",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026 · versão 2",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161875&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "CVM:1581065",
@@ -4427,6 +4875,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161866",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-28",
+"hora": "05:51",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161866&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1580875",
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
@@ -4467,6 +4929,20 @@
 "titulo": "Moodys - 49ª emissão de debêntures da Localiza",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1580856",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:SEQ:161861",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-27",
+"hora": "18:40",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161861&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "SEC:0000950103-26-016257",
@@ -4593,6 +5069,20 @@
 "titulo": "Insider: posição inicial (Form 3)",
 "link": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326016170/xslF345X06/ownership.xml",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:SEQ:161840",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-26",
+"hora": "11:12",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026 · versão 2",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161840&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "SEC:0000732712-26-000049",
@@ -4861,6 +5351,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161807",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-22",
+"hora": "18:00",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161807&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "CVM:1579512",
 "ticker": "BBDC4",
 "nome": "Bradesco",
@@ -4973,6 +5477,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:SEQ:161789",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-21",
+"hora": "17:14",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161789&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
+},
+{
 "id": "SEC:0001760581-26-000071",
 "ticker": "VZ",
 "nome": "Verizon",
@@ -4985,6 +5503,20 @@
 "titulo": "Insider · Malady Kyle (EVP and Group CEO-VZ Business): venda de 1,100 ações a US$ 44.48",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000071/xslF345X06/wk-form4_1792609729.xml",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:SEQ:161783",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-10-21",
+"hora": "13:44",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 9",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161783&CodigoTipoInstituicao=1",
+"visto_em": "2026-11-30T12:36"
 },
 {
 "id": "SEC:0001193125-26-426711",
