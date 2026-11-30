@@ -721,11 +721,10 @@ def bloco_valuation(M: dict) -> str:
     sets = ""
     for r in V["setores"]:
         d_pl = (r["pl"] - r["pl_ini"]) if (r["pl"] and r["pl_ini"]) else None
-        filhos = "".join(emp(tk) for tk in sorted(r["tks"], key=lambda t: lin[t]["pl12"] or 999))
-        filhos += "".join(emp(tk).replace(f"<td>{tk}</td>", f"<td>{tk}<small> fora</small></td>", 1) for tk in sorted(r.get("fora") or [], key=lambda t: lin[t]["pl12"] or 999))
-        sets += (f'<details class="vset"><summary><span class="n">{html.escape(r["setor"])}</span><b>{x1(r["pl"])}</b>'
-                 f'<span class="{B.dlt_cls(-d_pl if d_pl is not None else None)}">{dx(d_pl)}</span><span class="{B.dlt_cls(r["rev"])}">{B.pct(r["rev"])}</span></summary>'
-                 f'<table><thead><tr><th>Papel</th><th>P/L</th><th>EV/EB.</th><th>P/VP</th><th>DY</th><th>Rev.</th></tr></thead><tbody>{filhos}</tbody></table></details>')
+        # 30/11/2026: empresa a empresa (múltiplos e revisões do guia do BTG = research) saiu do site público; vai cifrado
+        # na aba Cobertura. Aqui ficam só os agregados por setor.
+        sets += (f'<div class="vset"><span class="n">{html.escape(r["setor"])}</span><b>{x1(r["pl"])}</b>'
+                 f'<span class="{B.dlt_cls(-d_pl if d_pl is not None else None)}">{dx(d_pl)}</span><span class="{B.dlt_cls(r["rev"])}">{B.pct(r["rev"])}</span></div>')
     RV = V.get("revisoes") or {}
     jan = "1 mês" if any(m["cel"].get("1 mês") for m in RV.get("mapa", [])) else "1 sem"
     COR = {"cortes disseminados": "var(--dn)", "corte pontual": "var(--dn)", "upgrades disseminados": "var(--up)", "upgrade pontual": "var(--up)"}
@@ -738,10 +737,9 @@ def bloco_valuation(M: dict) -> str:
         r = e.get("relatorio")
         return (f'<li><b>{e["tk"]}</b><span class="{B.dlt_cls(v)}">{B.pct(v, 0) if v is not None else "n.s."}</span>'
                 f'<small>{e["data"][8:]}/{e["data"][5:7]} · {html.escape((r["empresa"] + ": " + (r["titulo"] or ""))[:60]) if r else "sem relatório identificado"}</small></li>')
-    li_ev = "".join(_ev(e) for e in (RV.get("eventos") or [])[:5])
     bloco_rv = (f'<h3 class="sub">Revisões de lucro {V["ano0"] + 1} · {jan}</h3><ul class="lista dupla">{li_rv}</ul>'
-                + (f'<h3 class="sub">Maiores revisões do mês</h3><ul class="lista dupla">{li_ev}</ul>' if li_ev else ""))
-    cab = f'<div class="vset vcab"><span class="n">Setor (toque abre)</span><b>P/L</b><span>Δ</span><span>Rev. {str(a1)[2:]}</span></div>'
+                '<p class="nota">Empresa a empresa e as maiores revisões do mês: aba Cobertura (cifrada).</p>')
+    cab = f'<div class="vset vcab"><span class="n">Setor</span><b>P/L</b><span>Δ</span><span>Rev. {str(a1)[2:]}</span></div>'
     return _card("Valuation · múltiplos 12m", f'<div class="tiles">{tiles}</div>{cab}{sets}{bloco_rv}'
                  f'<p class="nota">Preço de tela ÷ lucro, EBITDA e dividendo de {a1 - 1} e {a1} do BTG Stock Guide, interpolados por dias até 31/12; P/VP com o PL dos controladores do último ITR (CVM). '
                  f'Agregados com as quantidades teóricas da carteira do Ibovespa. Δ e revisão desde {dd}; Δ negativo = ficou mais barato.</p>',
@@ -845,7 +843,13 @@ NOTICIAS_JS = """<script>
     var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.iv)},k,b64(blob.ct));
     return new TextDecoder().decode(pt);
   }
-  function mostra(h){var c=document.getElementById('nt-corpo');c.innerHTML=h;c.hidden=false;f.hidden=true;document.getElementById('nt-rodape').hidden=false;}
+  function cobertura(h){var c=document.getElementById('cob-corpo'),t=document.getElementById('cob-trava');if(!c)return;
+    c.innerHTML=h;c.hidden=false;if(t)t.hidden=true;
+    c.querySelectorAll('.hz button').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-hz');
+      c.querySelectorAll('.hz button').forEach(function(x){x.classList.toggle('on',x===b);});
+      c.querySelectorAll('[data-h]').forEach(function(s){s.hidden=(s.getAttribute('data-h')!==k);});});});}
+  function mostra(h){var p=h.split('<!--COB-->');var c=document.getElementById('nt-corpo');c.innerHTML=p[0];c.hidden=false;f.hidden=true;document.getElementById('nt-rodape').hidden=false;
+    cobertura(p.length>1?p[1]:'<p class="nota">Card da cobertura ainda não gerado.</p>');}
   var g=null; try{g=localStorage.getItem('scr-nt');}catch(e){}
   if(g){abre(g).then(mostra).catch(function(){try{localStorage.removeItem('scr-nt');}catch(e){}});}
   f.addEventListener('submit',function(ev){ev.preventDefault();
@@ -857,6 +861,7 @@ NOTICIAS_JS = """<script>
     }).catch(function(){document.getElementById('nt-erro').hidden=false;}).finally(function(){btn.disabled=false;btn.textContent='Abrir';});
   });
   document.getElementById('nt-sair').addEventListener('click',function(){try{localStorage.removeItem('scr-nt');}catch(e){}
+    var cc=document.getElementById('cob-corpo'),ct=document.getElementById('cob-trava');if(cc){cc.innerHTML='';cc.hidden=true;}if(ct)ct.hidden=false;
     document.getElementById('nt-corpo').innerHTML='';document.getElementById('nt-corpo').hidden=true;document.getElementById('nt-rodape').hidden=true;f.hidden=false;});
 })();
 </script>"""
@@ -864,7 +869,7 @@ NOTICIAS_JS = """<script>
 
 ABAS_JS = """<script>
 (function(){
-  var abas=['main','divida','cvm','noticias'];
+  var abas=['main','divida','cvm','cobertura','noticias'];
   function vai(a,rola){
     if(abas.indexOf(a)<0)a='main';
     abas.forEach(function(x){var s=document.getElementById('aba-'+x),b=document.querySelector('[data-aba="'+x+'"]');
@@ -885,8 +890,28 @@ ABAS_JS = """<script>
 
 CSS_ABAS = r"""
 [hidden]{display:none!important}
-.abas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 2px;width:100%}
-.abas button{font:600 13px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 4px;min-height:46px;cursor:pointer;position:relative}
+.abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
+.abas button{font:600 12.5px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 2px;min-height:46px;cursor:pointer;position:relative}
+div.vset:not(.vcab){display:flex;gap:8px;align-items:baseline;padding:9px 0 9px 18px;border-top:1px solid var(--grid);font-size:14px}
+div.vset:not(.vcab)>.n{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+div.vset:not(.vcab)>b,div.vset:not(.vcab)>span:not(.n){width:48px;flex:none;text-align:right}
+.cr{display:grid;grid-template-columns:58px minmax(0,1fr) 46px 50px 38px;gap:6px;align-items:center;font-size:13px;padding:9px 0;border-top:1px solid var(--grid)}
+.cr.cab{font-size:11px;color:var(--mut);border-top:0;padding:4px 0}
+details.cob>summary.cr{display:grid;cursor:pointer;list-style:none}details.cob>summary.cr::before{content:none;display:none}
+details.cob>summary.cr span{flex:none;font-weight:400}details.cob>summary.cr small{font-size:11px}
+details.cob[open]>summary.cr{background:color-mix(in srgb,var(--chip) 60%,transparent)}
+.cr .tk{font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;background:var(--chip);padding:5px 4px;border-radius:6px;text-align:center}
+.cr .sc{border-radius:999px;font-size:11px;font-weight:600;text-align:center;padding:3px 0}
+.sc.sp{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}.sc.sn{background:color-mix(in srgb,var(--dn) 16%,transparent);color:var(--dn)}.sc.s0{background:var(--chip);color:var(--ink2)}
+.cz span small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px}
+details.cob .cnome{font-size:13px;color:var(--ink2);margin:8px 0 2px}
+details.cob h4{font-size:12.5px;font-weight:600;margin:10px 0 3px;color:var(--ink)}
+.dbar{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:2px;background:var(--grid)}.dbar i{display:block;height:100%}
+.dlin{font-size:13px;margin:3px 0;color:var(--ink2)}
+.faixa{position:relative;height:10px;border-radius:5px;background:var(--grid);margin:6px 0 2px}
+.faixa i{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;transform:translateX(-50%)}.faixa .med{background:var(--mut)}.faixa .hoje{background:var(--s1)}
+table.ctab{width:100%;font-size:12px;border-collapse:collapse;table-layout:fixed}table.ctab th{font-weight:500;color:var(--mut);text-align:left;font-size:11px}
+table.ctab td{padding:5px 2px 5px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere}table.ctab th:nth-child(1){width:26%}table.ctab th:nth-child(5){width:27%}
 .trava{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
 .trava p{margin:0;font-size:14px;color:var(--ink2)}
 .trava input[type=password]{font:16px system-ui;padding:12px;border-radius:10px;border:1px solid var(--ring);background:var(--bg);color:var(--ink)}
@@ -940,10 +965,11 @@ PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
 <header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a>
-<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida Pública</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
 <div id="aba-cvm" hidden>/*CVM*/</div>
+<div id="aba-cobertura" hidden><section class="card" id="cob-trava"><h2>Cobertura</h2><p class="nota">Conteúdo cifrado (rating, alvo e estimativas das casas). <a href="#noticias">Digite a senha na aba Notícias</a>: ela abre as duas abas.</p></section><div id="cob-corpo" hidden></div></div>
 <div id="aba-noticias" hidden>/*NOTICIAS*/</div>
 <footer>Dados: MT5 (vigia, a cada 5 min no pregão), B3 COTAHIST e Boletim, BCB, Yahoo, CVM (RAD/IPE) e SEC (EDGAR). Build /*DATA*/ · <a href="./">painel completo</a>.</footer>
 </main>/*JS*/</body></html>"""

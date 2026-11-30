@@ -116,7 +116,12 @@ def atualiza(forcar: bool = False) -> str:
         quadro, n_i, n_a = status_rotinas.quadro(agora)
     except Exception as e:
         quadro, n_i, n_a = f'<p class="nota">Quadro das rotinas falhou: {html.escape(str(e)[:120])}</p>', 1, 0
-    texto = quadro + conteudo()
+    try:                                   # aba Cobertura (cobertura_card.py), mesma cifra; o navegador separa pelo marcador
+        import cobertura_card
+        cob = cobertura_card.gera()
+    except Exception as e:
+        cob = f'<p class="nota">Card da cobertura falhou: {html.escape(str(e)[:160])}</p>'
+    texto = quadro + conteudo() + "<!--COB-->" + cob
     senha = _senha()
     h = hashlib.sha256((texto + "\0" + senha).encode("utf-8")).hexdigest()
     try:
