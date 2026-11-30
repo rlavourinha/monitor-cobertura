@@ -4,8 +4,8 @@ Gera output/mobile.html (publicado como m.html no GitHub Pages). Chamado no fim 
 `python mobile.py`. Sem JS externo, sem fontes externas (fontes do sistema), SVG inline, modo escuro pelo sistema.
 
 Três abas (30/11/2026), botões no topo, link direto por #main / #divida / #cvm (lembra a última aberta):
-  Main          Hoje → Ibovespa minuto a minuto → Fora do padrão → Setores → Valuation → Fluxo → Liquidez → Curva DI → Curva DAP → Juros EUA
-  Dívida Pública  Juro real 10 anos → Dívida pública → Contas nacionais
+  Main          Hoje → Ibovespa minuto a minuto → Fora do padrão → Setores → Valuation → Fluxo → Liquidez → Curva DI → Curva DAP → Juro real 10 anos → Juros EUA
+  Dívida Pública  Dívida pública → Contas nacionais
   CVM           Documentos da cobertura (data/documentos_recentes.json, do alerta local documentos_alerta.py)
 """
 from __future__ import annotations
@@ -871,8 +871,8 @@ def build_mobile() -> None:
     IB = _ibov_hoje(M)
     # 30/11/2026: três abas (pedido dele). Main = mercado do dia; Dívida Pública = juro real, Tesouro e fiscal; CVM = documentos.
     main = "".join([bloco_hoje(M, IB, DI), bloco_intraday(IB), bloco_alertas(IB),
-                    bloco_setores(C, IB), bloco_valuation(M), bloco_fluxo(), bloco_liquidez(IB), bloco_di(DI), bloco_dap(DP), bloco_ust()])
-    divida = "".join([bloco_juro_real(M), bloco_divida(M), bloco_contas_nacionais(M)])   # curvas de juros ficam na Main (30/11)
+                    bloco_setores(C, IB), bloco_valuation(M), bloco_fluxo(), bloco_liquidez(IB), bloco_di(DI), bloco_dap(DP), bloco_juro_real(M), bloco_ust()])
+    divida = "".join([bloco_divida(M), bloco_contas_nacionais(M)])   # curvas de juros e juro real ficam na Main (30/11)
     cvm, n_cvm = bloco_cvm(_j("documentos_recentes.json", {}) or {})
     selo = f'<span class="sel">{n_cvm}</span>' if n_cvm else ""
     page = (PAGE.replace("/*CSS*/", CSS + CSS_ABAS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build())
