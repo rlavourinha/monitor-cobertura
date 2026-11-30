@@ -137,7 +137,7 @@ jobs:
           exit 1
 
       - name: Publicar no GitHub Pages
-        run: mkdir -p site && cp output/monitor.html site/index.html && cp output/mobile.html site/m.html
+        run: mkdir -p site && cp output/monitor.html site/index.html && cp output/mobile.html site/m.html && cp pwa/manifest.webmanifest pwa/sw.js pwa/*.png site/   # app instalável (PWA)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

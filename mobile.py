@@ -881,6 +881,19 @@ NOTICIAS_JS = """<script>
 </script>"""
 
 
+PWA_JS = """<script>
+(function(){
+  /* app instalável (PWA, 30/11/2026): service worker busca a rede primeiro e só usa a cópia guardada sem internet */
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+  var o=document.getElementById('offline');
+  function marca(){if(o)o.hidden=navigator.onLine;}
+  window.addEventListener('online',marca);window.addEventListener('offline',marca);marca();
+  /* voltou ao app depois de um tempo (fica aberto em segundo plano no iPhone): recarrega se a versão tem mais de 10 min */
+  var t0=Date.now();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&navigator.onLine&&Date.now()-t0>600000)location.reload();});
+})();
+</script>"""
+
 ABAS_JS = """<script>
 (function(){
   var abas=['main','divida','cvm','cobertura','noticias'];
@@ -904,6 +917,8 @@ ABAS_JS = """<script>
 
 CSS_ABAS = r"""
 [hidden]{display:none!important}
+header.top{margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px + env(safe-area-inset-top))}
+.offline{width:100%;margin:6px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,#d99a00 18%,transparent);color:#b07d00}
 .abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
 .abas button{font:600 12.5px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 2px;min-height:46px;cursor:pointer;position:relative}
 div.vset:not(.vcab){display:flex;gap:8px;align-items:baseline;padding:9px 0 9px 18px;border-top:1px solid var(--grid);font-size:14px}
@@ -977,9 +992,12 @@ h3.dia small{font-weight:400;color:var(--mut);font-size:12px;margin-left:auto}
 
 PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Screening"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
-<header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a>
+<header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip" id="chip-build">/*DATA*/</span><a href="./">versão completa</a>
+<p id="offline" class="offline" hidden>Sem internet: mostrando a última versão guardada (build /*DATA*/).</p>
 <nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
@@ -1008,7 +1026,7 @@ def build_mobile() -> None:
             .replace("/*SELO_CVM*/", selo).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
             .replace("/*SELO_NT*/", (lambda n: f'<span class="sel">{n}</span>' if n else "")(((_j("pesquisa_cifrada.json", {}) or {}).get("status") or {}).get("intervir") or 0))
             .replace("/*NOTICIAS*/", bloco_noticias(_j("pesquisa_cifrada.json", {}) or {}))
-            .replace("/*JS*/", ABAS_JS + NOTICIAS_JS))
+            .replace("/*JS*/", ABAS_JS + NOTICIAS_JS + PWA_JS))
     config.OUTPUT.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(page, encoding="utf-8")
     (config.OUTPUT / "m.html").write_text(page, encoding="utf-8")     # mesmo nome do GitHub Pages: o link "Versão celular" do Painel funciona local e no ar
