@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T12:15",
+"atualizado": "2026-11-30T12:18",
 "documentos": [
+{
+"id": "CVM:1594757",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-30",
+"hora": "12:16",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Planejamento Anual da Auditoria Interna (PAINT) 2027; Nomeação do Sr. Cícero Przendsiuk, membro do Comitê de Auditoria, como coordenador do Comitê; Revisão da Política de Prevenção e Combate à Lavagem de Dinheiro, ao Financiamento do Terrorismo e ao Financiamento da Proliferação de Armas de Destruição em Massa (“PLD/FTP”); Revisão da Política de Prevenção e Combate à Corrupção; Revisão da Política de Controles Internos, Conformidade (Compliance) e Integridade; Revisão da Política de Governança, Indicação e Sucessão; Revisão da Política de Sustentabilidade; Revisão do Regimento Interno do Comitê de Auditoria; Revisão do Regimento Interno do Comitê de Pessoas, Elegibilidade, Sucessão e Remuneração; Eleição de membro do Comitê de Riscos e de Capital",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1594757",
+"visto_em": "2026-11-30T12:18"
+},
 {
 "id": "CVM:1594666",
 "ticker": "ITUB4",
@@ -446,7 +460,7 @@
 "hora": "18:13",
 "categoria": null,
 "form": "8-K",
-"titulo": "8-K · 2026-11-18",
+"titulo": "Mudança na administração · Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; ",
 "link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -628,7 +642,7 @@
 "hora": "18:28",
 "categoria": null,
 "form": "6-K",
-"titulo": "6-K",
+"titulo": "Comunicado (6-K)",
 "link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000091/intr-20261116.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -1006,7 +1020,7 @@
 "hora": "18:16",
 "categoria": null,
 "form": "6-K",
-"titulo": "Demonstrações financeiras · Report - Limited Assurance",
+"titulo": "Demonstrações financeiras · Limited Assurance Report to Nu Holdings Ltd on the Process for Compiling and Presenting Supplementary Consolid",
 "link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005279/nu20261111_6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -1034,7 +1048,7 @@
 "hora": "18:12",
 "categoria": null,
 "form": "6-K",
-"titulo": "Resultado do trimestre · Nu Brazil The proven model NUBANK CROMA · OUR NEW SUPER CORE TIER Close to 1M 3 months after launch, week of Oct 28 Croma customers",
+"titulo": "Resultado do trimestre · Financial Results Credit portfolio growth remains strong, supported by disciplined underwriting Total Portfoli",
 "link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005275/nu20261112_6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -1062,7 +1076,7 @@
 "hora": "18:08",
 "categoria": null,
 "form": "6-K",
-"titulo": "Resultado do trimestre · Nu Holdings Ltd. Reports Third Quarter 2026 Financial Results São Paulo, Brazil, November 12, 2026 — Nu Holdings Ltd. (NYSE:",
+"titulo": "Resultado do trimestre · Nu Holdings Ltd. Reports Third Quarter 2026 Financial Results",
 "link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005273/nupr3q26_6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -1440,7 +1454,7 @@
 "hora": "09:53",
 "categoria": null,
 "form": "6-K",
-"titulo": "6-K · 2026-11-10",
+"titulo": "Comunicado (6-K)",
 "link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000087/intr-20261110.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -1804,7 +1818,7 @@
 "hora": "18:07",
 "categoria": null,
 "form": "10-K",
-"titulo": "10-K",
+"titulo": "Relatório anual (10-K)",
 "link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2378,7 +2392,7 @@
 "hora": "12:42",
 "categoria": null,
 "form": "424B3",
-"titulo": "424B3",
+"titulo": "Prospecto de emissão (424B)",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/000119312526442969/d13100d424b3.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2602,7 +2616,7 @@
 "hora": "11:19",
 "categoria": null,
 "form": "10-Q",
-"titulo": "10-Q",
+"titulo": "Relatório trimestral (10-Q)",
 "link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2616,7 +2630,7 @@
 "hora": "10:50",
 "categoria": null,
 "form": "10-Q",
-"titulo": "10-Q",
+"titulo": "Relatório trimestral (10-Q)",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2630,7 +2644,7 @@
 "hora": "09:04",
 "categoria": null,
 "form": "8-K",
-"titulo": "8-K · 2026-10-29",
+"titulo": "Resultado do trimestre · Mastercard Incorporated Reports Third Quarter 2026 Financial Results",
 "link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma-20261029.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2798,7 +2812,7 @@
 "hora": "17:05",
 "categoria": null,
 "form": "8-K",
-"titulo": "8-K · 2026-10-27",
+"titulo": "Resultado do trimestre · Outros eventos · Visa Reports Fiscal Fourth Quarter and Full-Year 2026 Results",
 "link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/v-20261027.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2854,7 +2868,7 @@
 "hora": "08:00",
 "categoria": null,
 "form": "8-K",
-"titulo": "8-K · 2026-10-26",
+"titulo": "Resultado do trimestre · Verizon Delivers Another Record-Breaking Quarter with 3Q 2026 Results Driven by Strong Postpaid Phone and Acco",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000049/vz-20261026.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -2882,7 +2896,7 @@
 "hora": "17:34",
 "categoria": null,
 "form": "6-K",
-"titulo": "6-K · Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto duly authorized.",
+"titulo": "Comunicado (6-K)",
 "link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005000/nu20261023_6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -3106,7 +3120,7 @@
 "hora": "19:03",
 "categoria": null,
 "form": "6-K",
-"titulo": "6-K · 2026-10-19",
+"titulo": "Aquisição ou fusão",
 "link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000085/intr-20261019.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -3120,7 +3134,7 @@
 "hora": "09:02",
 "categoria": null,
 "form": "6-K",
-"titulo": "6-K · 2026-10-19",
+"titulo": "Comunicado (6-K)",
 "link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000083/intr-20261019.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -3162,7 +3176,7 @@
 "hora": "17:05",
 "categoria": null,
 "form": "6-K",
-"titulo": "Mudança na administração · I confirm that such resignation is voluntary and is not the result of any disagreement with the Company, the board of directors, or management of the Company",
+"titulo": "Mudança na administração · I hereby declare, and the Company, by countersigning this letter, hereby",
 "link": "https://www.sec.gov/Archives/edgar/data/1787425/000119312526424071/d79350d6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
