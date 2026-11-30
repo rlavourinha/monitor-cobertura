@@ -33,8 +33,10 @@ OK, ATENCAO, INTERVIR = "ok", "atenção", "intervir"
 CASAS_TAREFA = {"Monitor BTG relatorios": ("BTG Pactual", 14), "Monitor JPM relatorios": ("JPMorgan", 12),
                 "Monitor MS relatorios": ("Morgan Stanley", 12), "Monitor GS relatorios": ("Goldman Sachs", 12),
                 "Monitor UBS relatorios": ("UBS", 12), "Monitor Santander relatorios": ("Santander", 12)}
-LEITURAS = [("manha", "Digest sell-side · manhã", time(9, 30), True), ("noite", "Digest sell-side · noite", time(19, 45), True),
-            ("jornais", "Resumo dos jornais (digest)", time(9, 30), False)]
+# (edição, nome, previsto até, só dia útil, marcador do fim da rodada no data/leitura_headless.log)
+# 30/11/2026: a leitura da manhã (jornais + sell-side) passou a rodar também sábado e domingo; a da noite segue só em dia útil.
+LEITURAS = [("manha", "Digest sell-side · manhã", time(9, 30), False, "MANHÃ fim"), ("noite", "Digest sell-side · noite", time(19, 45), True, "DIA fim"),
+            ("jornais", "Resumo dos jornais (digest)", time(9, 30), False, "MANHÃ fim")]
 
 
 def _dia_util(d: date) -> bool:
@@ -177,12 +179,19 @@ def sell_side(agora: datetime, T: dict) -> list[tuple]:
 def leituras(agora: datetime) -> list[tuple]:
     out = []
     hoje = agora.date().isoformat()
-    for ed, nome, hora, so_util in LEITURAS:
+    try:
+        log = [l for l in (config.DATA / "leitura_headless.log").read_text(encoding="utf-8").splitlines() if l.startswith(hoje)]
+    except OSError:
+        log = []
+    for ed, nome, hora, so_util, marca in LEITURAS:
         if so_util and not _dia_util(agora.date()):
             continue
         arq = BTGR / "leituras" / f"{hoje}-{ed}.json"
-        if arq.exists():
+        fim = [l for l in log if marca in l]
+        if arq.exists() and datetime.fromtimestamp(arq.stat().st_mtime).date() == agora.date():
             out.append(("Leituras", nome, OK, f"saiu {datetime.fromtimestamp(arq.stat().st_mtime):%H:%M}"))
+        elif fim and ed != "jornais" and "nada novo" in fim[-1]:
+            out.append(("Leituras", nome, OK, f"rodou {fim[-1][11:16]} · nenhum relatório novo"))
         elif agora.time() > hora:
             out.append(("Leituras", nome, INTERVIR, f"não saiu (previsto até {hora:%H:%M}): login do Claude CLI ou tarefa parada?"))
         else:
