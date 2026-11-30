@@ -19,6 +19,7 @@ COBERTURA_JSON = Path(__file__).resolve().parent.parent / "cobertura.json"
 COB_RX = {
     "RDOR3": r"Rede D[’']?Or|RDOR3", "MATD3": r"Mater ?Dei|MATD3",
     "SAUD3": r"Bradsa[úu]de|Bradesco Sa[úu]de|Odontoprev|SAUD3", "RENT3": r"Localiza|RENT3",
+    "RADL3": r"Raia|Drogasil|RD Sa[úu]de|\bRADL3?\b",
     "SMFT3": r"Smart ?Fit|SMFT3", "TIMS3": r"\bTIM\b|TIMS3", "VIVT3": r"\bVivo\b|Telef[ôo]nica Brasil|VIVT3",
     "BBAS3": r"Banco do Brasil|BBAS3", "ITUB4": r"ITUB[34]|Ita[úu] Unibanco(?!\s+(?:Group|Holding|S\.?A|Corretora))",
     "BBDC4": r"Banco Bradesco|BBDC[34]|Bradesco(?! BBI| Corretora| Sa[úu]de)",
@@ -33,7 +34,8 @@ COB_RX = {
 
 # Setores das empresas cobertas (relatório setorial entra mesmo sem citar a empresa no título)
 SETORES_COB = {
-    "Saúde": r"health ?care|\bhealth\b|sa[úu]de|hospita|\bHMO\b|dental|planos? de sa[úu]de|medical",
+    "Saúde": r"health ?care|\bhealth\b|sa[úu]de|hospita|\bHMO\b|dental|planos? de sa[úu]de|medical|"
+             r"pharma|drugstores?|farm[áa]cias?|varejo farmac[êe]utico",
     "Financeiro": r"\bbanks?\b|\bbanking\b|banc[oá]|financials|fintech|brokerage|corretora|asset management|\bNPL\b|"
                   r"cr[ée]dito banc|spreads? banc|BCB measures|macroprudential|macroprudenciais",
     "Seguros": r"insurance|insurer|seguro|segurad|reinsur|resseguro|previd[êe]ncia|capitaliza[çc]",
