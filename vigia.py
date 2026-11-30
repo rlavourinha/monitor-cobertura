@@ -457,6 +457,18 @@ def _resolve_autostash(git) -> None:
 
 
 def publicar(res: dict) -> None:
+    """Commit + push do JSON de alertas (+ intraday de hoje). Com a trava compartilhada com o alerta de documentos
+    (fontes/trava_git.py, 30/11/2026: as duas publicando juntas deixaram um rebase pendurado)."""
+    from fontes.trava_git import trava
+    with trava("vigia", espera_s=60) as ok:
+        if ok:
+            _publicar(res)
+        else:
+            with open(config.DATA / "vigia.log", "a", encoding="utf-8") as f:
+                f.write(f"{res['hora']} push adiado: trava ocupada pelo alerta de documentos\n")
+
+
+def _publicar(res: dict) -> None:
     """Commit + push do JSON de alertas (+ intraday de hoje); o push dispara o build no GitHub (exceção em `paths`)."""
     raiz = str(config.RAIZ)
     def git(*a):

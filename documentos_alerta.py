@@ -103,7 +103,9 @@ def main() -> int:
     except Exception as e:
         est["pesquisa"] = f"erro: {e}"
     if not a.teste:
-        est["publicar"] = publicar()
+        from fontes.trava_git import trava
+        with trava("documentos") as ok:              # não publicar junto com o vigia (30/11: rebase pendurado)
+            est["publicar"] = publicar() if ok else "trava ocupada (vigia publicando); fica para a próxima"
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
