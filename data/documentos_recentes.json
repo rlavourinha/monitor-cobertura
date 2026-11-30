@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T18:24",
+"atualizado": "2026-11-30T18:34",
 "documentos": [
+{
+"id": "CVM:1595085",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-30",
+"hora": "18:26",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "ISystems Incorporation",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595085",
+"visto_em": "2026-11-30T18:34"
+},
+{
+"id": "CVM:1595056",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-30",
+"hora": "18:25",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Incorporacao ISystems",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595056",
+"visto_em": "2026-11-30T18:34"
+},
 {
 "id": "CVM:1595029",
 "ticker": "TIMS3",
