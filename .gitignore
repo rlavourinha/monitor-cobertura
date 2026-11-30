@@ -17,3 +17,4 @@ data/documentos_novos.json
 
 data/tesouro_direto.csv   # cache do Tesouro Transparente (15 MB): commitado por engano em 27/10, o checkout no runner o carimbava como fresco e a curva parou em 26/10
 data/documentos_alerta_estado.json
+data/pesquisa_cifrada_estado.json

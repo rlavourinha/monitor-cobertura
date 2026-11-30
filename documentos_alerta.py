@@ -97,6 +97,11 @@ def main() -> int:
 
     est["ultima"] = datetime.now().isoformat(timespec="seconds")
     est["rad"] = D.RAD_STATUS
+    try:                                   # aba Notícias do celular (cifrada); falha aqui não pode derrubar o alerta
+        import pesquisa_cifrada
+        est["pesquisa"] = pesquisa_cifrada.atualiza()
+    except Exception as e:
+        est["pesquisa"] = f"erro: {e}"
     if not a.teste:
         est["publicar"] = publicar()
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -108,20 +113,25 @@ def publicar() -> str:
     Mesmo roteiro do vigia (pull --rebase --autostash favorecendo o local). Se falhar (ex.: index.lock do vigia), o arquivo
     continua modificado e a próxima rodada tenta de novo."""
     import subprocess
-    raiz, rel = str(config.RAIZ), str(D.RECENTES.relative_to(config.RAIZ))
+    raiz = str(config.RAIZ)
+    arqs = [D.RECENTES, config.DATA / "pesquisa_cifrada.json"]      # aba CVM e aba Notícias (cifrada) do celular
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
 
-    if not D.RECENTES.exists():
-        return "sem arquivo"
-    novo_arq = git("ls-files", "--error-unmatch", rel).returncode != 0
-    if not novo_arq and git("diff", "--quiet", "HEAD", "--", rel).returncode == 0:
+    rels = []
+    for p in arqs:
+        if not p.exists():
+            continue
+        rel = str(p.relative_to(config.RAIZ))
+        if git("ls-files", "--error-unmatch", rel).returncode != 0 or git("diff", "--quiet", "HEAD", "--", rel).returncode != 0:
+            rels.append(rel)
+    if not rels:
         return "sem mudança"
     if (config.RAIZ / ".git" / "rebase-merge").exists() or (config.RAIZ / ".git" / "rebase-apply").exists():
         return "repo em rebase (vigia); fica para a próxima"
-    git("add", rel)
-    c = git("commit", "-q", "-m", f"documentos: CVM/SEC da cobertura {datetime.now():%Y-%m-%d %H:%M}", "--", rel)
+    git("add", *rels)
+    c = git("commit", "-q", "-m", f"documentos: CVM/SEC e notícias (cifradas) {datetime.now():%Y-%m-%d %H:%M}", "--", *rels)
     if c.returncode != 0:
         return f"commit falhou: {(c.stderr or c.stdout).strip()[:120]}"
     def resolve_autostash():
