@@ -1,0 +1,105 @@
+"""Alerta de documentos regulatórios da cobertura (fato relevante, comunicado, aviso, atas, resultado; 8-K/6-K/10-Q...)
+por Telegram, de 10 em 10 min. Usa fontes/documentos.py (RAD/ENET em tempo real + SEC; IPE do dados abertos 1x/dia).
+
+Criado em 30/11/2026: o fato relevante da Porto ("Investimento na Porto Saúde", RAD 06:47) só chegou pelo UBS, porque o
+coletor de documentos estava pronto no branch e nunca foi ligado.
+
+    python documentos_alerta.py            # rodada rápida (RAD + SEC)
+    python documentos_alerta.py --ipe      # rodada completa (inclui o índice IPE do dados abertos, pesado)
+    python documentos_alerta.py --teste    # mostra o que mandaria, sem Telegram
+
+1ª rodada (sem ledger): semeia em silêncio e só alerta o que foi entregue hoje.
+Só alerta documento de hoje ou de ontem; documento antigo que aparece tarde (IPE atrasado) entra no ledger calado.
+Se o RAD não responder para nenhuma empresa em 3 rodadas seguidas, avisa uma vez por dia (não confiar em silêncio).
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import sys
+from datetime import date, datetime, timedelta
+
+import config
+from fontes import documentos as D
+
+ESTADO = config.DATA / "documentos_alerta_estado.json"
+# Com som; o resto vai silencioso (atas, editais, avisos de resultado, 10-Q/424B...)
+COM_SOM = {"Fato Relevante", "Comunicado ao Mercado", "Aviso aos Acionistas"}
+SEC_COM_SOM = ("8-K", "6-K", "SC 13D")
+
+
+def _carrega(p, padrao):
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else padrao
+    except (OSError, ValueError):
+        return padrao
+
+
+def _som(d: dict) -> bool:
+    if d.get("ambiente") == "CVM":
+        return d.get("categoria") in COM_SOM
+    return any((d.get("form") or "").upper().startswith(f) for f in SEC_COM_SOM)
+
+
+def _linha(d: dict) -> str:
+    quando = (d.get("data") or "")[8:10] + "/" + (d.get("data") or "")[5:7] + (f" {d['hora']}" if d.get("hora") else " (sem hora)")
+    tipo = d.get("categoria") if d.get("ambiente") == "CVM" else (d.get("form") or "SEC")
+    link = d.get("link") or ""
+    titulo = html.escape(d.get("titulo") or "(sem título)")
+    tt = f'<a href="{html.escape(link, quote=True)}">{titulo}</a>' if D._link_ok(link) else titulo
+    return f"<b>{html.escape(d.get('ticker') or '?')}</b> · {html.escape(tipo or '')} · {quando}\n{tt}"
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Alerta de documentos CVM/SEC da cobertura.")
+    ap.add_argument("--ipe", action="store_true", help="inclui o índice IPE do dados abertos (rodada completa)")
+    ap.add_argument("--teste", action="store_true", help="não manda Telegram")
+    a = ap.parse_args()
+
+    semente = not D.LEDGER.exists()
+    resumo = D.atualiza(ipe=a.ipe or semente)
+    novos = D.carrega_novos()
+    hoje = date.today()
+    recentes = {hoje.isoformat()} if semente else {hoje.isoformat(), (hoje - timedelta(days=1)).isoformat()}
+    alerta = [d for d in novos if (d.get("data") or "") in recentes]
+    print(f"{datetime.now():%Y-%m-%d %H:%M} {resumo} · RAD {D.RAD_STATUS} · alerta {len(alerta)}"
+          + (" · SEMENTE" if semente else ""))
+
+    from fontes import telegram
+    est = _carrega(ESTADO, {})
+    # saúde do RAD: 3 rodadas seguidas sem nenhuma empresa respondida = aviso (1x/dia)
+    if D.RAD_STATUS.get("empresas") and not D.RAD_STATUS.get("ok"):
+        est["rad_falhas"] = est.get("rad_falhas", 0) + 1
+    else:
+        est["rad_falhas"] = 0
+    if est["rad_falhas"] >= 3 and est.get("aviso_rad") != hoje.isoformat() and not a.teste:
+        if telegram.enviar("<b>Documentos CVM</b> · o RAD da CVM não respondeu em 3 rodadas seguidas; "
+                           "fatos relevantes podem estar passando sem alerta."):
+            est["aviso_rad"] = hoje.isoformat()
+
+    for grupo, som in ((sorted([d for d in alerta if _som(d)], key=lambda d: (d.get("data"), d.get("hora") or "")), True),
+                       (sorted([d for d in alerta if not _som(d)], key=lambda d: (d.get("data"), d.get("hora") or "")), False)):
+        if not grupo:
+            continue
+        msg = ("<b>Documentos da cobertura</b> (CVM/SEC)\n\n" if som else "<b>Documentos da cobertura</b> · rotina\n\n") \
+            + "\n\n".join(_linha(d) for d in grupo)
+        if a.teste:
+            print(("[com som]\n" if som else "[silencioso]\n") + msg)
+        elif not telegram.enviar(msg, silencioso=not som):
+            print(f"  telegram falhou: {telegram.ultimo_erro}", file=sys.stderr)
+            # devolve ao ledger como não visto, para tentar de novo na próxima rodada
+            led = D._carrega_ledger()
+            for d in grupo:
+                led.pop(d["id"], None)
+            D.LEDGER.write_text(json.dumps(led, ensure_ascii=False, indent=0), encoding="utf-8")
+
+    est["ultima"] = datetime.now().isoformat(timespec="seconds")
+    est["rad"] = D.RAD_STATUS
+    ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

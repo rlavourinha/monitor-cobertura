@@ -80,6 +80,7 @@ RAD_HDR = {"User-Agent": UA, "Content-Type": "application/json; charset=UTF-8",
            "X-Requested-With": "XMLHttpRequest", "Referer": RAD_BASE,
            "Origin": "https://www.rad.cvm.gov.br"}
 RAD_DIAS = 10   # janela retroativa por rodada; o ledger deduplica, então reconsultar é barato
+RAD_STATUS: dict = {"ok": 0, "erro": 0, "empresas": 0}   # saúde da última consulta (o alerta avisa se o RAD calar)
 
 # Override de CIK quando o ticker não bate no company_tickers.json: TEF é ADR na NYSE,
 # listada lá só como TEFOF/TELFY; o emissor Telefónica S.A. tem CIK 814052 (arquiva 20-F/6-K).
@@ -175,10 +176,12 @@ def _sec_ticker_cik() -> dict[str, int]:
 def resolve_ids(force: bool = False) -> dict:
     """(Re)resolve cod_cvm (ambiente CVM) e CIK (ambiente SEC) e grava cobertura_ids.json.
     Grava o que resolveu e marca o que não resolveu (campo `pendente`)."""
-    if IDS.exists() and not force:
-        return json.loads(IDS.read_text(encoding="utf-8"))
-
     cob = carrega_cobertura()
+    if IDS.exists() and not force:
+        atual = json.loads(IDS.read_text(encoding="utf-8"))
+        if set(cob) <= set(atual.get("ids", {})):     # cobertura nova (ex.: RADL3 em 30/11/26) força re-resolver
+            return atual
+
     ano = date.today().year
     precisa_cvm = any("CVM" in e.get("ambiente", []) for e in cob.values())
     precisa_sec = any("SEC" in e.get("ambiente", []) for e in cob.values())
@@ -324,8 +327,10 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
     if not por_cod:
         return []
 
+    RAD_STATUS.update(ok=0, erro=0, empresas=len(por_cod))
     sess = _rad_sessao()
     if sess is None:
+        RAD_STATUS["erro"] = len(por_cod)
         return []
     hoje = date.today()
     ate = hoje.strftime("%d/%m/%Y")
@@ -337,12 +342,16 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
         try:
             resp = sess.post(RAD_LISTAR, data=json.dumps(body), headers=RAD_HDR, timeout=TIMEOUT)
             if resp.status_code != 200:
+                RAD_STATUS["erro"] += 1
                 continue
             d = resp.json().get("d", {})
         except (requests.RequestException, ValueError):
+            RAD_STATUS["erro"] += 1
             continue
         if d.get("temErro"):
+            RAD_STATUS["erro"] += 1
             continue
+        RAD_STATUS["ok"] += 1
         for reg in (d.get("dados") or "").split("$&&"):
             if not reg.strip():
                 continue
@@ -420,13 +429,14 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
 
 
 # --------------------------------------------------- coleta + ledger de delta (passo 4)
-def coleta_atual(ids: dict | None = None, rad: bool = True) -> list[dict]:
+def coleta_atual(ids: dict | None = None, rad: bool = True, ipe: bool = True) -> list[dict]:
     """Todos os documentos atuais das empresas cobertas, mais recentes primeiro.
     CVM: RAD em tempo real (recente) + índice IPE do dados abertos (histórico). SEC: submissions.
-    RAD e IPE compartilham o id (protocolo), então a dedup por id elimina a sobreposição."""
+    RAD e IPE compartilham o id (protocolo), então a dedup por id elimina a sobreposição.
+    ipe=False = rodada rápida (só RAD + SEC), para o alerta de 10 em 10 min."""
     ids = ids or resolve_ids()
     cvm_rad = _coleta_rad(ids) if rad else []
-    brutos = cvm_rad + _coleta_cvm(ids) + _coleta_sec(ids)   # RAD antes do IPE: fica com a hora
+    brutos = cvm_rad + (_coleta_cvm(ids) if ipe else []) + _coleta_sec(ids)   # RAD antes do IPE: fica com a hora
     docs, vistos = [], set()
     for d in brutos:
         if d["id"] in vistos:
@@ -444,11 +454,11 @@ def _carrega_ledger() -> dict:
         return {}
 
 
-def atualiza() -> str:
+def atualiza(ipe: bool = True) -> str:
     """Baixa os documentos atuais, compara com o ledger, grava os novos em documentos_novos.json e
     atualiza o ledger. Idempotente: rodar duas vezes seguidas não gera novos na segunda."""
     ids = resolve_ids()
-    docs = coleta_atual(ids)
+    docs = coleta_atual(ids, ipe=ipe)
     ledger = _carrega_ledger()
     hoje = date.today().isoformat()
 

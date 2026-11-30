@@ -1,6 +1,6 @@
 {
  "_doc": "Sidecar gerado por fontes.documentos.resolve_ids. cod_cvm (CVM) e cik (SEC) resolvidos do cadastro CVM e do company_tickers.json da SEC. `pendente` lista o que não resolveu.",
- "resolvido_em": "2026-11-25T18:57:39",
+ "resolvido_em": "2026-11-30T09:41:11",
  "ids": {
   "RDOR3": {
    "nome": "Rede D'Or São Luiz",
@@ -37,6 +37,18 @@
    "cnpj": null,
    "pendente": [],
    "cod_cvm_fonte": "cobertura.json"
+  },
+  "RADL3": {
+   "nome": "RD Saúde (Raia Drogasil)",
+   "setor": "Saúde",
+   "ambiente": [
+    "CVM"
+   ],
+   "cod_cvm": "5258",
+   "cik": null,
+   "cnpj": "61.585.865/0001-51",
+   "pendente": [],
+   "cod_cvm_fonte": "cad_cia_aberta"
   },
   "RENT3": {
    "nome": "Localiza Rent a Car",
