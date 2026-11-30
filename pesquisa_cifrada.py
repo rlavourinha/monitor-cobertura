@@ -32,8 +32,9 @@ SAIDA = config.DATA / "pesquisa_cifrada.json"
 ESTADO = config.DATA / "pesquisa_cifrada_estado.json"     # gitignored: hash do texto já cifrado
 ITER = 600_000
 DIAS = 3
-ORDEM = {"manha": 0, "jornais": 1, "jornais-complemento": 2, "jornais-evento": 3, "extra": 4, "dia": 5, "noite": 6}
+ORDEM = {"manha": 0, "jornais": 1, "jornais-complemento": 2, "jornais-evento": 3, "extra": 4, "jornais-tarde": 5, "dia": 6, "noite": 7}
 NOME = {"manha": "Sell-side · manhã", "jornais": "Jornais · madrugada", "jornais-complemento": "Jornais · complemento (08h)",
+        "jornais-tarde": "Jornais · tarde (17h30)",
         "jornais-evento": "Jornais · meio-dia",
         "extra": "Sell-side · extra", "dia": "Sell-side · tarde", "noite": "Sell-side · noite"}
 

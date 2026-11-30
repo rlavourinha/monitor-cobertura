@@ -108,6 +108,7 @@ Ao terminar de gravar o arquivo, responda apenas "ok"."""
 def _prompt_jornais(digest: Path, edicao: str, extra: str = "") -> str:
     cab = ("2-4 linhas: o evento e o que mudou desde a manhã" if edicao == "evento"
            else "2-3 linhas: o que saiu depois da edição das 05h" if edicao == "complemento"
+           else "2-3 linhas: o que saiu desde a manhã" if edicao == "tarde"
            else "4-6 linhas: o dia em um parágrafo")
     return PROMPT_JORNAIS.format(MATERIAL=leitura.JORNAIS_MD, DIGEST=digest, EDICAO=edicao,
                                  CAB=cab, GRAFICO=_REGRAS_GRAFICO, EXTRA=extra, COBERTURA=escopo.lista_texto())
@@ -317,6 +318,23 @@ def complemento_jornais(sem_claude: bool, sem_telegram: bool) -> str:
     return parte_jornais("complemento", novos=True, extra_prompt=regra, sem_claude=sem_claude, sem_telegram=sem_telegram)
 
 
+def tarde(sem_claude: bool, sem_telegram: bool) -> None:
+    """17:30 (30/11/2026): o que saiu depois da última edição do dia (a matéria do BB no Valor, 13:35, escapou porque
+    não havia coleta à tarde). Só manda com pelo menos COMPLEMENTO_MIN matérias novas."""
+    _log("=== TARDE ===")
+    def _f():
+        if not _coleta_jornais():
+            return "Jornais (tarde): coleta falhou"
+        n = leitura.montar_jornais(novos=True).get("n", 0)
+        if n < COMPLEMENTO_MIN:
+            return f"Jornais (tarde): só {n} matéria(s) nova(s), sem edição"
+        regra = ("EDIÇÃO DA TARDE: só o que saiu depois das edições da manhã (o material já vem filtrado). Priorize a cobertura "
+                 "e o que mexe com mercado, juros e política; não repita o que já foi mandado. Poucos blocos (1 a 6).")
+        return parte_jornais("tarde", novos=True, extra_prompt=regra, sem_claude=sem_claude, sem_telegram=sem_telegram)
+    a = _tenta(_f, "jornais/tarde")
+    _log(f"TARDE fim · {a}")
+
+
 def manha(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== MANHÃ ===")
     a = _tenta(lambda: complemento_jornais(sem_claude, sem_telegram), "jornais/complemento")
@@ -364,6 +382,8 @@ if __name__ == "__main__":
     try:
         if "--jornais" in args:
             jornais(sem_claude, sem_telegram)
+        elif "--tarde" in args:
+            tarde(sem_claude, sem_telegram)
         elif "--manha" in args:
             manha(sem_claude, sem_telegram)
         elif "--dia" in args:

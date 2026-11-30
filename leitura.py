@@ -713,13 +713,13 @@ def enviar_jornais(arq: str, sem_telegram: bool = False, sem_push: bool = False)
     digest = json.loads(Path(arq).read_text(encoding="utf-8"))
     digest.setdefault("data", date.today().isoformat())
     # edição extra (12h30, dia de evento) e complemento (08:48, o que saiu depois da edição das 05h): só o que é novo
-    extra = digest.get("edicao") in ("evento", "complemento")
+    extra = digest.get("edicao") in ("evento", "complemento", "tarde")
     if extra:
         vistos = _vistos_hoje()
         its = [it for it in its if it["url"] not in vistos]
     nome = f"{digest['data']}-jornais" + (f"-{digest['edicao']}" if extra else "")
     pngs, enviados, falhas = {}, 0, []
-    rot = {"evento": " · edição extra", "complemento": " · complemento"}.get(digest.get("edicao"), "")
+    rot = {"evento": " · edição extra", "complemento": " · complemento", "tarde": " · tarde"}.get(digest.get("edicao"), "")
     cab = f"<b>Jornais · {digest['data'][8:]}/{digest['data'][5:7]}{rot}</b>\n{digest.get('cabecalho', '')}".strip()
     # 30/11/2026: a edição da manhã sai ~05:30; antes das 07h o cabeçalho vai sem som (os blocos já vão silenciosos)
     if not sem_telegram and not telegram.enviar(cab, silencioso=datetime.now().hour < 7, bot=_bot()):
