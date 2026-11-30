@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T12:18",
+"atualizado": "2026-11-30T12:21",
 "documentos": [
 {
 "id": "CVM:1594757",
@@ -460,7 +460,7 @@
 "hora": "18:13",
 "categoria": null,
 "form": "8-K",
-"titulo": "Mudança na administração · Item 5.02 Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; ",
+"titulo": "Mudança na administração",
 "link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm",
 "visto_em": "2026-11-30T09:53"
 },
@@ -3176,7 +3176,7 @@
 "hora": "17:05",
 "categoria": null,
 "form": "6-K",
-"titulo": "Mudança na administração · I hereby declare, and the Company, by countersigning this letter, hereby",
+"titulo": "Mudança na administração · I also declare and confirm",
 "link": "https://www.sec.gov/Archives/edgar/data/1787425/000119312526424071/d79350d6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
