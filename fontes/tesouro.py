@@ -8,7 +8,7 @@ from __future__ import annotations
 import csv
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 
 import config
 
@@ -21,9 +21,27 @@ def _iso(s: str) -> str:
     return f"{s[6:]}-{s[3:5]}-{s[:2]}"
 
 
+def _ultima_data() -> str:
+    """Maior 'Data Base' do cache (ISO). O arquivo não vem ordenado, então varre tudo (~1 s)."""
+    mx = ""
+    with CACHE.open(encoding="latin-1", newline="") as fh:
+        r = csv.reader(fh, delimiter=";")
+        next(r, None)
+        for row in r:
+            if len(row) > 2 and len(row[2]) == 10:
+                mx = max(mx, _iso(row[2]))
+    return mx
+
+
 def _baixa() -> bool:
+    # Não confiar só na data do arquivo: o checkout do git carimba o arquivo com a hora do checkout (27/10 e de novo em
+    # 30/11, NTN-B parada um mês). Só pula o download se o arquivo é de hoje E o conteúdo tem pregão dos últimos 5 dias.
     if CACHE.exists() and date.fromtimestamp(CACHE.stat().st_mtime) == date.today():
-        return True
+        try:
+            if _ultima_data() >= (date.today() - timedelta(days=5)).isoformat():
+                return True
+        except (OSError, ValueError):
+            pass
     try:
         req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=300) as r, CACHE.open("wb") as f:

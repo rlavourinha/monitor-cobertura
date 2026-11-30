@@ -15,7 +15,10 @@ data/cartas/
 data/documentos_ledger.json
 data/documentos_novos.json
 
-data/tesouro_direto.csv   # cache do Tesouro Transparente (15 MB): commitado por engano em 27/10, o checkout no runner o carimbava como fresco e a curva parou em 26/10
+# cache do Tesouro Transparente (15 MB): commitado por engano em 27/10, o checkout no runner o carimbava como fresco e a
+# curva parou em 26/10. 30/11: o comentário estava NA MESMA LINHA do padrão e o git o lia como parte do nome (não
+# ignorava nada); o bot recommitou o CSV em 05/11 e a NTN-B parou em 30/10. Comentário de .gitignore só em linha própria.
+data/tesouro_direto.csv
 data/documentos_alerta_estado.json
 data/pesquisa_cifrada_estado.json
 data/saude_ultima.json

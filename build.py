@@ -1395,7 +1395,8 @@ def svg_juro_real(M: dict, c_br: str, c_us: str, c_uk: str, W: int = 260, H: int
         series.append(("EUA (TIPS 10a)", c_us, [[d, v] for d, v in tips if d >= br[0][0]]))
     if uk:
         series.append(("Reino Unido (gilt indexado 10a)", c_uk, [[d, v] for d, v in uk if d >= br[0][0]]))
-    ult = lambda p: num(p[-1][1], 2) if p else "—"   # o título identifica cada linha pelo nível de hoje (o quadro é pequeno p/ legenda)
+    lim = (date.today() - timedelta(days=7)).isoformat()   # série parada há mais de 7 dias mostra a data (30/11: NTN-B parou em 30/10 sem aviso)
+    ult = lambda p: (num(p[-1][1], 2) + (f" (em {p[-1][0][8:10]}/{p[-1][0][5:7]})" if p[-1][0] < lim else "")) if p else "—"   # o título identifica cada linha pelo nível de hoje
     tit = f"Juro real 10a: BR {ult(br)} · EUA {ult(tips)} · UK {ult(uk)}%"
     return svg_linhas("painel-premio", series, 2, suf="%", W=W, H=H, ini=5, titulo=tit, extras=["prêmio s/ TIPS"], livre=True)
 
