@@ -253,9 +253,7 @@ def _coleta_cvm(ids: dict) -> list[dict]:
             cod = _cod(x.get("Codigo_CVM"))
             if cod not in por_cod:
                 continue
-            rotulo = CATEGORIAS_CVM.get(_norm(x.get("Categoria")))
-            if not rotulo:
-                continue
+            rotulo = CATEGORIAS_CVM.get(_norm(x.get("Categoria"))) or (x.get("Categoria") or "Outros").strip()   # todas (30/11/2026)
             link = (x.get("Link_Download") or "").strip()
             if not link:
                 continue
@@ -365,9 +363,8 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
                 continue
             prot = m.group(1)
             categoria = _rad_limpa(campos[2])
-            rotulo = CATEGORIAS_CVM.get(_norm(categoria))
-            if not rotulo:
-                continue
+            # 30/11/2026 ("não quero exclusões"): TODAS as categorias entram; o mapa só padroniza o rótulo das conhecidas
+            rotulo = CATEGORIAS_CVM.get(_norm(categoria)) or categoria or "Outros"
             tipo = _rad_limpa(campos[3])
             assunto = _rad_limpa(campos[11]) or tipo
             data_iso, hora = _rad_data_iso(campos[6])
@@ -388,7 +385,8 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
 # palavras-chave do documento principal (EX-99 ou o próprio 6-K), mais a manchete quando passa no filtro de qualidade.
 # Hora = acceptanceDateTime (UTC) em Brasília (UTC-3, sem horário de verão). Cache por accession em data/sec_titulos.json.
 SEC_TIT_CACHE = config.DATA / "sec_titulos.json"
-SEC_TIT_MAX = 12            # filings novos com título resolvido por rodada (o resto fica para a próxima)
+SEC_TIT_MAX = 25            # filings novos com título resolvido por rodada (o resto fica para a próxima)
+SEC_DIAS = 60               # 30/11/2026: todos os formulários (sem filtro), corte por data em vez de "40 mais recentes"
 ITENS_8K = {"1.01": "Acordo relevante", "1.02": "Fim de acordo relevante", "2.01": "Aquisição ou venda de ativos",
             "2.02": "Resultado do trimestre", "2.03": "Nova dívida", "2.05": "Reestruturação", "2.06": "Impairment",
             "3.01": "Listagem", "3.02": "Venda de ações", "4.01": "Troca de auditor", "5.01": "Mudança de controle",
@@ -403,7 +401,63 @@ RUIM_MANCHETE = re.compile(r"(?i)pursuant|former name|securities exchange act|ac
                            r"exact name|incorporation|^\(|^of |^on |^and |report of|^inc\b|date of report|registrant|undersigned|^i confirm|^we confirm|"
                            r"forward-looking|^this (?:report|press release)|^item \d|^i\s|^we hereby|hereby declare|declare and confirm")
 FORM_FIXO = {"10-Q": "Relatório trimestral (10-Q)", "10-K": "Relatório anual (10-K)", "20-F": "Relatório anual (20-F)",
-             "424B": "Prospecto de emissão (424B)", "SC 13D": "Participação relevante (13D)", "SC 13G": "Participação relevante (13G)"}
+             "424B": "Prospecto de emissão (424B)", "SC 13D": "Participação relevante (13D)", "SC 13G": "Participação relevante (13G)",
+             "S-8": "Registro de plano de ações (S-8)", "S-3": "Registro de oferta (S-3)", "F-3": "Registro de oferta (F-3)",
+             "F-6": "Registro de ADR (F-6)", "FWP": "Material de oferta (FWP)", "DEF 14A": "Proxy da assembleia (DEF 14A)",
+             "DEFA14A": "Material adicional de proxy (DEFA14A)", "ARS": "Relatório anual aos acionistas (ARS)", "11-K": "Relatório do plano de ações (11-K)",
+             "SD": "Minerais de conflito (SD)", "CORRESP": "Correspondência com a SEC", "UPLOAD": "Carta da SEC", "15F": "Cancelamento de registro (15F)",
+             "15-12": "Cancelamento de registro (15-12)", "25-NSE": "Deslistagem (25)", "POSASR": "Emenda a registro (POSASR)", "3": "Insider: posição inicial (Form 3)",
+             "5": "Insider: relatório anual (Form 5)", "SC TO": "Oferta pública (TO)", "EFFECT": "Registro com efeito (EFFECT)"}
+CODIGO_F4 = {"S": "venda", "P": "compra", "M": "exercício de opção", "A": "outorga", "F": "retenção p/ imposto", "G": "doação",
+             "C": "conversão", "D": "devolução ao emissor", "X": "exercício", "J": "outro"}
+
+
+def _xml(url: str) -> str:
+    r = requests.get(url, headers=HDR_SEC, timeout=TIMEOUT)
+    return r.text if r.status_code == 200 else ""
+
+
+def _tag(x: str, nome: str) -> list[str]:
+    return [html.unescape(re.sub(r"<[^>]+>", "", v)).strip() for v in re.findall(rf"(?is)<{nome}>(.*?)</{nome}>", x)]
+
+
+def _titulo_insider(cik: int, acc: str, form: str, doc: str) -> str | None:
+    """Form 4: 'Insider · Nome (cargo): venda de 8,000 ações a US$ 345.20'. 144: 'Aviso de venda (144) · Nome: 5,000 ações (US$ 1.7 mi)'."""
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+    x = _xml(base + doc.split("/")[-1])                  # o primaryDocument vem com o diretório do XSL (xslF345X06/...): o XML cru fica na raiz
+    if not x:
+        return None
+    if form.startswith("4"):
+        nome = (_tag(x, "rptOwnerName") or [""])[0].title()
+        cargo = (_tag(x, "officerTitle") or [""])[0] or ("Conselheiro" if "<isDirector>1" in x or "<isDirector>true" in x else "")
+        partes: dict[str, list] = {}
+        for t in re.findall(r"(?is)<nonDerivativeTransaction>(.*?)</nonDerivativeTransaction>", x):
+            cod = (_tag(t, "transactionCode") or ["?"])[0]
+            q = _tag(re.search(r"(?is)<transactionShares>(.*?)</transactionShares>", t).group(1), "value") if "<transactionShares>" in t else []
+            p = _tag(re.search(r"(?is)<transactionPricePerShare>(.*?)</transactionPricePerShare>", t).group(1), "value") if "<transactionPricePerShare>" in t else []
+            try:
+                qv, pv = float(q[0]) if q else 0.0, float(p[0]) if p else None
+            except ValueError:
+                continue
+            partes.setdefault(cod, []).append((qv, pv))
+        if not partes:
+            return f"Insider · {nome}{f' ({cargo})' if cargo else ''}: só derivativos (opções)"
+        ops = []
+        for cod, L in partes.items():
+            q = sum(a for a, _ in L)
+            ps = [(a, b) for a, b in L if b]
+            pm = sum(a * b for a, b in ps) / sum(a for a, _ in ps) if ps and sum(a for a, _ in ps) else None
+            ops.append(f"{CODIGO_F4.get(cod, cod)} de {q:,.0f} ações" + (f" a US$ {pm:,.2f}" if pm else ""))
+        return f"Insider · {nome}{f' ({cargo})' if cargo else ''}: " + "; ".join(ops)
+    if form.startswith("144"):
+        nome = (_tag(x, "nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold") or [""])[0].title()
+        q = (_tag(x, "noOfUnitsSold") or [""])[0]
+        v = (_tag(x, "aggregateMarketValue") or [""])[0]
+        try:
+            return f"Aviso de venda de insider (144) · {nome}: {float(q):,.0f} ações" + (f" (US$ {float(v) / 1e6:,.1f} mi)" if v else "")
+        except ValueError:
+            return f"Aviso de venda de insider (144) · {nome}"
+    return None
 CORTE_MANCHETE = re.compile(r"\s(?:São Paulo|Sao Paulo|New York|NEW YORK|Purchase, N\.?Y|Basking Ridge|San Francisco|Madrid|Grand Cayman)\b|\s[–—-]\s|\s\(")
 
 
@@ -416,11 +470,16 @@ def _sec_texto(url: str, n: int = 250_000) -> list[str]:
     return [re.sub(r"\s+", " ", l).strip() for l in t.splitlines() if l.strip()]
 
 
-def _sec_titulo(cik: int, acc: str, form: str, itens: str, nome: str) -> str:
+def _sec_titulo(cik: int, acc: str, form: str, itens: str, nome: str, doc: str = "") -> str:
     """'Resultado do trimestre · XP Inc. Reports Third Quarter 2026 Results' (tipo + manchete quando confiável)."""
-    fixo = next((v for k, v in FORM_FIXO.items() if form.startswith(k)), None)
-    if fixo:                                                 # relatório periódico / prospecto: o tipo do formulário basta
-        return fixo
+    if form.split("/")[0] in ("4", "144"):                   # insiders: quem, cargo, compra/venda, quantidade e preço
+        return _titulo_insider(cik, acc, form, doc) or ("Insider (Form 4)" if form.startswith("4") else "Aviso de venda de insider (144)")
+    f0 = form.split("/")[0]
+    fixo = FORM_FIXO.get(f0) or next((v for k, v in FORM_FIXO.items() if len(k) > 2 and form.startswith(k)), None)
+    if fixo:                                                 # relatório periódico / prospecto / registro: o tipo do formulário basta
+        return fixo + (" · emenda" if "/A" in form else "")
+    if not (form.startswith("6-K") or form.startswith("8-K")):
+        return form                                          # formulário raro: o código da SEC
     tipos = [ITENS_8K[i] for i in (itens or "").split(",") if i.strip() in ITENS_8K and i.strip() != "9.01"]
     base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
     manchete = None
@@ -479,12 +538,10 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
             continue
         forms = rec.get("form", [])
         nome = r.get("nome") or tk
-        vistos = 0
+        corte_sec = (date.today() - timedelta(days=SEC_DIAS)).isoformat()
         for i, form in enumerate(forms):
-            if vistos >= limite:
-                break
-            if not _form_ok(form):
-                continue
+            if (rec.get("filingDate", [""] * len(forms))[i] or "") < corte_sec:
+                break                                        # a lista vem do mais novo para o mais velho
             acc = (rec.get("accessionNumber", [None] * len(forms))[i] or "").strip()
             doc = (rec.get("primaryDocument", [""] * len(forms))[i] or "").strip()
             if not acc:
@@ -504,7 +561,7 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
             titulo = cache.get(acc)
             if not titulo and data_f >= recente and novos_tit < SEC_TIT_MAX:
                 titulo = _sec_titulo(cik, acc, form.strip().upper(),
-                                     (rec.get("items", [""] * len(forms))[i] or ""), nome)
+                                     (rec.get("items", [""] * len(forms))[i] or ""), nome, doc)
                 cache[acc] = titulo
                 novos_tit += 1
                 time.sleep(0.2)
@@ -516,7 +573,6 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
                 "data": data_f, "hora": hora,
                 "categoria": None, "form": form.strip().upper(), "titulo": titulo, "link": link,
             })
-            vistos += 1
         time.sleep(0.15)   # ~8 req/s de folga no limite da SEC
     if novos_tit:
         SEC_TIT_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")

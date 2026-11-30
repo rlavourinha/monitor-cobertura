@@ -749,6 +749,13 @@ def bloco_valuation(M: dict) -> str:
 CVM_SOM = {"Fato Relevante", "Comunicado ao Mercado", "Aviso aos Acionistas"}   # mesmos do alerta (documentos_alerta.py)
 
 
+def _doc_insider(d: dict) -> bool:
+    """Negociação de administradores/controladores: VLMO na CVM; Form 3/4/5 e 144 na SEC (30/11/2026)."""
+    if d.get("ambiente") == "CVM":
+        return "valores mobili" in (d.get("categoria") or "").lower() and "negociad" in (d.get("categoria") or "").lower()
+    return (d.get("form") or "").split("/")[0] in ("3", "4", "5", "144")
+
+
 def _doc_relevante(d: dict) -> bool:
     if d.get("ambiente") == "CVM":
         return d.get("categoria") in CVM_SOM
@@ -779,8 +786,9 @@ def bloco_cvm(R: dict) -> tuple[str, int]:
             tt = f'<a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">{tt}</a>'
         tipo = d.get("categoria") if d.get("ambiente") == "CVM" else f'SEC · {d.get("form") or ""}'
         rel = _doc_relevante(d)
+        ins = _doc_insider(d)
         novo = '<span class="novo">novo</span>' if d.get("data") == hoje else ""
-        return (f'<li class="doc{"" if rel else " rot"}"><span class="tk">{html.escape(d.get("ticker") or "?")}</span>'
+        return (f'<li class="doc{"" if rel else " rot"}{" ins" if ins else ""}"><span class="tk">{html.escape(d.get("ticker") or "?")}</span>'
                 f'<div><div class="dt">{html.escape(tipo or "")} · {html.escape(d.get("hora") or "sem hora")}{novo}</div>'
                 f'<div class="tt">{tt}</div></div></li>')
 
@@ -792,15 +800,18 @@ def bloco_cvm(R: dict) -> tuple[str, int]:
         ds = dias[dia]
         nome = "Hoje" if dia == hoje else "Ontem" if dia == ontem else f"{dia[8:10]}/{dia[5:7]}"
         n_rel = sum(1 for d in ds if _doc_relevante(d))
-        blocos.append(f'<h3 class="sub dia{"" if n_rel else " rot"}">{nome}<small>{n_rel} relevante{"s" if n_rel != 1 else ""} · {len(ds)} no total</small></h3>'
+        n_ins = sum(1 for d in ds if _doc_insider(d))
+        blocos.append(f'<h3 class="sub dia{"" if n_rel else " rot"}{" temins" if n_ins else ""}">{nome}<small>{n_rel} relevante{"s" if n_rel != 1 else ""} · '
+                      f'{n_ins} de insider · {len(ds)} no total</small></h3>'
                       f'<ul class="docs">{"".join(linha(d) for d in ds)}</ul>')
     corpo = "".join(blocos) or '<p class="nota">Nenhum documento nos últimos 45 dias.</p>'
-    filtro = ('<div class="filtro"><button type="button" class="on" data-f="rel">Relevantes</button>'
-              '<button type="button" data-f="tudo">Tudo (atas, resultados, 10-Q)</button></div>')
+    filtro = ('<div class="filtro cvmf"><button type="button" class="on" data-f="rel">Relevantes</button>'
+              '<button type="button" data-f="ins">Insiders</button><button type="button" data-f="tudo">Tudo</button></div>')
     nota = ('<p class="nota">Cobertura (cobertura.json): CVM pelo RAD/ENET em tempo real (10 em 10 min, laptop) e índice IPE do dados abertos 1x/dia; '
             'SEC pelo EDGAR, de 10 em 10 min (NU, XP, INTR, V, MA, VZ), com hora de aceitação em Brasília e título pelo tipo do filing '
-            '(itens do 8-K; palavras-chave do 6-K) e a manchete do documento quando confiável. Relevantes = fato relevante, comunicado ao mercado, '
-            'aviso aos acionistas, 8-K, 6-K e 13D; são os que tocam no Telegram. O PDF da CVM pode pedir CAPTCHA ao abrir; o mesmo documento '
+            '(itens do 8-K; palavras-chave do 6-K; quem, cargo, quantidade e preço nos Forms 4 e 144) e a manchete do documento quando confiável. '
+            'Sem exclusões: entram todas as categorias da CVM e todos os formulários da SEC. Relevantes = fato relevante, comunicado ao mercado, '
+            'aviso aos acionistas, 8-K, 6-K e 13D; são os que tocam no Telegram (o resto vai em silêncio). Insiders = Valores Mobiliários Negociados (CVM) e Forms 3, 4, 5 e 144 (SEC). O PDF da CVM pode pedir CAPTCHA ao abrir; o mesmo documento '
             'costuma estar no site de RI. Fora: CEF (sem código CVM), TEF (cancelou o registro na SEC em 20/01/2026; arquiva na CNMV) e TIT (CONSOB).</p>')
     sub = f"lista de {at[8:10]}/{at[5:7]} {at[11:16]}" if at else ""
     return _card("Documentos da cobertura · CVM e SEC",f'<div class="tiles">{tiles}</div>{filtro}<div id="cvm-lista" class="so-rel">{corpo}</div>{nota}', sub), rel_hoje
@@ -885,9 +896,9 @@ ABAS_JS = """<script>
   var h=(location.hash||'').slice(1),g=null; try{g=localStorage.getItem('scr-aba');}catch(e){}
   vai(abas.indexOf(h)>=0?h:(g||'main'),false);
   window.addEventListener('hashchange',function(){vai((location.hash||'').slice(1),true);});
-  document.querySelectorAll('.filtro button').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('.filtro button').forEach(function(x){x.classList.toggle('on',x===b);});
-    var l=document.getElementById('cvm-lista'); if(l)l.classList.toggle('so-rel',b.getAttribute('data-f')==='rel');});});
+  document.querySelectorAll('.cvmf button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.cvmf button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var l=document.getElementById('cvm-lista'),f=b.getAttribute('data-f'); if(l){l.classList.toggle('so-rel',f==='rel');l.classList.toggle('so-ins',f==='ins');}});});
 })();
 </script>"""
 
@@ -959,6 +970,7 @@ h3.dia{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px}
 h3.dia small{font-weight:400;color:var(--mut);font-size:12px;margin-left:auto}
 .so-rel li.doc.rot,.so-rel h3.dia.rot{display:none}
 .so-rel h3.dia.rot+ul.docs{display:none}
+.so-ins li.doc:not(.ins),.so-ins h3.dia:not(.temins),.so-ins h3.dia:not(.temins)+ul.docs{display:none}
 .novo{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--s2);color:#fff;font-size:10px;font-weight:600;letter-spacing:.02em;vertical-align:1px}
 """
 
