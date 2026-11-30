@@ -124,10 +124,28 @@ def publicar() -> str:
     c = git("commit", "-q", "-m", f"documentos: CVM/SEC da cobertura {datetime.now():%Y-%m-%d %H:%M}", "--", rel)
     if c.returncode != 0:
         return f"commit falhou: {(c.stderr or c.stdout).strip()[:120]}"
+    def resolve_autostash():
+        # volta do autostash conflitou num JSON gerado (30/11: data/estado.json): fica a versão do repositório, solta o stash
+        st = git("status", "--porcelain").stdout or ""
+        uu = [ln[3:].strip() for ln in st.splitlines() if ln[:2] in ("UU", "AA", "DU", "UD")]
+        if uu:
+            git("checkout", "HEAD", "--", *uu)
+            git("reset", "-q")
+            git("stash", "drop", "-q")
+
     pull = git("pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main")
+    resolve_autostash()
+    if pull.returncode != 0 and "would be overwritten" in (pull.stderr or ""):
+        # cache criado aqui que o GitHub passou a versionar (30/11: data/ettj/2026-11-27.json): apaga a cópia local e repete
+        for ln in pull.stderr.splitlines():
+            ln = ln.strip()
+            if ln and not ln.startswith(("error", "Please", "Aborting", "fatal", "warning")) and (config.RAIZ / ln).is_file():
+                (config.RAIZ / ln).unlink()
+        pull = git("pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main")
+        resolve_autostash()
     if pull.returncode != 0:
         git("rebase", "--abort")
-        return f"pull falhou: {pull.stderr.strip()[:120]}"
+        return f"pull falhou: {pull.stderr.strip()[-160:]}"
     push = git("push", "-q", "origin", "main")
     return "push ok" if push.returncode == 0 else f"push falhou: {push.stderr.strip()[:120]}"
 
