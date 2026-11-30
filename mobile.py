@@ -746,6 +746,96 @@ def bloco_valuation(M: dict) -> str:
                  (f'preços {V["tempo_real"][11:16]} · ' if V.get("tempo_real") else "") + f'guia {V["guia"][8:]}/{V["guia"][5:7]}')
 
 
+def bloco_recompra(R: dict, P: dict) -> str:
+    """Aba Recompra (30/11/2026): por empresa da cobertura, o programa vigente (Opus sobre os documentos da CVM,
+    recompra_programas.py) e a tesouraria por trimestre (ITR/DFP). Compra líquida estimada no trimestre = Δ ações em
+    tesouraria + ações canceladas (queda do capital); entrega a planos de remuneração não aparece (estimativa por baixo).
+    Dado público da CVM: aba aberta."""
+    T = R.get("tesouraria") or {}
+    progs = (P or {}).get("empresas") or {}
+    docs = R.get("programas") or []
+    C = _j("ibov_comp.json", {}) or {}
+    hist = C.get("hist") or {}
+    if not T:
+        return _card("Recompra", '<p class="nota">Sem dados (recompra_cobertura.py roda 1x/dia no laptop).</p>')
+
+    def preco_medio(tk, ini, fim):
+        h = [p for d, p in (hist.get(tk) or []) if ini < d <= fim and p]
+        return sum(h) / len(h) if h else None
+
+    def mi(x, d=1):
+        return "—" if x is None else f"{x / 1e6:.{d}f} mi"          # sem separador de milhar (lê-se errado em pt-BR)
+
+    linhas_tk = []
+    tot_rs_12m, n_vig, n_compra = 0.0, 0, 0
+    for tk in sorted(T, key=lambda t: t):
+        s = T[tk]
+        q = []                                   # [(data, compra_estimada, tesouraria, capital)]
+        for i, (dt, tes, on, pn, cap, doc) in enumerate(s):
+            if i == 0:
+                q.append((dt, None, tes, cap)); continue
+            _, tes0, _, _, cap0, _ = s[i - 1]
+            canc = max(0.0, cap0 - cap) if (cap0 and cap) else 0.0
+            q.append((dt, max(0.0, (tes - tes0) + canc), tes, cap))
+        ult4 = [x for x in q[-4:] if x[1] is not None]
+        compra12 = sum(x[1] for x in ult4)
+        rs12 = 0.0
+        for i, (dt, cmp, _, _) in enumerate(q[-4:]):
+            if cmp:
+                k = len(q) - 4 + i
+                pm = preco_medio(tk, q[k - 1][0] if k > 0 else "", dt)
+                rs12 += cmp * pm if pm else 0
+        tes_hoje, cap_hoje = (q[-1][2], q[-1][3]) if q else (None, None)
+        pg = progs.get(tk) or {}
+        vig = bool(pg.get("vigente"))
+        n_vig += vig
+        n_compra += compra12 > 0
+        tot_rs_12m += rs12
+        maxc = max([x[1] or 0 for x in q[-8:]] + [1])
+        barras = "".join(f'<i title="{x[0][:7]}: {mi(x[1], 2)}" style="height:{(x[1] or 0) / maxc * 100:.0f}%"></i>' for x in q[-8:])
+        rot = (f'<span class="sc sp">vigente</span>' if vig else '<span class="sc s0">sem programa</span>' if pg else '<span class="sc s0">—</span>')
+        det = []
+        if pg:
+            exe = (f' · executado {mi(pg.get("executado"))} até {(pg.get("executado_ate") or "")[8:10]}/{(pg.get("executado_ate") or "")[5:7]}'
+                   if pg.get("executado") else "")
+            det.append(f'<h4>Programa {"vigente" if vig else "(nenhum vigente)"}</h4><p class="dlin">'
+                       + (f'aprovado em {pg["data_aprovacao"][8:10]}/{pg["data_aprovacao"][5:7]}/{pg["data_aprovacao"][2:4]}' if pg.get("data_aprovacao") else "data de aprovação não informada")
+                       + (f' ({html.escape(pg["orgao"])})' if pg.get("orgao") else "")
+                       + (f' · até {mi(pg["qtd_max"])} ações {html.escape(pg.get("especie") or "")}' if pg.get("qtd_max") else "")
+                       + (f' ({pg["pct_free_float"]:.1f}% do free float)' if pg.get("pct_free_float") else "")
+                       + (f' · prazo {pg["inicio"][8:10]}/{pg["inicio"][5:7]}/{pg["inicio"][2:4]} a {pg["fim"][8:10]}/{pg["fim"][5:7]}/{pg["fim"][2:4]}' if pg.get("inicio") and pg.get("fim") else (f' · até {pg["fim"][8:10]}/{pg["fim"][5:7]}/{pg["fim"][2:4]}' if pg.get("fim") else ""))
+                       + exe + (f'<br>objetivo: {html.escape(pg["objetivo"])}' if pg.get("objetivo") else "")
+                       + (f'<br>anterior: {html.escape(pg["anterior"])}' if pg.get("anterior") else "")
+                       + (f'<br><span class="mut">{html.escape(pg["nota"])}</span>' if pg.get("nota") else "")
+                       + (f'<br><a href="{html.escape(pg["fonte"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">documento de origem (CVM)</a>' if str(pg.get("fonte") or "").startswith("https://www.rad.cvm.gov.br/") else "")
+                       + '</p>')
+        tab = "".join(f'<tr><td>{x[0][8:10]}/{x[0][5:7]}/{x[0][2:4]}</td><td>{mi(x[2], 2)}</td><td>{"—" if x[1] is None else mi(x[1], 2)}</td></tr>' for x in q[-8:][::-1])
+        det.append(f'<h4>Tesouraria por trimestre (ITR/DFP)</h4><div class="rbar">{barras}</div>'
+                   f'<table class="ctab"><thead><tr><th>Data</th><th>Em tesouraria</th><th>Compra estimada</th></tr></thead><tbody>{tab}</tbody></table>')
+        ds = [d for d in docs if d.get("tk") == tk and d.get("tipo") in ("aprovacao", "encerramento", "cancelamento", "execucao", "alienacao")][-5:][::-1]
+        if ds:
+            det.append('<h4>Documentos recentes</h4><ul class="docs">' + "".join(
+                f'<li class="doc"><span class="tk">{d["data"][8:10]}/{d["data"][5:7]}</span><div><div class="dt">{html.escape(d["categoria"])} · {html.escape(d["tipo"])}</div>'
+                f'<div class="tt"><a href="{html.escape(d["link"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">{html.escape(d["assunto"][:110] or "documento")}</a></div></div></li>'
+                for d in ds) + '</ul>')
+        pct_tes = (tes_hoje / cap_hoje * 100) if (tes_hoje is not None and cap_hoje) else None
+        linhas_tk.append((-(rs12 or compra12), f'<details class="cob"><summary class="cr rr"><span class="tk">{tk}</span>{rot}'
+                          f'<span>{mi(compra12)}<small>{"R$ " + format(rs12 / 1e6, ".0f") + " mi" if rs12 else ""}</small></span>'
+                          f'<span>{mi(tes_hoje)}<small>{f"{pct_tes:.1f}% do capital" if pct_tes is not None else ""}</small></span></summary>{"".join(det)}</details>'))
+    corpo = "".join(h for _, h in sorted(linhas_tk))
+    tiles = (_tile("Programas vigentes", f"{n_vig}", f"de {len(T)} empresas")
+             + _tile("Compraram em 12 meses", f"{n_compra}", f"R$ {tot_rs_12m / 1e9:.1f} bi estimados"))
+    cab = '<div class="cr rr cab"><span>Papel</span><span>Programa</span><span>Compra 4 tri</span><span>Tesouraria</span></div>'
+    at = R.get("atualizado") or ""
+    nota = ('<p class="nota">Programa vigente: lido pelo Opus nos documentos da CVM (fato relevante, comunicado, ata, Anexo G), com o link do '
+            'documento de origem para conferir. Tesouraria: composição do capital do ITR/DFP (trimestral). Compra estimada no trimestre = '
+            'variação das ações em tesouraria + ações canceladas (queda do capital); entrega a planos de remuneração não aparece, então é '
+            'estimativa POR BAIXO. R$ = quantidade × preço médio do trimestre (só papéis do Ibov). Bancos como o Itaú compram e cancelam '
+            'rápido: a tesouraria fica perto de zero. O VLMO estruturado da CVM não traz a tesouraria (só insiders).</p>')
+    return _card("Recompra da cobertura", f'<div class="tiles">{tiles}</div>{cab}{corpo}{nota}',
+                 f"dados de {at[8:10]}/{at[5:7]} {at[11:16]}" if at else "")
+
+
 CVM_SOM = {"Fato Relevante", "Comunicado ao Mercado", "Aviso aos Acionistas"}   # mesmos do alerta (documentos_alerta.py)
 
 
@@ -896,7 +986,7 @@ PWA_JS = """<script>
 
 ABAS_JS = """<script>
 (function(){
-  var abas=['main','divida','cvm','cobertura','noticias'];
+  var abas=['main','divida','cvm','cobertura','recompra','noticias'];
   function vai(a,rola){
     if(abas.indexOf(a)<0)a='main';
     abas.forEach(function(x){var s=document.getElementById('aba-'+x),b=document.querySelector('[data-aba="'+x+'"]');
@@ -919,7 +1009,10 @@ CSS_ABAS = r"""
 [hidden]{display:none!important}
 header.top{margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px + env(safe-area-inset-top))}
 .offline{width:100%;margin:6px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,#d99a00 18%,transparent);color:#b07d00}
-.abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
+.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
+.cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
+.rbar{display:flex;align-items:flex-end;gap:4px;height:46px;margin:6px 0 4px;border-bottom:1px solid var(--grid)}
+.rbar i{flex:1;background:var(--s1);border-radius:3px 3px 0 0;min-height:1px}
 .abas button{font:600 12.5px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 2px;min-height:46px;cursor:pointer;position:relative}
 div.vset:not(.vcab){display:flex;gap:8px;align-items:baseline;padding:9px 0 9px 18px;border-top:1px solid var(--grid);font-size:14px}
 div.vset:not(.vcab)>.n{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -998,11 +1091,12 @@ PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
 <header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip" id="chip-build">/*DATA*/</span><a href="./">versão completa</a>
 <p id="offline" class="offline" hidden>Sem internet: mostrando a última versão guardada (build /*DATA*/).</p>
-<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="recompra">Recompra</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
 <div id="aba-cvm" hidden>/*CVM*/</div>
 <div id="aba-cobertura" hidden><section class="card" id="cob-trava"><h2>Cobertura</h2><p class="nota">Conteúdo cifrado (rating, alvo e estimativas das casas). <a href="#noticias">Digite a senha na aba Notícias</a>: ela abre as duas abas.</p></section><div id="cob-corpo" hidden></div></div>
+<div id="aba-recompra" hidden>/*RECOMPRA*/</div>
 <div id="aba-noticias" hidden>/*NOTICIAS*/</div>
 <footer>Dados: MT5 (vigia, a cada 5 min no pregão), B3 COTAHIST e Boletim, BCB, Yahoo, CVM (RAD/IPE) e SEC (EDGAR). Build /*DATA*/ · <a href="./">painel completo</a>.</footer>
 </main>/*JS*/</body></html>"""
@@ -1025,6 +1119,7 @@ def build_mobile() -> None:
     page = (PAGE.replace("/*CSS*/", CSS + CSS_ABAS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build())
             .replace("/*SELO_CVM*/", selo).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
             .replace("/*SELO_NT*/", (lambda n: f'<span class="sel">{n}</span>' if n else "")(((_j("pesquisa_cifrada.json", {}) or {}).get("status") or {}).get("intervir") or 0))
+            .replace("/*RECOMPRA*/", bloco_recompra(_j("recompra_cobertura.json", {}) or {}, _j("recompra_programas.json", {}) or {}))
             .replace("/*NOTICIAS*/", bloco_noticias(_j("pesquisa_cifrada.json", {}) or {}))
             .replace("/*JS*/", ABAS_JS + NOTICIAS_JS + PWA_JS))
     config.OUTPUT.mkdir(parents=True, exist_ok=True)

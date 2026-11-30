@@ -97,6 +97,12 @@ def main() -> int:
 
     est["ultima"] = datetime.now().isoformat(timespec="seconds")
     est["rad"] = D.RAD_STATUS
+    if a.ipe:                              # 1x/dia (07:05): aba Recompra (tesouraria ITR/DFP + programas; Opus só se houver doc novo)
+        try:
+            import recompra_cobertura, recompra_programas
+            est["recompra"] = recompra_cobertura.atualiza() + " | " + recompra_programas.atualiza()
+        except Exception as e:
+            est["recompra"] = f"erro: {e}"
     try:                                   # aba Notícias do celular (cifrada); falha aqui não pode derrubar o alerta
         import pesquisa_cifrada
         est["pesquisa"] = pesquisa_cifrada.atualiza()
@@ -116,7 +122,8 @@ def publicar() -> str:
     continua modificado e a próxima rodada tenta de novo."""
     import subprocess
     raiz = str(config.RAIZ)
-    arqs = [D.RECENTES, config.DATA / "pesquisa_cifrada.json"]      # aba CVM e aba Notícias (cifrada) do celular
+    arqs = [D.RECENTES, config.DATA / "pesquisa_cifrada.json",      # aba CVM e aba Notícias (cifrada) do celular
+            config.DATA / "recompra_cobertura.json", config.DATA / "recompra_programas.json"]   # aba Recompra
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
