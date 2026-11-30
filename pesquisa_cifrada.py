@@ -75,7 +75,7 @@ def conteudo() -> str:
         fora = d.get("fora") or []
         extra = (f'<p class="nota">{len(fora)} notícia(s) fora do escopo, só títulos no WhatsApp.</p>'
                  if ed.startswith("jornais") and fora else "")
-        aberto = " open" if i < 2 else ""      # as duas edições mais recentes abertas
+        aberto = " open" if i < 1 else ""      # só a edição mais recente aberta (o quadro de rotinas vem antes)
         partes.append(f'<details class="ned"{aberto}><summary>{NOME[ed]}<small>{len(d.get("blocos") or [])} itens</small></summary>'
                       f'<p class="ncab">{_limpa(d.get("cabecalho"))}</p>{blocos}{extra}</details>')
     return "".join(partes)
@@ -100,22 +100,37 @@ def cifra(texto: str, senha: str) -> dict:
     return {"v": 1, "alg": "AES-GCM", "kdf": "PBKDF2-SHA256", "iter": ITER, "sal": b(sal), "iv": b(iv), "ct": b(ct)}
 
 
+BATIMENTO_MIN = 60    # republica o quadro de rotinas ao menos 1x/h mesmo sem mudança; a página acusa quadro parado após 90 min
+
+
 def atualiza(forcar: bool = False) -> str:
-    texto = conteudo()
+    from datetime import datetime
+    agora = datetime.now()
+    try:                                   # quadro "Rotinas" (status_rotinas.py) no topo da aba
+        import status_rotinas
+        quadro, n_i, n_a = status_rotinas.quadro(agora)
+    except Exception as e:
+        quadro, n_i, n_a = f'<p class="nota">Quadro das rotinas falhou: {html.escape(str(e)[:120])}</p>', 1, 0
+    texto = quadro + conteudo()
     senha = _senha()
     h = hashlib.sha256((texto + "\0" + senha).encode("utf-8")).hexdigest()
     try:
         est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     except (OSError, ValueError):
         est = {}
-    if not forcar and est.get("hash") == h and SAIDA.exists():
+    try:
+        velho = (agora - datetime.fromisoformat(est.get("quando"))).total_seconds() > BATIMENTO_MIN * 60
+    except (TypeError, ValueError):
+        velho = True
+    if not forcar and est.get("hash") == h and SAIDA.exists() and not velho:
         return "sem mudança"
     eds = _edicoes()
-    doc = cifra(texto, senha)
+    doc = cifra(texto.replace("{{CONFERIDO}}", f"{agora:%d/%m %H:%M}"), senha)
     doc["atualizado"] = (f"{eds[0][0]} {NOME[eds[0][1]]}" if eds else "")
+    doc["status"] = {"hora": agora.isoformat(timespec="minutes"), "intervir": n_i, "atencao": n_a}   # aberto: só contagens
     SAIDA.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
-    ESTADO.write_text(json.dumps({"hash": h}), encoding="utf-8")
-    return f"recifrado ({len(texto) // 1024} KB de texto, {len(eds)} edições)"
+    ESTADO.write_text(json.dumps({"hash": h, "quando": agora.isoformat(timespec="seconds")}), encoding="utf-8")
+    return f"recifrado ({len(texto) // 1024} KB de texto, {len(eds)} edições, rotinas: {n_i} intervir / {n_a} atenção)"
 
 
 if __name__ == "__main__":

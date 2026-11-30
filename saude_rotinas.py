@@ -184,6 +184,9 @@ def main() -> int:
     novos = [p for p in probs if not E.get(p) or datetime.fromisoformat(E[p]) < agora - timedelta(hours=REPETE_H)]
     E = {p: (agora.isoformat(timespec="minutes") if p in novos else E.get(p)) for p in probs}   # problema resolvido sai do estado
     ESTADO.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 30/11/2026: resultado da rodada para o quadro "Rotinas" da aba Notícias do celular (status_rotinas.py)
+    (config.DATA / "saude_ultima.json").write_text(json.dumps({"hora": agora.isoformat(timespec="minutes"), "problemas": probs},
+                                                              ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{agora:%Y-%m-%d %H:%M} saúde: {len(probs)} problema(s), {len(novos)} novo(s)")
     for p in probs:
         print("  -", p)

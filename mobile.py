@@ -818,7 +818,12 @@ def bloco_noticias(P: dict) -> str:
              '<button type="submit">Abrir</button><p id="nt-erro" class="erro" hidden>Senha não confere.</p></form>')
     sair = '<p class="nota"><button type="button" id="nt-sair" class="link">esquecer a senha neste aparelho</button></p>'
     sub = html.escape(P.get("atualizado") or "")
-    return (_card("Notícias e sell-side", f'{trava}<div id="nt-corpo" hidden></div><div id="nt-rodape" hidden>{sair}'
+    st = P.get("status") or {}
+    # aberto (fora da cifra): só a hora do quadro e as contagens; o JS acusa quadro parado (laptop desligado) após 90 min
+    parado = (f'<p id="nt-parado" class="rres iv" data-hora="{html.escape(st.get("hora") or "")}" hidden></p>'
+              + (f'<p class="rres iv">{st["intervir"]} rotina{"s" if st["intervir"] != 1 else ""} para intervir: abra para ver quais.</p>'
+                 if st.get("intervir") else ""))
+    return (_card("Notícias e sell-side", f'{parado}{trava}<div id="nt-corpo" hidden></div><div id="nt-rodape" hidden>{sair}'
                   '<p class="nota">Digest do sell-side (PDF completo, Opus) e resumo dos jornais, últimos 3 dias. '
                   'Decifrado só neste aparelho; o site guarda apenas o texto cifrado (AES-256-GCM).</p></div>', sub)
             + f'<script type="application/json" id="nt-blob">{blob}</script>')
@@ -826,6 +831,11 @@ def bloco_noticias(P: dict) -> str:
 
 NOTICIAS_JS = """<script>
 (function(){
+  var pz=document.getElementById('nt-parado');
+  if(pz&&pz.dataset.hora){var m=pz.dataset.hora.match(/(\\d+)-(\\d+)-(\\d+)T(\\d+):(\\d+)/);
+    if(m){var t=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]),min=(Date.now()-t)/60000;
+      if(min>90){pz.textContent='Quadro das rotinas parado desde '+m[3]+'/'+m[2]+' '+m[4]+':'+m[5]+': laptop desligado ou alerta de documentos parado.';pz.hidden=false;
+        var b=document.querySelector('[data-aba="noticias"]'); if(b&&!b.querySelector('.sel'))b.insertAdjacentHTML('beforeend','<span class="sel">!</span>');}}}
   var f=document.getElementById('nt-trava'); if(!f)return;
   var blob=JSON.parse(document.getElementById('nt-blob').textContent);
   function b64(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;}
@@ -891,6 +901,20 @@ details.ned summary small{font-weight:400;color:var(--mut);font-size:12px;margin
 .nb{padding:8px 0;border-top:1px dashed var(--grid)}
 .nt{font-weight:600;font-size:15px;line-height:1.3;margin-bottom:3px}
 .nx{font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+ul.rot{list-style:none;margin:0 0 6px;padding:0}
+ul.rot li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--grid)}
+ul.rot li b{display:block;font-size:14px}
+ul.rot li small{display:block;font-size:12px;color:var(--ink2);line-height:1.35}
+.pill{flex:0 0 auto;min-width:68px;text-align:center;font:700 11px/1 system-ui;letter-spacing:.03em;padding:5px 6px;border-radius:999px;margin-top:1px}
+.pill.ok{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.pill.at{background:color-mix(in srgb,#d99a00 20%,transparent);color:#b07d00}
+.pill.iv{background:var(--dn);color:#fff}
+.rres{font-size:14px;font-weight:600;margin:6px 0 8px;padding:8px 10px;border-radius:10px}
+.rres small{font-weight:400;color:var(--mut);margin-left:6px}
+.rres.ok{background:color-mix(in srgb,var(--up) 12%,transparent);color:var(--up)}
+.rres.at{background:color-mix(in srgb,#d99a00 16%,transparent);color:#b07d00}
+.rres.iv{background:color-mix(in srgb,var(--dn) 14%,transparent);color:var(--dn)}
+@media (prefers-color-scheme:dark){.pill.at,.rres.at{color:#f0b429}}
 .abas button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .abas .sel{display:inline-block;min-width:18px;padding:2px 5px;margin-left:6px;border-radius:999px;background:var(--dn);color:#fff;font-size:11px;line-height:14px;vertical-align:1px}
 .filtro{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
@@ -916,7 +940,7 @@ PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
 <header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a>
-<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida Pública</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button><button type="button" role="tab" data-aba="noticias">Notícias</button></nav></header>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida Pública</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
 <div id="aba-cvm" hidden>/*CVM*/</div>
@@ -941,6 +965,7 @@ def build_mobile() -> None:
     selo = f'<span class="sel">{n_cvm}</span>' if n_cvm else ""
     page = (PAGE.replace("/*CSS*/", CSS + CSS_ABAS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build())
             .replace("/*SELO_CVM*/", selo).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
+            .replace("/*SELO_NT*/", (lambda n: f'<span class="sel">{n}</span>' if n else "")(((_j("pesquisa_cifrada.json", {}) or {}).get("status") or {}).get("intervir") or 0))
             .replace("/*NOTICIAS*/", bloco_noticias(_j("pesquisa_cifrada.json", {}) or {}))
             .replace("/*JS*/", ABAS_JS + NOTICIAS_JS))
     config.OUTPUT.mkdir(parents=True, exist_ok=True)
