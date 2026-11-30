@@ -97,8 +97,39 @@ def main() -> int:
 
     est["ultima"] = datetime.now().isoformat(timespec="seconds")
     est["rad"] = D.RAD_STATUS
+    if not a.teste:
+        est["publicar"] = publicar()
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
+
+
+def publicar() -> str:
+    """Commit + push de data/documentos_recentes.json quando mudou: o push dispara o build do site (aba CVM do celular).
+    Mesmo roteiro do vigia (pull --rebase --autostash favorecendo o local). Se falhar (ex.: index.lock do vigia), o arquivo
+    continua modificado e a próxima rodada tenta de novo."""
+    import subprocess
+    raiz, rel = str(config.RAIZ), str(D.RECENTES.relative_to(config.RAIZ))
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
+
+    if not D.RECENTES.exists():
+        return "sem arquivo"
+    novo_arq = git("ls-files", "--error-unmatch", rel).returncode != 0
+    if not novo_arq and git("diff", "--quiet", "HEAD", "--", rel).returncode == 0:
+        return "sem mudança"
+    if (config.RAIZ / ".git" / "rebase-merge").exists() or (config.RAIZ / ".git" / "rebase-apply").exists():
+        return "repo em rebase (vigia); fica para a próxima"
+    git("add", rel)
+    c = git("commit", "-q", "-m", f"documentos: CVM/SEC da cobertura {datetime.now():%Y-%m-%d %H:%M}", "--", rel)
+    if c.returncode != 0:
+        return f"commit falhou: {(c.stderr or c.stdout).strip()[:120]}"
+    pull = git("pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main")
+    if pull.returncode != 0:
+        git("rebase", "--abort")
+        return f"pull falhou: {pull.stderr.strip()[:120]}"
+    push = git("push", "-q", "origin", "main")
+    return "push ok" if push.returncode == 0 else f"push falhou: {push.stderr.strip()[:120]}"
 
 
 if __name__ == "__main__":

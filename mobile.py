@@ -3,8 +3,10 @@
 Gera output/mobile.html (publicado como m.html no GitHub Pages). Chamado no fim de build.build(); também roda sozinho:
 `python mobile.py`. Sem JS externo, sem fontes externas (fontes do sistema), SVG inline, modo escuro pelo sistema.
 
-Blocos: cabeçalho (versão · hora) → Hoje (índices, câmbio, juros) → Ibovespa minuto a minuto → Fora do padrão (vigia)
-→ Cobertura (preço, dia, alvo, sparkline) → Setores do Ibov hoje → Fluxo B3 → Liquidez → Curva DI.
+Três abas (30/11/2026), botões no topo, link direto por #main / #divida / #cvm (lembra a última aberta):
+  Main          Hoje → Ibovespa minuto a minuto → Fora do padrão → Setores → Valuation → Fluxo → Liquidez → Curva DI → Juros EUA
+  Dívida Pública  Curva DAP (juro real) → Juro real 10 anos → Dívida pública → Contas nacionais
+  CVM           Documentos da cobertura (data/documentos_recentes.json, do alerta local documentos_alerta.py)
 """
 from __future__ import annotations
 
@@ -745,14 +747,118 @@ def bloco_valuation(M: dict) -> str:
                  (f'preços {V["tempo_real"][11:16]} · ' if V.get("tempo_real") else "") + f'guia {V["guia"][8:]}/{V["guia"][5:7]}')
 
 
+CVM_SOM = {"Fato Relevante", "Comunicado ao Mercado", "Aviso aos Acionistas"}   # mesmos do alerta (documentos_alerta.py)
+
+
+def _doc_relevante(d: dict) -> bool:
+    if d.get("ambiente") == "CVM":
+        return d.get("categoria") in CVM_SOM
+    return any((d.get("form") or "").upper().startswith(f) for f in ("8-K", "6-K", "SC 13D"))
+
+
+def bloco_cvm(R: dict) -> tuple[str, int]:
+    """Aba CVM: fatos relevantes, comunicados e filings SEC da cobertura (data/documentos_recentes.json, gravado pelo
+    alerta local de 10 em 10 min). Agrupado por dia; o resto (atas, resultado, 10-Q) atrás de um botão. Devolve (html, nº de
+    relevantes de hoje) para o selo do botão da aba."""
+    docs = R.get("documentos") or []
+    hoje = date.today().isoformat()
+    ontem = (date.today() - timedelta(days=1)).isoformat()
+    sete = (date.today() - timedelta(days=7)).isoformat()
+    rel_hoje = sum(1 for d in docs if d.get("data") == hoje and _doc_relevante(d))
+    fr7 = sum(1 for d in docs if (d.get("data") or "") >= sete and d.get("categoria") == "Fato Relevante")
+    emp7 = len({d.get("ticker") for d in docs if (d.get("data") or "") >= sete and _doc_relevante(d)})
+    at = R.get("atualizado") or ""
+    tiles = (_tile("Hoje", str(rel_hoje), f'relevante{"s" if rel_hoje != 1 else ""} · {sum(1 for d in docs if d.get("data") == hoje)} no total')
+             + _tile("Fatos relevantes", str(fr7), f"7 dias · {emp7} empresa{'s' if emp7 != 1 else ''} com relevante"))
+
+    def linha(d: dict) -> str:
+        link = d.get("link") or ""
+        tt = html.escape(d.get("titulo") or "(sem título)")
+        if link.startswith(("https://www.rad.cvm.gov.br/", "https://www.sec.gov/")):
+            tt = f'<a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">{tt}</a>'
+        tipo = d.get("categoria") if d.get("ambiente") == "CVM" else (d.get("form") or "SEC")
+        rel = _doc_relevante(d)
+        novo = '<span class="novo">novo</span>' if d.get("data") == hoje else ""
+        return (f'<li class="doc{"" if rel else " rot"}"><span class="tk">{html.escape(d.get("ticker") or "?")}</span>'
+                f'<div><div class="dt">{html.escape(tipo or "")} · {html.escape(d.get("hora") or "sem hora")}{novo}</div>'
+                f'<div class="tt">{tt}</div></div></li>')
+
+    dias: dict[str, list] = {}
+    for d in docs:
+        dias.setdefault(d.get("data") or "", []).append(d)
+    blocos = []
+    for dia in sorted(dias, reverse=True):
+        ds = dias[dia]
+        nome = "Hoje" if dia == hoje else "Ontem" if dia == ontem else f"{dia[8:10]}/{dia[5:7]}"
+        n_rel = sum(1 for d in ds if _doc_relevante(d))
+        blocos.append(f'<h3 class="sub dia{"" if n_rel else " rot"}">{nome}<small>{n_rel} relevante{"s" if n_rel != 1 else ""} · {len(ds)} no total</small></h3>'
+                      f'<ul class="docs">{"".join(linha(d) for d in ds)}</ul>')
+    corpo = "".join(blocos) or '<p class="nota">Nenhum documento nos últimos 45 dias.</p>'
+    filtro = ('<div class="filtro"><button type="button" class="on" data-f="rel">Relevantes</button>'
+              '<button type="button" data-f="tudo">Tudo (atas, resultados, 10-Q)</button></div>')
+    nota = ('<p class="nota">Cobertura (cobertura.json): CVM pelo RAD/ENET em tempo real (10 em 10 min, laptop) e índice IPE do dados abertos 1x/dia; '
+            'SEC pelo EDGAR (NU, XP, INTR, V, MA, VZ, TEF). Relevantes = fato relevante, comunicado ao mercado, aviso aos acionistas, 8-K, 6-K e 13D; '
+            'são os que tocam no Telegram. O PDF da CVM pode pedir CAPTCHA ao abrir; o mesmo documento costuma estar no site de RI. '
+            'Sem código CVM: CEF.</p>')
+    sub = f"lista de {at[8:10]}/{at[5:7]} {at[11:16]}" if at else ""
+    return _card("Documentos da cobertura", f'<div class="tiles">{tiles}</div>{filtro}<div id="cvm-lista" class="so-rel">{corpo}</div>{nota}', sub), rel_hoje
+
+
+ABAS_JS = """<script>
+(function(){
+  var abas=['main','divida','cvm'];
+  function vai(a,rola){
+    if(abas.indexOf(a)<0)a='main';
+    abas.forEach(function(x){var s=document.getElementById('aba-'+x),b=document.querySelector('[data-aba="'+x+'"]');
+      if(s)s.hidden=(x!==a); if(b){b.classList.toggle('on',x===a);b.setAttribute('aria-selected',x===a?'true':'false');}});
+    try{localStorage.setItem('scr-aba',a);}catch(e){}
+    if(rola)window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-aba]').forEach(function(b){b.addEventListener('click',function(){
+    var a=b.getAttribute('data-aba'); try{history.replaceState(null,'','#'+a);}catch(e){} vai(a,true);});});
+  var h=(location.hash||'').slice(1),g=null; try{g=localStorage.getItem('scr-aba');}catch(e){}
+  vai(abas.indexOf(h)>=0?h:(g||'main'),false);
+  window.addEventListener('hashchange',function(){vai((location.hash||'').slice(1),true);});
+  document.querySelectorAll('.filtro button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.filtro button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var l=document.getElementById('cvm-lista'); if(l)l.classList.toggle('so-rel',b.getAttribute('data-f')==='rel');});});
+})();
+</script>"""
+
+CSS_ABAS = r"""
+.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 2px;width:100%}
+.abas button{font:600 14px/1 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:11px 6px;min-height:44px;cursor:pointer;position:relative}
+.abas button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.abas .sel{display:inline-block;min-width:18px;padding:2px 5px;margin-left:6px;border-radius:999px;background:var(--dn);color:#fff;font-size:11px;line-height:14px;vertical-align:1px}
+.filtro{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
+.filtro button{font:13px/1 system-ui;color:var(--ink2);background:transparent;border:1px solid var(--ring);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.filtro button.on{background:var(--chip);color:var(--ink);border-color:var(--mut)}
+ul.docs{list-style:none;margin:0 0 4px;padding:0}
+li.doc{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--grid);align-items:flex-start}
+li.doc .tk{font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;background:var(--chip);color:var(--ink);padding:5px 6px;border-radius:6px;flex:0 0 auto;min-width:46px;text-align:center}
+li.doc .dt{font-size:12px;color:var(--mut)}
+li.doc .tt{font-size:15px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+li.doc .tt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--grid)}
+li.doc.rot .tt{color:var(--ink2);font-size:14px}
+h3.dia{display:flex;align-items:baseline;gap:8px;margin:14px 0 2px}
+h3.dia small{font-weight:400;color:var(--mut);font-size:12px;margin-left:auto}
+.so-rel li.doc.rot,.so-rel h3.dia.rot{display:none}
+.so-rel h3.dia.rot+ul.docs{display:none}
+.novo{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--s2);color:#fff;font-size:10px;font-weight:600;letter-spacing:.02em;vertical-align:1px}
+"""
+
+
 PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
-<header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a></header>
-/*CORPO*/
-<footer>Dados: MT5 (vigia, a cada 5 min no pregão), B3 COTAHIST e Boletim, BCB, Yahoo. Build /*DATA*/ · <a href="./">painel completo</a>.</footer>
-</main></body></html>"""
+<header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida Pública</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button></nav></header>
+<div id="aba-main">/*MAIN*/</div>
+<div id="aba-divida" hidden>/*DIVIDA*/</div>
+<div id="aba-cvm" hidden>/*CVM*/</div>
+<footer>Dados: MT5 (vigia, a cada 5 min no pregão), B3 COTAHIST e Boletim, BCB, Yahoo, CVM (RAD/IPE) e SEC (EDGAR). Build /*DATA*/ · <a href="./">painel completo</a>.</footer>
+</main>/*JS*/</body></html>"""
 
 
 def build_mobile() -> None:
@@ -763,9 +869,15 @@ def build_mobile() -> None:
     DI = _j("di_curva.json", {}) or {}
     DP = _j("dap_curva.json", {}) or {}                        # juro real (DAP = cupom de IPCA), gravado pelo vigia como o DI
     IB = _ibov_hoje(M)
-    corpo = "".join([bloco_hoje(M, IB, DI), bloco_intraday(IB), bloco_alertas(IB),
-                     bloco_setores(C, IB), bloco_valuation(M), bloco_fluxo(), bloco_liquidez(IB), bloco_di(DI), bloco_dap(DP), bloco_juro_real(M), bloco_ust(), bloco_divida(M), bloco_contas_nacionais(M)])
-    page = PAGE.replace("/*CSS*/", CSS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build()).replace("/*CORPO*/", corpo)
+    # 30/11/2026: três abas (pedido dele). Main = mercado do dia; Dívida Pública = juro real, Tesouro e fiscal; CVM = documentos.
+    main = "".join([bloco_hoje(M, IB, DI), bloco_intraday(IB), bloco_alertas(IB),
+                    bloco_setores(C, IB), bloco_valuation(M), bloco_fluxo(), bloco_liquidez(IB), bloco_di(DI), bloco_ust()])
+    divida = "".join([bloco_dap(DP), bloco_juro_real(M), bloco_divida(M), bloco_contas_nacionais(M)])
+    cvm, n_cvm = bloco_cvm(_j("documentos_recentes.json", {}) or {})
+    selo = f'<span class="sel">{n_cvm}</span>' if n_cvm else ""
+    page = (PAGE.replace("/*CSS*/", CSS + CSS_ABAS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build())
+            .replace("/*SELO_CVM*/", selo).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
+            .replace("/*JS*/", ABAS_JS))
     config.OUTPUT.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(page, encoding="utf-8")
     (config.OUTPUT / "m.html").write_text(page, encoding="utf-8")     # mesmo nome do GitHub Pages: o link "Versão celular" do Painel funciona local e no ar

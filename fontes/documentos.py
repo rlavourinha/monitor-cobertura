@@ -53,6 +53,8 @@ COBERTURA = RAIZ / "cobertura.json"
 IDS = RAIZ / "cobertura_ids.json"             # sidecar gerado: ids resolvidos (committável)
 LEDGER = config.DATA / "documentos_ledger.json"   # runtime (gitignore): ids já vistos
 NOVOS = config.DATA / "documentos_novos.json"     # runtime (gitignore): delta da última rodada
+RECENTES = config.DATA / "documentos_recentes.json"   # VERSIONADO: últimos 45 dias, lido pela aba CVM do celular (Pages)
+RECENTES_DIAS = 45
 
 CVM_IPE = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_{ano}.zip"
 CVM_CAD = "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
@@ -472,6 +474,7 @@ def atualiza(ipe: bool = True) -> str:
                            "form": d.get("form"), "categoria": d.get("categoria")}
 
     LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=0), encoding="utf-8")
+    _grava_recentes(docs)
     NOVOS.write_text(json.dumps({"atualizado": datetime.now().isoformat(timespec="seconds"),
                                  "documentos": novos}, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -480,6 +483,33 @@ def atualiza(ipe: bool = True) -> str:
     pend = [tk for tk, r in ids.get("ids", {}).items() if r.get("pendente")]
     return (f"{len(docs)} documentos coletados · {len(novos)} novos (CVM {n_cvm}, SEC {n_sec}) · "
             f"ledger {len(ledger)} ids · pendentes de id: {', '.join(pend) or 'nenhum'}")
+
+
+def _grava_recentes(docs: list[dict]) -> None:
+    """Junta a coleta ao arquivo dos últimos RECENTES_DIAS dias (a rodada rápida não traz o IPE: não pode apagar o que
+    veio dele). Só regrava se a lista mudou, para não gerar commit à toa; `visto_em` = 1ª vez que apareceu aqui."""
+    corte = (date.today() - timedelta(days=RECENTES_DIAS)).isoformat()
+    try:
+        ant = json.loads(RECENTES.read_text(encoding="utf-8")) if RECENTES.exists() else {}
+    except (OSError, ValueError):
+        ant = {}
+    por_id = {d["id"]: d for d in ant.get("documentos", [])}
+    agora = datetime.now().isoformat(timespec="minutes")
+    for d in docs:
+        if (d.get("data") or "") < corte:
+            continue
+        velho = por_id.get(d["id"], {})
+        novo = {k: d.get(k) for k in ("id", "ticker", "nome", "ambiente", "fonte", "data", "hora", "categoria", "form", "titulo", "link")}
+        if velho.get("hora") and not novo.get("hora"):      # RAD tem hora, IPE não: fica com a hora
+            novo["hora"] = velho["hora"]
+        novo["visto_em"] = velho.get("visto_em") or agora
+        por_id[d["id"]] = novo
+    lista = sorted((d for d in por_id.values() if (d.get("data") or "") >= corte),
+                   key=lambda d: (d.get("data") or "", d.get("hora") or "", d["id"]), reverse=True)
+    if lista == ant.get("documentos"):
+        return
+    RECENTES.write_text(json.dumps({"_doc": "Documentos CVM/SEC da cobertura, últimos %d dias (fontes/documentos.py)." % RECENTES_DIAS,
+                                    "atualizado": agora, "documentos": lista}, ensure_ascii=False, indent=0), encoding="utf-8")
 
 
 def carrega_novos() -> list[dict]:
