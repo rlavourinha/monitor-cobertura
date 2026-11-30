@@ -302,12 +302,17 @@ def html_card(D: dict) -> str:
                 elif m.get("alvo_dir"):
                     mud.append("alvo ↑" if m["alvo_dir"] > 0 else "alvo ↓")
                 alvo = "—" if not c.get("alvo") else (f'{c.get("moeda") or "R$"} {c["alvo"]:.2f}' + (" (ADR)" if c.get("moeda") == "US$" else ""))
+                ad = c.get("alvo_data") or ""
+                MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+                pz = c.get("prazo")
+                quando = (f'{ad[8:10]}/{ad[5:7]}/{ad[2:4]}' if ad else "sem data") + (" · 12 meses" if pz == "12m" else f' · para dez/{pz[2:]}' if pz else "")
                 dt = c.get("desde") or c.get("data") or ""
+                mud_txt = (", ".join(mud) + f' ({dt[8:10]}/{dt[5:7]})') if mud else "sem mudança"
                 linhas += (f'<tr><td>{_e(c["casa"])}</td><td class="{ {"compra": "up", "venda": "dn"}.get(c.get("balde"), "")}">{_e(c.get("rotulo") or "—")}</td>'
-                           f'<td>{_e(alvo)}</td><td class="{_cls(c.get("upside"))}">{_p(c.get("upside"), 0)}</td>'
-                           f'<td class="mut">{dt[8:10]}/{dt[5:7]}{" · " + _e(", ".join(mud)) if mud else ""}</td></tr>')
+                           f'<td>{_e(alvo)}<small class="adt">{_e(quando) if c.get("alvo") else ""}</small></td><td class="{_cls(c.get("upside"))}">{_p(c.get("upside"), 0)}</td>'
+                           f'<td class="mut">{_e(mud_txt)}</td></tr>')
             sd = p["score_det"]
-            o.append(f'<h4>Casas · última revisão</h4><table class="ctab"><thead><tr><th>Casa</th><th>Rating</th><th>Alvo</th><th>Upside</th><th>Desde</th></tr></thead>'
+            o.append(f'<h4>Casas · alvo com a data em que foi fixado e o horizonte</h4><table class="ctab"><thead><tr><th>Casa</th><th>Rating</th><th>Alvo · data</th><th>Upside</th><th>Mudança</th></tr></thead>'
                      f'<tbody>{linhas}</tbody></table><p class="nota">Score {"—" if p["score"] is None else f"{p["score"]:+.0f}"}: em 30 dias, '
                      f'{sd["up"]} alvo(s) para cima, {sd["dn"]} para baixo, {sd["upg"]} upgrade(s), {sd["dng"]} downgrade(s), de {sd["n"]} casa(s) com informação'
                      + (f'; revisão de lucro 1M {_p(p["rev1m"])}' if p["rev1m"] is not None else "") + '.</p>')

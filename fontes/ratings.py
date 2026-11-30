@@ -83,17 +83,26 @@ def extrai(texto: str, rating_indice: str | None = None) -> dict:
             if m:
                 rot = m.group(1)
                 break
-    alvo = alvo_ant = moeda = None
+    alvo = alvo_ant = moeda = prazo = None
     for rx, gm, ga, gant in RX_ALVO:
         m = rx.search(t)
         if m:
             moeda, alvo = m.group(gm), _num(m.group(ga))
             alvo_ant = _num(m.group(gant)) if gant else None
             if alvo and 0.5 <= alvo <= 3000:
+                # horizonte do alvo perto do número: "YE27", "(2027)", "(YE 2027)", "Dec-27", "dez/27"
+                jan = t[max(0, m.start() - 80): m.end() + 40]
+                mp = re.search(r"(?i)\b(?:YE|Dec[- ]?|dez[/ -]?|end[- ]?)\s?'?(\d{2}(?:\d{2})?)\b|\((?:YE\s*)?(20\d{2})\)", jan)
+                if mp:
+                    a = mp.group(1) or mp.group(2)
+                    prazo = f"20{a[-2:]}"
+                elif re.search(r"(?i)12[- ]?m(?:onth)?s?\s+(?:price\s+)?target|12-m price", jan):
+                    prazo = "12m"
                 break
             alvo = alvo_ant = None
     moeda = {"BRL": "R$", "USD": "US$", "$": "US$"}.get((moeda or "").upper(), moeda) if moeda else None
-    return {"rotulo": rot.strip().title() if rot else None, "balde": balde(rot), "alvo": alvo, "alvo_ant": alvo_ant, "moeda": moeda}
+    return {"rotulo": rot.strip().title() if rot else None, "balde": balde(rot), "alvo": alvo, "alvo_ant": alvo_ant, "moeda": moeda,
+            "prazo": prazo}
 
 
 def _regs(rel: str) -> list[dict]:
@@ -157,6 +166,7 @@ def coleta() -> dict[str, list[dict]]:
             out.setdefault(tk, []).append({"casa": "JPMorgan", "data": e.get("preco_alvo_data") or f.stem, "foto": f.stem, "hora": "",
                                            "titulo": "foto semanal do portal", "id": f"jpm:{f.stem}", "rotulo": (e.get("rating") or "").title() or None,
                                            "balde": balde(e.get("rating")), "alvo": e.get("preco_alvo"), "alvo_ant": None,
+                                           "prazo": (e.get("preco_alvo_prazo") or "")[:4] or None,
                                            "moeda": "R$" if (e.get("preco_alvo_texto") or "").startswith("R$") else None, "fonte": "foto JPM"})
     return out
 
@@ -175,8 +185,10 @@ def por_casa(regs: list[dict]) -> list[dict]:
         if not ult.get("alvo"):
             for r in reversed(rs):
                 if r.get("alvo"):
-                    ult["alvo"], ult["moeda"] = r["alvo"], r.get("moeda")
+                    ult["alvo"], ult["moeda"], ult["prazo"] = r["alvo"], r.get("moeda"), r.get("prazo")
                     break
+        if not ult.get("prazo"):                             # horizonte: o último relatório com o mesmo alvo que o cite
+            ult["prazo"] = next((r.get("prazo") for r in reversed(rs) if r.get("prazo") and r.get("alvo") == ult.get("alvo")), None)
         ant = next((r for r in reversed(rs[:-1]) if (r.get("alvo") and r["alvo"] != ult.get("alvo")) or (r.get("balde") and r["balde"] != ult.get("balde"))), None)
         mud = {}
         if ult.get("alvo_ant") and ult.get("alvo"):
@@ -198,7 +210,8 @@ def por_casa(regs: list[dict]) -> list[dict]:
             elif RX_TITULO["alvo_cai"].search(tit):
                 mud["alvo_dir"] = -1
         ult["mudanca"], ult["n_relatorios"] = mud, len(rs)
-        # data da última revisão = 1º registro com os valores atuais
+        # data da última revisão = 1º registro com os valores atuais; data do alvo = 1º registro com o alvo atual
         ult["desde"] = next((r["data"] for r in rs if r.get("alvo") == ult.get("alvo") and r.get("balde") == ult.get("balde")), ult["data"])
+        ult["alvo_data"] = next((r["data"] for r in rs if r.get("alvo") and r.get("alvo") == ult.get("alvo")), None)
         out.append(ult)
     return out

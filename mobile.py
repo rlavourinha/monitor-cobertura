@@ -914,7 +914,7 @@ details.cob h4{font-size:12.5px;font-weight:600;margin:10px 0 3px;color:var(--in
 .faixa{position:relative;height:10px;border-radius:5px;background:var(--grid);margin:6px 0 2px}
 .faixa i{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;transform:translateX(-50%)}.faixa .med{background:var(--mut)}.faixa .hoje{background:var(--s1)}
 table.ctab{width:100%;font-size:12px;border-collapse:collapse;table-layout:fixed}table.ctab th{font-weight:500;color:var(--mut);text-align:left;font-size:11px}
-table.ctab td{padding:5px 2px 5px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere}table.ctab th:nth-child(1){width:26%}table.ctab th:nth-child(5){width:27%}
+table.ctab td{padding:5px 2px 5px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere}table.ctab small.adt{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}table.ctab th:nth-child(1){width:26%}table.ctab th:nth-child(5){width:27%}
 .trava{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
 .trava p{margin:0;font-size:14px;color:var(--ink2)}
 .trava input[type=password]{font:16px system-ui;padding:12px;border-radius:10px;border:1px solid var(--ring);background:var(--bg);color:var(--ink)}
