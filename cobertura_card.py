@@ -202,6 +202,38 @@ def _provs_yahoo(hist: list, div: list) -> list[dict]:
     return out
 
 
+BDR = {"NU": "ROXO34", "XP": "XPBR31", "INTR": "INBR32", "V": "VISA34", "MA": "MSCD34", "VZ": "VERZ34"}   # TEF não tem BDR na B3
+
+
+def _bdrs() -> dict:
+    """Preço dos BDRs das gringas no MT5 da Genial (só B3; o laptop roda o terminal para o vigia). Último negócio,
+    variação contra o fechamento anterior e hora. {} se o MT5 não estiver aberto. Só leitura: nada de ordem."""
+    try:
+        import MetaTrader5 as mt5
+    except ImportError:
+        return {}
+    if not mt5.initialize():
+        return {}
+    out = {}
+    try:
+        for tk, sym in BDR.items():
+            info = mt5.symbol_info(sym)
+            if info is None:
+                continue
+            mt5.symbol_select(sym, True)
+            barras = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_D1, 0, 2)
+            tick = mt5.symbol_info_tick(sym)
+            ult = (tick.last if tick and tick.last else None) or (float(barras[-1]["close"]) if barras is not None and len(barras) else None)
+            ant = float(barras[-2]["close"]) if barras is not None and len(barras) >= 2 else None
+            from datetime import timezone           # hora do servidor do MT5 já é a de Brasília: lê como UTC (igual fontes/mt5.py)
+            hora = datetime.fromtimestamp(tick.time, tz=timezone.utc).strftime("%d/%m %H:%M") if tick and tick.time else ""
+            out[tk] = {"sym": sym, "preco": ult, "var": (ult / ant - 1) if (ult and ant) else None, "hora": hora,
+                       "negocia": info.trade_mode != 0}
+    finally:
+        mt5.shutdown()
+    return out
+
+
 def _pl_jpm(tk: str, preco: float | None) -> float | None:
     """P/L do JPM para o ano seguinte, levado ao preço de hoje (P/L × preço hoje ÷ preço da foto do JPM)."""
     fotos = sorted((RT.BTGR / "globais" / "jpm_estimativas").glob("*.json"))
@@ -315,6 +347,7 @@ def dados() -> dict:
     ust = {d: v for d, v in ((Y.get("^TNX") or {}).get("hist") or [])} or {d: v for d, v in (M.get("hist", {}).get("Treasury 10a (%)") or []) if v}
     sx5e = {d: v for d, v in ((Y.get("^STOXX50E") or {}).get("hist") or []) if v}
     BENCH_S = {"br_usd": (ib_usd, di), "us": (spx, ust), "eu": (sx5e, None)}
+    bdrs = _bdrs()
     for tk, (sym, mk) in GRINGAS.items():
         if tk not in emp:
             continue
@@ -344,7 +377,8 @@ def dados() -> dict:
                        "pl": {"hoje": _pl_jpm(tk, preco), "media": None, "min": None, "max": None, "desde": None, "fonte": "JPM"},
                        "rev1m": None, "casas": cs, "baldes": baldes, "score": score,
                        "score_det": {"up": up, "dn": dn, "upg": upg, "dng": dng, "n": n_info},
-                       "mercado": mk, "bench": BENCH[mk][0], "juro": BENCH[mk][1], "moeda": MOEDA[mk], "sym": sym})
+                       "mercado": mk, "bench": BENCH[mk][0], "juro": BENCH[mk][1], "moeda": MOEDA[mk], "sym": sym,
+                       "bdr": bdrs.get(tk)})
     # cesta (pesos iguais) contra o Ibov: só as brasileiras (as gringas têm índice próprio)
     papeis_br = [p for p in papeis if p["mercado"] == "br"]
     cesta = {}
@@ -432,6 +466,13 @@ def html_card(D: dict) -> str:
             o.append(f'<h4>Retorno em 3 meses (desde {d["desde"][8:]}/{d["desde"][5:7]}) = lucro esperado + múltiplo + proventos</h4>'
                      f'<div class="dbar">{barra}</div><p class="dlin"><span class="{_cls(d["eps"])}">lucro 12m {_p(d["eps"])}</span> · '
                      f'<span class="{_cls(d["pl"])}">P/L {_p(d["pl"])}</span> · proventos {_p(d["prov"])} = <b class="{_cls(d["total"])}">{_p(d["total"])}</b></p>')
+        bd = p.get("bdr")
+        if bd and bd.get("preco"):
+            o.append(f'<h4>BDR na B3 (MT5 Genial)</h4><p class="dlin"><b>{_e(bd["sym"])}</b> R$ {bd["preco"]:.2f} · '
+                     + (f'<span class="{_cls(bd["var"])}">{_p(bd["var"])}</span> no dia · {_e(bd["hora"])}' if bd.get("negocia", True)
+                        else f'sem negócio desde {_e(bd["hora"][:5])} · negociação desativada no servidor da Genial') + '</p>')
+        elif p.get("mercado") != "br":
+            o.append('<p class="nota">Sem BDR na B3 (ou o MT5 estava fechado na última atualização).</p>')
         pl = p["pl"]
         if pl["hoje"] and pl.get("fonte") == "JPM":
             o.append(f'<h4>P/L {date.today().year + 1} (JPM, levado ao preço de hoje)</h4><p class="dlin"><b>{_x(pl["hoje"])}</b> · '
