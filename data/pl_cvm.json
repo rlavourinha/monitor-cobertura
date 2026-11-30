@@ -198,7 +198,7 @@
 "BRBI11": {
 "data": "2026-09-30",
 "pl": 831.34,
-"acoes": 104995707.01932858,
+"acoes": 104995701.43884893,
 "doc": "ITR",
 "acoes_fonte": "guia BTG (mcap ÷ preço)",
 "vpa": 7.9178
@@ -913,10 +913,9 @@
 "RAPT4": {
 "data": "2026-09-30",
 "pl": 3036.62,
-"acoes": 470451084.0108401,
+"acoes": 348688000.0,
 "doc": "ITR",
-"acoes_fonte": "guia BTG (mcap ÷ preço)",
-"vpa": 6.4547
+"vpa": 8.7087
 },
 "RDOR3": {
 "data": "2026-09-30",
