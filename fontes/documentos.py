@@ -384,6 +384,75 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
 
 
 # ------------------------------------------------------------- coletor SEC (passo 3)
+# 30/11/2026: título e hora dos filings. A SEC só dá "6-K"/"8-K" como descrição; o tipo sai dos itens do 8-K e de
+# palavras-chave do documento principal (EX-99 ou o próprio 6-K), mais a manchete quando passa no filtro de qualidade.
+# Hora = acceptanceDateTime (UTC) em Brasília (UTC-3, sem horário de verão). Cache por accession em data/sec_titulos.json.
+SEC_TIT_CACHE = config.DATA / "sec_titulos.json"
+SEC_TIT_MAX = 12            # filings novos com título resolvido por rodada (o resto fica para a próxima)
+ITENS_8K = {"1.01": "Acordo relevante", "1.02": "Fim de acordo relevante", "2.01": "Aquisição ou venda de ativos",
+            "2.02": "Resultado do trimestre", "2.03": "Nova dívida", "2.05": "Reestruturação", "2.06": "Impairment",
+            "3.01": "Listagem", "3.02": "Venda de ações", "4.01": "Troca de auditor", "5.01": "Mudança de controle",
+            "5.02": "Mudança na administração", "5.03": "Estatuto", "5.07": "Votação em assembleia", "7.01": "Divulgação (Reg FD)",
+            "8.01": "Outros eventos"}
+TIPOS_6K = [("Fato relevante", r"material fact|fato relevante"), ("Resultado do trimestre", r"(?:quarter|annual|full[- ]year)[^.\n]{0,40}(?:results|earnings)|earnings release|reports? (?:first|second|third|fourth) quarter"),
+            ("Aquisição ou fusão", r"\bacquisition of\b|\bmerger\b|agreement to acquire|\baquisição\b"), ("Recompra de ações", r"repurchase program|buyback|share repurchase|recompra"),
+            ("Proventos", r"dividend|interest on (?:shareholders'? )?(?:equity|capital)|juros sobre (?:o )?capital"),
+            ("Emissão de dívida", r"notes due|senior notes|offering of|debentures"), ("Mudança na administração", r"appoint(?:s|ed|ment) of|resign(?:s|ed|ation)|new chief .{0,20}officer"),
+            ("Assembleia", r"general meeting|shareholders'? meeting|annual meeting|assembleia"), ("Demonstrações financeiras", r"financial statements|demonstrações financeiras")]
+RUIM_MANCHETE = re.compile(r"(?i)pursuant|former name|securities exchange act|act of 1934|\.htm|@|_{3,}|foreign private issuer|commission file|check mark|"
+                           r"exact name|incorporation|^\(|^of |^on |^and |report of|^inc\b|date of report|registrant|undersigned|^i confirm|^we confirm|"
+                           r"forward-looking|^this (?:report|press release)|^item \d|^i hereby|^we hereby|hereby declare")
+FORM_FIXO = {"10-Q": "Relatório trimestral (10-Q)", "10-K": "Relatório anual (10-K)", "20-F": "Relatório anual (20-F)",
+             "424B": "Prospecto de emissão (424B)", "SC 13D": "Participação relevante (13D)", "SC 13G": "Participação relevante (13G)"}
+CORTE_MANCHETE = re.compile(r"\s(?:São Paulo|Sao Paulo|New York|NEW YORK|Purchase, N\.?Y|Basking Ridge|San Francisco|Madrid|Grand Cayman)\b|\s[–—-]\s|\s\(")
+
+
+def _sec_texto(url: str, n: int = 250_000) -> list[str]:
+    r = requests.get(url, headers=HDR_SEC, timeout=TIMEOUT, stream=True)
+    raw = r.raw.read(n, decode_content=True).decode("utf-8", errors="replace")
+    t = re.sub(r"(?is)<(script|style|head)[^>]*>.*?</\1>", " ", raw)
+    t = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|h\d|li|td)>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return [re.sub(r"\s+", " ", l).strip() for l in t.splitlines() if l.strip()]
+
+
+def _sec_titulo(cik: int, acc: str, form: str, itens: str, nome: str) -> str:
+    """'Resultado do trimestre · XP Inc. Reports Third Quarter 2026 Results' (tipo + manchete quando confiável)."""
+    fixo = next((v for k, v in FORM_FIXO.items() if form.startswith(k)), None)
+    if fixo:                                                 # relatório periódico / prospecto: o tipo do formulário basta
+        return fixo
+    tipos = [ITENS_8K[i] for i in (itens or "").split(",") if i.strip() in ITENS_8K and i.strip() != "9.01"]
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+    manchete = None
+    try:
+        idx = requests.get(base + f"{acc}-index.htm", headers=HDR_SEC, timeout=TIMEOUT).text
+        docs = []
+        for r in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", idx):
+            c = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)]
+            h = re.findall(r'href="(?:/ix\?doc=)?([^"]+)"', r)
+            if len(c) >= 4 and h:
+                docs.append((c[3].upper(), h[0]))
+        alvo = next((h for t, h in docs if t.startswith("EX-99")), None) or next((h for t, h in docs if t.startswith(form[:3])), None)
+        if alvo:
+            linhas = _sec_texto("https://www.sec.gov" + alvo)
+            corpo = " ".join(linhas[:400])
+            if not tipos:
+                tipos = [n for n, rx in TIPOS_6K if re.search(rx, corpo, re.I)][:1]
+            pal = (nome or "").split()[0].lower()
+            for l in linhas[:120]:
+                if 25 <= len(l) <= 160 and l[0].isupper() and len(l.split()) >= 4 and not RUIM_MANCHETE.search(l) \
+                        and not (l.lower().startswith(pal) and len(l) < 40) and re.search(r"(?i)\b(report|announce|result|approv|declar|complet|enter|appoint|launch|update|repurchase|dividend|quarter)", l[:90]):
+                    manchete = CORTE_MANCHETE.split(l, 1)[0].strip()[:110]
+                    if len(manchete.split()) < 4:
+                        manchete = None
+                        continue
+                    break
+    except (requests.RequestException, ValueError):
+        pass
+    tit = " · ".join(dict.fromkeys(tipos)) or ("Comunicado (6-K)" if form.startswith("6-K") else form)
+    return f"{tit} · {manchete}" if manchete else tit
+
+
 def _form_ok(form: str) -> bool:
     f = (form or "").strip().upper()
     return any(f == p or f.startswith(p) for p in FORMS_SEC)
@@ -392,6 +461,12 @@ def _form_ok(form: str) -> bool:
 def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
     """Filings recentes relevantes de cada CIK. Monta a URL do documento primário. Respeita rate limit."""
     docs: list[dict] = []
+    try:
+        cache = json.loads(SEC_TIT_CACHE.read_text(encoding="utf-8")) if SEC_TIT_CACHE.exists() else {}
+    except (OSError, ValueError):
+        cache = {}
+    novos_tit = 0
+    recente = (date.today() - timedelta(days=RECENTES_DIAS)).isoformat()
     alvos = [(tk, r) for tk, r in ids.get("ids", {}).items() if "SEC" in r.get("ambiente", []) and r.get("cik")]
     for tk, r in alvos:
         cik = int(r["cik"])
@@ -418,15 +493,33 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
                 f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type={form}"
             desc = (rec.get("primaryDocDescription", [""] * len(forms))[i] or "").strip()
             rep = (rec.get("reportDate", [""] * len(forms))[i] or "").strip()
-            titulo = desc or (f"{form} · {rep}" if rep else form)
+            data_f = (rec.get("filingDate", [""] * len(forms))[i] or "")[:10]
+            hora = ""
+            try:                                             # aceitação na SEC (UTC) -> Brasília
+                ac = datetime.fromisoformat((rec.get("acceptanceDateTime", [""] * len(forms))[i] or "").replace("Z", "+00:00"))
+                loc = ac - timedelta(hours=3)
+                data_f, hora = loc.strftime("%Y-%m-%d"), loc.strftime("%H:%M")
+            except (ValueError, TypeError):
+                pass
+            titulo = cache.get(acc)
+            if not titulo and data_f >= recente and novos_tit < SEC_TIT_MAX:
+                titulo = _sec_titulo(cik, acc, form.strip().upper(),
+                                     (rec.get("items", [""] * len(forms))[i] or ""), nome)
+                cache[acc] = titulo
+                novos_tit += 1
+                time.sleep(0.2)
+            if not titulo:
+                titulo = desc if desc and desc.upper() not in ("6-K", "8-K", "FORM 6-K", "FORM 8-K") else (f"{form} · {rep}" if rep else form)
             docs.append({
                 "id": "SEC:" + acc,
-                "ticker": tk, "nome": nome, "ambiente": "SEC",
-                "data": (rec.get("filingDate", [""] * len(forms))[i] or "")[:10],
+                "ticker": tk, "nome": nome, "ambiente": "SEC", "fonte": "sec",
+                "data": data_f, "hora": hora,
                 "categoria": None, "form": form.strip().upper(), "titulo": titulo, "link": link,
             })
             vistos += 1
         time.sleep(0.15)   # ~8 req/s de folga no limite da SEC
+    if novos_tit:
+        SEC_TIT_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
     return docs
 
 

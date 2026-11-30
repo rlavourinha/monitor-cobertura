@@ -44,7 +44,7 @@ def _som(d: dict) -> bool:
 
 def _linha(d: dict) -> str:
     quando = (d.get("data") or "")[8:10] + "/" + (d.get("data") or "")[5:7] + (f" {d['hora']}" if d.get("hora") else " (sem hora)")
-    tipo = d.get("categoria") if d.get("ambiente") == "CVM" else (d.get("form") or "SEC")
+    tipo = d.get("categoria") if d.get("ambiente") == "CVM" else f'SEC · {d.get("form") or ""}'
     link = d.get("link") or ""
     titulo = html.escape(d.get("titulo") or "(sem título)")
     tt = f'<a href="{html.escape(link, quote=True)}">{titulo}</a>' if D._link_ok(link) else titulo

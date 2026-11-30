@@ -767,15 +767,17 @@ def bloco_cvm(R: dict) -> tuple[str, int]:
     fr7 = sum(1 for d in docs if (d.get("data") or "") >= sete and d.get("categoria") == "Fato Relevante")
     emp7 = len({d.get("ticker") for d in docs if (d.get("data") or "") >= sete and _doc_relevante(d)})
     at = R.get("atualizado") or ""
+    sec7 = [d for d in docs if (d.get("data") or "") >= sete and d.get("ambiente") == "SEC"]
     tiles = (_tile("Hoje", str(rel_hoje), f'relevante{"s" if rel_hoje != 1 else ""} · {sum(1 for d in docs if d.get("data") == hoje)} no total')
-             + _tile("Fatos relevantes", str(fr7), f"7 dias · {emp7} empresa{'s' if emp7 != 1 else ''} com relevante"))
+             + _tile("Fatos relevantes", str(fr7), f"CVM · 7 dias · {emp7} empresa{'s' if emp7 != 1 else ''} com relevante")
+             + _tile("SEC", str(len(sec7)), f"filings em 7 dias · {len({d.get('ticker') for d in sec7})} empresa(s)"))
 
     def linha(d: dict) -> str:
         link = d.get("link") or ""
         tt = html.escape(d.get("titulo") or "(sem título)")
         if link.startswith(("https://www.rad.cvm.gov.br/", "https://www.sec.gov/")):
             tt = f'<a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">{tt}</a>'
-        tipo = d.get("categoria") if d.get("ambiente") == "CVM" else (d.get("form") or "SEC")
+        tipo = d.get("categoria") if d.get("ambiente") == "CVM" else f'SEC · {d.get("form") or ""}'
         rel = _doc_relevante(d)
         novo = '<span class="novo">novo</span>' if d.get("data") == hoje else ""
         return (f'<li class="doc{"" if rel else " rot"}"><span class="tk">{html.escape(d.get("ticker") or "?")}</span>'
@@ -796,11 +798,12 @@ def bloco_cvm(R: dict) -> tuple[str, int]:
     filtro = ('<div class="filtro"><button type="button" class="on" data-f="rel">Relevantes</button>'
               '<button type="button" data-f="tudo">Tudo (atas, resultados, 10-Q)</button></div>')
     nota = ('<p class="nota">Cobertura (cobertura.json): CVM pelo RAD/ENET em tempo real (10 em 10 min, laptop) e índice IPE do dados abertos 1x/dia; '
-            'SEC pelo EDGAR (NU, XP, INTR, V, MA, VZ, TEF). Relevantes = fato relevante, comunicado ao mercado, aviso aos acionistas, 8-K, 6-K e 13D; '
-            'são os que tocam no Telegram. O PDF da CVM pode pedir CAPTCHA ao abrir; o mesmo documento costuma estar no site de RI. '
-            'Sem código CVM: CEF.</p>')
+            'SEC pelo EDGAR, de 10 em 10 min (NU, XP, INTR, V, MA, VZ), com hora de aceitação em Brasília e título pelo tipo do filing '
+            '(itens do 8-K; palavras-chave do 6-K) e a manchete do documento quando confiável. Relevantes = fato relevante, comunicado ao mercado, '
+            'aviso aos acionistas, 8-K, 6-K e 13D; são os que tocam no Telegram. O PDF da CVM pode pedir CAPTCHA ao abrir; o mesmo documento '
+            'costuma estar no site de RI. Fora: CEF (sem código CVM), TEF (cancelou o registro na SEC em 20/01/2026; arquiva na CNMV) e TIT (CONSOB).</p>')
     sub = f"lista de {at[8:10]}/{at[5:7]} {at[11:16]}" if at else ""
-    return _card("Documentos da cobertura", f'<div class="tiles">{tiles}</div>{filtro}<div id="cvm-lista" class="so-rel">{corpo}</div>{nota}', sub), rel_hoje
+    return _card("Documentos da cobertura · CVM e SEC",f'<div class="tiles">{tiles}</div>{filtro}<div id="cvm-lista" class="so-rel">{corpo}</div>{nota}', sub), rel_hoje
 
 
 def bloco_noticias(P: dict) -> str:
@@ -965,7 +968,7 @@ PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
 <header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip">/*DATA*/</span><a href="./">versão completa</a>
-<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
 <div id="aba-cvm" hidden>/*CVM*/</div>
