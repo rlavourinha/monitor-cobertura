@@ -25,3 +25,4 @@ data/saude_ultima.json
 data/saude_estado.json
 data/sec_titulos.json
 data/cobertura_yahoo.json
+data/recompra_diaria_cache.json

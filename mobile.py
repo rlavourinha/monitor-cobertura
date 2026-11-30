@@ -746,6 +746,144 @@ def bloco_valuation(M: dict) -> str:
                  (f'preços {V["tempo_real"][11:16]} · ' if V.get("tempo_real") else "") + f'guia {V["guia"][8:]}/{V["guia"][5:7]}')
 
 
+def _ord(d: str) -> int:
+    from datetime import date as _d
+    return _d.fromisoformat(d[:10]).toordinal()
+
+
+def _dm(d: str) -> str:
+    return f"{d[8:10]}/{d[5:7]}/{d[2:4]}"
+
+
+def _ajusta_recompra(tk: str, compras: list, hist: dict) -> tuple[list, list, int]:
+    """Põe compras e preços na base de ações de HOJE e separa o que não é recompra de mercado.
+    1) Desdobramento/grupamento: o histórico (COTAHIST) e os formulários vêm crus; salto de um dia com razão >1.8 ou <0.55
+       = evento societário (Vivo 2:1 em 15/04/2025). Antes dele: preço ÷ fator e quantidade × fator (mesma regra do dossiê).
+    2) Fora de mercado: compra a mais de 8% do fechamento de TODAS as classes da empresa (ON/PN/unit) = exercício de opção
+       de plano de remuneração a preço fixo (Localiza R$ 19.43 e R$ 26.37; Itaú R$ 29), não recompra. Bradesco compra ON e PN:
+       por isso compara com todas as classes."""
+    import bisect
+    precos = [list(x) for x in (hist.get(tk) or [])]
+    sp = []
+    for i in range(1, len(precos)):
+        a, b = precos[i - 1][1], precos[i][1]
+        if a and b and (a / b > 1.8 or a / b < 0.55):
+            sp.append((precos[i][0], round(a / b) if a / b > 1.8 else 1 / round(b / a)))
+    fator = lambda d: __import__("math").prod(f for ds, f in sp if d < ds)
+    precos = [[d, p / fator(d)] for d, p in precos]
+    adj = [[d, q * fator(d), p / fator(d)] for d, q, p in compras]
+    raiz = tk[:4]
+    classes = {k: v for k, v in hist.items() if k[:4] == raiz}
+    idx = {k: ([d for d, _ in v], v) for k, v in classes.items()}
+    out, fora = [], 0
+    for d, q, p in adj:
+        refs = []
+        for ds, v in idx.values():
+            i = bisect.bisect_right(ds, d) - 1
+            if i >= 0 and v[i][1]:
+                refs.append(v[i][1] / fator(d))
+        if refs and min(abs(p / r - 1) for r in refs) > 0.08:
+            fora += 1
+            continue
+        out.append([d, q, p])
+    return out, precos, fora
+
+
+def svg_exec_programa(compras: list, pg: dict, ult_mes: str, W=340, H=150) -> str:
+    """Atividade do programa vigente (o gráfico do dossiê CVM): ações compradas acumuladas desde o início, dia a dia (pontos =
+    pregões com compra), contra o teto (tracejado) e a validade (borda direita). A curva fica plana da última compra até o fim
+    do último formulário entregue; dali até hoje ainda não há dado (formulário do mês sai até o dia 10 do seguinte)."""
+    from datetime import date as _d
+    ini, fim, cap = pg.get("inicio") or pg.get("data_aprovacao"), pg.get("fim"), pg.get("qtd_max")
+    if not ini:
+        return ""
+    hoje = _d.today().isoformat()
+    fim_eixo = max(fim or hoje, hoje)
+    cs = [(d, q) for d, q, p in compras if ini <= d <= (fim or hoje)]
+    acc, pts = 0, [(ini, 0)]
+    for d, q in cs:
+        acc += q
+        pts.append((d, acc))
+    cobre = cs[-1][0] if cs else ini
+    if ult_mes:
+        import calendar
+        y, m = int(ult_mes[:4]), int(ult_mes[5:7])
+        cobre = f"{ult_mes}-{calendar.monthrange(y, m)[1]:02d}"
+    cobre = min(max(cobre, ini), hoje)
+    if cobre > pts[-1][0]:
+        pts.append((cobre, acc))
+    ML, MR, MT, MB = 34, 70, 12, 20
+    x0, x1 = _ord(ini), _ord(fim_eixo)
+    ymax = max(cap or 0, acc, 1) * 1.08
+    X = lambda d: ML + (_ord(d) - x0) / max(1, x1 - x0) * (W - ML - MR)
+    Y = lambda v: H - MB - v / ymax * (H - MT - MB)
+    o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="execução do programa de recompra">']
+    for k in (0, 0.5, 1):
+        v = ymax / 1.08 * k if cap else ymax * k
+        o.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tick" x="{ML - 4}" y="{Y(v) + 4:.1f}" text-anchor="end">{v / 1e6:.0f}M</text>')
+    if cap:
+        o.append(f'<line class="ref" style="stroke:#c98500" x1="{ML}" x2="{W - MR}" y1="{Y(cap):.1f}" y2="{Y(cap):.1f}"/>'
+                 f'<text class="cap" x="{W - MR + 4}" y="{Y(cap) + 4:.1f}">teto {cap / 1e6:.0f} mi</text>')
+    if fim:
+        o.append(f'<line class="ref" style="stroke:var(--dn)" x1="{X(fim):.1f}" x2="{X(fim):.1f}" y1="{MT}" y2="{H - MB}"/>')
+    o.append(f'<line class="ref" x1="{X(hoje):.1f}" x2="{X(hoje):.1f}" y1="{MT}" y2="{H - MB}"/><text class="tick" x="{X(hoje):.1f}" y="{MT - 2}" text-anchor="middle">hoje</text>')
+    path = "M" + " L".join(f"{X(pts[i][0]):.1f},{Y(pts[i - 1][1] if i else 0):.1f} L{X(pts[i][0]):.1f},{Y(pts[i][1]):.1f}" for i in range(len(pts)))
+    o.append(f'<path class="line" style="stroke:var(--up)" d="{path}"/>')
+    acc2 = 0
+    for d, q in cs:
+        acc2 += q
+        o.append(f'<circle class="dot" cx="{X(d):.1f}" cy="{Y(acc2):.1f}" r="2.6" style="fill:var(--up)"><title>{_dm(d)}: {q / 1e6:.2f} mi (acum. {acc2 / 1e6:.1f} mi)</title></circle>')
+    ya = Y(acc) + 4
+    if cap and abs(ya - (Y(cap) + 4)) < 26:                 # não encosta no rótulo do teto: desce abaixo dele
+        ya = Y(cap) + 4 + 16
+    o.append(f'<text class="endlab" x="{W - MR + 4}" y="{ya:.1f}">{acc / 1e6:.1f} mi</text>'
+             + (f'<text class="tick" x="{W - MR + 4}" y="{ya + 13:.1f}">{acc / cap * 100:.0f}% do teto</text>' if cap else ""))
+    o.append(f'<text class="tick" x="{ML}" y="{H - 4}">{_dm(ini)}</text>'
+             + (f'<text class="tick" x="{X(fim):.1f}" y="{H - 4}" text-anchor="end">validade {_dm(fim)}</text>' if fim else ""))
+    o.append("</svg>")
+    return "".join(o)
+
+
+def svg_timing_recompra(compras: list, precos: list, desde: str, W=340, H=150) -> tuple[str, str]:
+    """Timing de compra × preço (o 2º gráfico do dossiê): fechamento diário e as compras da tesouraria (bolha = volume em R$)
+    na janela dos formulários; tracejado = preço médio pago. Devolve (svg, frase com o percentil do preço médio)."""
+    pr = [(d, p) for d, p in precos if d >= desde and p]
+    cs = [(d, q, p) for d, q, p in compras if d >= desde]
+    if len(pr) < 20 or not cs:
+        return "", ""
+    pm = sum(q * p for _, q, p in cs) / sum(q for _, q, _ in cs)
+    perc = sum(1 for _, p in pr if p < pm) / len(pr) * 100
+    ML, MR, MT, MB = 34, 10, 10, 20
+    x0, x1 = _ord(pr[0][0]), _ord(pr[-1][0])
+    lo = min(min(p for _, p in pr), min(p for _, _, p in cs)) * 0.96
+    hi = max(max(p for _, p in pr), max(p for _, _, p in cs)) * 1.03
+    X = lambda d: ML + (_ord(d) - x0) / max(1, x1 - x0) * (W - ML - MR)
+    Y = lambda v: H - MB - (v - lo) / (hi - lo) * (H - MT - MB)
+    o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="timing das compras contra o preço">']
+    for k in (0, 0.5, 1):
+        v = lo + (hi - lo) * k
+        o.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tick" x="{ML - 4}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:.0f}</text>')
+    o.append('<path class="line" style="stroke:var(--mut);stroke-width:1.2" d="M' + " L".join(f"{X(d):.1f},{Y(p):.1f}" for d, p in pr) + '"/>')
+    vmax = max(q * p for _, q, p in cs)
+    for d, q, p in cs:
+        if d > pr[-1][0]:
+            continue
+        r = 2 + 5 * ((q * p) / vmax) ** 0.5
+        o.append(f'<circle cx="{X(d):.1f}" cy="{Y(p):.1f}" r="{r:.1f}" style="fill:var(--up);fill-opacity:.45;stroke:var(--up);stroke-width:1">'
+                 f'<title>{_dm(d)}: {q / 1e6:.2f} mi a R$ {p:.2f}</title></circle>')
+    o.append(f'<line class="ref" style="stroke:var(--up)" x1="{ML}" x2="{W - MR}" y1="{Y(pm):.1f}" y2="{Y(pm):.1f}"/>'
+             f'<line x1="{ML + 4}" x2="{ML + 18}" y1="{MT + 4}" y2="{MT + 4}" style="stroke:var(--up);stroke-dasharray:4 4"/>'
+             f'<text class="cap" x="{ML + 22}" y="{MT + 8}">médio pago R$ {pm:.2f}</text>')   # legenda no canto: não cobre as bolhas
+    anos = sorted({d[:4] for d, _ in pr})
+    for a in anos[1:]:
+        o.append(f'<text class="tick" x="{X(a + "-01-01"):.1f}" y="{H - 4}" text-anchor="middle">{a}</text>')
+    o.append("</svg>")
+    rot = "comprou na baixa" if perc <= 40 else ("comprou na alta" if perc >= 60 else "comprou no meio da faixa")
+    frase = (f"Preço médio pago R$ {pm:.2f}: o papel esteve mais barato que isso em {perc:.0f}% dos pregões desde "
+             f"{_dm(pr[0][0])} ({rot}).")
+    return "".join(o), frase
+
+
 def bloco_recompra(R: dict, P: dict) -> str:
     """Aba Recompra (30/11/2026): por empresa da cobertura, o programa vigente (Opus sobre os documentos da CVM,
     recompra_programas.py) e a tesouraria por trimestre (ITR/DFP). Compra líquida estimada no trimestre = Δ ações em
@@ -756,6 +894,7 @@ def bloco_recompra(R: dict, P: dict) -> str:
     docs = R.get("programas") or []
     C = _j("ibov_comp.json", {}) or {}
     hist = C.get("hist") or {}
+    DIA = _j("recompra_diaria.json", {}) or {}               # execução diária (formulários VLMO individuais), recompra_diaria.py
     if not T:
         return _card("Recompra", '<p class="nota">Sem dados (recompra_cobertura.py roda 1x/dia no laptop).</p>')
 
@@ -809,6 +948,25 @@ def bloco_recompra(R: dict, P: dict) -> str:
                        + (f'<br><span class="mut">{html.escape(pg["nota"])}</span>' if pg.get("nota") else "")
                        + (f'<br><a href="{html.escape(pg["fonte"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">documento de origem (CVM)</a>' if str(pg.get("fonte") or "").startswith("https://www.rad.cvm.gov.br/") else "")
                        + '</p>')
+        cd, precos_aj, n_fora = _ajusta_recompra(tk, (DIA.get("compras") or {}).get(tk) or [], hist)
+        um = (DIA.get("ultimo_mes") or {}).get(tk) or ""
+        if pg.get("vigente") and (pg.get("inicio") or pg.get("data_aprovacao")):
+            g = svg_exec_programa(cd, pg, um)
+            if g:
+                det.append('<h4>Execução do programa vigente</h4>' + g
+                           + f'<p class="nota">Ações compradas acumuladas, dia a dia, pelos formulários mensais da CVM (negociação pela '
+                             f'própria companhia){f"; último formulário: {um[5:7]}/{um[:4]}" if um else "; nenhum formulário com compra no período"}. '
+                             f'Tracejado âmbar = teto do programa; vermelho = validade.</p>')
+        desde = f"{(DIA.get('anos') or [2024])[0]}-01-01"
+        gt, frase = svg_timing_recompra(cd, precos_aj, desde)
+        fora_txt = (f" {n_fora} compra{'s' if n_fora > 1 else ''} a preço fora de mercado (exercício de opção de plano de "
+                    f"remuneração) ficou de fora." if n_fora else "")
+        if gt:
+            det.append('<h4>Timing das compras × preço</h4>' + gt + f'<p class="nota">{frase} Bolha = volume em R$ do dia; '
+                       f'preços e quantidades ajustados por desdobramento/grupamento.{fora_txt}</p>')
+        elif cd:
+            tq = sum(q for d, q, p in cd if d >= desde)
+            det.append(f'<p class="nota">Compras diárias desde {desde[:4]}: {tq / 1e6:.1f} mi ações (sem série de preço para o timing).</p>')
         tab = "".join(f'<tr><td>{x[0][8:10]}/{x[0][5:7]}/{x[0][2:4]}</td><td>{mi(x[2], 2)}</td><td>{"—" if x[1] is None else mi(x[1], 2)}</td></tr>' for x in q[-8:][::-1])
         det.append(f'<h4>Tesouraria por trimestre (ITR/DFP)</h4><div class="rbar">{barras}</div>'
                    f'<table class="ctab"><thead><tr><th>Data</th><th>Em tesouraria</th><th>Compra estimada</th></tr></thead><tbody>{tab}</tbody></table>')

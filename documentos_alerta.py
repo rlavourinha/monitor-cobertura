@@ -99,8 +99,9 @@ def main() -> int:
     est["rad"] = D.RAD_STATUS
     if a.ipe:                              # 1x/dia (07:05): aba Recompra (tesouraria ITR/DFP + programas; Opus só se houver doc novo)
         try:
-            import recompra_cobertura, recompra_programas
-            est["recompra"] = recompra_cobertura.atualiza() + " | " + recompra_programas.atualiza()
+            import recompra_cobertura, recompra_programas, recompra_diaria
+            est["recompra"] = (recompra_cobertura.atualiza() + " | " + recompra_programas.atualiza()
+                               + " | " + recompra_diaria.atualiza())          # execução diária (formulários VLMO individuais)
         except Exception as e:
             est["recompra"] = f"erro: {e}"
     try:                                   # aba Notícias do celular (cifrada); falha aqui não pode derrubar o alerta
@@ -123,7 +124,8 @@ def publicar() -> str:
     import subprocess
     raiz = str(config.RAIZ)
     arqs = [D.RECENTES, config.DATA / "pesquisa_cifrada.json",      # aba CVM e aba Notícias (cifrada) do celular
-            config.DATA / "recompra_cobertura.json", config.DATA / "recompra_programas.json"]   # aba Recompra
+            config.DATA / "recompra_cobertura.json", config.DATA / "recompra_programas.json",   # aba Recompra
+            config.DATA / "recompra_diaria.json"]
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
