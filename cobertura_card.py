@@ -91,20 +91,135 @@ def _ret(s: list, n: int | None, ano: int) -> float | None:
     return s[-1][2] / s[-1 - n][2] - 1 if len(s) > n else None
 
 
-def _betas(s: list, ibov: dict, di: dict, n: int) -> tuple[float | None, float | None]:
-    """OLS de 2 fatores nos últimos n pregões: r = a + b·r_Ibov + c·ΔDI(100 bp). Devolve (b, c) com c em % por +100 bp."""
+def _rets_par(s: list, bench: dict, ano: int) -> tuple[dict, dict]:
+    """Retornos do papel por horizonte e do índice NA MESMA DATA DE INÍCIO (o índice pode ter buracos: ex. o dólar do
+    macro.json falta às sextas, e contar 21 pontos no índice caía em outro mês — bug de 30/11/2026)."""
+    b = sorted((d, v) for d, v in bench.items() if v)
+    def em(d):
+        ant = [v for x, v in b if x <= d]
+        return ant[-1] if ant else None
+    rets, brs = {}, {}
+    if len(s) < 2 or not b:
+        return rets, brs
+    fim_b = b[-1][1]
+    for k, n in HORIZ:
+        if n is None:
+            base = [x for x in s if x[0] < f"{ano}-01-01"]
+            if not base:
+                continue
+            d0, v0 = base[-1][0], base[-1][2]
+        elif len(s) > n:
+            d0, v0 = s[-1 - n][0], s[-1 - n][2]
+        else:
+            continue
+        rets[k] = s[-1][2] / v0 - 1
+        bv = em(d0)
+        brs[k] = (fim_b / bv - 1) if bv else None
+    return rets, brs
+
+
+def _ffill(serie: dict, datas: list) -> dict:
+    """Valor de cada data em `datas` = último conhecido até ela (preenche os buracos da série)."""
+    out, ult = {}, None
+    s = sorted(serie.items())
+    i = 0
+    for d in sorted(datas):
+        while i < len(s) and s[i][0] <= d:
+            ult = s[i][1]
+            i += 1
+        if ult is not None:
+            out[d] = ult
+    return out
+
+
+def _betas(s: list, ibov: dict, di: dict | None, n: int) -> tuple[float | None, float | None]:
+    """OLS nos últimos n pregões: r = a + b·r_índice + c·Δjuro(100 bp). Devolve (b, c) com c em % por +100 bp.
+    di=None (TEF: sem juro de referência aqui) = 1 fator, só o índice."""
     linhas = []
     for i in range(1, len(s)):
         d0, d1 = s[i - 1][0], s[i][0]
-        if d0 in ibov and d1 in ibov and d0 in di and d1 in di:
-            linhas.append((s[i][2] / s[i - 1][2] - 1, ibov[d1] / ibov[d0] - 1, (di[d1] - di[d0])))   # ΔDI em p.p. = 100 bp
+        if d0 in ibov and d1 in ibov and (di is None or (d0 in di and d1 in di)):
+            linhas.append((s[i][2] / s[i - 1][2] - 1, ibov[d1] / ibov[d0] - 1, (di[d1] - di[d0]) if di else 0.0))   # Δ em p.p. = 100 bp
     linhas = linhas[-n:]
     if len(linhas) < max(40, n // 2):
         return None, None
     A = np.array(linhas)
-    X = np.column_stack([np.ones(len(A)), A[:, 1], A[:, 2]])
+    X = np.column_stack([np.ones(len(A)), A[:, 1]] + ([A[:, 2]] if di else []))
     coef, *_ = np.linalg.lstsq(X, A[:, 0], rcond=None)
-    return float(coef[1]), float(coef[2]) * 100          # DI: fração por 1 p.p. -> % por +100 bp
+    return float(coef[1]), (float(coef[2]) * 100 if di else None)   # juro: fração por 1 p.p. -> % por +100 bp
+
+
+# ------------------------------------------------------------------------------------------------ gringas
+# 30/11/2026 ("Cobertura está sem as empresas gringas"): preço e proventos do Yahoo; índice e juro de comparação por
+# mercado; P/L = o do JPM para o ano seguinte, ajustado ao preço de hoje (o guia do BTG não cobre). TIT fica fora
+# (sem rating no JPM e sem fonte de documentos).
+GRINGAS = {"NU": ("NU", "br_usd"), "XP": ("XP", "br_usd"), "INTR": ("INTR", "br_usd"),
+           "V": ("V", "us"), "MA": ("MA", "us"), "VZ": ("VZ", "us"), "TEF": ("TEF.MC", "eu")}
+BENCH = {"br_usd": ("Ibovespa em US$", "DI 1 ano"), "us": ("S&P 500", "Treasury 10 anos"), "eu": ("Euro Stoxx 50", None)}
+MOEDA = {"br_usd": "US$", "us": "US$", "eu": "€"}
+YCACHE = config.DATA / "cobertura_yahoo.json"
+YCACHE_MIN = 30
+
+
+def _yahoo(syms: list[str]) -> dict:
+    """{sym: {"hist": [[d, p]], "div": [[d, v]]}} com cache de 30 min (data/cobertura_yahoo.json, gitignored)."""
+    from fontes import yahoo
+    try:
+        C = json.loads(YCACHE.read_text(encoding="utf-8")) if YCACHE.exists() else {}
+    except (OSError, ValueError):
+        C = {}
+    agora = datetime.now()
+    mudou = False
+    for s in syms:
+        e = C.get(s) or {}
+        try:
+            velho = (agora - datetime.fromisoformat(e.get("t"))).total_seconds() > YCACHE_MIN * 60
+        except (TypeError, ValueError):
+            velho = True
+        if not velho:
+            continue
+        try:
+            h = yahoo.historico(s, "2y")
+            dv = yahoo.dividendos(s) if not s.startswith("^") else []
+            if h:
+                C[s] = {"t": agora.isoformat(timespec="seconds"), "hist": h, "div": dv}
+                mudou = True
+        except Exception:
+            pass
+    if mudou:
+        YCACHE.write_text(json.dumps(C), encoding="utf-8")
+    return C
+
+
+def _provs_yahoo(hist: list, div: list) -> list[dict]:
+    """Dividendos do Yahoo vêm pela data ex; o _tr usa a data com (último pregão antes da ex)."""
+    datas = [d for d, _ in hist]
+    out = []
+    for ex, v in div or []:
+        ant = [d for d in datas if d < str(ex)[:10]]
+        if ant:
+            out.append({"com": ant[-1], "valor": v})
+    return out
+
+
+def _pl_jpm(tk: str, preco: float | None) -> float | None:
+    """P/L do JPM para o ano seguinte, levado ao preço de hoje (P/L × preço hoje ÷ preço da foto do JPM)."""
+    fotos = sorted((RT.BTGR / "globais" / "jpm_estimativas").glob("*.json"))
+    if not fotos:
+        return None
+    try:
+        e = json.loads(fotos[-1].read_text(encoding="utf-8"))["empresas"].get(tk) or {}
+    except Exception:
+        return None
+    lin = (e.get("linhas") or {}).get("Adj. P/E FY") or (e.get("linhas") or {}).get("P/E FY") or {}
+    a1 = str(date.today().year + 1)[2:]
+    v = next((x for k, x in lin.items() if k.startswith(f"FY{a1}")), None)
+    try:
+        pl = float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+    base = e.get("preco_implicito")
+    return pl * preco / base if (preco and base) else pl
 
 
 def _no_dia(serie: list, d: str):
@@ -148,8 +263,7 @@ def dados() -> dict:
         p_hoje = (hoje, preco_rt) if preco_rt else ((intr.get("data"), intr.get("preco")) if intr.get("preco") else None)
         provs = list((C.get("proventos") or {}).get(tk) or []) + list((C.get("prov_b3_hist") or {}).get(tk) or [])
         s = _tr(h, provs, p_hoje) if h else []
-        rets = {k: _ret(s, n, ano) for k, n in HORIZ} if s else {}
-        ib_r = {k: _ret(ib_tr, n, ano) for k, n in HORIZ}
+        rets, ib_r = _rets_par(s, ib_hist, ano) if s else ({}, {k: _ret(ib_tr, n, ano) for k, n in HORIZ})
         b252, d252 = _betas(s, ib_hist, di, 252) if s else (None, None)
         b63, d63 = _betas(s, ib_hist, di, 63) if s else (None, None)
         # decomposição em 3 meses: preço = lucro esperado 12m × P/L; proventos = retorno total - retorno de preço
@@ -190,14 +304,56 @@ def dados() -> dict:
         papeis.append({"tk": tk, "nome": e.get("nome"), "setor": e.get("setor"), "preco": preco, "rets": rets, "ib": ib_r,
                        "beta": b252, "di": d252, "beta63": b63, "di63": d63, "dec": dec, "pl": pl_hist, "rev1m": r1,
                        "casas": cs, "baldes": baldes, "score": score, "score_det": {"up": up, "dn": dn, "upg": upg, "dng": dng, "n": n_info}})
-    # cesta (pesos iguais) contra o Ibov
+    for p in papeis:
+        p.update(mercado="br", bench="Ibovespa", juro="DI 1 ano", moeda="R$")
+    # ---- gringas: Yahoo + índice/juro do mercado de cada uma + P/L do JPM
+    Y = _yahoo([s for s, _ in GRINGAS.values()] + ["^STOXX50E", "^GSPC", "^TNX"])
+    usd = _ffill({d: v for d, v in (M.get("hist", {}).get("USD/BRL") or []) if v}, list(ib_hist))   # o dólar falta às sextas
+    ib_usd = {d: v / usd[d] for d, v in ib_hist.items() if d in usd}
+    # S&P e Treasury do Yahoo (vão até hoje, como as ações); o histórico do macro.json é o reserva
+    spx = {d: v for d, v in ((Y.get("^GSPC") or {}).get("hist") or [])} or {d: v for d, v in (M.get("hist", {}).get("S&P 500") or []) if v}
+    ust = {d: v for d, v in ((Y.get("^TNX") or {}).get("hist") or [])} or {d: v for d, v in (M.get("hist", {}).get("Treasury 10a (%)") or []) if v}
+    sx5e = {d: v for d, v in ((Y.get("^STOXX50E") or {}).get("hist") or []) if v}
+    BENCH_S = {"br_usd": (ib_usd, di), "us": (spx, ust), "eu": (sx5e, None)}
+    for tk, (sym, mk) in GRINGAS.items():
+        if tk not in emp:
+            continue
+        e = emp[tk]
+        yh = Y.get(sym) or {}
+        h = yh.get("hist") or []
+        s = _tr(h, _provs_yahoo(h, yh.get("div")), None) if h else []
+        bench, juro = BENCH_S[mk]
+        rets, ib_r = _rets_par(s, bench, ano) if s else ({}, {})
+        b252, d252 = _betas(s, bench, juro, 252) if s else (None, None)
+        b63, d63 = _betas(s, bench, juro, 63) if s else (None, None)
+        preco = s[-1][1] if s else None
+        cs = RT.por_casa(casas.get(tk, []))
+        for c in cs:
+            c["upside"] = (c["alvo"] / preco - 1) if (c.get("alvo") and preco and (c.get("moeda") in (None, MOEDA[mk]))) else None
+        rec = [c for c in cs if c.get("desde", "") >= corte]
+        n_info = len(cs)
+        up = sum(1 for c in rec if (c["mudanca"].get("alvo") or 0) > 0.005 or c["mudanca"].get("alvo_dir") == 1)
+        dn = sum(1 for c in rec if (c["mudanca"].get("alvo") or 0) < -0.005 or c["mudanca"].get("alvo_dir") == -1)
+        upg = sum(1 for c in rec if c["mudanca"].get("rating") == "upgrade")
+        dng = sum(1 for c in rec if c["mudanca"].get("rating") == "downgrade")
+        partes = [(0.5, ((up + upg) - (dn + dng)) / n_info), (0.2, max(-1, min(1, (upg - dng) / n_info)))] if n_info else []
+        score = round(100 * sum(w * x for w, x in partes) / sum(w for w, _ in partes)) if partes else None
+        baldes = {b: sum(1 for c in cs if c.get("balde") == b) for b in ("compra", "neutro", "venda")}
+        papeis.append({"tk": tk, "nome": e.get("nome"), "setor": f'{e.get("setor")} · exterior', "preco": preco, "rets": rets, "ib": ib_r,
+                       "beta": b252, "di": d252, "beta63": b63, "di63": d63, "dec": None,
+                       "pl": {"hoje": _pl_jpm(tk, preco), "media": None, "min": None, "max": None, "desde": None, "fonte": "JPM"},
+                       "rev1m": None, "casas": cs, "baldes": baldes, "score": score,
+                       "score_det": {"up": up, "dn": dn, "upg": upg, "dng": dng, "n": n_info},
+                       "mercado": mk, "bench": BENCH[mk][0], "juro": BENCH[mk][1], "moeda": MOEDA[mk], "sym": sym})
+    # cesta (pesos iguais) contra o Ibov: só as brasileiras (as gringas têm índice próprio)
+    papeis_br = [p for p in papeis if p["mercado"] == "br"]
     cesta = {}
     for k, _ in HORIZ:
-        rs = [p["rets"].get(k) for p in papeis if p["rets"].get(k) is not None]
-        ib = papeis[0]["ib"].get(k) if papeis else None
+        rs = [p["rets"].get(k) for p in papeis_br if p["rets"].get(k) is not None]
+        ib = papeis_br[0]["ib"].get(k) if papeis_br else None
         cesta[k] = {"ret": sum(rs) / len(rs) if rs else None, "ib": ib,
-                    "acima": sum(1 for p in papeis if p["rets"].get(k) is not None and ib is not None and p["rets"][k] > ib), "n": len(rs)}
-    dis = [p["di"] for p in papeis if p["di"] is not None]
+                    "acima": sum(1 for p in papeis_br if p["rets"].get(k) is not None and ib is not None and p["rets"][k] > ib), "n": len(rs)}
+    dis = [p["di"] for p in papeis_br if p["di"] is not None]
     scs = [p["score"] for p in papeis if p["score"] is not None]
     di1 = di_s[-1] if di_s else None
     di_21 = di_s[-22] if len(di_s) > 21 else None
@@ -244,13 +400,13 @@ def html_card(D: dict) -> str:
         return out
 
     sm = D["score_medio"]
-    tiles = (f'<div class="tiles"><div class="tile"><div class="l">Cobertura (pesos iguais)</div><div class="v cz">{tile_cesta()}</div></div>'
+    tiles = (f'<div class="tiles"><div class="tile"><div class="l">Cobertura BR (pesos iguais)</div><div class="v cz">{tile_cesta()}</div></div>'
              f'<div class="tile"><div class="l">Sensibilidade ao DI</div><div class="v {_cls(D["di_cesta"])}">{"—" if D["di_cesta"] is None else f"{D["di_cesta"]:+.1f}%"}</div>'
              f'<div class="d">por +100 bp no DI 1 ano · DI {D["di"][1]:.2f}% ({(D["di_1m"] or 0) * 100:+.0f} bp em 1M)</div></div>'
              f'<div class="tile"><div class="l">Score de revisões</div><div class="v {_cls(sm)}">{"—" if sm is None else f"{sm:+.0f}"}</div>'
              f'<div class="d">média dos papéis · −100 a +100</div></div></div>') if D.get("di") else ""
     seletor = '<div class="filtro hz">' + "".join(f'<button type="button" data-hz="{k}"{" class=on" if k == "1M" else ""}>{k}</button>' for k in hz) + "</div>"
-    cab = '<div class="cr cab"><span>Papel</span><span>Retorno · vs Ibov</span><span>P/L 12m</span><span>Casas</span><span>Rev.</span></div>'
+    cab = '<div class="cr cab"><span>Papel</span><span>Retorno · α vs índice</span><span>P/L</span><span>Casas</span><span>Rev.</span></div>'
 
     def linha(p):
         rets = "".join(f'<span data-h="{k}"{" hidden" if k != "1M" else ""}><b class="{_cls(p["rets"].get(k))}">{_p(p["rets"].get(k))}</b> '
@@ -266,7 +422,8 @@ def html_card(D: dict) -> str:
                 f'{detalhe(p)}</details>')
 
     def detalhe(p):
-        o = [f'<p class="cnome">{_e(p["nome"])} · {_e(p["setor"])} · preço {p["preco"]:.2f}</p>' if p.get("preco") else f'<p class="cnome">{_e(p["nome"])}</p>']
+        o = [f'<p class="cnome">{_e(p["nome"])} · {_e(p["setor"])} · preço {_e(p.get("moeda") or "R$")} {p["preco"]:.2f}'
+             + (f' · comparado com o {_e(p["bench"])}' if p.get("mercado") != "br" else "") + '</p>' if p.get("preco") else f'<p class="cnome">{_e(p["nome"])}</p>']
         d = p["dec"]
         if d:
             tot = abs(d["eps"]) + abs(d["pl"]) + abs(d["prov"]) or 1
@@ -276,7 +433,10 @@ def html_card(D: dict) -> str:
                      f'<div class="dbar">{barra}</div><p class="dlin"><span class="{_cls(d["eps"])}">lucro 12m {_p(d["eps"])}</span> · '
                      f'<span class="{_cls(d["pl"])}">P/L {_p(d["pl"])}</span> · proventos {_p(d["prov"])} = <b class="{_cls(d["total"])}">{_p(d["total"])}</b></p>')
         pl = p["pl"]
-        if pl["hoje"]:
+        if pl["hoje"] and pl.get("fonte") == "JPM":
+            o.append(f'<h4>P/L {date.today().year + 1} (JPM, levado ao preço de hoje)</h4><p class="dlin"><b>{_x(pl["hoje"])}</b> · '
+                     'sem série histórica (o guia do BTG não cobre); decomposição do retorno indisponível.</p>')
+        elif pl["hoje"]:
             if pl["min"] and pl["max"] and pl["max"] > pl["min"]:
                 pos = (pl["hoje"] - pl["min"]) / (pl["max"] - pl["min"]) * 100
                 med = (pl["media"] - pl["min"]) / (pl["max"] - pl["min"]) * 100
@@ -287,8 +447,11 @@ def html_card(D: dict) -> str:
             o.append(f'<h4>P/L 12m à frente contra a própria história (desde {pl["desde"][8:]}/{pl["desde"][5:7]}/{pl["desde"][2:4]})</h4>{faixa}'
                      + (f'<p class="dlin">revisão do lucro {date.today().year + 1} no guia do BTG em 1 mês: <span class="{_cls(p["rev1m"])}">{_p(p["rev1m"])}</span></p>' if p["rev1m"] is not None else ""))
         if p["beta"] is not None:
-            o.append(f'<h4>Sensibilidade (regressão diária: Ibov e DI 1 ano juntos)</h4><p class="dlin">12 meses: beta Ibov {p["beta"]:.2f} · DI {p["di"]:+.1f}% por +100 bp'
-                     + (f'<br>3 meses: beta Ibov {p["beta63"]:.2f} · DI {p["di63"]:+.1f}% por +100 bp' if p["beta63"] is not None else "") + "</p>")
+            bn, jr = p.get("bench") or "Ibovespa", p.get("juro")
+            def sens(b, d):
+                return f'beta {bn} {b:.2f}' + (f' · {jr} {d:+.1f}% por +100 bp' if (jr and d is not None) else "")
+            o.append(f'<h4>Sensibilidade (regressão diária: {bn}{" e " + jr if jr else ""} juntos)</h4><p class="dlin">12 meses: {sens(p["beta"], p["di"])}'
+                     + (f'<br>3 meses: {sens(p["beta63"], p["di63"])}' if p["beta63"] is not None else "") + "</p>")
         cs = sorted(p["casas"], key=lambda c: c.get("desde") or "", reverse=True)
         if cs:
             linhas = ""
@@ -321,7 +484,9 @@ def html_card(D: dict) -> str:
         return "".join(o)
 
     corpo = "".join(linha(p) for p in sorted(P, key=lambda p: (p["setor"] or "", p["tk"])))
-    nota = ('<p class="nota">Retorno total (proventos reinvestidos) contra o Ibovespa, que também é de retorno total; α = diferença em p.p. '
+    nota = ('<p class="nota">Retorno total (proventos reinvestidos) contra o índice do mercado de cada papel; α = diferença em p.p. '
+            'Brasileiras: Ibovespa (já é de retorno total) e DI 1 ano. NU, XP e INTR: Ibovespa em US$ e DI 1 ano. V, MA e VZ: S&P 500 (só preço) e Treasury 10 anos. '
+            'TEF: Euro Stoxx 50 (só preço), sem juro. Gringas: preço e proventos do Yahoo, P/L do JPM para o ano seguinte levado ao preço de hoje. '
             'Casas: C/N/V = ratings de compra, neutro e venda entre as casas com relatório de empresa identificado (BTG, Itaú BBA, BBI, JPM, MS, GS, UBS, Santander). '
             f'P/L e revisão de lucro: guia do BTG ({(D.get("guia") or "")[8:]}/{(D.get("guia") or "")[5:7]}). '
             'Score parcial: alvos e ratings das casas (70%) e revisão de lucro do guia (30%); a revisão de lucro por casa entra na fase 2. '
