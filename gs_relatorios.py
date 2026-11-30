@@ -59,10 +59,16 @@ def _busca(p, H, inicio: date, fim: date, guid: str | None = None, page: int = 1
 
 
 def _abre(p):
+    # 30/11/2026: com a máquina carregada o redirecionamento do login (que entra sozinho) passava de 5 s e o coletor
+    # declarava sessão vencida à toa. Espera até ~60 s, com uma recarga no meio, antes de desistir.
     p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
-    p.page.wait_for_timeout(5000)
-    if "login" in p.page.url or "idfs" in p.page.url:
-        raise SessaoVencida("Marquee redirecionou para o login")
+    for i in range(30):
+        p.page.wait_for_timeout(2000)
+        if "login" not in p.page.url and "idfs" not in p.page.url:
+            return
+        if i == 14:
+            p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
+    raise SessaoVencida("Marquee redirecionou para o login")
 
 
 def resolver(p, H) -> dict:

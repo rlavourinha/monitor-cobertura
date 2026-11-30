@@ -34,8 +34,15 @@ RATING = re.compile(r"\b(Outperform|Underperform|Hold|Buy|Sell|Neutral)\b")
 def _abre(p) -> dict:
     tok = {}
     p.page.on("request", lambda req: tok.setdefault("t", req.headers.get("x-xsrf-token")) if req.headers.get("x-xsrf-token") else None)
+    # 30/11/2026: sob carga o token x-xsrf passava de 10 s e o coletor declarava sessão vencida à toa (a sessão estava
+    # boa). Espera até ~60 s, com uma recarga no meio, antes de desistir.
     p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
-    p.page.wait_for_timeout(10000)
+    for i in range(30):
+        p.page.wait_for_timeout(2000)
+        if tok.get("t") and "login" not in p.page.url and "bluematrix" not in p.page.url:
+            break
+        if i == 14:
+            p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
     if "login" in p.page.url or "bluematrix" in p.page.url or not tok.get("t"):
         raise SessaoVencida(f"sem sessão ({p.page.url[:60]})")
     return {"content-type": "application/json", "accept": "application/json, text/plain, */*", "x-xsrf-token": tok["t"]}
