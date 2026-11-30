@@ -401,7 +401,7 @@ TIPOS_6K = [("Fato relevante", r"material fact|fato relevante"), ("Resultado do 
             ("Assembleia", r"general meeting|shareholders'? meeting|annual meeting|assembleia"), ("Demonstrações financeiras", r"financial statements|demonstrações financeiras")]
 RUIM_MANCHETE = re.compile(r"(?i)pursuant|former name|securities exchange act|act of 1934|\.htm|@|_{3,}|foreign private issuer|commission file|check mark|"
                            r"exact name|incorporation|^\(|^of |^on |^and |report of|^inc\b|date of report|registrant|undersigned|^i confirm|^we confirm|"
-                           r"forward-looking|^this (?:report|press release)|^item \d|^i hereby|^we hereby|hereby declare")
+                           r"forward-looking|^this (?:report|press release)|^item \d|^i\s|^we hereby|hereby declare|declare and confirm")
 FORM_FIXO = {"10-Q": "Relatório trimestral (10-Q)", "10-K": "Relatório anual (10-K)", "20-F": "Relatório anual (20-F)",
              "424B": "Prospecto de emissão (424B)", "SC 13D": "Participação relevante (13D)", "SC 13G": "Participação relevante (13G)"}
 CORTE_MANCHETE = re.compile(r"\s(?:São Paulo|Sao Paulo|New York|NEW YORK|Purchase, N\.?Y|Basking Ridge|San Francisco|Madrid|Grand Cayman)\b|\s[–—-]\s|\s\(")
