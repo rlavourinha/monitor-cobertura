@@ -215,18 +215,25 @@ def _bdrs() -> dict:
     if not mt5.initialize():
         return {}
     out = {}
+    import time as _t
+    from datetime import timezone           # hora do servidor do MT5 já é a de Brasília: lê como UTC (igual fontes/mt5.py)
     try:
+        for sym in BDR.values():             # o tick só chega depois de selecionado na Observação de Mercado
+            mt5.symbol_select(sym, True)
+        _t.sleep(1.5)
         for tk, sym in BDR.items():
             info = mt5.symbol_info(sym)
             if info is None:
                 continue
-            mt5.symbol_select(sym, True)
             barras = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_D1, 0, 2)
             tick = mt5.symbol_info_tick(sym)
             ult = (tick.last if tick and tick.last else None) or (float(barras[-1]["close"]) if barras is not None and len(barras) else None)
             ant = float(barras[-2]["close"]) if barras is not None and len(barras) >= 2 else None
-            from datetime import timezone           # hora do servidor do MT5 já é a de Brasília: lê como UTC (igual fontes/mt5.py)
-            hora = datetime.fromtimestamp(tick.time, tz=timezone.utc).strftime("%d/%m %H:%M") if tick and tick.time else ""
+            ts = tick.time if tick and tick.time else None
+            if not ts:
+                m1 = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_M1, 0, 1)
+                ts = int(m1[-1]["time"]) if m1 is not None and len(m1) else (int(barras[-1]["time"]) if barras is not None and len(barras) else None)
+            hora = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%d/%m %H:%M") if ts else ""
             out[tk] = {"sym": sym, "preco": ult, "var": (ult / ant - 1) if (ult and ant) else None, "hora": hora,
                        "negocia": info.trade_mode != 0}
     finally:
