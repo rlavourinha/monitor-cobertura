@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T18:34",
+"atualizado": "2026-11-30T18:54",
 "documentos": [
+{
+"id": "CVM:1595105",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-11-30",
+"hora": "18:45",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Ratificação da celebração do Contrato de Opção da Compra de Imóveis entre a Companhia, a Porto Saúde e a Porto Seguro – Seguro Saúde S.A.; Discução e deliberação sobre operação de investimento na Porto Saúde; Autorização aos administradores para a prática dos atos necessários à implementação das deliberações",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595105",
+"visto_em": "2026-11-30T18:54"
+},
 {
 "id": "CVM:1595085",
 "ticker": "TIMS3",
