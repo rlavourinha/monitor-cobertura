@@ -359,22 +359,33 @@ def _coleta_rad(ids: dict, dias: int = RAD_DIAS) -> list[dict]:
             if len(campos) < 12:
                 continue
             m = re.search(r"NumeroProtocoloEntrega=(\d+)", campos[10])
-            if not m:
+            mseq = None if m else re.search(r"(frmGerenciaPagina\w+\.aspx)\?NumeroSequencialDocumento=(\d+)(?:&amp;|&)CodigoTipoInstituicao=(\d+)", campos[10])
+            if not (m or mseq):
                 continue
-            prot = m.group(1)
             categoria = _rad_limpa(campos[2])
             # 30/11/2026 ("não quero exclusões"): TODAS as categorias entram; o mapa só padroniza o rótulo das conhecidas
             rotulo = CATEGORIAS_CVM.get(_norm(categoria)) or categoria or "Outros"
             tipo = _rad_limpa(campos[3])
             assunto = _rad_limpa(campos[11]) or tipo
             data_iso, hora = _rad_data_iso(campos[6])
-            titulo = assunto or (f"{rotulo} · {tipo}" if tipo else rotulo)
+            if m:
+                prot = m.group(1)
+                ident, link = "CVM:" + prot, RAD_VIEW.format(prot=prot)
+                titulo = assunto or (f"{rotulo} · {tipo}" if tipo else rotulo)
+            else:
+                # ITR, DFP, FRE, FCA: visualizador por número sequencial (não têm protocolo de entrega no RAD)
+                pag, seq, inst = mseq.groups()
+                ident = f"CVM:SEQ:{seq}"
+                link = f"https://www.rad.cvm.gov.br/ENETWeb/{pag}?NumeroSequencialDocumento={seq}&CodigoTipoInstituicao={inst}"
+                ref = _rad_limpa(campos[5])
+                ver = (campos[8] or "").strip()
+                titulo = rotulo.split(" - ")[0] + (f" · ref. {ref}" if ref else "") + (f" · versão {ver}" if ver and ver != "1" else "")
             docs.append({
-                "id": "CVM:" + prot,
+                "id": ident,
                 "ticker": tk, "nome": nome, "ambiente": "CVM", "fonte": "rad",
                 "data": data_iso, "hora": hora,
                 "categoria": rotulo, "form": None, "titulo": titulo,
-                "link": RAD_VIEW.format(prot=prot),
+                "link": link,
             })
         time.sleep(0.2)   # folga no RAD; ~20 empresas por rodada
     return docs
