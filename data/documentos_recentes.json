@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-11-30T12:21",
+"atualizado": "2026-11-30T12:22",
 "documentos": [
 {
 "id": "CVM:1594757",
@@ -3176,7 +3176,7 @@
 "hora": "17:05",
 "categoria": null,
 "form": "6-K",
-"titulo": "Mudança na administração · I also declare and confirm",
+"titulo": "Mudança na administração",
 "link": "https://www.sec.gov/Archives/edgar/data/1787425/000119312526424071/d79350d6k.htm",
 "visto_em": "2026-11-30T09:53"
 },
