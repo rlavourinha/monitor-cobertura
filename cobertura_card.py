@@ -25,6 +25,7 @@ import numpy as np
 
 import config
 from fontes import ratings as RT
+from cobertura_extra import DIAS_REL as X_DIAS
 
 HORIZ = [("1D", 1), ("1M", 21), ("3M", 63), ("No ano", None), ("12M", 252)]
 JANELA_SCORE = 30
@@ -386,6 +387,21 @@ def dados() -> dict:
                        "score_det": {"up": up, "dn": dn, "upg": upg, "dng": dng, "n": n_info},
                        "mercado": mk, "bench": BENCH[mk][0], "juro": BENCH[mk][1], "moeda": MOEDA[mk], "sym": sym,
                        "bdr": bdrs.get(tk)})
+    # relatórios recentes das casas e movimento do dia explicado (cobertura_extra.py, 01/12/2026)
+    import cobertura_extra as X
+    try:
+        R = X.relatorios()
+    except Exception as ex:
+        print(f"  cobertura_extra.relatorios: {ex}")
+        R = {}
+    try:
+        MV = X.movimento(papeis)
+    except Exception as ex:
+        print(f"  cobertura_extra.movimento: {ex}")
+        MV = {}
+    for p in papeis:
+        p["rels"] = R.get(p["tk"]) or {}
+        p["mov"] = MV.get(p["tk"]) or {}
     # cesta (pesos iguais) contra o Ibov: só as brasileiras (as gringas têm índice próprio)
     papeis_br = [p for p in papeis if p["mercado"] == "br"]
     cesta = {}
@@ -458,13 +474,16 @@ def html_card(D: dict) -> str:
         sc = p["score"]
         scc = "sp" if (sc or 0) >= 10 else "sn" if (sc or 0) <= -10 else "s0"
         pl = p["pl"]
-        return (f'<details class="cob"><summary class="cr"><span class="tk">{_e(p["tk"])}</span><span>{rets}</span>'
+        hoje_rel = any(r["data"] == date.today().isoformat() for r in (p.get("rels") or {}).get("empresa", []))
+        marca = '<i class="relhj" title="relatório hoje"></i>' if hoje_rel else ""
+        return (f'<details class="cob"><summary class="cr"><span class="tk">{_e(p["tk"])}{marca}</span><span>{rets}</span>'
                 f'<span>{_x(pl["hoje"])}</span><span class="mut">{casas}</span><span class="sc {scc}">{"—" if sc is None else f"{sc:+.0f}"}</span></summary>'
                 f'{detalhe(p)}</details>')
 
     def detalhe(p):
         o = [f'<p class="cnome">{_e(p["nome"])} · {_e(p["setor"])} · preço {_e(p.get("moeda") or "R$")} {p["preco"]:.2f}'
              + (f' · comparado com o {_e(p["bench"])}' if p.get("mercado") != "br" else "") + '</p>' if p.get("preco") else f'<p class="cnome">{_e(p["nome"])}</p>']
+        o.append(bloco_movimento(p))
         d = p["dec"]
         if d:
             tot = abs(d["eps"]) + abs(d["pl"]) + abs(d["prov"]) or 1
@@ -529,7 +548,58 @@ def html_card(D: dict) -> str:
                      + (f'; revisão de lucro 1M {_p(p["rev1m"])}' if p["rev1m"] is not None else "") + '.</p>')
         else:
             o.append('<p class="nota">Nenhum relatório de empresa com rating ou alvo identificado.</p>')
+        o.append(bloco_relatorios(p))
         return "".join(o)
+
+    def bloco_movimento(p):
+        m = p.get("mov") or {}
+        if m.get("r1") is None:
+            return ('<h4>Hoje</h4><p class="nota">Sem cotação de hoje ainda (pregão fechado ou o vigia não rodou).</p>'
+                    if p.get("mercado") == "br" else "")
+        bn = m.get("bench") or "índice"
+        itens = [f'<b class="{_cls(m["r1"])}">{_p(m["r1"])}</b>']
+        if m.get("ibov") is not None:
+            itens.append(f'{_e(bn)} <span class="{_cls(m["ibov"])}">{_p(m["ibov"])}</span>')
+        if m.get("alpha") is not None:
+            z = m.get("z_alpha")
+            itens.append(f'alfa{" pelo beta" if p.get("mercado") == "br" else ""} <span class="{_cls(m["alpha"])}">{m["alpha"] * 100:+.1f} pp</span>'
+                         + (f' (z {z:+.1f})' if z is not None else ""))
+        if m.get("setor_media") is not None:
+            itens.append(f'setor na cobertura <span class="{_cls(m["setor_media"])}">{_p(m["setor_media"])}</span>')
+        lin2 = ""
+        if m.get("vrel") is not None:
+            mi = lambda v: f"R$ {v / 1e6:.0f} mi" if v is not None else "—"
+            lin2 = (f'<p class="dlin">volume {m["vrel"]:.1f}× a média: projetado {mi(m.get("fin_proj"))} contra média de 20 dias {mi(m.get("fin_med"))}</p>')
+        pares = m.get("pares") or []
+        lin3 = ('<p class="dlin">pares de fora: ' + " · ".join(f'{_e(n)} <span class="{_cls(v)}">{_p(v)}</span>' for n, _, v in pares) + '</p>') if pares else ""
+        hora = f' (até {m["hora"]})' if m.get("hora") else ""
+        return (f'<h4>Hoje{hora}</h4><p class="dlin">{" · ".join(itens)}</p>{lin2}{lin3}'
+                + (f'<p class="dlin leit">{_e(m["leitura"])}</p>' if m.get("leitura") else ""))
+
+    CASA_CURTA = {"Itaú BBA": "BBA", "Bradesco BBI": "BBI", "JPMorgan": "JPM", "Morgan Stanley": "MS", "Goldman Sachs": "GS",
+                  "Santander": "Sant."}
+
+    def bloco_relatorios(p):
+        R = p.get("rels") or {}
+        hj = date.today().isoformat()
+
+        def lista(regs):
+            out = ""
+            for r in regs:
+                quando = f'{r["data"][8:10]}/{r["data"][5:7]} ' + (r["hora"] or "s/ hora")
+                sel = '<span class="novo">hoje</span>' if r["data"] == hj else ""
+                out += (f'<li><small>{_e(quando)}</small><b>{_e(CASA_CURTA.get(r["casa"], r["casa"]))}</b>'
+                        f'<small>{_e(r["titulo"][:120])}{sel}</small></li>')
+            return out
+        emp, setr = R.get("empresa") or [], R.get("setor") or []
+        if not emp and not setr:
+            return f'<h4>Relatórios em {X_DIAS} dias</h4><p class="nota">Nenhum relatório das casas coletadas.</p>'
+        o = ""
+        if emp:
+            o += (f'<h4>Relatórios da empresa em {X_DIAS} dias ({R.get("empresa_n", len(emp))})</h4><ul class="lista rel">{lista(emp)}</ul>')
+        if setr:
+            o += (f'<h4>Do setor ({R.get("setor_n", len(setr))}, últimos {len(setr)})</h4><ul class="lista rel">{lista(setr)}</ul>')
+        return o
 
     corpo = "".join(linha(p) for p in sorted(P, key=lambda p: (p["setor"] or "", p["tk"])))
     nota = ('<p class="nota">Retorno total (proventos reinvestidos) contra o índice do mercado de cada papel; α = diferença em p.p. '
