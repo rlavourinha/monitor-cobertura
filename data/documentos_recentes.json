@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T17:24",
+"atualizado": "2026-12-01T18:04",
 "documentos": [
+{
+"id": "SEC:0001864163-26-000093",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-01",
+"hora": "18:02",
+"categoria": null,
+"form": "6-K",
+"titulo": "Comunicado (6-K)",
+"link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000093/intr-20261201.htm",
+"visto_em": "2026-12-01T18:04"
+},
+{
+"id": "CVM:1595482",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-01",
+"hora": "17:54",
+"categoria": "Relatório Proventos",
+"form": null,
+"titulo": "Relatório Proventos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595482",
+"visto_em": "2026-12-01T18:04"
+},
 {
 "id": "SEC:0001193125-26-483597",
 "ticker": "VZ",
