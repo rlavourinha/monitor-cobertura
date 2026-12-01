@@ -188,7 +188,11 @@ def atualiza(max_novos: int = 4, casas=None, refaz: str | None = None) -> str:
             ext = extrato(f)
         except Exception as e:
             print(f"  {f.name}: extrato falhou: {e}", file=sys.stderr)
-            D["modelos"][f.name] = {"casa": CASAS[c], "tk": tk, "data": data, "erro": f"extrato: {e}"[:200]}
+            reg = {"casa": CASAS[c], "tk": tk, "data": data, "erro": f"extrato: {e}"[:200]}
+            D["modelos"][f.name] = reg                         # gravado: arquivo que o openpyxl não abre não é tentado de novo
+            D2 = carrega()
+            D2.setdefault("modelos", {})[f.name] = reg
+            SAIDA.write_text(json.dumps(D2, ensure_ascii=False, indent=1), encoding="utf-8")
             falhas += 1
             continue
         res = le_com_ia(CASAS[c], tk, (emp.get(tk) or {}).get("nome", tk), ext)
