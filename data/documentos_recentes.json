@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T07:05",
+"atualizado": "2026-12-01T08:34",
 "documentos": [
+{
+"id": "CVM:1595244",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-01",
+"hora": "08:31",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595244",
+"visto_em": "2026-12-01T08:34"
+},
 {
 "id": "CVM:1595105",
 "ticker": "PSSA3",
