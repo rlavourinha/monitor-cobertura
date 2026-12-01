@@ -537,6 +537,189 @@
     "ibrx50_desde_out2009": 230.0
    },
    "fonte": "data/btg/txt/123863.txt (id 123863, 18 páginas, Tables 1, 3, 4 e 5)"
+  },
+  {
+   "mes": "2026-12",
+   "data": "2026-12-01",
+   "titulo": "It might not be that bad, after all",
+   "tese": "Ibovespa +6,2% em reais (+3,5% em dólar) em novembro, recuperando parte da queda de outubro, puxado pela confirmação de Luiz Carlos Trabuco (presidente do conselho do Bradesco) como ministro da Fazenda: juro longo nominal 14,06% (−127 bps desde o fim de outubro), real 7,39% (−42 bps), câmbio de quase 6 para 5,6. Governo aprovou medidas para entregar o primário de 0,5% do PIB em 2027; falta um pacote estrutural que estabilize a dívida, sem data nem garantia de credibilidade (provavelmente só depois da posse, 5/1). Medidas possíveis: teto de crescimento real da despesa de 2,5% para ~1,5%, salário mínimo limitado ao arcabouço, saúde e educação ligadas ao limite de despesa, regras mais duras para aposentadoria rural e BPC; um pacote forte levaria o juro real de 7,4% para 6,0–6,5%. Bolsa a 7,6x P/L 12m à frente (9,8x ex-Petro&Vale), perto de 1 desvio abaixo da média; prêmio de risco ex-Petro&Vale caiu de 3,6% para 2,2% (média 3,2%); spread de juro real sobre os EUA 460 bps (517 em outubro, média 500). Estrangeiro vendeu R$ 8,8 bi em novembro, devolvendo o que comprou depois do 1º turno; GEM com 5,6% em Brasil em outubro e local com menos de 8% em ações. Carteira devolve parte do risco com cautela: câmbio de 35% para 20% (sai Petrobras, ficam Embraer e Gerdau), bancos 15% (Itaú), pagadoras de dividendo de 25% para 20% (Allos e Ultrapar), utilities/concessão/duração longa de 40% para 45% (Equatorial, Eneva, Compass, Motiva, Rede D'Or).",
+   "trocas": [
+    {
+     "entra": "ITUB4",
+     "sai": "PETR4",
+     "motivo": "Petrobras sai para reduzir o câmbio de 35% para 20%; Itaú volta com 15% (único Buy entre os grandes bancos, ~8,5x P/L 2027)."
+    },
+    {
+     "entra": "PASS3",
+     "sai": "TIMS3",
+     "motivo": "TIM sai depois de subir 18% em novembro (pagadora de dividendo defensiva); Compass entra com 5%, TIR real 15% e ganho indireto com a desalavancagem da Cosan."
+    },
+    {
+     "entra": "ALOS3",
+     "sai": "CXSE3",
+     "motivo": "Caixa Seguridade sai (defensiva); Allos entra com 10%, TIR real 13% e DY 12%, pagadora de dividendo de beta maior."
+    },
+    {
+     "entra": "EQTL3",
+     "sai": "SBSP3",
+     "motivo": "Sabesp sai depois da alta (TIR real caiu para 9,3%); Equatorial, mais alavancada, entra com TIR real 12,6%."
+    }
+   ],
+   "carteira": [
+    {
+     "ticker": "ITUB4",
+     "empresa": "Itaú Unibanco",
+     "setor": "Financials",
+     "peso": 15,
+     "upside": 21,
+     "pl26": 9.7,
+     "pl27": 8.5,
+     "ev26": null,
+     "ev27": null,
+     "mcap": 508153,
+     "adtv": 1436.2,
+     "tese": "Volta à carteira com 15% no lugar da Petrobras. Balanço forte (CET1 12,7%, mais capital tangível que os pares), bem provisionado e com inadimplência abaixo do mercado pela exposição mais defensiva. Tese de mudança estrutural do setor (varejo de massa redesenhado, competição, digital, geração de capital tangível cada vez mais desigual, IA acelerando): vantagens competitivas mais persistentes que cíclicas. ~8,5x P/L 2027; único Buy entre os quatro grandes incumbentes. Alvo R$ 53 (ROE sustentável 25,5%, Ke 15%, g 8%, 2,5x P/VPA)."
+    },
+    {
+     "ticker": "RDOR3",
+     "empresa": "Rede D'Or",
+     "setor": "Healthcare",
+     "peso": 10,
+     "upside": 30,
+     "pl26": 18.7,
+     "pl27": 15.0,
+     "ev26": 6.8,
+     "ev27": 5.6,
+     "mcap": 86753,
+     "adtv": 339.3,
+     "tese": "Favorita em saúde: rentabilidade, crescimento e valuation ainda descontado, ~15x P/L 2027 contra média de 19x desde a compra da SulAmérica. 3T acima do esperado em hospital, seguro e oncologia, com nova rodada de revisão de lucro para cima. 'All-weather': lucro protegido se o macro piorar; balanço permite mais dividendo, recompra ou M&A."
+    },
+    {
+     "ticker": "EMBJ3",
+     "empresa": "Embraer",
+     "setor": "Capital Goods",
+     "peso": 10,
+     "upside": 36,
+     "pl26": 26.6,
+     "pl27": 17.1,
+     "ev26": 11.4,
+     "ev27": 10.0,
+     "mcap": 76180,
+     "adtv": 756.5,
+     "tese": "3T forte: rampa de produção e alavancagem operacional, FCF e PDPs maiores em Defesa e Aviação Executiva; guidance de receita e FCF revisado para cima. Momentum de lucro até o fim do ano. Pontos de atenção: câmbio e a possível tarifa de 10% dos EUA sobre aeronaves. 10x EV/EBITDA 2027."
+    },
+    {
+     "ticker": "ENEV3",
+     "empresa": "Eneva",
+     "setor": "Utilities",
+     "peso": 10,
+     "upside": 20,
+     "pl26": null,
+     "pl27": null,
+     "ev26": 14.3,
+     "ev27": 13.1,
+     "mcap": 57457,
+     "adtv": 395.1,
+     "tese": "Leilão de capacidade de março gerou VPL relevante e visibilidade de caixa: de veículo de preço spot para fluxo estável, com dilema crescimento vs dividendos a partir de 2029. TIR 10,8% (12,9% no mês anterior). Proteção: receita fixa indexada à inflação e 86% da dívida em IPCA."
+    },
+    {
+     "ticker": "GGBR4",
+     "empresa": "Gerdau",
+     "setor": "Metal & Mining",
+     "peso": 10,
+     "upside": 26,
+     "pl26": 9.2,
+     "pl27": 7.2,
+     "ev26": 3.9,
+     "ev27": 3.7,
+     "mcap": 48858,
+     "adtv": 331.9,
+     "tese": "Momentum de lucro nos EUA (data centers, infraestrutura de energia, carteira de pedidos, preço do aço; Midlothian adiciona volume em 2027); margem EBITDA de 25% na América do Norte em 2027 parece conservadora. Pouco risco com a desescalada da Seção 232. 75–80% do EBITDA em moeda forte: a desvalorização de 12% do real desde o 2º turno elevou o EBITDA 2027 estimado em ~20%, com a ação parada. ~3,7x EV/EBITDA 2027, FCFE yield ~13%."
+    },
+    {
+     "ticker": "EQTL3",
+     "empresa": "Equatorial",
+     "setor": "Utilities",
+     "peso": 10,
+     "upside": 78,
+     "pl26": 30.4,
+     "pl27": 25.5,
+     "ev26": 9.0,
+     "ev27": 9.1,
+     "mcap": 48810,
+     "adtv": 694.7,
+     "tese": "Entra no lugar da Sabesp (que subiu e caiu para TIR real 9,3%). Melhor alocadora de capital do setor; alavancada pelas aquisições, mas o núcleo ganha com melhorias regulatórias (fator X, inadimplência e perdas regulatórias, WACC) e a inclusão do fator de produtividade (pD). TIR real 12,6%."
+    },
+    {
+     "ticker": "MOTV3",
+     "empresa": "Motiva",
+     "setor": "Transportation",
+     "peso": 10,
+     "upside": 1,
+     "pl26": 14.4,
+     "pl27": 12.8,
+     "ev26": 7.0,
+     "ev27": 6.6,
+     "mcap": 35656,
+     "adtv": 299.3,
+     "tese": "Defensiva: demanda sustentada, reajuste automático pela inflação, proteção de tráfego e agenda de eficiência; venda dos aeroportos reforçou o balanço. Pipeline brownfield de R$ 20 bi+ (aditivos de rodovias); saída da Mover do bloco de controle tira overhang de governança. TIR real 11% (13% no mês anterior); duration de 16 anos captura um mercado menos avesso a risco. Upside de só 1% na Table 1."
+    },
+    {
+     "ticker": "UGPA3",
+     "empresa": "Ultrapar",
+     "setor": "Oil & Gas",
+     "peso": 10,
+     "upside": 19,
+     "pl26": 7.6,
+     "pl27": 8.8,
+     "ev26": 4.1,
+     "ev27": 5.0,
+     "mcap": 35502,
+     "adtv": 380.8,
+     "tese": "~8,8x P/L 2027 (média de 5 anos ~11,5x), FCFE yield ~14% e DY ~7% já com margem normalizada de R$ 225/m³ na Ipiranga em 2027. 4T26 com margem acima de R$ 400/m³ e volume +8–10%. Fim da subvenção ao diesel já no preço. Alavancagem ~1,0x, foco em distribuição; dividendo extraordinário possível em dezembro ou no 4T26 (fevereiro), mais ~R$ 1 bi referente ao 2S26 (DY ~8% em 2026)."
+    },
+    {
+     "ticker": "PASS3",
+     "empresa": "Compass",
+     "setor": "Utilities",
+     "peso": 5,
+     "upside": 67,
+     "pl26": 13.8,
+     "pl27": 10.0,
+     "ev26": 6.1,
+     "ev27": 5.5,
+     "mcap": 17441,
+     "adtv": 56.7,
+     "tese": "Entra com 5% no lugar da TIM. Distribuição de gás regulada (estabilidade, inflação, RAB crescendo) mais o trading da Edge (EBITDA normalizado de R$ 647 mi em 9M26). Pode ganhar indiretamente com o mercado de capitais melhor, já que a Cosan busca desalavancar. TIR real 15%, alavancagem 2,2x, dividendos recorrentes."
+    },
+    {
+     "ticker": "ALOS3",
+     "empresa": "Allos",
+     "setor": "Real Estate",
+     "peso": 10,
+     "upside": 32,
+     "pl26": 18.4,
+     "pl27": 16.3,
+     "ev26": 8.6,
+     "ev27": 8.2,
+     "mcap": 14819,
+     "adtv": 262.2,
+     "tese": "Entra com 10% no lugar da Caixa Seguridade: pagadora de dividendo com beta maior. 'Bond-proxy' com portfólio de shoppings acima da média; guidance de dividendos mantido para 2027 (yield 12%), na mudança de 'crescimento' para 'valor'. Pode ganhar na transição da reforma tributária se repassar a CBS ao aluguel. TIR real ~13% para o acionista."
+    }
+   ],
+   "desempenho": {
+    "mes_anterior": 9.0,
+    "ibov_mes_anterior": 6.2,
+    "ibrx50_mes_anterior": 5.1,
+    "ytd": 18.4,
+    "ibov_ytd": 10.7,
+    "ibrx50_ytd": 11.4,
+    "cdi_ytd": 12.7,
+    "desde_out2009": 685.4,
+    "ibov_desde_out2009": 189.9,
+    "ibrx50_desde_out2009": 247.0
+   },
+   "fonte": "data/btg/txt/124600.txt (id 124600, 15 páginas, Tables 1, 3 e 4; a Table 2 de trocas é imagem, trocas montadas pelo texto)"
   }
  ],
  "historico": [
@@ -3698,6 +3881,79 @@
    "acum_2009_ibov": 173.0,
    "acum_2009_ibrx50": 230.0,
    "nota": "P/L 2026E só na Table 4; Table 1 traz 2027E. CXSE3 e ENEV3 sem P/L em parte dos anos (n.a.)"
+  },
+  {
+   "mes": "2026-12",
+   "data": "01 December 2026",
+   "carteira": [
+    {
+     "ticker": "ITUB4",
+     "peso": 15,
+     "upside": 21,
+     "pl26": 9.7
+    },
+    {
+     "ticker": "RDOR3",
+     "peso": 10,
+     "upside": 30,
+     "pl26": 18.7
+    },
+    {
+     "ticker": "EMBJ3",
+     "peso": 10,
+     "upside": 36,
+     "pl26": 26.6
+    },
+    {
+     "ticker": "ENEV3",
+     "peso": 10,
+     "upside": 20,
+     "pl26": null
+    },
+    {
+     "ticker": "GGBR4",
+     "peso": 10,
+     "upside": 26,
+     "pl26": 9.2
+    },
+    {
+     "ticker": "EQTL3",
+     "peso": 10,
+     "upside": 78,
+     "pl26": 30.4
+    },
+    {
+     "ticker": "MOTV3",
+     "peso": 10,
+     "upside": 1,
+     "pl26": 14.4
+    },
+    {
+     "ticker": "UGPA3",
+     "peso": 10,
+     "upside": 19,
+     "pl26": 7.6
+    },
+    {
+     "ticker": "PASS3",
+     "peso": 5,
+     "upside": 67,
+     "pl26": 13.8
+    },
+    {
+     "ticker": "ALOS3",
+     "peso": 10,
+     "upside": 32,
+     "pl26": 18.4
+    }
+   ],
+   "ret_mes_anterior": 9.0,
+   "ytd": 18.4,
+   "ytd_ibov": 10.7,
+   "acum_2009": 685.4,
+   "acum_2009_ibov": 189.9,
+   "acum_2009_ibrx50": 247.0,
+   "nota": "P/L 2026E da Table 3 (Table 1 traz 2027E). ENEV3 sem P/L (n.a.); IBrX-50 desde out/2009 arredondado no texto (247%)."
   }
  ],
  "_nota_historico": "historico: carteira de cada mês (Table 1 do relatório: peso, upside e P/L do ano corrente estimados pelo BTG) e desempenho citado no relatório (retorno do mês anterior; YTD 10SIM e Ibovespa; acumulado desde out/2009 de 10SIM, Ibovespa e IBrX-50). Extraído do visor do portal (pdf.js, sem download) em 26/09/2026; ago/25 não estava listado; meses com 'nota' têm tabela parcial (9 linhas) ou reconstruída."
