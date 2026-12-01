@@ -31,6 +31,9 @@ import config
 ARQ = config.RAIZ / ".secrets" / "telegram.json"
 API = "https://api.telegram.org/bot{token}/{metodo}"
 LOG = config.DATA / "telegram_erros.log"
+# 01/12/2026, pedido do usuário ("tira o som"): toda mensagem de todas as rotinas sai sem som, inclusive fato relevante.
+# Para voltar a tocar o que cada rotina marca como com som, troque para False.
+SEM_SOM = True
 ultimo_erro = ""          # descrição da última recusa (quem chama pode anexar ao relatório de falhas)
 
 
@@ -204,7 +207,7 @@ def _partes(h: str, n: int) -> list[str]:
 
 
 def _manda_texto(p: str, silencioso: bool, bot: str | None) -> bool:
-    dados = {"chat_id": _cfg(bot)["chat_id"], "text": p, "parse_mode": "HTML", "disable_notification": "true" if silencioso else "false"}
+    dados = {"chat_id": _cfg(bot)["chat_id"], "text": p, "parse_mode": "HTML", "disable_notification": "true" if (silencioso or SEM_SOM) else "false"}
     r = _chama("sendMessage", dados, bot=bot)
     if not r.get("ok") and "parse" in str(r.get("description", "")).lower():
         _registra("sendMessage (HTML recusado; vai em texto puro)", r, p, bot)
@@ -237,7 +240,7 @@ def _envia_arquivo(metodo: str, campo: str, caminho, legenda: str, silencioso: b
         return False
     partes = _partes(html_tg(legenda), 1000) or [""]
     cap, resto = partes[0], "\n".join(partes[1:])
-    dados = {"chat_id": _cfg(bot)["chat_id"], "caption": cap, "parse_mode": "HTML", "disable_notification": "true" if silencioso else "false"}
+    dados = {"chat_id": _cfg(bot)["chat_id"], "caption": cap, "parse_mode": "HTML", "disable_notification": "true" if (silencioso or SEM_SOM) else "false"}
     try:
         r = _chama(metodo, dados, bot=bot, arquivo=(campo, str(caminho)), timeout=timeout)
         if not r.get("ok") and "parse" in str(r.get("description", "")).lower():
