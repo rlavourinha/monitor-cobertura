@@ -1189,6 +1189,7 @@ details.cob h4{font-size:12.5px;font-weight:600;margin:10px 0 3px;color:var(--in
 .dbar{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:2px;background:var(--grid)}.dbar i{display:block;height:100%}
 .dlin{font-size:13px;margin:3px 0;color:var(--ink2)}.dlin.leit{color:var(--ink);font-weight:500}
 .cr .tk{position:relative}.cr .tk i.relhj{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--s2);border:1.5px solid var(--bg)}
+table.ctab.luc th:nth-child(1){width:40%}table.ctab.luc th:nth-child(4){width:30%}
 ul.lista.rel li{grid-template-columns:62px 34px minmax(0,1fr);padding:5px 0;font-size:12px}ul.lista.rel li small{font-size:12px}ul.lista.rel li>small:first-child{color:var(--mut);font-size:11px}
 .faixa{position:relative;height:10px;border-radius:5px;background:var(--grid);margin:6px 0 2px}
 .faixa i{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;transform:translateX(-50%)}.faixa .med{background:var(--mut)}.faixa .hoje{background:var(--s1)}

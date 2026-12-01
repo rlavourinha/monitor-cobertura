@@ -109,6 +109,11 @@ def main() -> int:
             est["tesouro"] = tesouro_local.atualiza()
         except Exception as e:
             est["tesouro"] = f"erro: {e}"
+    try:                                   # lucro por casa (aba Cobertura): Opus lê só versão NOVA de modelo MS/GS/UBS, até 2 por rodada
+        from fontes import lucro_modelos
+        est["lucro_modelos"] = lucro_modelos.atualiza(max_novos=2)
+    except Exception as e:
+        est["lucro_modelos"] = f"erro: {e}"
     try:                                   # aba Notícias do celular (cifrada); falha aqui não pode derrubar o alerta
         import pesquisa_cifrada
         est["pesquisa"] = pesquisa_cifrada.atualiza()

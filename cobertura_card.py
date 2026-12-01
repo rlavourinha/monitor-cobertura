@@ -9,10 +9,14 @@ Fontes (todas locais):
   P/L 12m e revisão  build.valuation_memo (BTG Stock Guide; série desde 20/04/2026) e o mapa de revisões de 1 mês
   rating e alvo      fontes/ratings.py (cabeçalho dos relatórios de empresa + foto semanal do JPM)
 
-Score de revisões (-100 a +100), versão parcial enquanto não há série de lucro por casa (fase 2):
+Score de revisões (-100 a +100):
   50% direção das casas nos últimos 30 dias (alvo subiu - caiu, upgrade - downgrade) ÷ casas com informação
-  30% revisão de lucro do ano seguinte no guia do BTG em 1 mês, limitada a ±10% (= ±100)
+  30% revisão de lucro do ano seguinte: média entre o guia do BTG em 1 mês e as revisões de cada casa feitas em 30 dias
+      (fontes/lucro_modelos.py: JPM semanal, MS/GS/UBS pelos modelos), cada uma limitada a ±10% (= ±100)
   20% ratings: (upgrades - downgrades) em 30 dias, limitado a ±1 por casa
+
+01/12/2026 (pedido "mais info"): por papel, também o movimento do dia explicado, os relatórios recentes das casas
+(cobertura_extra.py) e o lucro estimado por casa com a última revisão.
 """
 from __future__ import annotations
 
@@ -399,9 +403,28 @@ def dados() -> dict:
     except Exception as ex:
         print(f"  cobertura_extra.movimento: {ex}")
         MV = {}
+    try:
+        from fontes import lucro_modelos
+        SL = lucro_modelos.series()
+    except Exception as ex:
+        print(f"  lucro_modelos.series: {ex}")
+        SL = {}
     for p in papeis:
         p["rels"] = R.get(p["tk"]) or {}
         p["mov"] = MV.get(p["tk"]) or {}
+        p["lucros"] = X.lucro_por_casa(SL.get(p["tk"]) or {})
+        # score com a revisão de lucro POR CASA (fase 2, 01/12/2026): o componente de lucro (30%) passa a ser a média
+        # entre a revisão de 1 mês do guia do BTG e as revisões das casas feitas nos últimos 30 dias (cada uma limitada a ±10%)
+        revs = [r for r in [p.get("rev1m")] + [l["rev_rec"] for l in p["lucros"]["linhas"]] if r is not None]
+        sd = p["score_det"]
+        partes = []
+        if sd["n"]:
+            partes.append((0.5, ((sd["up"] + sd["upg"]) - (sd["dn"] + sd["dng"])) / sd["n"]))
+            partes.append((0.2, max(-1, min(1, (sd["upg"] - sd["dng"]) / sd["n"]))))
+        if revs:
+            partes.append((0.3, sum(max(-1, min(1, r / 0.10)) for r in revs) / len(revs)))
+        p["score"] = round(100 * sum(w * x for w, x in partes) / sum(w for w, _ in partes)) if partes else None
+        sd["n_rev"] = len(revs)
     # cesta (pesos iguais) contra o Ibov: só as brasileiras (as gringas têm índice próprio)
     papeis_br = [p for p in papeis if p["mercado"] == "br"]
     cesta = {}
@@ -548,8 +571,44 @@ def html_card(D: dict) -> str:
                      + (f'; revisão de lucro 1M {_p(p["rev1m"])}' if p["rev1m"] is not None else "") + '.</p>')
         else:
             o.append('<p class="nota">Nenhum relatório de empresa com rating ou alvo identificado.</p>')
+        o.append(bloco_lucros(p))
         o.append(bloco_relatorios(p))
         return "".join(o)
+
+    def bloco_lucros(p):
+        L = p.get("lucros") or {}
+        lin = L.get("linhas") or []
+        if not lin:
+            return ('<h4>Lucro estimado por casa</h4><p class="nota">Nenhum modelo ou tabela de estimativas das casas para este papel '
+                    '(JPM semanal; MS, GS e UBS pelos modelos em Excel).</p>')
+        a0, a1 = L["a0"], L["a1"]
+
+        def num(v, med):
+            if v is None:
+                return "—"
+            return f"{v:.2f}" if med == "eps" else (f"{v / 1000:.1f} bi" if abs(v) >= 1000 else f"{v:.0f} mi")
+        corpo = ""
+        for l in sorted(lin, key=lambda x: x["data"], reverse=True):
+            if l["rev"] is not None:
+                rv = f'<span class="{_cls(l["rev"])}">{_p(l["rev"])}</span><small class="adt">vs {l["rev_de"][8:10]}/{l["rev_de"][5:7]}</small>'
+            else:
+                rv = f'<span class="mut">sem versão anterior</span><small class="adt">base desde {l["primeira"][8:10]}/{l["primeira"][5:7]}</small>'
+            med = "EPS" if l["medida"] == "eps" else "lucro"
+            corpo += (f'<tr><td>{_e(l["casa"])}<small class="adt">{med}{" " + _e(l["moeda"]) if l.get("moeda") else ""} · {l["data"][8:10]}/{l["data"][5:7]}</small></td>'
+                      f'<td>{num(l["v0"], l["medida"])}</td><td><b>{num(l["v1"], l["medida"])}</b></td><td>{rv}</td></tr>')
+        extra = []
+        cons = L.get("consenso")
+        if cons:
+            extra.append(f'consenso Bloomberg (pela tabela do JPM, {cons["data"][8:10]}/{cons["data"][5:7]}): EPS {a0} {num(cons["v0"], "eps")} · {a1} <b>{num(cons["v1"], "eps")}</b>')
+        fx = L.get("faixa")
+        if fx:
+            extra.append(f'EPS {a1} entre as casas: {fx[0]:.2f} a {fx[1]:.2f} (média {fx[2]:.2f}, dispersão {(fx[1] / fx[0] - 1) * 100:.0f}%)'
+                         + (f'; média {_p(fx[2] / cons["v1"] - 1, 0)} contra o consenso' if cons and cons.get("v1") else ""))
+        if p.get("rev1m") is not None:
+            extra.append(f'guia do BTG: lucro {a1} {_p(p["rev1m"])} em 1 mês')
+        return (f'<h4>Lucro estimado por casa ({a0} e {a1}) e última revisão de {a1}</h4><table class="ctab luc"><thead><tr><th>Casa</th>'
+                f'<th>{a0}</th><th>{a1}</th><th>Revisão {a1}</th></tr></thead><tbody>{corpo}</tbody></table>'
+                + "".join(f'<p class="dlin">{x}</p>' for x in extra))
 
     def bloco_movimento(p):
         m = p.get("mov") or {}
@@ -607,7 +666,10 @@ def html_card(D: dict) -> str:
             'TEF: Euro Stoxx 50 (só preço), sem juro. Gringas: preço e proventos do Yahoo, P/L do JPM para o ano seguinte levado ao preço de hoje. '
             'Casas: C/N/V = ratings de compra, neutro e venda entre as casas com relatório de empresa identificado (BTG, Itaú BBA, BBI, JPM, MS, GS, UBS, Santander). '
             f'P/L e revisão de lucro: guia do BTG ({(D.get("guia") or "")[8:]}/{(D.get("guia") or "")[5:7]}). '
-            'Score parcial: alvos e ratings das casas (70%) e revisão de lucro do guia (30%); a revisão de lucro por casa entra na fase 2. '
+            'Score: alvos e ratings das casas (70%) e revisão de lucro (30%, média do guia do BTG em 1 mês e das revisões das casas em 30 dias). '
+            'Lucro por casa: JPM pela tabela semanal do portal; MS, GS e UBS pelos modelos em Excel, lidos pelo Opus a cada versão nova '
+            '(a revisão aparece quando chega a 2ª versão do modelo). '
+            f'Hoje: variação no dia pelo vigia (B3, 5 em 5 min) e pelo Yahoo (gringas e pares, ~15 min de atraso). Relatórios: {X_DIAS} dias, todas as casas coletadas. '
             'Alvo em US$ (ADR) não tem upside contra o preço em reais. Toque no papel para abrir.</p>')
     evs = ""
     for e in D.get("eventos") or []:

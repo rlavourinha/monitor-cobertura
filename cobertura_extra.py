@@ -70,7 +70,9 @@ def relatorios(dias: int = DIAS_REL) -> dict[str, dict[str, list[dict]]]:
             marc = re.findall(r"[A-Z]{1,6}\d{0,2}", marc)
         if len(marc) > 2:                                      # estratégia/guia com muitos papéis não é relatório da empresa
             marc = []
-        itens.append((casa, r, f'{r.get("empresa", "")} {r.get("titulo", "")}', list(marc)))
+        empr = str(r.get("empresa") or "")
+        empr = "" if "," in empr else empr                     # lista de RICs (UBS/GS) não identifica o assunto
+        itens.append((casa, r, f'{empr} {r.get("titulo", "")}', list(marc)))
     out: dict[str, dict[str, list[dict]]] = {tk: {"empresa": [], "setor": []} for tk in emp}
     vistos: set = set()
     for casa, r, txt, marc in itens:
@@ -85,7 +87,12 @@ def relatorios(dias: int = DIAS_REL) -> dict[str, dict[str, list[dict]]]:
                "empresa": str(r.get("empresa") or "")}
         if fora.search(txt):
             continue
-        da_empresa = {tk for tk, rx in cob.items() if re.search(rx, txt, re.I)} | {t for t in marc if t in out}
+        # marca do coletor global com dois papéis: se o título nomeia um deles, só ele ("Inter & Co" marcado INTR+ITUB4);
+        # se não nomeia nenhum ("Brazilian Telcos", "V/MA"), vale para os dois
+        marc = [t for t in marc if t in out]
+        nomeados = {t for t in marc if re.search(cob.get(t, "^$"), str(r.get("titulo") or ""), re.I)}
+        marc_ok = nomeados or set(marc)
+        da_empresa = {tk for tk, rx in cob.items() if re.search(rx, txt, re.I)} | marc_ok
         for tk in da_empresa:
             out[tk]["empresa"].append(reg)
         for tk, rx in setor_rx.items():
@@ -97,6 +104,35 @@ def relatorios(dias: int = DIAS_REL) -> dict[str, dict[str, list[dict]]]:
             out[tk][k + "_n"] = len(lst)
             out[tk][k] = lst[:lim]
     return out
+
+
+# ------------------------------------------------------------------------------------------------- lucro por casa
+def lucro_por_casa(S: dict[str, list[dict]], dias_rev: int = 30) -> dict:
+    """Resumo por casa a partir de fontes.lucro_modelos.series()[ticker]: última estimativa (EPS, senão lucro) dos dois
+    próximos anos, revisão do ano seguinte contra a versão anterior e contra a versão de ~1 mês atrás, e o consenso
+    Bloomberg que o JPM mostra. Revisão só compara a mesma medida (EPS com EPS, lucro com lucro) da mesma casa."""
+    a0, a1 = str(date.today().year), str(date.today().year + 1)
+    corte = (date.today() - timedelta(days=dias_rev)).isoformat()
+    linhas, cons = [], None
+    for casa, regs in sorted(S.items()):
+        ult = regs[-1]
+        med = "eps" if ult.get("eps", {}).get(a1) is not None else "lucro"
+        v0, v1 = ult.get(med, {}).get(a0), ult.get(med, {}).get(a1)
+        if v1 is None:
+            continue
+        ant = next((r for r in reversed(regs[:-1]) if r.get(med, {}).get(a1) not in (None, v1)), None)
+        rev = (v1 / ant[med][a1] - 1) if ant and ant[med][a1] else None
+        base30 = next((r for r in reversed(regs[:-1]) if r["data"] <= corte and r.get(med, {}).get(a1)), None)
+        rev30 = (v1 / base30[med][a1] - 1) if base30 else None
+        rev_rec = rev if (ant and ult["data"] >= corte) else None          # revisão feita nos últimos 30 dias
+        linhas.append({"casa": casa, "medida": med, "v0": v0, "v1": v1, "moeda": ult.get("moeda"), "data": ult["data"],
+                       "fonte": ult.get("fonte"), "rev": rev, "rev_de": ant["data"] if ant else None, "rev30": rev30,
+                       "rev_rec": rev_rec, "n_versoes": len(regs), "primeira": regs[0]["data"]})
+        if ult.get("consenso", {}).get(a1) is not None:
+            cons = {"v0": ult["consenso"].get(a0), "v1": ult["consenso"][a1], "data": ult["data"]}
+    eps1 = [l["v1"] for l in linhas if l["medida"] == "eps"]
+    return {"a0": a0, "a1": a1, "linhas": linhas, "consenso": cons,
+            "faixa": (min(eps1), max(eps1), sum(eps1) / len(eps1)) if len(eps1) >= 2 else None}
 
 
 # ------------------------------------------------------------------------------------------------- movimento do dia
