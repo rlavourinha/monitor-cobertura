@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T12:04",
+"atualizado": "2026-12-01T12:24",
 "documentos": [
+{
+"id": "CVM:1595335",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-01",
+"hora": "12:21",
+"categoria": "Regimento Interno do Comitê de Auditoria Estatutário",
+"form": null,
+"titulo": "Regimento Interno do Comitê de Auditoria Estatutário",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595335",
+"visto_em": "2026-12-01T12:24"
+},
 {
 "id": "CVM:1595320",
 "ticker": "BBSE3",
