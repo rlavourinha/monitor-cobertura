@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T12:24",
+"atualizado": "2026-12-01T17:24",
 "documentos": [
+{
+"id": "SEC:0001193125-26-483597",
+"ticker": "VZ",
+"nome": "Verizon",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-01",
+"hora": "17:21",
+"categoria": null,
+"form": "424B3",
+"titulo": "Prospecto de emissão (424B)",
+"link": "https://www.sec.gov/Archives/edgar/data/732712/000119312526483597/d187917d424b3.htm",
+"visto_em": "2026-12-01T17:24"
+},
 {
 "id": "CVM:1595335",
 "ticker": "BBSE3",
