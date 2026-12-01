@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T18:14",
+"atualizado": "2026-12-01T18:24",
 "documentos": [
+{
+"id": "SEC:0001964306-26-000527",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-01",
+"hora": "18:14",
+"categoria": null,
+"form": "144",
+"titulo": "Aviso de venda de insider (144) · Mcinerney Ryan: 5,875 ações (US$ 2.5 mi)",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000196430626000527/xsl144X01/primary_doc.xml",
+"visto_em": "2026-12-01T18:24"
+},
 {
 "id": "CVM:SEQ:162920",
 "ticker": "RENT3",
