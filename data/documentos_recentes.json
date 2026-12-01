@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T18:54",
+"atualizado": "2026-12-01T19:54",
 "documentos": [
+{
+"id": "CVM:1595655",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-01",
+"hora": "19:54",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Atlântica Hospitais e Hospital Albert Einstein concluem operação para construção de hospital em São Paulo",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595655",
+"visto_em": "2026-12-01T19:54"
+},
 {
 "id": "SEC:0002070979-26-000301",
 "ticker": "INTR",
