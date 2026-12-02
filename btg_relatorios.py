@@ -131,7 +131,7 @@ def _meta(d: dict) -> dict:
             "kb": int(d.get("file_size") or d.get("kb") or 0), "paginas": None, "chars": 0, "erro": None,
             "coletado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     chave = meta["empresa"] + " " + meta["titulo"]
-    meta["destaque"] = bool(DESTAQUE.search(chave)) and not EXCLUI.search(chave)
+    meta["destaque"] = escopo.destaque(chave) and not EXCLUI.search(chave)   # diários entram desde 02/12/2026
     return meta
 
 

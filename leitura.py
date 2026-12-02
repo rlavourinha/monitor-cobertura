@@ -70,7 +70,10 @@ for _tk, _rx in {"TEF": r"Telef[oó]nica(?! Brasil)", "TIT": r"Telecom Italia|\b
     if _tk in RELEVANCIA:
         RELEVANCIA[_tk] += "|" + _rx
 RECORTES = config.RAIZ.parent / "research-pdfs" / "_leitura"     # textos recortados que o modelo lê (fora do git)
-EXCLUI = r"LatAm ex-Brasil|Latam Talking Points|\bChile\b|Argentin|Colombia|\bPeru\b|\bMexico\b|M[ée]xico|Paraguay|Uruguay|Global Earlybird|Daily Roadmap|Daily Fuel|Daily Briefing|Week Ahead|Market Data Monitor|BanRep|IMACEC|Falabella|Alpek|Mallplaza|CABA\b|Buenos Aires"
+# diários/semanais saíram daqui em 02/12/2026 ("Entra os diários, porque sempre vão falar das empresas"): entram e são
+# julgados pelo texto inteiro (escopo.e_geral); renda fixa continua fora
+EXCLUI = escopo.FORA + "|" + escopo.RENDA_FIXA      # FORA traz FIBRA (REIT mexicano; o padrão de telecom pega "fibra")
+MACRO_DIARIO = r"Macro|Econom|Strateg|Estrat|Talking Points|Earlybird|Briefing|Week Ahead"   # diário de macro/estratégia
 GRAFICO_POR_TEMA = {"fiscal": "fiscal", "inflacao": "inflacao", "juros": "juros", "atividade": "atividade", "emprego": "emprego",
                     "cambio": "cambio", "fluxo": "fluxo", "credito": "credito", "commodities": "commodities"}
 
@@ -101,7 +104,9 @@ def _classifica(it: dict, texto: str) -> dict:
         if m:
             it["empresa"] = m.group(1).strip()
     base = f"{it.get('titulo', '')} {it.get('empresa', '')} {it.get('tipo', '')}"
-    amostra = base + " " + texto[:1500]
+    geral = escopo.e_geral(base)
+    # diário/semanal/estratégia: vários assuntos num relatório só; a cobertura é procurada no texto INTEIRO
+    amostra = base + " " + (recorte.corta_avisos(texto)[0] if geral else texto[:1500])
     setores = [s for s, rx in SETORES if re.search(rx, base, re.I)]
     macro = bool(re.search(r"Macroeconomic|Macro|Brazil •|Brasil •|Global •|Strategy|Estrat|Economics", it.get("empresa", "") + " " + it.get("tipo", ""), re.I))
     temas = [t for t, rx in TEMAS if re.search(rx, base, re.I)]
@@ -120,7 +125,13 @@ def _classifica(it: dict, texto: str) -> dict:
             cob.append(tk)
     # escopo (27/11/2026): só cobertura, setores da cobertura e macro/estratégia Brasil; o resto vira "só títulos"
     esc = escopo.classifica(base, amostra)
-    fora = bool(re.search(EXCLUI, base, re.I)) or not (cob or esc["setores_cob"] or esc["macro"])
+    # diário de macro/estratégia vale como macro se o texto trata do Brasil (diário setorial só entra pela cobertura/setor)
+    macro = esc["macro"] or (geral and bool(re.search(MACRO_DIARIO, base, re.I)) and bool(re.search(r"\bBra[sz]il", amostra))
+                             and bool(re.search(escopo.MACRO_BR, amostra, re.I)))
+    fora = bool(re.search(EXCLUI, base, re.I)) or not (cob or esc["setores_cob"] or macro)
+    if geral and not fora:
+        return {"temas": (["cobertura"] if cob else []) + (temas or ["setores" if esc["setores_cob"] else "outros"]),
+                "setores": setores, "cobertura": cob, "fora": False, "diario": True}
     if cob:
         temas = ["cobertura"] + temas
     elif setores and not temas:
@@ -145,7 +156,7 @@ def montar(desde: str | None = None, ate: str | None = None) -> dict:
         it["arquivo"] = str(it.pop("_txt"))  # íntegra no disco: o modelo lê com Read quando o trecho do material vier cortado
         # autorização de 26/11/2026: aviso legal não se lê (corta onde começa); relatório genérico longo fica com o
         # começo + as páginas da cobertura. O modelo lê a cópia recortada, não o original.
-        texto, notas = recorte.recorta(texto, RELEVANCIA)
+        texto, notas = recorte.recorta(texto, RELEVANCIA, diario=it.get("diario", False))
         it["texto"], it["recorte"] = texto, notas
         if notas:
             RECORTES.mkdir(parents=True, exist_ok=True)
@@ -170,19 +181,19 @@ def montar(desde: str | None = None, ate: str | None = None) -> dict:
             casas_glob[i["fonte"]] = casas_glob.get(i["fonte"], 0) + 1
     glob_txt = (" + Globais " + ", ".join(f"{k} {v}" for k, v in casas_glob.items())) if casas_glob else ""
     md = [f"# Leitura do dia — material coletado entre {desde} e {ate}", "",
-          f"{len(itens)} relatórios novos (BTG {n_btg}, Itaú BBA {n_bba}, Bradesco BBI {n_bdx}{glob_txt}); {sum(1 for i in itens if i['fora'])} fora do escopo (fora da cobertura e dos setores dela, LatAm ex-Brasil, diários).", ""]
+          f"{len(itens)} relatórios novos (BTG {n_btg}, Itaú BBA {n_bba}, Bradesco BBI {n_bdx}{glob_txt}); {sum(1 for i in itens if i['fora'])} fora do escopo (fora da cobertura e dos setores dela, LatAm ex-Brasil, renda fixa, diários que não citam a cobertura).", ""]
     for tema in ordem:
         lst = por_tema.get(tema)
         if not lst:
             continue
         md.append(f"## {tema}  (gráfico sugerido: {GRAFICO_POR_TEMA.get(tema, 'setor/papel conforme o caso')})"); md.append("")
         for it in lst:
-            tag = " ★" if it.get("destaque") else ""
+            tag = (" ★" if it.get("destaque") else "") + (" [DIÁRIO/SEMANAL: use só o que trata da cobertura, dos setores dela ou do macro Brasil]" if it.get("diario") else "")
             extra = " · ".join(x for x in [it.get("analista") or "", it.get("rating") or "", ", ".join(it.get("cobertura", [])), ", ".join(it.get("setores", []))] if x)
             md.append(f"- [{it['fonte']}] **{it.get('empresa', '')}** — {it.get('titulo', '')}{tag}  ({extra})  id={it.get('id')}")
             if it["texto"]:
                 # regra de 13/11/2026: o digest sai do relatório inteiro; o material diz de onde veio cada texto
-                lim = 12000 if it.get("destaque") else 3000
+                lim = 12000 if it.get("destaque") or it.get("diario") else 3000
                 completo = it["fonte"] == "BTG" or it["texto"].startswith("FONTE: PDF completo")
                 origem = ("PDF completo" if completo else
                           "SÓ RESUMO DO PORTAL" if it["fonte"] == "Itaú BBA" else "SÓ TEXTO DA PÁGINA (sem as tabelas do PDF)")
@@ -567,7 +578,7 @@ def _lista_relatorios(digest: dict) -> str:
         per = ""
     linhas = [f"<b>Relatórios do período</b> ({per}): {len(its)} novos · ✅ {len(grupos['✅'])} na análise · "
               f"▫️ {len(grupos['▫️'])} vistos, sem entrar · ⛔ {len(grupos['⛔'])} fora do escopo"]
-    for k, nome in (("✅", "Entraram na análise"), ("▫️", "Vistos, não entraram"), ("⛔", "Fora do escopo (LatAm ex-Brasil, diários, renda fixa)")):
+    for k, nome in (("✅", "Entraram na análise"), ("▫️", "Vistos, não entraram"), ("⛔", "Fora do escopo (LatAm ex-Brasil, renda fixa, diários sem a cobertura)")):
         if grupos[k]:
             linhas.append(f"\n<b>{nome}</b>")
             linhas += [f"{k} {_titulo(it)}" + (f" <i>({it.get('analista')})</i>" if it.get("analista") else "") for it in grupos[k]]

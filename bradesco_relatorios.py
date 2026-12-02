@@ -35,14 +35,10 @@ INDICE, NOVOS = DIR / "indice.json", DIR / "novos.json"
 ESPELHO = config.RAIZ.parent / "btg-research"
 SUB = "bradesco"
 
-# destaque = dentro do escopo (cobertura.json + setores dela + macro Brasil, fontes/escopo.py, 27/11/2026) e não é
-# diário/coluna/outro país. Só o destaque tem PDF baixado e entra na leitura.
-EXCLUI = re.compile(r"Mexico|M[ée]xico|La Mañanera|Argentin|Chile|Colombia|Peru|Paraguay|Uruguay|Andean|LatAm ex-Brazil|"
-                    r"Morning (Checkup|Assembly|Bytes|Call|Note)|Fast Lane|Oil Column|Daily Crusher|Don'?t Miz|Stock Guide|"
-                    r"Week Ahead|Weekly Market|Daily|Destaques Semanais|Semanal|Monitor de Deb", re.I)
-
-
-_ESCOPO = escopo.destaque_rx()
+# destaque = dentro do escopo (cobertura.json + setores dela + macro Brasil, fontes/escopo.py, 27/11/2026) OU diário/
+# semanal/estratégia (Morning Bytes, Fast Lane, Don't Miz...: entram desde 02/12/2026, a leitura tira o trecho da
+# cobertura); nunca outro país nem renda fixa (escopo.destaque). Só o destaque tem PDF baixado e entra na leitura.
+EXCLUI = re.compile(r"Stock Guide", re.I)          # tabela de múltiplos, sem notícia
 
 
 def _limpa(s) -> str:
@@ -66,7 +62,8 @@ def _meta(d: dict) -> dict:
          "analista": _limpa(d.get("an") or d.get("analista")), "sinopse": _limpa(d.get("sin") or d.get("sinopse")),
          "chars": 0, "coletado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     chave = " ".join((m["empresa"], m["titulo"], m["sinopse"][:120]))
-    m["destaque"] = not EXCLUI.search(chave) and bool(_ESCOPO.search(" ".join((m["empresa"], m["titulo"]))))
+    m["destaque"] = (escopo.destaque(" ".join((m["empresa"], m["titulo"]))) and not EXCLUI.search(chave)
+                     and not re.search(escopo.FORA, chave, re.I))
     return m
 
 

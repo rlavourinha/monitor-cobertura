@@ -33,9 +33,9 @@ ESPELHO = config.RAIZ.parent / "btg-research"
 SUB = "bba"
 
 DESTAQUE = escopo.destaque_rx()   # escopo = cobertura.json + setores dela + macro Brasil (fontes/escopo.py, 27/11/2026)
-# fora: outros países, dailies, e as versões em português dos relatórios macro (o mesmo conteúdo sai em inglês)
-EXCLUI = re.compile(r"LatAm ex-Brasil|Latam Talking Points|Chile|Argentin|Colombia|Peru|Mexico|México|Paraguay|Uruguay|"
-                    r"Market Data Monitor|Week Ahead|\bBRASIL –|Revisão de Cenário", re.I)
+# fora: outros países e renda fixa (escopo.destaque) e as versões em português dos relatórios macro (o mesmo conteúdo
+# sai em inglês). Diários/semanais (Latam Talking Points, Week Ahead in Brazil, Weekly Brief...) entram desde 02/12/2026.
+EXCLUI = re.compile(r"\bBRASIL –|Revisão de Cenário", re.I)
 
 
 def _limpa(s) -> str:
@@ -57,7 +57,7 @@ def _meta(d: dict) -> dict:
          "titulo": _limpa(d.get("t") or d.get("titulo")), "analista": _limpa(d.get("an") or d.get("analista")),
          "chars": 0, "coletado": datetime.now().strftime("%Y-%m-%d %H:%M")}
     chave = " ".join((m["empresa"], m["titulo"], m["tipo"], m["area"]))
-    m["destaque"] = bool(DESTAQUE.search(chave)) and not EXCLUI.search(chave)
+    m["destaque"] = escopo.destaque(chave) and not EXCLUI.search(chave)
     return m
 
 

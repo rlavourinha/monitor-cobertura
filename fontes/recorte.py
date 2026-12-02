@@ -58,10 +58,12 @@ def _paginas(texto: str) -> list[tuple[int, str]]:
     return out
 
 
-def foca_cobertura(texto: str, padroes: dict[str, str]) -> tuple[str, str | None]:
-    """Relatório genérico longo -> começo + páginas que citam a cobertura (e a seguinte de cada uma)."""
+def foca_cobertura(texto: str, padroes: dict[str, str], minimo: int = PAGINAS_GENERICO,
+                   inicio: int = PAGINAS_INICIO) -> tuple[str, str | None]:
+    """Relatório genérico longo -> começo + páginas que citam a cobertura (e a seguinte de cada uma).
+    Diário/semanal (02/12/2026): minimo=3, inicio=1 — vale para qualquer tamanho; sem página da cobertura, fica inteiro."""
     pags = _paginas(texto)
-    if len(pags) < PAGINAS_GENERICO:
+    if len(pags) < minimo:
         return texto, None
     cabeca = texto[:texto.find("[página ")] if "[página " in texto else ""
     cita = {}
@@ -72,10 +74,10 @@ def foca_cobertura(texto: str, padroes: dict[str, str]) -> tuple[str, str | None
                       if len(re.findall(rx, t, re.I)) >= 2 or re.search(rx, t[:300], re.I)})
         if hit:
             cita[n] = hit
-    if len(cita) >= PARCELA_FOCO * len(pags):
+    if len(cita) >= PARCELA_FOCO * len(pags) or (not cita and minimo < PAGINAS_GENERICO):
         return texto, None
     nums = [n for n, _ in pags]
-    manter = set(nums[:PAGINAS_INICIO])
+    manter = set(nums[:inicio])
     for n in cita:
         manter.add(n)
         i = nums.index(n)
@@ -94,13 +96,13 @@ def foca_cobertura(texto: str, padroes: dict[str, str]) -> tuple[str, str | None
     return cabeca + "".join(partes).rstrip(), nota
 
 
-def recorta(texto: str, padroes: dict[str, str]) -> tuple[str, list[str]]:
-    """Aplica os dois recortes. Devolve (texto, notas)."""
+def recorta(texto: str, padroes: dict[str, str], diario: bool = False) -> tuple[str, list[str]]:
+    """Aplica os dois recortes. Devolve (texto, notas). diario=True: foco na cobertura em qualquer tamanho."""
     notas = []
     texto, n1 = corta_avisos(texto)
     if n1:
         notas.append(n1)
-    texto, n2 = foca_cobertura(texto, padroes)
+    texto, n2 = (foca_cobertura(texto, padroes, minimo=3, inicio=1) if diario else foca_cobertura(texto, padroes))
     if n2:
         notas.append(n2)
     return texto, notas

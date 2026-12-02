@@ -98,7 +98,10 @@ Regras:
   divergências entre eles), <i>Dado primário.</i> (o número da nossa série) e <i>Nossa leitura.</i> (conclusão própria, contrarian quando o
   dado não sustenta a casa; o que muda para as teses da cobertura).
 - {GRAFICO}
-- LatAm ex-Brasil, diários e renda fixa ficam fora.
+- LatAm ex-Brasil e renda fixa ficam fora.
+- DIÁRIOS E SEMANAIS (marcados [DIÁRIO/SEMANAL]: Morning Bytes/Checkup, Fast Lane, Don't Miz, Daily Roadmap, Talking Points,
+  Weekly Brief...) ENTRAM (pedido de 02/12/2026): tire deles só o que trata de empresa da cobertura, setor dela ou macro Brasil e
+  junte ao bloco da empresa/setor/macro correspondente, citando a casa e o nome do diário; nunca um bloco "diário" e nunca o resto do diário.
 - DOCUMENTO COMPLETO: cada relatório do material traz uma linha "[texto: ...]". Só conclua a partir de "PDF completo". Quando a linha
   disser "cortado", o material traz logo abaixo "[íntegra: <arquivo>]": leia esse arquivo INTEIRO com Read (em partes com offset/limit
   se for grande) antes de escrever sobre o relatório; todo relatório dentro do escopo é lido por inteiro, não só o trecho do material.

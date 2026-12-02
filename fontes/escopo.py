@@ -4,7 +4,8 @@ Pedido de 27/11/2026: "reduzir as rotinas para a minha cobertura atual". Entra:
   - as empresas de cobertura.json (padrões em COB_RX);
   - os setores dessas empresas (saúde, bancos/financeiro, seguros, telecom, meios de pagamento, aluguel de carros, academias);
   - macro e estratégia do Brasil (juros, inflação, fiscal, atividade, emprego, câmbio, fluxo, crédito), insumo do Ke e das teses.
-Fica fora: as demais empresas e setores (construção, utilities, petróleo, mineração, varejo, agro...), LatAm ex-Brasil e diários.
+Fica fora: as demais empresas e setores (construção, utilities, petróleo, mineração, varejo, agro...) e LatAm ex-Brasil.
+Diários/semanais/estratégia entram desde 02/12/2026 (ver GERAL): a leitura tira deles o trecho da cobertura.
 """
 from __future__ import annotations
 
@@ -50,13 +51,33 @@ SETORES_COB = {
 MACRO_BR = (r"Brazil(ian)? (Macro|Economics|Strategy|Equity Strategy)|Macroeconomic Research\s*-\s*Brazil|Brazil Macro|"
             r"Equity Strategy|Brazil Strategy|Scenario Review|Economic (Highlights|Insights)|\binflation\b|infla[çc][ãa]o|"
             r"\bBRAZIL\s*[–-]|\bBRASIL\s*[–-]|"
-            r"\bCopom\b|\bSelic\b|\bIPCA\b|\bIGP|\bCAGED\b|\bPNAD\b|IBC-?Br|fiscal|arcabou[çc]o|Tesouro|"
+            r"\bCopom\b|\bSelic\b|\bIPCA\b|\bGDP\b|\bPIB\b|job creation|labor market|mercado de trabalho|\bIGP|\bCAGED\b|\bPNAD\b|IBC-?Br|fiscal|arcabou[çc]o|Tesouro|"
             r"current account|conta corrente|balan[çc]a comercial|c[âa]mbio|\bBRL\b|Ibovespa|\bIbov\b|"
             r"\bBCB\b|Banco Central|Central Bank|household debt|endividamento|elei[çc]")
 
-FORA = (r"LatAm ex-Brasil|Latam Talking Points|\bChile\b|Argentin|Colombia|\bPeru\b|\bMexico\b|M[ée]xico|Paraguay|Uruguay|"
-        r"Andean|Global Earlybird|Daily Roadmap|Daily Fuel|Daily Briefing|Week Ahead|Market Data Monitor|BanRep|IMACEC|"
-        r"Falabella|Alpek|Mallplaza|CABA\b|Buenos Aires|FIBRA")
+FORA = (r"LatAm ex-Bra[sz]il|\bChile\b|Chilean|Argentin|Colombia|\bPeru\b|\bMexic|M[ée]xico|Paraguay|Uruguay|"
+        r"Andean|La Ma[ñn]anera|BanRep|IMACEC|Falabella|Alpek|Mallplaza|CABA\b|Buenos Aires|FIBRA")
+
+# Diários, semanais e estratégia (pedido de 02/12/2026: "Entra os diários, porque sempre vão falar das empresas. Daí
+# você traz a info relevante deles"). Entram sempre (PDF completo baixado, exceto outro país e renda fixa) e a leitura
+# decide pelo TEXTO INTEIRO: tira deles só o que cita empresa da cobertura, setor dela ou macro Brasil.
+GERAL = (r"\bDaily\b|\bMorning\b|Fast Lane|Oil Column|Don'?t Miz|Earlybird|Roadmap|Briefing|Talking Points|"
+         r"Evening Edition|\bWeekly\b|Week Ahead|Weekly Brief|Pulse Check|Pocket Guide|Market Data Monitor|"
+         r"Charts? of the Week|Catch-?Up|Watts Up|Call to Action|Macro Thoughts|Semanal|Channel #|News Wall|"
+         r"\bStrategy\b|Best Ideas|Top Picks")
+RENDA_FIXA = r"Deb[êe]ntures?|Bonds Weekly|Fixed Income|Credit Research|Credit Market|Renda Fixa"
+
+
+def e_geral(base: str) -> bool:
+    """Diário/semanal/estratégia (vários assuntos num relatório só): a relevância sai do texto inteiro."""
+    return bool(re.search(GERAL, base, re.I))
+
+
+def destaque(base: str) -> bool:
+    """Regra dos coletores: dentro do escopo pelo título OU diário/semanal/estratégia; nunca outro país ou renda fixa."""
+    if re.search(FORA, base, re.I) or re.search(RENDA_FIXA, base, re.I):
+        return False
+    return bool(destaque_rx().search(base)) or e_geral(base)
 
 
 def tickers() -> list[str]:
