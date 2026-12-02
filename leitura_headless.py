@@ -7,6 +7,7 @@ Modos (um por rotina):
     python leitura_headless.py --jornais # jornais da madrugada (05:25, depois da coleta ResumoJornais das 05:05)
     python leitura_headless.py --madrugada # só sell-side, edição madrugada (06:40, depois da coleta 05:35-06:33)
     python leitura_headless.py --manha   # complemento dos jornais (se houver novidade) + sell-side (08:48)
+    python leitura_headless.py --pre      # só sell-side, pré-abertura (09:50), só se houver relatório da cobertura
     python leitura_headless.py --dia      # só sell-side, edição noite (ex-cron 4 19)
     python leitura_headless.py --extra    # edição extra dos jornais em dia de evento (ex-cron 33 12)
 
@@ -246,11 +247,13 @@ def parte_jornais(edicao: str, novos: bool, extra_prompt: str, sem_claude: bool,
     return f"Jornais ({edicao}): {n} matérias, {env.get('blocos')} blocos, push {env.get('push')}"
 
 
-def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool) -> str:
+def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool, min_escopo: int = 0) -> str:
     r = leitura.montar()
     n = r.get("n", 0)
     if n == 0:
         return "Sell-side: nada novo"
+    if n - r.get("fora", 0) < min_escopo:      # pré-abertura: só sai com relatório da cobertura (o resto fica para a noite)
+        return f"Sell-side ({edicao}): {n} novo(s), nenhum da cobertura; sem edição"
     t0 = time.time()
     digest = config.OUTPUT / "leitura_digest.json"
     if _chama_claude(_prompt_sellside(digest, edicao, nblocos), f"sellside/{edicao}", sem_claude) is None and not sem_claude:
@@ -351,6 +354,14 @@ def madrugada(sem_claude: bool, sem_telegram: bool) -> None:
     _log(f"MADRUGADA fim · {b}")
 
 
+def pre_abertura(sem_claude: bool, sem_telegram: bool) -> None:
+    """09:50 todo dia (01/12/2026, pedido dele: ler antes da abertura). Coleta 09:20-09:45 (+ BBI ~09:17, BBA ~09:28);
+    só manda se houver relatório DA COBERTURA desde a leitura das 08:48. Sem edição, nada avança: entra na da noite."""
+    _log("=== PRÉ-ABERTURA ===")
+    b = _tenta(lambda: parte_sellside("pré-abertura", "1 a 4", sem_claude, sem_telegram, min_escopo=1), "sellside/pré-abertura")
+    _log(f"PRÉ-ABERTURA fim · {b}")
+
+
 def dia(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== DIA ===")
     b = parte_sellside("noite", "3 a 7", sem_claude, sem_telegram)
@@ -397,6 +408,8 @@ if __name__ == "__main__":
             madrugada(sem_claude, sem_telegram)
         elif "--manha" in args:
             manha(sem_claude, sem_telegram)
+        elif "--pre" in args:
+            pre_abertura(sem_claude, sem_telegram)
         elif "--dia" in args:
             dia(sem_claude, sem_telegram)
         elif "--extra" in args:

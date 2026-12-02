@@ -579,7 +579,9 @@ def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False) -> dict
     digest.setdefault("data", date.today().isoformat())
     digest.setdefault("edicao", "manhã" if datetime.now().hour < 13 else "noite")   # duas edições por dia, arquivos separados
     ed = digest["edicao"]
-    nome = f"{digest['data']}-{'manha' if ed.startswith('manh') else 'noite' if ed == 'noite' else re.sub(r'[^a-z0-9]+', '-', ed.lower())}"
+    import unicodedata                         # "pré-abertura" -> "pre-abertura" no nome do arquivo (01/12/2026)
+    ed_ascii = unicodedata.normalize("NFKD", ed).encode("ascii", "ignore").decode().lower()
+    nome = f"{digest['data']}-{'manha' if ed.startswith('manh') else 'noite' if ed == 'noite' else re.sub(r'[^a-z0-9]+', '-', ed_ascii)}"
     # 30/11/2026: 2ª rodada no mesmo dia gravava por cima (a manhã das 06:26, com os 37 relatórios do fim de semana, sumiu
     # sob a das 08:48). Cada rodada lê relatórios diferentes (janela desde a última), então vira edição própria: -2, -3...
     base, k = nome, 2

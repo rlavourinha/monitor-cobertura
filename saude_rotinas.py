@@ -32,8 +32,8 @@ REPETE_H = 6
 # Itaú BBA: desde 23/10 a coleta roda dentro da visita de sessão (a cada 3 h, uma aba só); o batimento só é gravado
 # quando a sessão está ok, e a sessão caída já é avisada pelo sessao.json
 # 01/12/2026: grade nova do sell-side (agendar_sellside.ps1 + tarefas do Claude), todo dia; o horário é o do cron + jitter (~7-8 min)
-COLETAS = {"bba": ("Itaú BBA", [time(6, 20), time(8, 20), time(10, 20), time(13, 20), time(16, 20), time(20, 20), time(22, 20)]),
-           "bradesco": ("Bradesco", [time(6, 0), time(8, 0), time(10, 0), time(20, 0)])}
+COLETAS = {"bba": ("Itaú BBA", [time(6, 20), time(8, 20), time(9, 20), time(13, 20), time(16, 20), time(20, 20), time(22, 20)]),
+           "bradesco": ("Bradesco", [time(6, 10), time(8, 10), time(9, 10), time(20, 10)])}
 TOLERANCIA = timedelta(minutes=75)
 GRADE_DESDE = datetime(2026, 12, 1, 21, 30)   # grade nova entrou às ~21h30 de 01/12: horário previsto antes disso não conta
 # tarefas do Windows: nome -> horas máximas desde a última execução (todo dia) (None = só olha o resultado)
