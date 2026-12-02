@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T18:14",
+"atualizado": "2026-12-02T18:34",
 "documentos": [
+{
+"id": "SEC:0001141391-26-000128",
+"ticker": "MA",
+"nome": "Mastercard",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-02",
+"hora": "18:24",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Kramer Jill (Chief Mktg & Comms Officer): retenção p/ imposto de 2,142 ações a US$ 663.29",
+"link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000128/xslF345X06/wk-form4_1796246687.xml",
+"visto_em": "2026-12-02T18:34"
+},
 {
 "id": "CVM:SEQ:162945",
 "ticker": "TIMS3",
