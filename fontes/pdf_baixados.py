@@ -100,7 +100,14 @@ def casar(metas: list[dict], dir_txt: Path, dir_pdf: Path, minutos: int = 60, do
             if achou and (melhor is None or achou > melhor[0]):
                 melhor = (achou, i)
         if melhor is None:
-            continue
+            # capa sem o título (Morning Bytes, Fast Lane...): o Chrome nomeia o arquivo com o título truncado (~60
+            # caracteres, ':' -> '_'); casa pelo nome quando só um PDF livre bate (02/12/2026)
+            alvo = _norm(m.get("titulo") or m.get("t") or "")[:40]
+            cand = [i for i, (p, _, _) in enumerate(lidos) if i not in usados and len(alvo) >= 20
+                    and _norm(p.stem)[:40] == alvo]
+            if len(cand) != 1:
+                continue
+            melhor = (0, cand[0])
         i = melhor[1]
         usados.add(i)
         p, pags, _ = lidos[i]
