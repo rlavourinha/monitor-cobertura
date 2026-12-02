@@ -183,13 +183,18 @@ def modelos_base() -> list[str]:
 
 
 def aviso_sessao(motivo: str) -> None:
+    try:                                   # 01/12/2026: registro central de quedas (saúde repete com som às 06:35)
+        from fontes import quedas
+        quedas.registra("ms", "Morgan Stanley", "python probe_gringas.py --login ms")
+    except Exception:
+        pass
     est = _carrega(ESTADO, {})
     hoje = date.today().isoformat()
     print(f"sessão do Morgan Stanley vencida ({motivo}): rode `python probe_gringas.py --login ms`", file=sys.stderr)
     try:
         from fontes import telegram
         if est.get("aviso_sessao") != hoje and telegram.disponivel():
-            telegram.enviar("<b>Morgan Stanley Research</b> · a sessão do Matrix venceu. No laptop: "
+            telegram.enviar(urgente=True, texto="<b>Morgan Stanley Research</b> · a sessão do Matrix venceu. No laptop: "
                             "<code>python probe_gringas.py --login ms</code> (entre e feche a janela)")
             est["aviso_sessao"] = hoje
             _grava(ESTADO, est)

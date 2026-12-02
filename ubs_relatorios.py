@@ -184,13 +184,18 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
 
 
 def aviso_sessao(motivo: str) -> None:
+    try:                                   # 01/12/2026: registro central de quedas (saúde repete com som às 06:35)
+        from fontes import quedas
+        quedas.registra("ubs", "UBS", "python probe_gringas.py --login ubs")
+    except Exception:
+        pass
     est = _carrega(ESTADO, {})
     hoje = date.today().isoformat()
     print(f"sessão do UBS vencida ({motivo}): rode `python probe_gringas.py --login ubs`", file=sys.stderr)
     try:
         from fontes import telegram
         if est.get("aviso_sessao") != hoje and telegram.disponivel():
-            telegram.enviar("<b>UBS Research</b> · a sessão do UBS Neo venceu. No laptop: "
+            telegram.enviar(urgente=True, texto="<b>UBS Research</b> · a sessão do UBS Neo venceu. No laptop: "
                             "<code>python probe_gringas.py --login ubs</code> (entre, abra uma empresa e feche a janela)")
             est["aviso_sessao"] = hoje
             _grava(ESTADO, est)

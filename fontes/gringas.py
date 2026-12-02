@@ -44,6 +44,7 @@ class Portal:
         if casa not in PORTAIS:
             raise SystemExit(f"casa '{casa}' desconhecida; use: {', '.join(PORTAIS)}")
         self.casa = casa
+        self._t0 = __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M")   # p/ quedas.resolve (01/12/2026)
         self.rotulo, self.url, self._rx_login = PORTAIS[casa]
         self.headless = headless
 
@@ -81,6 +82,12 @@ class Portal:
         # Execução sem erro: grava os cookies RENOVADOS (os portais trocam as sessões a cada uso). Sem isso, cada coleta
         # reinjetava os cookies da hora do login e a sessão "deslizante" do UBS caía em ~1h30. Com erro (ex.: sessão
         # vencida) não sobrescreve, para não perder o que ainda valha.
+        if exc_type is None:                   # 01/12/2026: saiu sem erro e sem registrar queda nesta execução -> casa voltou
+            try:
+                from fontes import quedas
+                quedas.resolve(self.casa, self._t0)
+            except Exception:
+                pass
         if exc_type is None and estado_sessao(self.casa).exists():
             try:
                 self.ctx.storage_state(path=str(estado_sessao(self.casa)))

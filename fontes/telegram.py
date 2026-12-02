@@ -34,6 +34,10 @@ LOG = config.DATA / "telegram_erros.log"
 # 01/12/2026, pedido do usuário ("tira o som"): toda mensagem de todas as rotinas sai sem som, inclusive fato relevante.
 # Para voltar a tocar o que cada rotina marca como com som, troque para False.
 SEM_SOM = True
+# 01/12/2026, pedido dele ("preciso que tenha aviso de quedas, cedo, antes de sair de casa"): enviar(..., urgente=True)
+# fura o SEM_SOM e toca, mas só entre HORA_SOM; de madrugada vai sem som e a saúde das rotinas (06:35) repete com som
+# enquanto a queda durar (fontes/quedas.py). Usar só para sessão de portal caída / rotina parada que pede ação dele.
+HORA_SOM = ("06:30", "22:00")
 ultimo_erro = ""          # descrição da última recusa (quem chama pode anexar ao relatório de falhas)
 
 
@@ -206,8 +210,14 @@ def _partes(h: str, n: int) -> list[str]:
     return [p for p in partes if texto_puro(p).strip()]
 
 
-def _manda_texto(p: str, silencioso: bool, bot: str | None) -> bool:
-    dados = {"chat_id": _cfg(bot)["chat_id"], "text": p, "parse_mode": "HTML", "disable_notification": "true" if (silencioso or SEM_SOM) else "false"}
+def pode_tocar(agora: datetime | None = None) -> bool:
+    """Janela em que aviso urgente toca (HORA_SOM)."""
+    h = (agora or datetime.now()).strftime("%H:%M")
+    return HORA_SOM[0] <= h < HORA_SOM[1]
+
+
+def _manda_texto(p: str, mudo: bool, bot: str | None) -> bool:
+    dados = {"chat_id": _cfg(bot)["chat_id"], "text": p, "parse_mode": "HTML", "disable_notification": "true" if mudo else "false"}
     r = _chama("sendMessage", dados, bot=bot)
     if not r.get("ok") and "parse" in str(r.get("description", "")).lower():
         _registra("sendMessage (HTML recusado; vai em texto puro)", r, p, bot)
@@ -218,16 +228,18 @@ def _manda_texto(p: str, silencioso: bool, bot: str | None) -> bool:
     return bool(r.get("ok"))
 
 
-def enviar(texto: str, silencioso: bool = False, bot: str | None = None) -> bool:
+def enviar(texto: str, silencioso: bool = False, bot: str | None = None, urgente: bool = False) -> bool:
     """Envia uma mensagem (HTML simples: <b>, <i>, <code>, <a>). Devolve False se não configurado ou se a API recusar.
-    Textos acima de 4096 caracteres são divididos em parágrafos e enviados em sequência."""
+    Textos acima de 4096 caracteres são divididos em parágrafos e enviados em sequência.
+    urgente=True: toca mesmo com SEM_SOM, dentro de HORA_SOM (fora dela vai sem som)."""
     if not disponivel(bot):
         print(f"  Telegram: bot {bot or 'padrão'} sem token/chat_id em .secrets/telegram.json", file=sys.stderr)
         return False
     try:
         ok = True
         for i, p in enumerate(_partes(html_tg(texto), 3900)):
-            ok = _manda_texto(p, silencioso or bool(i), bot) and ok
+            mudo = silencioso or bool(i) or ((not pode_tocar()) if urgente else SEM_SOM)
+            ok = _manda_texto(p, mudo, bot) and ok
         return ok
     except Exception as e:
         _registra("sendMessage", str(e), texto, bot)

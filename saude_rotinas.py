@@ -4,7 +4,9 @@ Motivo (22/10/2026): as coletas do Itaú BBA e do Bradesco eram agendamentos de 
 sem aviso, nada rodou em 21/10 e a sessão do portal do Itaú BBA caiu por inatividade. Cada coleta avisava quando falhava,
 mas ninguém avisava quando uma coleta simplesmente não acontecia.
 
-Checa (tarefa do Windows "Monitor saude das rotinas", de hora em hora):
+Checa (tarefa do Windows "Monitor saude das rotinas", de hora em hora das 06:35 às 23:35, todo dia):
+- quedas de sessão dos portais (fontes/quedas.py): o aviso TOCA (urgente) entre 06:30 e 22:00; o que caiu de madrugada
+  toca na rodada das 06:35, antes de ele sair de casa (01/12/2026);
 - Itaú BBA e Bradesco: batimento data/<casa>/ultima_execucao.txt (gravado no passo --conhecidos de toda coleta) contra
   os horários previstos em dias úteis;
 - sessão do portal do Itaú BBA: data/bba/sessao.json (gravado pela visita de manutenção a cada 3-4 h);
@@ -29,20 +31,22 @@ REPETE_H = 6
 # coletas pelo Chrome: horários previstos (dias úteis) e tolerância para o atraso do agendador
 # Itaú BBA: desde 23/10 a coleta roda dentro da visita de sessão (a cada 3 h, uma aba só); o batimento só é gravado
 # quando a sessão está ok, e a sessão caída já é avisada pelo sessao.json
-COLETAS = {"bba": ("Itaú BBA", [time(7, 40), time(10, 40), time(13, 40), time(16, 40), time(19, 40), time(22, 40)]),
-           "bradesco": ("Bradesco", [time(9, 5), time(19, 5)])}
+# 01/12/2026: grade nova do sell-side (agendar_sellside.ps1 + tarefas do Claude), todo dia; o horário é o do cron + jitter (~7-8 min)
+COLETAS = {"bba": ("Itaú BBA", [time(6, 20), time(8, 20), time(10, 20), time(13, 20), time(16, 20), time(20, 20), time(22, 20)]),
+           "bradesco": ("Bradesco", [time(6, 0), time(8, 0), time(10, 0), time(20, 0)])}
 TOLERANCIA = timedelta(minutes=75)
+GRADE_DESDE = datetime(2026, 12, 1, 21, 30)   # grade nova entrou às ~21h30 de 01/12: horário previsto antes disso não conta
 # tarefas do Windows: nome -> horas máximas desde a última execução (todo dia) (None = só olha o resultado)
-TAREFAS = {"Monitor BTG relatorios": 14, "Monitor checagem de precos": 30, "Monitor cartas de gestao": 30}
+TAREFAS = {"Monitor BTG relatorios": 14, "Monitor JPM relatorios": 14, "Monitor MS relatorios": 14, "Monitor GS relatorios": 14,
+           "Monitor UBS relatorios": 14, "Monitor Santander relatorios": 14,
+           "Monitor checagem de precos": 30, "Monitor cartas de gestao": 30}
 CLI_AVISO_DIAS = 3      # avisa quando faltar isso (ou menos) para o login do Claude Code CLI vencer
 
 
 def _ultimo_previsto(agora: datetime, horarios: list[time]) -> datetime | None:
-    """Último horário previsto que já deveria ter rodado (com tolerância), voltando até 4 dias em dias úteis."""
+    """Último horário previsto que já deveria ter rodado (com tolerância), voltando até 4 dias (todo dia desde 01/12/2026)."""
     for k in range(0, 5):
         d = (agora - timedelta(days=k)).date()
-        if d.weekday() >= 5:
-            continue
         for h in sorted(horarios, reverse=True):
             t = datetime.combine(d, h)
             if t + TOLERANCIA <= agora:
@@ -63,7 +67,7 @@ def checa_coletas(agora: datetime) -> list[str]:
     bba_caiu = bool(s) and '"login"' in s
     for casa, (nome, horarios) in COLETAS.items():
         prev = _ultimo_previsto(agora, horarios)
-        if not prev or (casa == "bba" and bba_caiu):    # sessão caída já vira aviso próprio abaixo
+        if not prev or prev < GRADE_DESDE or (casa == "bba" and bba_caiu):    # sessão caída já vira aviso próprio abaixo
             continue
         ult = _ler(config.DATA / casa / "ultima_execucao.txt")
         try:
@@ -78,12 +82,26 @@ def checa_coletas(agora: datetime) -> list[str]:
         try:
             S = json.loads(s)
             if S.get("estado") == "login":
-                out.append(f"Itaú BBA: sessão do portal caiu ({S.get('hora')}). Entre de novo no portal no Chrome (senha salva, só clicar em Continuar).")
+                pass                                   # 01/12/2026: a queda do BBA vem de fontes/quedas.py (checa_quedas)
             elif S.get("hora") and datetime.strptime(S["hora"], "%Y-%m-%d %H:%M") < agora - timedelta(hours=9):
                 out.append(f"Itaú BBA: a visita de manutenção da sessão não roda desde {S['hora']}.")
         except Exception:
             pass
     return out
+
+
+def checa_quedas(agora: datetime) -> tuple[list[str], set[str]]:
+    """Sessões de portal caídas (fontes/quedas.py). Devolve as linhas e as que o coletor JÁ avisou com som (não repetir
+    agora); a que chegou de madrugada sem som entra como nova e toca na 1ª rodada depois das 06:30."""
+    from fontes import quedas
+    out, ja = [], set()
+    for casa, q in sorted(quedas.abertas().items()):
+        d = q.get("desde", "")
+        linha = f"{q.get('rotulo', casa)}: sessão caída desde {d[8:10]}/{d[5:7]} {d[11:16]}. {q.get('comando', '')}".strip()
+        out.append(linha)
+        if q.get("som"):
+            ja.add(linha)
+    return out, ja
 
 
 def checa_tarefas(agora: datetime) -> list[str]:
@@ -179,8 +197,11 @@ def checa_cli(agora: datetime) -> list[str]:
 
 def main() -> int:
     agora = datetime.now()
-    probs = checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_cli(agora)
+    qd, qd_ja = checa_quedas(agora)
+    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_cli(agora)
     E = json.loads(_ler(ESTADO, "{}") or "{}")
+    for p in qd_ja:                            # o coletor já tocou: conta como avisado agora (repete só depois de REPETE_H)
+        E.setdefault(p, agora.isoformat(timespec="minutes"))
     novos = [p for p in probs if not E.get(p) or datetime.fromisoformat(E[p]) < agora - timedelta(hours=REPETE_H)]
     E = {p: (agora.isoformat(timespec="minutes") if p in novos else E.get(p)) for p in probs}   # problema resolvido sai do estado
     ESTADO.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -192,7 +213,14 @@ def main() -> int:
         print("  -", p)
     if novos and "--teste" not in sys.argv:
         from fontes import telegram
-        telegram.enviar("⚠️ <b>Rotinas do screening</b>\n" + "\n".join(f"• {p}" for p in novos))
+        # 01/12/2026: aviso de queda/rotina parada TOCA (urgente), mas só entre 06:30 e 22:00 (telegram.HORA_SOM)
+        ok = telegram.enviar("⚠️ <b>Rotinas do screening</b>\n" + "\n".join(f"• {p}" for p in novos), urgente=True)
+        if ok and not telegram.pode_tocar():
+            # saiu sem som (noite): fica "avisado" só até as 06:30, quando a rodada das 06:35 repete com som
+            acorda = datetime.combine(agora.date() + timedelta(days=agora.hour >= 12), time(6, 30))
+            for p in novos:
+                E[p] = (acorda - timedelta(hours=REPETE_H)).isoformat(timespec="minutes")
+            ESTADO.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 

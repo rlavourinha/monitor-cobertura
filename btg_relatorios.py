@@ -66,11 +66,16 @@ def _grava(arq, obj):
 
 def aviso_sessao() -> None:
     """Sessão do portal expirou: avisa uma vez por dia."""
+    try:                                   # 01/12/2026: registro central de quedas (saúde repete com som às 06:35)
+        from fontes import quedas
+        quedas.registra("btg", "BTG", "python btg_relatorios.py --login")
+    except Exception:
+        pass
     est = _carrega(ESTADO, {})
     hoje = date.today().isoformat()
     print("sessão do portal BTG expirada: rode `python btg_relatorios.py --login`", file=sys.stderr)
     if est.get("aviso_sessao") != hoje and telegram.disponivel():
-        telegram.enviar("<b>BTG Research</b> · a sessão do portal expirou. No laptop: <code>python btg_relatorios.py --login</code>")
+        telegram.enviar(urgente=True, texto="<b>BTG Research</b> · a sessão do portal expirou. No laptop: <code>python btg_relatorios.py --login</code>")
         est["aviso_sessao"] = hoje
         _grava(ESTADO, est)
 
@@ -243,6 +248,11 @@ def main() -> int:
         if not p.abrir_lista():
             aviso_sessao()
             return 1
+        try:                                   # 01/12/2026: sessão ok -> apaga a queda registrada (fontes/quedas.py)
+            from fontes import quedas
+            quedas.resolve("btg")
+        except Exception:
+            pass
         docs = p.listar(100)
         cand = [d for d in docs if str(d.get("document_id")) not in indice and (d.get("publish_date") or "")[:10] >= limite]
         print(f"{len(docs)} listados, {len(cand)} novos (últimos {args.dias} dias)")

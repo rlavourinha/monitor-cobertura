@@ -126,13 +126,18 @@ def _texto_pdf(dados: bytes) -> tuple[str, int]:
 
 
 def aviso_sessao(motivo: str) -> None:
+    try:                                   # 01/12/2026: registro central de quedas (saúde repete com som às 06:35)
+        from fontes import quedas
+        quedas.registra("jpm", "JPMorgan", "python probe_gringas.py --login jpm")
+    except Exception:
+        pass
     est = _carrega(ESTADO, {})
     hoje = date.today().isoformat()
     print(f"sessão do JPM vencida ({motivo}): rode `python probe_gringas.py --login jpm`", file=sys.stderr)
     try:
         from fontes import telegram
         if est.get("aviso_sessao") != hoje and telegram.disponivel():
-            telegram.enviar("<b>JPMorgan Research</b> · a sessão do portal venceu. No laptop: "
+            telegram.enviar(urgente=True, texto="<b>JPMorgan Research</b> · a sessão do portal venceu. No laptop: "
                             "<code>python probe_gringas.py --login jpm</code> (entre e feche a janela)")
             est["aviso_sessao"] = hoje
             _grava(ESTADO, est)
