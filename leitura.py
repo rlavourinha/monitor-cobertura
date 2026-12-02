@@ -128,7 +128,7 @@ def _classifica(it: dict, texto: str) -> dict:
     # diário de macro/estratégia vale como macro se o texto trata do Brasil (diário setorial só entra pela cobertura/setor)
     macro = esc["macro"] or (geral and bool(re.search(MACRO_DIARIO, base, re.I)) and bool(re.search(r"\bBra[sz]il", amostra))
                              and bool(re.search(escopo.MACRO_BR, amostra, re.I)))
-    fora = bool(re.search(EXCLUI, base, re.I)) or not (cob or esc["setores_cob"] or macro)
+    fora = (bool(re.search(EXCLUI, base, re.I)) and not escopo.cita_cobertura(base)) or not (cob or esc["setores_cob"] or macro)
     if geral and not fora:
         return {"temas": (["cobertura"] if cob else []) + (temas or ["setores" if esc["setores_cob"] else "outros"]),
                 "setores": setores, "cobertura": cob, "fora": False, "diario": True}

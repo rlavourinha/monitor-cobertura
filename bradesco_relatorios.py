@@ -63,8 +63,10 @@ def _meta(d: dict) -> dict:
          "chars": 0, "coletado": datetime.now().strftime("%Y-%m-%d %H:%M"),
          "hora_aprox": bool(d.get("ap") or d.get("hora_aprox"))}   # "há N horas" no portal (02/12/2026)
     chave = " ".join((m["empresa"], m["titulo"], m["sinopse"][:120]))
-    m["destaque"] = (escopo.destaque(" ".join((m["empresa"], m["titulo"]))) and not EXCLUI.search(chave)
-                     and not re.search(escopo.FORA, chave, re.I))
+    base = " ".join((m["empresa"], m["titulo"]))
+    # país na sinopse só exclui quando o título não nomeia a cobertura (Smart Fit cita México/Colômbia na sinopse)
+    m["destaque"] = (escopo.destaque(base) and not EXCLUI.search(chave)
+                     and (escopo.cita_cobertura(base) or not re.search(escopo.FORA, chave, re.I)))
     return m
 
 

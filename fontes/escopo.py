@@ -68,13 +68,22 @@ GERAL = (r"\bDaily\b|\bMorning\b|Fast Lane|Oil Column|Don'?t Miz|Earlybird|Roadm
 RENDA_FIXA = r"Deb[êe]ntures?|Bonds Weekly|Fixed Income|Credit Research|Credit Market|Renda Fixa"
 
 
+def cita_cobertura(base: str) -> bool:
+    """Título/empresa nomeia uma empresa de cobertura.json."""
+    return any(re.search(rx, base, re.I) for rx in cobertura().values())
+
+
 def e_geral(base: str) -> bool:
     """Diário/semanal/estratégia (vários assuntos num relatório só): a relevância sai do texto inteiro."""
     return bool(re.search(GERAL, base, re.I))
 
 
 def destaque(base: str) -> bool:
-    """Regra dos coletores: dentro do escopo pelo título OU diário/semanal/estratégia; nunca outro país ou renda fixa."""
+    """Regra dos coletores: dentro do escopo pelo título OU diário/semanal/estratégia; nunca outro país ou renda fixa.
+    Empresa da cobertura no título/empresa vence o filtro de país (02/12/2026: Smart Fit opera no México, Colômbia e
+    Chile e o resultado do 3T26 do BBI caiu como 'outro país')."""
+    if cita_cobertura(base):
+        return True
     if re.search(FORA, base, re.I) or re.search(RENDA_FIXA, base, re.I):
         return False
     return bool(destaque_rx().search(base)) or e_geral(base)
