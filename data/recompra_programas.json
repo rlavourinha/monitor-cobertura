@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-01",
+ "gerado": "2026-12-02",
  "empresas": {
   "BBDC4": {
    "vigente": true,
@@ -15,9 +15,9 @@
    "objetivo": "manter em tesouraria para posterior cancelamento ou alienação, sem redução do capital",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Renovação aprovada pelo CA em 30/04/2025 (FR 07/05/2025): até 106.584.881 ações (53.413.506 ON + 53.171.375 PN), de 08/05/2025 a 08/11/2026; executado não informado. Em 06/02/2025 o CA cancelou 50.158.200 ações (26.433.900 ON + 23.724.300 PN) do programa vigente desde 07/11/2023.",
+   "anterior": "Renovação aprovada pelo CA em 30/04/2025 para 08/05/2025–08/11/2026, até 106.584.881 ações (53.413.506 ON + 53.171.375 PN); executado não informado. Em fev/2025 foram canceladas 50.158.200 ações (26.433.900 ON + 23.724.300 PN) do programa vigente desde 07/11/2023.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579530&numSequencia=1104236&numVersao=1",
-   "nota": "Quantidade máxima = até 53.413.506 ON + até 53.171.375 PN. Circulação (data-base 15/10/2026) = 1.505.799.592 ON + 5.321.529.153 PN; tesouraria = 10.650.000 ON + 10.650.000 PN. O documento não traz % do free float."
+   "nota": "Limite de 53.413.506 ON e 53.171.375 PN. Circulação = 1.505.799.592 ON + 5.321.529.153 PN; tesouraria = 10.650.000 ON + 10.650.000 PN (data-base 15/10/2026). A tesouraria subiu de 15.000.000 (mai/2025) para 21.300.000 (out/2026), mas nenhum documento informa o executado do programa anterior."
   },
   "BBSE3": {
    "vigente": false,
@@ -33,9 +33,9 @@
    "objetivo": null,
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa divulgado em 04/08/2023, limite de 64.249.172 ON, encerrado em 04/02/2025 por prazo (18 meses): 55.591.700 ações adquiridas (86,53% do limite) a preço médio de R$ 32,20; tesouraria passou a 58.813.981 ações. Em 27/03/2026 o CA cancelou 58.600.000 ações em tesouraria.",
+   "anterior": "Programa divulgado em 04/08/2023 (18 meses), encerrado por prazo em 04/02/2025: adquiridas 55.591.700 ON (86,53% do limite de 64.249.172) a preço médio de R$ 32,20; 58.600.000 ações em tesouraria canceladas em 27/03/2026.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1330270&numSequencia=854996&numVersao=1",
-   "nota": "Nenhum documento no material aprova programa novo após o encerramento de 04/02/2025. Fonte aponta o FR de encerramento."
+   "nota": "O material não traz programa novo depois do encerramento de fev/2025."
   },
   "BPAC11": {
    "vigente": true,
@@ -53,7 +53,7 @@
    "executado_ate": null,
    "anterior": "Programa aprovado pelo CA em 11/11/2024: até R$ 2 bilhões em units BPAC11, prazo de até 18 meses; executado não informado.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588091&numSequencia=1112797&numVersao=1",
-   "nota": "Limite é financeiro (até R$ 2 bilhões); 35.893.754 units é a equivalência aproximada na data da aprovação, sem prejuízo de aquisições adicionais dentro do limite financeiro. Prazo 'de até 18 meses' sem data de início explícita: inicio = data da RCA e fim calculado (+18 meses). Circulação e tesouraria em units BPAC11."
+   "nota": "O limite é financeiro (R$ 2 bilhões); 35.893.754 units é a equivalência aproximada na data. O prazo é 'de até 18 meses' sem data explícita: início e fim foram calculados a partir da data da reunião. Circulação e tesouraria contadas em units."
   },
   "IRBR3": {
    "vigente": true,
@@ -66,12 +66,12 @@
    "pct_free_float": null,
    "acoes_circulacao": 81838786,
    "acoes_tesouraria_na_aprovacao": 0,
-   "objetivo": "manter em tesouraria para cancelamento ou entrega a beneficiários do plano de incentivo de longo prazo (AGE 03/11/2025)",
+   "objetivo": "manter em tesouraria para entrega ao plano de incentivo de longo prazo (AGE 03/11/2025) ou cancelar",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Último programa anterior com aquisições preponderantemente em fev/2020; as 420.125 ações remanescentes em tesouraria foram canceladas pelo CA em 13/01/2025.",
-   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1457667&numSequencia=982379&numVersao=1",
-   "nota": "O documento diz que o limite equivale a 5% do TOTAL de ações de emissão (não do free float). O FR cita só a entrega ao ILP como objetivo; o Anexo G da ata inclui também cancelamento. Há duas atas do CA de 15/12/2025 (362ª e 363ª) com o mesmo conteúdo."
+   "anterior": "Em 13/01/2025 o CA cancelou todas as 420.125 ações em tesouraria, compradas sobretudo em fev/2020 no programa anterior.",
+   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1457670&numSequencia=982382&numVersao=1",
+   "nota": "O documento dá 5% do TOTAL de ações, não da circulação; pela conta, 4.092.144 / 81.838.786 também dá cerca de 5%. Saíram duas atas com o mesmo conteúdo (362ª e 363ª RCA, ambas de 15/12/2025). O fato relevante cita só o plano de incentivo como objetivo; o Anexo G inclui também o cancelamento."
   },
   "ITUB4": {
    "vigente": true,
@@ -84,12 +84,12 @@
    "pct_free_float": 3.74,
    "acoes_circulacao": 5349627055,
    "acoes_tesouraria_na_aprovacao": 344662,
-   "objetivo": "entrega de ações a funcionários e administradores (remuneração/ILP) e cancelamento",
+   "objetivo": "entregar ações a funcionários e administradores (remuneração/ILP) e cancelar",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa aprovado pelo CA em 05/02/2025: até 200.000.000 PN, de 06/02/2025 a 05/02/2026 (R$ 3 bi do resultado de 2024 destinados a cancelamento); encerrado antecipadamente em 04/02/2026; executado não informado.",
+   "anterior": "Programa aprovado em 05/02/2025: até 200.000.000 PN de 06/02/2025 a 05/02/2026, com R$ 3 bi do resultado de 2024 destinados a cancelamento; encerrado antecipadamente em 04/02/2026; executado não informado.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1473198&numSequencia=997904&numVersao=1",
-   "nota": "FR diz que o programa vigora 'a partir desta data' (04/02/2026); a ata fixa as aquisições no período de 05/02/2026 a 04/08/2027. Circulação e tesouraria são de PN (data-base 31/12/2025); há também 456.130.473 ON em circulação. O % de 3,74% é sobre as PN em circulação."
+   "nota": "Circulação e tesouraria contam só as PN (data-base 31/12/2025); há ainda 456.130.473 ON em circulação. O fato relevante diz que o programa vale 'a partir desta data' (04/02); a ata fixa o período de compras em 05/02/2026–04/08/2027."
   },
   "MATD3": {
    "vigente": true,
@@ -102,12 +102,12 @@
    "pct_free_float": 16.11,
    "acoes_circulacao": 57773604,
    "acoes_tesouraria_na_aprovacao": 2080900,
-   "objetivo": "manter em tesouraria e depois cancelar, alienar, usar em remuneração baseada em ações e/ou em aquisições",
+   "objetivo": "tesouraria e posterior cancelamento, alienação, planos de remuneração em ações ou aquisições",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Quarto programa dá continuidade ao anterior (termos não detalhados no material). O CA cancelou 5.729.500 ações em tesouraria em 19/03/2025 e 5.879.200 em 10/09/2025.",
-   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1529539&numSequencia=1054245&numVersao=1",
-   "nota": "Limite equivale a 2,79% do total emitido e 16,11% das ações em circulação; mínimo de 15% em circulação conforme waiver da B3. Tesouraria limitada a 10% da circulação (art. 9º RCVM 77). A RCA de 01/06/2026 também aprovou financiamento FINEP."
+   "anterior": "3º programa (continuado pelo 4º) sem detalhes no material; tesouraria cancelada em mar/2025 (5.729.500 ON) e set/2025 (5.879.200 ON).",
+   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1529538&numSequencia=1054244&numVersao=1",
+   "nota": "4º Programa de Recompra. O limite equivale a 2,79% do total emitido. O percentual alto da circulação vem do waiver da B3, que permite free float mínimo de 15%; a tesouraria fica limitada a 10% da circulação (art. 9º da RCVM 77). A ata do CA de 01/06/2026 também aprovou o financiamento da FINEP."
   },
   "PSSA3": {
    "vigente": true,
@@ -120,12 +120,12 @@
    "pct_free_float": 10,
    "acoes_circulacao": 184736465,
    "acoes_tesouraria_na_aprovacao": 6441951,
-   "objetivo": "manter em tesouraria, cancelar ou alienar e/ou vincular ao plano de remuneração em ações",
+   "objetivo": "tesouraria, cancelamento ou alienação e/ou plano de remuneração em ações",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa aprovado pelo CA em 12/02/2025: até 18.472.080 ON (10% da circulação), substituído pelo atual (prazo terminaria em 20/02/2026); executado não informado.",
+   "anterior": "Programa aprovado em 12/02/2025 (até 18.472.080 ON, 10% da circulação), com término em 21/02/2026 e substituído pelo atual; executado não informado.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1517286&numSequencia=1041992&numVersao=1",
-   "nota": "Aditado em 06/05/2026 só para incluir outras corretoras e ratificar as negociações já feitas; demais termos inalterados. Em 06/05/2026: 179.560.487 ações em circulação e 4.173.238 em tesouraria (quantidade executada não informada)."
+   "nota": "Aditamento de 06/05/2026 só incluiu outras corretoras e ratificou as compras feitas até ali; os demais termos não mudaram. Em 06/05/2026 eram 179.560.487 ações em circulação e 4.173.238 em tesouraria; a ata não diz quanto foi comprado. Há uma divergência sobre o fim do programa anterior: a ata de 2026 cita 20/02/2026; a de 2025 implica prazo até 21/02/2026."
   },
   "RADL3": {
    "vigente": true,
@@ -138,12 +138,12 @@
    "pct_free_float": null,
    "acoes_circulacao": 1314212102,
    "acoes_tesouraria_na_aprovacao": 3831107,
-   "objetivo": "gerar valor ao acionista e atender aos ILPs; ações em tesouraria, canceladas ou alienadas",
+   "objetivo": "maximizar valor ao acionista e atender aos planos de ILP; tesouraria, cancelamento ou alienação",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa aprovado pelo CA em 05/11/2024: até 3.230.000 ON (0,25% da circulação), de 06/11/2024 a 06/05/2026, para ILP com ações restritas; executado não informado.",
+   "anterior": "Programa aprovado em 05/11/2024: até 3.230.000 ON (0,25% da circulação) para planos de ações restritas, de 06/11/2024 a 06/05/2026; executado não informado.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592289&numSequencia=1116995&numVersao=1",
-   "nota": "Limite financeiro de até R$ 600 milhões; 127.590.103 ON é o limite legal máximo (somado à tesouraria, não excede 10% da circulação). RCA em 22/11/2026, FR em 23/11/2026. Circulação e tesouraria com data-base 31/10/2026."
+   "nota": "O limite efetivo é financeiro (até R$ 600 milhões). 127.590.103 ON é o teto legal: somado à tesouraria, fica abaixo de 10% da circulação. Circulação e tesouraria com data-base 31/10/2026. A RCA é de 22/11/2026; o fato relevante saiu em 23/11 (duas versões)."
   },
   "RDOR3": {
    "vigente": true,
@@ -156,12 +156,12 @@
    "pct_free_float": null,
    "acoes_circulacao": null,
    "acoes_tesouraria_na_aprovacao": null,
-   "objetivo": "manter em tesouraria para posterior cancelamento ou alienação",
+   "objetivo": "manter em tesouraria e posteriormente cancelar ou alienar",
    "executado": null,
    "executado_ate": null,
-   "anterior": "3º programa aprovado em 15/12/2025: até 20.000.000 ON / R$ 1 bi, de 16/12/2025 a 15/12/2026, encerrado antecipadamente em 10/06/2026 com 14.725.400 ações adquiridas (R$ 539,6 mi, preço médio de R$ 36,64).",
+   "anterior": "3º programa (CA 15/12/2025; até 20 mi ON e R$ 1 bi, até 15/12/2026) encerrado antecipadamente em 10/06/2026 com 14.725.400 ON compradas (R$ 539,6 mi; médio de R$ 36,64); no mesmo dia foram canceladas 49 mi ações em tesouraria.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1533439&numSequencia=1058145&numVersao=1",
-   "nota": "4º programa, também limitado a R$ 1 bilhão. Na mesma RCA o CA cancelou 49.000.000 ações em tesouraria (capital passou a 2.240.292.590 ON). Circulação e tesouraria do Anexo G não aparecem no material (texto cortado). Programas anteriores: 1º (30 mi ações, concluído em dez/2024, preço médio de R$ 27,26) e 2º (18.265.000 ações, preço médio de R$ 27,37, encerrado em 15/12/2025)."
+   "nota": "4º programa, também limitado a R$ 1 bilhão. O documento diz só que o limite, somado à tesouraria, fica abaixo de 10% da circulação (após o cancelamento, o capital passou a 2.240.292.590 ON), sem dar circulação nem tesouraria. O 2º programa (2024-25) comprou 18.265.000 ON."
   },
   "RENT3": {
    "vigente": true,
@@ -170,16 +170,16 @@
    "inicio": null,
    "fim": "2027-07-21",
    "qtd_max": 72000000,
-   "especie": "ON",
+   "especie": null,
    "pct_free_float": null,
    "acoes_circulacao": 1003702555,
    "acoes_tesouraria_na_aprovacao": 28136325,
-   "objetivo": "liquidar concessões de ações/opções dos ILPs ou gerar valor; tesouraria e posterior alienação e/ou cancelamento",
+   "objetivo": "liquidar outorgas e opções dos planos de ILP ou maximizar valor; tesouraria, alienação e/ou cancelamento",
    "executado": null,
    "executado_ate": null,
    "anterior": "16º programa aprovado pelo CA em 19/07/2024: até 87.000.000 ações, de 23/07/2024 a 19/01/2026; executado não informado.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1456942&numSequencia=981654&numVersao=1",
-   "nota": "17º programa. O documento não dá data de início, só 'vigência até 21/07/2027', aprovado tendo em vista o término do 16º em 19/01/2026 (início provável em 20/01/2026). Circulação e tesouraria em 28/11/2025. O Anexo G ficou arquivado na sede e não está no material."
+   "nota": "17º programa. O documento não dá a data de início; diz só que o 16º termina em 19/01/2026 (o 17º provavelmente começa depois disso) e não especifica a espécie das ações. Circulação e tesouraria com data-base 28/11/2025. O Anexo G não aparece no material (está arquivado na sede)."
   },
   "SANB11": {
    "vigente": true,
@@ -192,12 +192,12 @@
    "pct_free_float": null,
    "acoes_circulacao": 749118940,
    "acoes_tesouraria_na_aprovacao": 27561544,
-   "objetivo": "gerar valor pela gestão da estrutura de capital e pagar administradores/funcionários (ILP); tesouraria ou alienação",
+   "objetivo": "maximizar valor (estrutura de capital) e pagar remuneração/ILP de administradores e funcionários; tesouraria ou alienação",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa anterior expirou em 06/08/2025 (termos e execução não informados no material).",
+   "anterior": "Programa anterior expirou em 06/08/2025; o material não traz detalhes.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1426722&numSequencia=951434&numVersao=1",
-   "nota": "Até 37.463.477 units (= 37.463.477 ON + 37.463.477 PN) ou ADRs, cerca de 1% do capital social total. Circulação e tesouraria somam ações ON e PN (não units), em 30/06/2025: circulação 360.657.265 ON + 388.461.675 PN; tesouraria 13.780.772 ON + 13.780.772 PN."
+   "nota": "Limite em units (cada uma = 1 ON + 1 PN) ou ADRs; equivale a cerca de 1% do capital social em 30/06/2025. Circulação = 360.657.265 ON + 388.461.675 PN (soma das ações, não de units); tesouraria = 13.780.772 ON + 13.780.772 PN, em 30/06/2025."
   },
   "SAUD3": {
    "vigente": false,
@@ -213,9 +213,9 @@
    "objetivo": null,
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa da Odontoprev (FR de 28/02/2024) encerrado em 29/08/2025: 7.403.600 ações recompradas a custo médio de R$ 10,06, das quais 6.670.377 foram canceladas na AGE de 01/04/2025; 732.100 ficaram em tesouraria.",
+   "anterior": "Programa da Odontoprev (fato relevante de 28/02/2024) encerrado em 29/08/2025: 7.403.600 ações recompradas a custo médio ajustado de R$ 10,06, das quais 6.670.377 canceladas na AGE de 01/04/2025; restaram 732.100 em tesouraria.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1418502&numSequencia=943214&numVersao=1",
-   "nota": "Documentos são da Odontoprev S.A. (pré-Bradsaúde). O material não traz programa novo após 29/08/2025."
+   "nota": "Os documentos são da Odontoprev (pré-Bradsaúde). O material não traz programa novo depois de ago/2025."
   },
   "SMFT3": {
    "vigente": true,
@@ -228,12 +228,12 @@
    "pct_free_float": 2.5,
    "acoes_circulacao": 556690345,
    "acoes_tesouraria_na_aprovacao": 2292560,
-   "objetivo": "tesouraria e posterior cancelamento ou alienação; pode atender a ILP com ações restritas",
+   "objetivo": "tesouraria e posterior cancelamento ou alienação; pode atender aos planos de ILP com ações restritas",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Primeiro programa aprovado em 19/11/2024: até 16.130.245 ON (5% da circulação), até 19/05/2026; 2.487.400 ações adquiridas; encerramento formalizado pelo CA em 25/05/2026.",
-   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1526443&numSequencia=1051149&numVersao=1",
-   "nota": "Segundo programa, aprovado pelo CA por maioria."
+   "anterior": "1º programa (CA 19/11/2024; até 16.130.245 ON, 5% de 322.604.918 em circulação; até 19/05/2026) encerrado com 2.487.400 ON compradas.",
+   "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1526442&numSequencia=1051148&numVersao=1",
+   "nota": "Segundo programa, aprovado por maioria. Há divergência sobre o encerramento do 1º: o fato relevante diz 19/05/2026 (fim do prazo); a ata aprova o encerramento em 25/05/2026."
   },
   "TIMS3": {
    "vigente": true,
@@ -246,12 +246,12 @@
    "pct_free_float": null,
    "acoes_circulacao": 763295382,
    "acoes_tesouraria_na_aprovacao": null,
-   "objetivo": "manter em tesouraria para posterior cancelamento",
+   "objetivo": "manter em tesouraria e posteriormente cancelar",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa 8 aprovado em 12/02/2025, encerrado em 12/08/2026: 46.884.500 ON adquiridas (~R$ 1 bi), das quais 28.678.509 foram canceladas em 16/12/2025 e 13.200.000 em 17/09/2026.",
+   "anterior": "Programa 8 (CA 12/02/2025) encerrado em 12/08/2026 com 46.884.500 ON compradas (~R$ 1 bi); 28.678.509 canceladas em 16/12/2025 e 13.200.000 em 17/09/2026.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1559545&numSequencia=1084251&numVersao=1",
-   "nota": "Programa 9, limitado a cerca de R$ 1 bilhão. O % informado (2,31%) é sobre o TOTAL de ações ordinárias, não sobre o free float. Tesouraria na aprovação não aparece no material (Anexo G cortado). A RCA de 17/09/2026 confirma que o plano atual segue em vigor."
+   "nota": "Programa 9, com valor máximo de R$ 1 bilhão. O limite equivale a cerca de 2,31% do TOTAL de ações ON, não da circulação. O texto da ata no material para antes do número de ações em tesouraria. A RCA de 17/09/2026 confirma que o plano segue em vigor."
   },
   "VIVT3": {
    "vigente": true,
@@ -264,12 +264,12 @@
    "pct_free_float": null,
    "acoes_circulacao": null,
    "acoes_tesouraria_na_aprovacao": null,
-   "objetivo": "manter em tesouraria e depois cancelar ou alienar, aplicando o caixa disponível",
+   "objetivo": "tesouraria, posterior cancelamento ou alienação; aplicação eficiente do caixa",
    "executado": null,
    "executado_ate": null,
-   "anterior": "Programa aprovado em 25/02/2025, encerrado em 20/02/2026: 49.613.856 ON adquiridas (ajustadas pelo grupamento/desdobramento de 15/04/2025), das quais 34.740.770 foram canceladas em 24/07/2025.",
+   "anterior": "Programa 2025-2026 (CA 25/02/2025) encerrado em 20/02/2026 com 49.613.856 ON compradas (ajustadas pelo grupamento/desdobramento de 15/04/2025), das quais 34.740.770 canceladas em 24/07/2025.",
    "fonte": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1480319&numSequencia=1005025&numVersao=1",
-   "nota": "Programa 2026-2027, valor máximo de R$ 1,0 bilhão. RCA em 20/02/2026, FR em 23/02/2026. Circulação e tesouraria do Anexo G não aparecem no material (texto cortado). No FR a quantidade do programa anterior está escrita '49.613.8561' (o '1' final é chamada de nota de rodapé)."
+   "nota": "Programa 2026-2027, com valor máximo de R$ 1,0 bilhão. O Anexo G (com circulação e tesouraria) aparece cortado no material."
   },
   "BBAS3": {
    "vigente": false,
@@ -308,5 +308,5 @@
    "nota": "Nenhum documento de recompra nos últimos 30 meses no material."
   }
  },
- "_hash": "7b4cf18c623412d89afe5d65b6e5794cef83563140c4b8273c83af11580adb8b"
+ "_hash": "31584055f25962964f12efa112f1e62501ec72d5dfe82fd8cadd028c6487151f"
 }
