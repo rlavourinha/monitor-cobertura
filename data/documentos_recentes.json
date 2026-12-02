@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-01T19:54",
+"atualizado": "2026-12-02T08:34",
 "documentos": [
+{
+"id": "CVM:1595779",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "08:27",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "12ª Emissão de Debêntures",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595779",
+"visto_em": "2026-12-02T08:34"
+},
 {
 "id": "CVM:1595655",
 "ticker": "SAUD3",
