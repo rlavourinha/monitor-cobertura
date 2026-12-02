@@ -15,7 +15,7 @@ $tarefas = @(
     @{ nome = "Monitor leitura jornais"; arg = "leitura_headless.py --jornais"; hora = "05:25"; dias = $todos; limite = 60 },
     @{ nome = "Monitor leitura manha";   arg = "leitura_headless.py --manha";   hora = "08:48"; dias = $todos; limite = 105 },
     @{ nome = "Monitor leitura tarde";   arg = "leitura_headless.py --tarde";   hora = "17:30"; dias = $todos; limite = 60 },
-    @{ nome = "Monitor leitura dia";     arg = "leitura_headless.py --dia";     hora = "19:04"; dias = $uteis; limite = 60 },
+    @{ nome = "Monitor leitura dia";     arg = "leitura_headless.py --dia";     hora = "20:45"; dias = $uteis; limite = 60 },
     @{ nome = "Monitor leitura extra";   arg = "leitura_headless.py --extra";   hora = "12:33"; dias = $uteis; limite = 60 }
 )
 

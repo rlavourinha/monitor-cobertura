@@ -1,3 +1,4 @@
+# HORÁRIOS: valem os de agendar_sellside.ps1 (01/12/2026); este script cria a tarefa e chama aquele no fim.
 # Agenda o coletor de relatórios do BTG: dias úteis às 07:40, 12:40 e 18:40 (usuário atual, sem admin).
 #   powershell -ExecutionPolicy Bypass -File .\agendar_btg.ps1          # cria/atualiza
 #   powershell -ExecutionPolicy Bypass -File .\agendar_btg.ps1 -Remover # remove
@@ -16,3 +17,5 @@ $gatilhos = @(
 $cfg = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName $nome -Action $acao -Trigger $gatilhos -Settings $cfg -Force | Out-Null
 "tarefa '$nome' registrada: dias úteis às 07:40, 12:40 e 18:40 ($py)"
+
+& (Join-Path $raiz "agendar_sellside.ps1")   # aplica a grade única de horários
