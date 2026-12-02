@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T10:54",
+"atualizado": "2026-12-02T11:34",
 "documentos": [
+{
+"id": "CVM:SEQ:162936",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "11:32",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 5",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162936&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-02T11:34"
+},
 {
 "id": "CVM:1595825",
 "ticker": "ITUB4",
