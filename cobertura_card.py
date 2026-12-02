@@ -325,6 +325,8 @@ def dados() -> dict:
         pls = [v for _, v in serie_pl if v]
         pl_hist = {"hoje": L.get("pl12"), "media": sum(pls) / len(pls) if pls else None, "min": min(pls) if pls else None,
                    "max": max(pls) if pls else None, "desde": serie_pl[0][0] if serie_pl else None}
+        if L.get("base") == "JPM" or (pl_hist["hoje"] and not pl_hist["desde"]):   # 02/12/2026: P/L do JPM (BPAC11 fora do guia do BTG), sem série
+            pl_hist.update({"fonte": "JPM", "media": None, "min": None, "max": None})
         # casas
         cs = RT.por_casa(casas.get(tk, []))
         preco = s[-1][1] if s else preco_rt
@@ -524,7 +526,7 @@ def html_card(D: dict) -> str:
             o.append('<p class="nota">Sem BDR na B3 (ou o MT5 estava fechado na última atualização).</p>')
         pl = p["pl"]
         if pl["hoje"] and pl.get("fonte") == "JPM":
-            o.append(f'<h4>P/L {date.today().year + 1} (JPM, levado ao preço de hoje)</h4><p class="dlin"><b>{_x(pl["hoje"])}</b> · '
+            o.append(f'<h4>P/L {"12m à frente" if p.get("br", True) and pl.get("desde") is None and p["tk"][-1:].isdigit() else date.today().year + 1} (JPM, levado ao preço de hoje)</h4><p class="dlin"><b>{_x(pl["hoje"])}</b> · '
                      'sem série histórica (o guia do BTG não cobre); decomposição do retorno indisponível.</p>')
         elif pl["hoje"]:
             if pl["min"] and pl["max"] and pl["max"] > pl["min"]:
