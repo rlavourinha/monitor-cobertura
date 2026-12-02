@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T08:34",
+"atualizado": "2026-12-02T10:54",
 "documentos": [
+{
+"id": "CVM:1595825",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "10:53",
+"categoria": "Ato Homologatório emitido pelo Banco Central",
+"form": null,
+"titulo": "Eleição de Diretor(a)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595825",
+"visto_em": "2026-12-02T10:54"
+},
 {
 "id": "CVM:1595779",
 "ticker": "RADL3",
