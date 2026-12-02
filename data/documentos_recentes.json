@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T18:34",
+"atualizado": "2026-12-02T18:54",
 "documentos": [
+{
+"id": "SEC:0001403161-26-000164",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-02",
+"hora": "18:49",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Rottenberg Julie B (GENERAL COUNSEL): exercício de opção de 10,967 ações; retenção p/ imposto de 5,581 ações a US$ 428.75",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000164/xslF345X06/form4.xml",
+"visto_em": "2026-12-02T18:54"
+},
+{
+"id": "SEC:0001403161-26-000163",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-02",
+"hora": "18:47",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Mcinerney Ryan (Chief Executive Officer): exercício de opção de 67,762 ações a US$ 134.76; retenção p/ imposto de 31,489 ações a US$ 428.75; venda de 5,875 ações a US$ 428.50",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000163/xslF345X06/form4.xml",
+"visto_em": "2026-12-02T18:54"
+},
 {
 "id": "SEC:0001141391-26-000128",
 "ticker": "MA",
