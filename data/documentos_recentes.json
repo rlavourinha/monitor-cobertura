@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T19:04",
+"atualizado": "2026-12-02T20:04",
 "documentos": [
+{
+"id": "CVM:1596237",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "19:56",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "AGE",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596237",
+"visto_em": "2026-12-02T20:04"
+},
+{
+"id": "CVM:1596236",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "19:55",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance; Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596236",
+"visto_em": "2026-12-02T20:04"
+},
+{
+"id": "CVM:1596235",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "19:49",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance; Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596235",
+"visto_em": "2026-12-02T19:54"
+},
 {
 "id": "SEC:0001403161-26-000168",
 "ticker": "V",
