@@ -31,7 +31,9 @@ const lerData = s => {
   if (/^(just now|now|a few seconds ago)$/i.test(s)) return fmt(new Date());
   m = s.match(/^(an?|one|\d+) (second|minute|hour|day)s? ago$/i);
   if (m) { const n = /^\d+$/.test(m[1]) ? +m[1] : 1; const u = {second: 1e3, minute: 6e4, hour: 36e5, day: 864e5}[m[2].toLowerCase()];
-           return fmt(new Date(Date.now() - n * u)); }
+           const t = new Date(Date.now() - n * u);
+           if (/day/i.test(m[2])) t.setHours(0, 0, 0, 0);   // "N days ago": só o dia (sem hora)
+           return fmt(t); }
   m = s.match(/^(today|yesterday)$/i);
   if (m) { const t = new Date(); if (/yesterday/i.test(m[1])) t.setDate(t.getDate() - 1); t.setHours(0, 0, 0, 0); return fmt(t); }
   m = s.match(/^(?:[A-Z][a-z]{2},? )?(\d{1,2}) ([A-Z][a-z]{2}),? (\d{4})(?:,? (\d{1,2}):(\d{2})\s*(AM|PM)?)?$/);
@@ -48,14 +50,16 @@ for (const a of document.querySelectorAll('a[href*="/report/"]')) {
   const L = a.innerText.split('\n').map(s => s.trim()).filter(Boolean);
   const iD = L.findIndex(s => lerData(s));
   const d = iD >= 0 ? lerData(L[iD]) : null;
-  todos.push({id, d, an: iD > 0 ? L[0] : '', co: (L[iD + 1] || '').slice(0, 80), t: (L[iD + 2] || '').slice(0, 220),
+  // 02/12/2026: "3 hours ago" o portal arredonda -> hora aproximada (ap=1); a Home (bdx_horas) troca pela exata
+  const ap = iD >= 0 && /^(an?|one|\d+) hours? ago$/i.test(L[iD]) ? 1 : 0;
+  todos.push({id, d, ap, an: iD > 0 ? L[0] : '', co: (L[iD + 1] || '').slice(0, 80), t: (L[iD + 2] || '').slice(0, 220),
               sin: (L.slice(iD + 3).join(' ') || '').replace(/^No Synopsis Available$/, '').slice(0, 300), url: '/report/' + id});
 }
 // A Busca Avançada só dá a hora dos relatórios de hoje; dias anteriores vêm sem hora (00:00). bradesco_chrome_horas.js,
 // rodado antes na Home, guarda a hora completa em localStorage['bdx_horas']: completa aqui.
 let _horas = {};
 try { _horas = JSON.parse(localStorage.getItem('bdx_horas') || '{}'); } catch (e) { _horas = {}; }
-for (const o of todos) if (o.d && o.d.endsWith(' 00:00') && _horas[o.id]) o.d = _horas[o.id];
+for (const o of todos) if (o.d && (o.d.endsWith(' 00:00') || o.ap) && _horas[o.id]) { o.d = _horas[o.id]; o.ap = 0; }
 if (caiu()) throw new Error('ACESSO_EXPIRADO: portal pede verificação por e-mail');
 if (!todos.length) throw new Error('LISTA_VAZIA: a Busca Avançada não devolveu nenhum card');
 const semData = todos.filter(o => !o.d).length;

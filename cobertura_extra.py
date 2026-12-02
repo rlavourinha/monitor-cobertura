@@ -49,7 +49,9 @@ def _regs(rel: str) -> list[dict]:
 def _hora(r: dict) -> str:
     h = str(r.get("hora") or "")
     h = h[11:16] if len(h) >= 16 else ""
-    return "" if h in ("", "00:00") else h
+    if h in ("", "00:00"):
+        return ""
+    return f"~{h[:2]}h" if r.get("hora_aprox") else h     # BBI "há N horas": só a hora cheia, marcada aproximada
 
 
 def relatorios(dias: int = DIAS_REL) -> dict[str, dict[str, list[dict]]]:
@@ -100,7 +102,7 @@ def relatorios(dias: int = DIAS_REL) -> dict[str, dict[str, list[dict]]]:
                 out[tk]["setor"].append(reg)
     for tk in out:
         for k, lim in (("empresa", MAX_EMPRESA), ("setor", MAX_SETOR)):
-            lst = sorted(out[tk][k], key=lambda x: (x["data"], x["hora"] or "99:99"), reverse=True)
+            lst = sorted(out[tk][k], key=lambda x: (x["data"], x["hora"].replace("~", "").replace("h", ":30") if x["hora"] else "99:99"), reverse=True)
             out[tk][k + "_n"] = len(lst)
             out[tk][k] = lst[:lim]
     return out

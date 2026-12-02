@@ -60,7 +60,8 @@ def _meta(d: dict) -> dict:
     m = {"id": d["id"], "data": hora[:10], "hora": hora[:16], "area": _limpa(d.get("co") or d.get("area")), "url": d.get("url") or f"/report/{d['id']}",
          "tipo": "", "empresa": _limpa(d.get("co") or d.get("empresa")), "titulo": _limpa(d.get("t") or d.get("titulo")),
          "analista": _limpa(d.get("an") or d.get("analista")), "sinopse": _limpa(d.get("sin") or d.get("sinopse")),
-         "chars": 0, "coletado": datetime.now().strftime("%Y-%m-%d %H:%M")}
+         "chars": 0, "coletado": datetime.now().strftime("%Y-%m-%d %H:%M"),
+         "hora_aprox": bool(d.get("ap") or d.get("hora_aprox"))}   # "há N horas" no portal (02/12/2026)
     chave = " ".join((m["empresa"], m["titulo"], m["sinopse"][:120]))
     m["destaque"] = (escopo.destaque(" ".join((m["empresa"], m["titulo"]))) and not EXCLUI.search(chave)
                      and not re.search(escopo.FORA, chave, re.I))
