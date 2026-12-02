@@ -721,10 +721,12 @@ def bloco_valuation(M: dict) -> str:
     sets = ""
     for r in V["setores"]:
         d_pl = (r["pl"] - r["pl_ini"]) if (r["pl"] and r["pl_ini"]) else None
-        # 30/11/2026: empresa a empresa (múltiplos e revisões do guia do BTG = research) saiu do site público; vai cifrado
-        # na aba Cobertura. Aqui ficam só os agregados por setor.
-        sets += (f'<div class="vset"><span class="n">{html.escape(r["setor"])}</span><b>{x1(r["pl"])}</b>'
-                 f'<span class="{B.dlt_cls(-d_pl if d_pl is not None else None)}">{dx(d_pl)}</span><span class="{B.dlt_cls(r["rev"])}">{B.pct(r["rev"])}</span></div>')
+        # 02/12/2026: empresa a empresa voltou ao aberto (pedido dele; o desktop já mostra o mesmo guia do BTG aberto)
+        filhos = "".join(emp(tk) for tk in sorted(r["tks"], key=lambda t: lin[t]["pl12"] or 999))
+        filhos += "".join(emp(tk).replace(f"<td>{tk}</td>", f"<td>{tk}<small> fora</small></td>", 1) for tk in sorted(r.get("fora") or [], key=lambda t: lin[t]["pl12"] or 999))
+        sets += (f'<details class="vset"><summary><span class="n">{html.escape(r["setor"])}</span><b>{x1(r["pl"])}</b>'
+                 f'<span class="{B.dlt_cls(-d_pl if d_pl is not None else None)}">{dx(d_pl)}</span><span class="{B.dlt_cls(r["rev"])}">{B.pct(r["rev"])}</span></summary>'
+                 f'<table><thead><tr><th>Papel</th><th>P/L</th><th>EV/EB.</th><th>P/VP</th><th>DY</th><th>Rev.</th></tr></thead><tbody>{filhos}</tbody></table></details>')
     RV = V.get("revisoes") or {}
     jan = "1 mês" if any(m["cel"].get("1 mês") for m in RV.get("mapa", [])) else "1 sem"
     COR = {"cortes disseminados": "var(--dn)", "corte pontual": "var(--dn)", "upgrades disseminados": "var(--up)", "upgrade pontual": "var(--up)"}
@@ -737,9 +739,10 @@ def bloco_valuation(M: dict) -> str:
         r = e.get("relatorio")
         return (f'<li><b>{e["tk"]}</b><span class="{B.dlt_cls(v)}">{B.pct(v, 0) if v is not None else "n.s."}</span>'
                 f'<small>{e["data"][8:]}/{e["data"][5:7]} · {html.escape((r["empresa"] + ": " + (r["titulo"] or ""))[:60]) if r else "sem relatório identificado"}</small></li>')
+    li_ev = "".join(_ev(e) for e in (RV.get("eventos") or [])[:5])
     bloco_rv = (f'<h3 class="sub">Revisões de lucro {V["ano0"] + 1} · {jan}</h3><ul class="lista dupla">{li_rv}</ul>'
-                '<p class="nota">Empresa a empresa e as maiores revisões do mês: aba Cobertura (cifrada).</p>')
-    cab = f'<div class="vset vcab"><span class="n">Setor</span><b>P/L</b><span>Δ</span><span>Rev. {str(a1)[2:]}</span></div>'
+                + (f'<h3 class="sub">Maiores revisões do mês</h3><ul class="lista dupla">{li_ev}</ul>' if li_ev else ""))
+    cab = f'<div class="vset vcab"><span class="n">Setor (toque abre)</span><b>P/L</b><span>Δ</span><span>Rev. {str(a1)[2:]}</span></div>'
     return _card("Valuation · múltiplos 12m", f'<div class="tiles">{tiles}</div>{cab}{sets}{bloco_rv}'
                  f'<p class="nota">Preço de tela ÷ lucro, EBITDA e dividendo de {a1 - 1} e {a1} do BTG Stock Guide, interpolados por dias até 31/12; P/VP com o PL dos controladores do último ITR (CVM). '
                  f'Agregados com as quantidades teóricas da carteira do Ibovespa. Δ e revisão desde {dd}; Δ negativo = ficou mais barato.</p>',
