@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T11:34",
+"atualizado": "2026-12-02T16:44",
 "documentos": [
+{
+"id": "CVM:SEQ:162939",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-02",
+"hora": "16:37",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 11",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162939&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-02T16:44"
+},
 {
 "id": "CVM:SEQ:162936",
 "ticker": "BBSE3",
