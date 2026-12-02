@@ -27,3 +27,4 @@ data/sec_titulos.json
 data/cobertura_yahoo.json
 data/cobertura_pares.json
 data/recompra_diaria_cache.json
+data/quedas_sessao.json
