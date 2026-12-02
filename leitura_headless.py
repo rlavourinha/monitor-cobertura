@@ -5,6 +5,7 @@ Tarefa Agendada do Windows (ver agendar_leituras.ps1) no lugar dos crons de sess
 
 Modos (um por rotina):
     python leitura_headless.py --jornais # jornais da madrugada (05:25, depois da coleta ResumoJornais das 05:05)
+    python leitura_headless.py --madrugada # só sell-side, edição madrugada (06:40, depois da coleta 05:35-06:33)
     python leitura_headless.py --manha   # complemento dos jornais (se houver novidade) + sell-side (08:48)
     python leitura_headless.py --dia      # só sell-side, edição noite (ex-cron 4 19)
     python leitura_headless.py --extra    # edição extra dos jornais em dia de evento (ex-cron 33 12)
@@ -342,6 +343,14 @@ def manha(sem_claude: bool, sem_telegram: bool) -> None:
     _log(f"MANHÃ fim · {a} · {b}")
 
 
+def madrugada(sem_claude: bool, sem_telegram: bool) -> None:
+    """06:40 todo dia (01/12/2026, pedido dele: ler o sell-side antes de sair de casa). Lê o que os coletores das
+    05:35-06:00 (+ BBI ~06:07, BBA ~06:28) trouxeram desde a leitura da noite; a das 08:48 fica só com o que chegar depois."""
+    _log("=== MADRUGADA ===")
+    b = _tenta(lambda: parte_sellside("madrugada", "2 a 6", sem_claude, sem_telegram), "sellside/madrugada")
+    _log(f"MADRUGADA fim · {b}")
+
+
 def dia(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== DIA ===")
     b = parte_sellside("noite", "3 a 7", sem_claude, sem_telegram)
@@ -384,6 +393,8 @@ if __name__ == "__main__":
             jornais(sem_claude, sem_telegram)
         elif "--tarde" in args:
             tarde(sem_claude, sem_telegram)
+        elif "--madrugada" in args:
+            madrugada(sem_claude, sem_telegram)
         elif "--manha" in args:
             manha(sem_claude, sem_telegram)
         elif "--dia" in args:

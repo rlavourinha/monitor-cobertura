@@ -32,7 +32,7 @@ REPETE_H = 6
 COLETAS = {"bba": ("Itaú BBA", [time(7, 40), time(10, 40), time(13, 40), time(16, 40), time(19, 40), time(22, 40)]),
            "bradesco": ("Bradesco", [time(9, 5), time(19, 5)])}
 TOLERANCIA = timedelta(minutes=75)
-# tarefas do Windows: nome -> horas máximas desde a última execução em dia útil (None = só olha o resultado)
+# tarefas do Windows: nome -> horas máximas desde a última execução (todo dia) (None = só olha o resultado)
 TAREFAS = {"Monitor BTG relatorios": 14, "Monitor checagem de precos": 30, "Monitor cartas de gestao": 30}
 CLI_AVISO_DIAS = 3      # avisa quando faltar isso (ou menos) para o login do Claude Code CLI vencer
 
@@ -109,7 +109,7 @@ def checa_tarefas(agora: datetime) -> list[str]:
             out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} em {x.get('t')}.")
         try:
             t = datetime.strptime(x["t"], "%Y-%m-%d %H:%M")
-            if horas and agora.weekday() < 5 and agora - t > timedelta(hours=horas) and agora.time() > time(9, 30):
+            if horas and agora - t > timedelta(hours=horas) and agora.time() > time(9, 30):   # todo dia desde 01/12/2026
                 out.append(f"tarefa '{nome}' não roda desde {t:%d/%m %H:%M}.")
         except Exception:
             pass
