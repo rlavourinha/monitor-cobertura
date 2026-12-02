@@ -1739,6 +1739,10 @@ def analise_valuation(M: dict) -> dict | None:
     setor_de = {k: c.most_common(1)[0][0] for k, c in _cont.items()}
 
     linhas = []
+    try:
+        JPMF = json.loads(LC.JPM_ARQ.read_text(encoding="utf-8")) if LC.JPM_ARQ.exists() else {}
+    except Exception:
+        JPMF = {}
     extra = set(getattr(config, "VALUATION_EXTRA", []))
     from datetime import timedelta as _td0
     lim_guia = (date.fromisoformat(max(L.get("guias") or [hoje])) - _td0(days=30)).isoformat()
@@ -1778,6 +1782,14 @@ def analise_valuation(M: dict) -> dict | None:
                       "cresc": (ult[3] / ult[2] - 1) if (ult[2] and ult[3] and ult[2] > 0) else None,
                       "rev": LC.revisao(tk, L, SA0), "mtm": "usd" if tk in FX[1] else ("mtm" if tk in FX[2] else ""),
                       "dpl": (pl - ser[0][1]) if (pl and ser) else None})
+        elif tk in JPMF and preco:       # 02/12/2026: fora do guia do BTG (BPAC11) -> LPA do JPM; só a linha, não os agregados
+            j = JPMF[tk]
+            e12, _ = LC.lpa12((j["data"], j["ano0"], j["lpa0"], j["lpa1"], "JPM"), hoje)
+            if e12 and e12 > 0:
+                r.update({"pl12": preco / e12, "obs": f"lucro do JPM ({j['data'][8:]}/{j['data'][5:7]})", "ano0": j["ano0"], "base": "JPM",
+                          "pl0": preco / j["lpa0"] if j["lpa0"] and j["lpa0"] > 0 else None,
+                          "pl1": preco / j["lpa1"] if j["lpa1"] > 0 else None,
+                          "cresc": (j["lpa1"] / j["lpa0"] - 1) if j["lpa0"] and j["lpa0"] > 0 else None})
         if r["x"]:
             r["ev12"] = LC.ev_ebitda12(r["x"], preco_de(r["x"]["prim"]), hoje)
             r["dy12"] = LC.dy12(r["x"], preco, hoje)

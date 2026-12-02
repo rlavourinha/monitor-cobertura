@@ -772,6 +772,44 @@ def lucro_sem_cambio(tk: str, pt: list, FX: tuple) -> float | None:
     return pt[5] / F.get(pt[0], 1.0) if (tk in usd or tk in mtm) else pt[5]
 
 
+JPM_ARQ = config.DATA / "lpa_jpm.json"
+
+
+def atualiza_jpm() -> bool:
+    """LPA do JPM (Adj. EPS FY, foto semanal em btg-research/globais/jpm_estimativas) SÓ das ações brasileiras que o guia
+    do BTG não traz ou deixou de trazer há mais de 30 dias (02/12/2026: BTG não publica estimativa da própria BPAC11).
+    Grava data/lpa_jpm.json = {tk: {data, ano0, lpa0, lpa1, preco_foto}}; devolve True quando o conteúdo mudou."""
+    from datetime import timedelta
+    pasta = config.RAIZ.parent / "btg-research" / "globais" / "jpm_estimativas"
+    fotos = sorted(pasta.glob("*.json"))
+    if not fotos:
+        return False
+    F = json.loads(fotos[-1].read_text(encoding="utf-8"))
+    L = carrega()
+    lim = (date.fromisoformat(max(L.get("guias") or [date.today().isoformat()])) - timedelta(days=30)).isoformat()
+    no_guia = {tk for tk, pts in (L.get("btg") or {}).items() if pts and pts[-1][0] >= lim and (pts[-1][2] or pts[-1][3])}
+    out = {}
+    for tk, e in (F.get("empresas") or {}).items():
+        if tk in no_guia or not re.fullmatch(r"[A-Z]{4}\d{1,2}", tk):
+            continue
+        lin = (e.get("linhas") or {}).get("Adj. EPS FY (R$)") or {}
+        ano = int(F["data"][:4])
+        def v(a):
+            x = next((x for k, x in lin.items() if k.startswith(f"FY{str(a)[2:]}")), None)
+            try:
+                return float(str(x).replace(",", ""))
+            except (TypeError, ValueError):
+                return None
+        l0, l1 = v(ano), v(ano + 1)
+        if l1:
+            out[tk] = {"data": F["data"], "ano0": ano, "lpa0": l0, "lpa1": l1, "preco_foto": e.get("preco_implicito")}
+    novo = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True)
+    if JPM_ARQ.exists() and JPM_ARQ.read_text(encoding="utf-8") == novo:
+        return False
+    JPM_ARQ.write_text(novo, encoding="utf-8")
+    return True
+
+
 def pl12_hoje(tk: str, preco: float | None, hoje: str | None = None, L: dict | None = None) -> dict | None:
     """P/L 12m à frente de um papel com o preço dado e o último guia: {valor, detalhe} (mesmo formato de trades.multiplo)."""
     from fontes import b3

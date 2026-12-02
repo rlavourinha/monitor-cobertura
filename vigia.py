@@ -486,7 +486,7 @@ def _publicar(res: dict) -> None:
         git("add", str(INTRADAY.relative_to(config.RAIZ)))
     if DIARIO.exists():
         git("add", str(DIARIO.relative_to(config.RAIZ)))
-    for p in (di.ARQ, di.HIST, dap.ARQ, dap.HIST, config.DATA / "lucros_casas.json"):
+    for p in (di.ARQ, di.HIST, dap.ARQ, dap.HIST, config.DATA / "lucros_casas.json", config.DATA / "lpa_jpm.json"):
         if p.exists():
             git("add", str(p.relative_to(config.RAIZ)))
     if git("diff", "--cached", "--quiet").returncode == 0:
@@ -548,6 +548,8 @@ def main() -> int:
         from fontes import lucros_casas
         if lucros_casas.atualiza_se_novo():
             print("lucros_casas: guia novo do BTG processado")
+        if lucros_casas.atualiza_jpm():
+            print("lucros_casas: LPA do JPM (papéis fora do guia do BTG) atualizado")
     except Exception as e:
         print(f"lucros_casas: {e}")
     print(f"{res['hora']}: {len(res['papeis'])} papéis, {len(res['alertas'])} alertas, {n} enviados; pregão {res['fracao_pregao']:.0%}; intraday {ni} séries")
