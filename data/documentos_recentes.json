@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-03T18:14",
+"atualizado": "2026-12-03T18:34",
 "documentos": [
+{
+"id": "CVM:1596674",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-03",
+"hora": "18:28",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Letras Financeiras Subordinadas Perpétuas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596674",
+"visto_em": "2026-12-03T18:34"
+},
 {
 "id": "CVM:1596596",
 "ticker": "SANB11",
