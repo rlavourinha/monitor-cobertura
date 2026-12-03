@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T21:54",
+"atualizado": "2026-12-03T14:44",
 "documentos": [
+{
+"id": "CVM:SEQ:162954",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-03",
+"hora": "14:35",
+"categoria": "ITR - Informações Trimestrais",
+"form": null,
+"titulo": "ITR · ref. 30/09/2026 · versão 2",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162954&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-03T14:44"
+},
 {
 "id": "SEC:0000950103-26-018757",
 "ticker": "NU",
