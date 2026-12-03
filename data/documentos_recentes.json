@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-03T16:54",
+"atualizado": "2026-12-03T17:14",
 "documentos": [
+{
+"id": "CVM:1596554",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-03",
+"hora": "17:08",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Renúncia de Diretor",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596554",
+"visto_em": "2026-12-03T17:14"
+},
 {
 "id": "CVM:1596548",
 "ticker": "BBDC4",
