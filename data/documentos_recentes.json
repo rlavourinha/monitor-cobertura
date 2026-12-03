@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-03T19:04",
+"atualizado": "2026-12-03T20:24",
 "documentos": [
+{
+"id": "CVM:1596794",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-03",
+"hora": "20:15",
+"categoria": "Comunicação sobre Transação entre Partes Relacionadas",
+"form": null,
+"titulo": "Transações entre Partes Relacionadas - Banco Votorantim S.A.",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596794",
+"visto_em": "2026-12-03T20:24"
+},
 {
 "id": "CVM:SEQ:162960",
 "ticker": "SAUD3",
