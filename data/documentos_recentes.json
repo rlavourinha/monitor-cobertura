@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-02T21:04",
+"atualizado": "2026-12-02T21:54",
 "documentos": [
+{
+"id": "SEC:0000950103-26-018757",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-02",
+"hora": "21:48",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Fragelli Henrique Camossa Saldanha (Chief Risk Officer): venda de 20,000 ações a US$ 13.00",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000095010326018757/xslF345X06/ownership.xml",
+"visto_em": "2026-12-02T21:54"
+},
 {
 "id": "CVM:1596273",
 "ticker": "RADL3",
