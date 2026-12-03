@@ -104,6 +104,28 @@ def checa_quedas(agora: datetime) -> tuple[list[str], set[str]]:
     return out, ja
 
 
+def _cauda_log(nome: str, n: int = 2) -> str:
+    """03/12/2026: as tarefas rodam por Claude/_rotinas/rodar.py, que grava a saída em rotinas-logs/<nome>/<dia>.log.
+    Devolve as últimas linhas da última execução (ou diz que ela não terminou = morta pelo limite de tempo)."""
+    import re
+    from pathlib import Path
+    pasta = Path(r"D:\rlavourinha\rotinas-logs") / (re.sub(r"[^\w\- ]", "_", nome).strip() or "tarefa")
+    try:
+        arq = max(pasta.glob("*.log"))
+        linhas = arq.read_text(encoding="utf-8", errors="replace").splitlines()
+        ini = max(i for i, l in enumerate(linhas) if "=== início" in l)
+        bloco = linhas[ini + 1:]
+        fim = bloco[-1] if bloco and "=== fim" in bloco[-1] else None
+        corpo = [l[9:].strip() for l in bloco if "=== " not in l and l[9:].strip()]
+        txt = " | ".join(c[:160] for c in corpo[-n:]) or "(sem saída)"
+        if not fim:
+            txt += " | (execução sem fim no log: morta pelo limite de tempo?)"
+        import html
+        return f" Log: {html.escape(txt)}"
+    except Exception:
+        return ""
+
+
 def checa_tarefas(agora: datetime) -> list[str]:
     out = []
     ps = ("Get-ScheduledTask | Where-Object {$_.TaskName -like 'Monitor*'} | ForEach-Object { $i = $_ | Get-ScheduledTaskInfo; "
@@ -124,7 +146,7 @@ def checa_tarefas(agora: datetime) -> list[str]:
             out.append(f"tarefa do Windows '{nome}' está desativada.")
             continue
         if x.get("r") not in (0, 267009, 267011):           # 267009 = rodando agora; 267011 = ainda não rodou
-            out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} em {x.get('t')}.")
+            out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} em {x.get('t')}.{_cauda_log(nome)}")
         try:
             t = datetime.strptime(x["t"], "%Y-%m-%d %H:%M")
             if horas and agora - t > timedelta(hours=horas) and agora.time() > time(9, 30):   # todo dia desde 01/12/2026
