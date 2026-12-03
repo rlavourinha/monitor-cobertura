@@ -302,6 +302,7 @@ def estimativas_relatorios() -> dict[str, list[dict]]:
             if est[0] < ano_d - (1 if mes_d <= 3 else 0):
                 continue                               # capa não rolada (anos velhos)
             vals: dict[int, dict] = {a: {} for a in est}
+            dl_real: dict[int, float] = {}             # dívida dos anos realizados: detecta troca de base (arrendamento)
             for lin in m.group(2).splitlines():
                 tok = lin.split()
                 if len(tok) <= len(cab):
@@ -311,6 +312,8 @@ def estimativas_relatorios() -> dict[str, list[dict]]:
                 if not k:
                     continue
                 for (a, e), s in zip(anos, tok[-len(cab):]):
+                    if not e and k == "caixa" and _num_fin(s) is not None:
+                        dl_real[a] = -_num_fin(s)
                     if e:
                         v = _num_fin(s)
                         if k == "caixa":
@@ -322,7 +325,8 @@ def estimativas_relatorios() -> dict[str, list[dict]]:
             tk = re.search(r"BBG:\s*([A-Z0-9]{4,6})\s+BZ", depois) or re.search(r"RIC:\s*([A-Z0-9]{4,6})\.SA", depois)
             if not tk or not any(v.get("lucro") is not None for v in vals.values()):
                 continue
-            out.setdefault(tk.group(1), []).append({"data": d, "id": r.get("id"), "titulo": r.get("titulo"), "anos": vals})
+            out.setdefault(tk.group(1), []).append({"data": d, "id": r.get("id"), "titulo": r.get("titulo"), "anos": vals,
+                                                    "dl_real": dl_real})
     for v in out.values():
         v.sort(key=lambda x: (x["data"], str(x["id"])))
     return out
@@ -364,6 +368,12 @@ def _aplica_relatorios(btg: dict[str, dict[str, list]]) -> dict[str, dict]:
             if perto(v[4], e0["lucro"], 0.005) and perto(v[5], e1["lucro"], 0.005) and \
                     (e0.get("dl") is None or v[11] is None or perto(v[11], e0["dl"], 0.01)):
                 continue
+            # dívida sem arrendamento (preferência do usuário, 03/12/2026): se a dívida de um ano JÁ REALIZADO subiu
+            # contra relatório anterior, o BTG passou a somar o arrendamento (Smart Fit 06/11/2026: 2025 de 4051 para
+            # 10325, com EBITDA ainda pré-IFRS 16) -> a dívida fica a do guia, que segue sem arrendamento.
+            arrend = any(rel["dl_real"].get(a) is not None and x["dl_real"].get(a) is not None and
+                         rel["dl_real"][a] - x["dl_real"][a] > max(0.2 * abs(x["dl_real"][a]), 100)
+                         for x in rels if x["data"] < rel["data"] for a in rel["dl_real"])
             acoes = v[8] / v[6]
             pos = lambda x: x if (x is not None and x > 0) else None     # o guia não tem lucro negativo (P/L sem sentido)
             nv = list(v)
@@ -371,14 +381,15 @@ def _aplica_relatorios(btg: dict[str, dict[str, list]]) -> dict[str, dict]:
             nv[2] = round(nv[4] / acoes, 6) if nv[4] else None
             nv[3] = round(nv[5] / acoes, 6) if nv[5] else None
             for i, k, e in ((9, "ebitda", e0), (10, "ebitda", e1), (11, "dl", e0), (12, "dl", e1)):
-                if e.get(k) is not None:
+                if e.get(k) is not None and not (k == "dl" and arrend):
                     nv[i] = e[k]
             for i, e in ((13, e0), (14, e1)):
                 if e.get("dps") is not None and e.get("eps") and nv[i - 11]:
                     nv[i] = round(e["dps"] * nv[i - 11] / e["eps"], 6)
             ss[d] = nv
             u = usados.setdefault(tk, {"id": rel["id"], "data": rel["data"], "titulo": rel["titulo"], "desde": d})
-            u.update({"id": rel["id"], "data": rel["data"], "titulo": rel["titulo"], "ate": d})
+            u.update({"id": rel["id"], "data": rel["data"], "titulo": rel["titulo"], "ate": d,
+                      "dl_guia": bool(arrend)})
     return usados
 
 

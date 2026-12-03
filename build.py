@@ -2100,7 +2100,7 @@ def slide_valuation(M: dict, V: dict | None = None) -> tuple[str, str] | None:
         if not x:
             return ""
         import html as _h
-        t = _h.escape(f'estimativa do relatório do BTG de {x["data"][8:]}/{x["data"][5:7]} ({x.get("titulo") or ""}): o guia diário ainda traz a anterior', quote=True)
+        t = _h.escape(f'estimativa do relatório do BTG de {x["data"][8:]}/{x["data"][5:7]} ({x.get("titulo") or ""}): o guia diário ainda traz a anterior' + ('; dívida líquida sem arrendamento, do guia (o relatório passou a somar o arrendamento)' if x.get("dl_guia") else ''), quote=True)
         return f'<sup title="{t}">r</sup>'
     def emp(tk):
         r = lin[tk]

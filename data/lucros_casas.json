@@ -264368,8 +264368,8 @@ false
 11663.3381,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264386,8 +264386,8 @@ false
 11367.5961,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264404,8 +264404,8 @@ false
 11503.1442,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264422,8 +264422,8 @@ false
 10997.918,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264458,8 +264458,8 @@ false
 10930.1433,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264476,8 +264476,8 @@ false
 10843.8855,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264494,8 +264494,8 @@ false
 10936.3047,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264512,8 +264512,8 @@ false
 10899.3373,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264530,8 +264530,8 @@ false
 11059.5312,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264548,8 +264548,8 @@ false
 11065.6914,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264566,8 +264566,8 @@ false
 12525.9197,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264584,8 +264584,8 @@ false
 13160.5338,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -264602,8 +264602,8 @@ false
 13006.5014,
 3074.0,
 3612.0,
-11787.0,
-11801.0,
+5224.55,
+6001.47,
 0.0,
 0.0,
 false
@@ -320535,343 +320535,392 @@ true
 "data": "2026-10-28",
 "titulo": "Challenging outlook",
 "desde": "2026-10-28",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "BBAS3": {
 "id": 124331,
 "data": "2026-11-16",
 "titulo": "Seeking flexibility on agro provisions",
 "desde": "2026-10-19",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "BRBI11": {
 "id": 124006,
 "data": "2026-11-05",
 "titulo": "Weak deal conversion",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "RADL3": {
 "id": 123945,
 "data": "2026-11-04",
 "titulo": "The power of consistency: growth beyond the GLP-1 boom",
 "desde": "2026-11-05",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "LREN3": {
 "id": 124345,
 "data": "2026-11-16",
 "titulo": "Discussions amid 2027 uncertainties",
 "desde": "2026-11-13",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "ASAI3": {
 "id": 124151,
 "data": "2026-11-10",
 "titulo": "Making scale pay off",
 "desde": "2026-10-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "SMFT3": {
 "id": 124040,
 "data": "2026-11-06",
 "titulo": "Flexing through the cycle",
 "desde": "2026-11-09",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": true
 },
 "AUAU3": {
 "id": 123774,
 "data": "2026-11-12",
 "titulo": "Synergies coming through",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "SBFG3": {
 "id": 123204,
 "data": "2026-11-09",
 "titulo": "A tougher playing field",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "TFCO4": {
 "id": 123249,
 "data": "2026-11-12",
 "titulo": "Resilient profitability despite softer sales",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "PNVL3": {
 "id": 123792,
 "data": "2026-11-05",
 "titulo": "Where defensiveness meets execution",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "LJQQ3": {
 "id": 123740,
 "data": "2026-11-05",
 "titulo": "Retail recovery gains traction, but earnings remain under pressure",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "CEAB3": {
 "id": 123140,
 "data": "2026-11-04",
 "titulo": "Weak, but slightly better than feared",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "VIVA3": {
 "id": 123142,
 "data": "2026-11-05",
 "titulo": "A duller shade of gold",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "ABEV3": {
 "id": 124519,
 "data": "2026-12-01",
 "titulo": "More Cash Than Earnings Suggest",
 "desde": "2026-10-29",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "MBRF3": {
 "id": 124263,
 "data": "2026-11-13",
 "titulo": "3Q26 Review - Resilient EBITDA, still no FCF",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "MDIA3": {
 "id": 124273,
 "data": "2026-11-13",
 "titulo": "3Q26 Review - A Tough Road to Recovery",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "BEEF3": {
 "id": 124196,
 "data": "2026-11-11",
 "titulo": "3Q26 Review - Well operationally, costly financially",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "EQTL3": {
 "id": 123809,
 "data": "2026-10-29",
 "titulo": "3Q26 operating preview",
 "desde": "2026-10-29",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "ENEV3": {
 "id": 124192,
 "data": "2026-11-11",
 "titulo": "Good results helped by gas and energy trading",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "ISAE4": {
 "id": 123913,
 "data": "2026-11-03",
 "titulo": "Good quarter",
 "desde": "2026-11-03",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "TAEE11": {
 "id": 124191,
 "data": "2026-11-11",
 "titulo": "3Q: Good quarter",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "ALUP11": {
 "id": 124000,
 "data": "2026-11-05",
 "titulo": "3Q: EBITDA slightly above; Bottom line below",
 "desde": "2026-11-05",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "PSSA3": {
 "id": 124577,
 "data": "2026-11-30",
 "titulo": "IFC to invest US$80mn in Porto Saúde",
 "desde": "2026-11-30",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "IRBR3": {
 "id": 124485,
 "data": "2026-11-24",
 "titulo": "A cash flow machine in search of growth",
 "desde": "2026-11-24",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "CASH3": {
 "id": 123968,
 "data": "2026-11-04",
 "titulo": "Weak operational momentum",
 "desde": "2026-11-05",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "COGN3": {
 "id": 124177,
 "data": "2026-11-11",
 "titulo": "Weak quarter, but largely anticipated",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "VVEO3": {
 "id": 124126,
 "data": "2026-11-10",
 "titulo": "Still a long way to go",
 "desde": "2026-11-10",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "HYPE3": {
 "id": 123717,
 "data": "2026-10-27",
 "titulo": "In-line operating trends; better deleveraging",
 "desde": "2026-10-27",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "WEGE3": {
 "id": 123590,
 "data": "2026-10-28",
 "titulo": "Safe haven status reclaimed",
 "desde": "2026-10-28",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "TUPY3": {
 "id": 124107,
 "data": "2026-11-09",
 "titulo": "Reassuring messages from the top",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "POMO4": {
 "id": 123666,
 "data": "2026-11-05",
 "titulo": "Looking for a north",
 "desde": "2026-11-05",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "POMO3": {
 "id": 123666,
 "data": "2026-11-05",
 "titulo": "Looking for a north",
 "desde": "2026-11-05",
-"ate": "2026-11-05"
+"ate": "2026-11-05",
+"dl_guia": false
 },
 "MYPK3": {
 "id": 123956,
 "data": "2026-11-04",
 "titulo": "Q3 was mostly above us, with signs of operating leverage",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "SMTO3": {
 "id": 124112,
 "data": "2026-11-09",
 "titulo": "FY2Q27 Review – Hitting the Bottom",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "TTEN3": {
 "id": 124622,
 "data": "2026-12-01",
 "titulo": "One Step Back, Two Steps Forward",
 "desde": "2026-10-27",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "JALL3": {
 "id": 124261,
 "data": "2026-11-12",
 "titulo": "FY2Q27 Review - A Recovery Still in Inventory",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "SOJA3": {
 "id": 124211,
 "data": "2026-11-12",
 "titulo": "3Q26 Review – Backlog Builds, Cash Reverses",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "RENT3": {
 "id": 124607,
 "data": "2026-12-01",
 "titulo": "November FIPE – Another leg down on pricing",
 "desde": "2026-11-10",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "GGPS3": {
 "id": 124278,
 "data": "2026-11-17",
 "titulo": "A testing year ahead",
 "desde": "2026-11-17",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "RAIL3": {
 "id": 124224,
 "data": "2026-11-15",
 "titulo": "The seeds of a comeback",
 "desde": "2026-11-16",
-"ate": "2026-12-01"
+"ate": "2026-12-01",
+"dl_guia": false
 },
 "MOTV3": {
 "id": 124231,
 "data": "2026-11-12",
 "titulo": "Inside the Motiverse",
 "desde": "2026-11-03",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "CURY3": {
 "id": 124052,
 "data": "2026-11-10",
 "titulo": "Solid Q3, with 71% ROE and FCF generation",
 "desde": "2026-10-08",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "MRVE3": {
 "id": 124056,
 "data": "2026-11-11",
 "titulo": "Better-than-expected Q3, helped by one-offs",
 "desde": "2026-10-08",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "DIRR3": {
 "id": 124050,
 "data": "2026-11-09",
 "titulo": "Strong margins drove a 6% EPS beat in Q3",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "PLPL3": {
 "id": 124057,
 "data": "2026-11-11",
 "titulo": "Soft Q3, with a 10% EPS miss",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "TEND3": {
 "id": 123495,
 "data": "2026-11-05",
 "titulo": "Worrisome 3Q26 results",
 "desde": "2026-10-08",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "AXIA3": {
 "id": 123969,
 "data": "2026-11-04",
 "titulo": "3Q: In-line EBITDA, strong bottom line",
 "desde": "2026-11-05",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 },
 "RIAA3": {
 "id": 124109,
 "data": "2026-11-09",
 "titulo": "A mixed quarter: solid execution, weaker credit trends",
 "desde": "2026-11-13",
-"ate": "2026-11-13"
+"ate": "2026-11-13",
+"dl_guia": false
 }
 },
 "eventos": [
