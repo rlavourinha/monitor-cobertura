@@ -1781,7 +1781,10 @@ def analise_valuation(M: dict) -> dict | None:
                       "pl1": preco / ult[3] if (preco and ult[3] and ult[3] > 0) else None,
                       "cresc": (ult[3] / ult[2] - 1) if (ult[2] and ult[3] and ult[2] > 0) else None,
                       "rev": LC.revisao(tk, L, SA0), "mtm": "usd" if tk in FX[1] else ("mtm" if tk in FX[2] else ""),
-                      "dpl": (pl - ser[0][1]) if (pl and ser) else None})
+                      "dpl": (pl - ser[0][1]) if (pl and ser) else None,
+                      # estimativa do último guia trocada pela do relatório de empresa do BTG, mais novo (lucros_casas)
+                      "rel": (lambda x: x if (x and x.get("ate") == ((L.get("btg") or {}).get(tk) or [[None]])[-1][0]) else None)(
+                          (L.get("relatorio_btg") or {}).get(tk))})
         elif tk in JPMF and preco:       # 02/12/2026: fora do guia do BTG (BPAC11) -> LPA do JPM; só a linha, não os agregados
             j = JPMF[tk]
             e12, _ = LC.lpa12((j["data"], j["ano0"], j["lpa0"], j["lpa1"], "JPM"), hoje)
@@ -2092,10 +2095,17 @@ def slide_valuation(M: dict, V: dict | None = None) -> tuple[str, str] | None:
     g = svg_linhas("pl-ibov", [("Ibovespa", S1, ib), ("Ex-Petro e Vale", S2, ibx)], 1, suf="x", W=700, H=190,
                    titulo="P/L 12 meses à frente, agregado (Σ valor ÷ Σ lucro, quantidades teóricas da carteira)")
     lin = {r["cod"]: r for r in V["linhas"]}
+    def rsup(r):
+        x = r.get("rel")
+        if not x:
+            return ""
+        import html as _h
+        t = _h.escape(f'estimativa do relatório do BTG de {x["data"][8:]}/{x["data"][5:7]} ({x.get("titulo") or ""}): o guia diário ainda traz a anterior', quote=True)
+        return f'<sup title="{t}">r</sup>'
     def emp(tk):
         r = lin[tk]
         return (f'<tr class="vs-emp" data-s="{{i}}" hidden><td style="text-align:left;padding-left:16px">{tk}</td><td>{num(r["peso"], 1, suf="%")}</td>'
-                f'<td><b>{x1(r["pl12"])}</b>{"*" if r["obs"] else ""}</td><td>{x1(r["ev12"])}</td><td>{num(r["pvp"], 2, suf="x")}</td><td>{pct(r["dy12"], 1, sinal=False)}</td>'
+                f'<td><b>{x1(r["pl12"])}</b>{"*" if r["obs"] else ""}{rsup(r)}</td><td>{x1(r["ev12"])}</td><td>{num(r["pvp"], 2, suf="x")}</td><td>{pct(r["dy12"], 1, sinal=False)}</td>'
                 f'<td class="{dlt_cls(-r["dpl"] if r["dpl"] is not None else None)}">{dx(r["dpl"])}</td><td class="{dlt_cls(r["rev"])}">{pct(r["rev"])}{ {"usd": "<sup>$</sup>", "mtm": "<sup>~</sup>"}.get(r.get("mtm"), "")}</td></tr>')
     ts = ""
     for i, r in enumerate(V["setores"]):
@@ -2125,7 +2135,7 @@ def slide_valuation(M: dict, V: dict | None = None) -> tuple[str, str] | None:
         return f' title="{t}"' if t else ""
     Ls = sorted(V["linhas"], key=lambda r: (r["setor"], r["pl12"] if r["pl12"] else 999))
     tr = "".join(f'<tr><td class="tk">{r["cod"]}<small>{r["setor"]}</small></td><td>{num(r["preco"], 2)}</td>'
-                 f'<td title="{r["obs"]}"><b>{x1(r["pl12"])}</b>{"*" if r["obs"] else ""}</td><td>{x1(r["pl0"])}</td><td>{x1(r["pl1"])}</td>'
+                 f'<td title="{r["obs"]}"><b>{x1(r["pl12"])}</b>{"*" if r["obs"] else ""}{rsup(r)}</td><td>{x1(r["pl0"])}</td><td>{x1(r["pl1"])}</td>'
                  f'<td>{x1(r["ev12"])}</td><td title="VPA {num(r["vpa"], 2)} · PL de {r["pl_data"] or "—"}">{num(r["pvp"], 2, suf="x")}</td><td>{pct(r["dy12"], 1, sinal=False)}</td>'
                  f'<td class="{dlt_cls(r["cresc"])}">{pct(r["cresc"], 0)}</td><td class="{dlt_cls(r["rev"])}"{marca_t(r)}>{pct(r["rev"])}{marca(r)}</td>'
                  f'<td class="{dlt_cls(-r["dpl"] if r["dpl"] is not None else None)}">{dx(r["dpl"])}</td><td>{spark(r["serie"])}</td>'
@@ -2145,7 +2155,7 @@ def slide_valuation(M: dict, V: dict | None = None) -> tuple[str, str] | None:
                  f"(EV/EBITDA − DL/EBITDA) e DL = DL/EBITDA × EBITDA. EV/EBITDA = EV atual (valor de mercado de tela + dívida líquida de fim de {a0} do BTG) ÷ EBITDA 12m. "
                  f"Lucro, EBITDA e dividendo 12m à frente = {a0} e {a0 + 1} interpolados por dias até 31/12, com o preço de tela (nunca o "
                  f"múltiplo pronto). P/VP = preço ÷ (PL dos controladores do último ITR/DFP na CVM ÷ ações em circulação). Agregados com as quantidades teóricas da "
-                 f"carteira atual; fora do guia: {', '.join(V['sem']) or '—'}. * = guia sem lucro {a0} (usa só {a0 + 1}). Rev. lucro e Δ P/L desde o 1º guia guardado "
+                 f"carteira atual; fora do guia: {', '.join(V['sem']) or '—'}. * = guia sem lucro {a0} (usa só {a0 + 1}). r = lucro, EBITDA e dívida do relatório de empresa do BTG, mais novo que o guia diário (tabela Financials da capa). Rev. lucro e Δ P/L desde o 1º guia guardado "
                  f"({dd}); Δ negativo (verde) = ficou mais barato. $ = empresa que o BTG modela em dólar: o lucro em reais muda a cada guia com o câmbio, e a "
                  f"revisão desconta esse fator (comum a essas empresas no guia); ~ = lucro marcado a mercado a cada guia (PRIO: câmbio e petróleo). Histórico em data/lucros_casas.json e data/pl_cvm.json. Recalculado a cada build "
                  f"(no pregão, a cada push do vigia ~5 min) com o preço do MT5; o ponto de hoje no gráfico usa esse preço.",

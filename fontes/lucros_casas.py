@@ -259,6 +259,129 @@ def le_guia(f: Path, data_pub: str | None = None) -> tuple[str | None, list[dict
     return data, [l for l in out if dup[(l["mcap"], l["preco"])] == 1]
 
 
+RE_FIN = re.compile(r"Financials \(R\$mn\)[ \t]+((?:12/\d{4}E?[ \t]*)+)\n(.*?)\nRating", re.S)
+ROTULOS_FIN = {"EBITDA": "ebitda", "Net Income": "lucro", "EPS (R$)": "eps", "Net DPS (R$)": "dps", "Net (debt) / cash": "caixa"}
+
+
+def _num_fin(s: str) -> float | None:
+    s = s.strip()
+    neg = s.startswith("(") and s.endswith(")")
+    try:
+        v = float(s.strip("()").replace(",", ""))
+    except ValueError:
+        return None                                    # "-" = sem número
+    return -v if neg else v
+
+
+def estimativas_relatorios() -> dict[str, list[dict]]:
+    """Tabela "Financials (R$mn)" da capa dos relatórios de empresa do BTG (data/btg/txt): lucro, EBITDA, LPA, DPA e
+    dívida líquida por ano, por ticker (BBG "XXXX BZ"; RIC "XXXX.SA" se faltar o BBG).
+
+    Motivo (03/12/2026): o Stock Guide diário pode ficar semanas com a estimativa velha. Smart Fit: o guia trouxe o
+    lucro/EBITDA/dívida de 04/09 até dez/26, enquanto o relatório pós-3T26 (06/11) já tinha outros números.
+    Só entram tabelas com o 1º ano estimado (E) no ano do relatório (ou no anterior até março): a capa da Cyrela de
+    25/11/2026 ainda trazia 2025E, modelo não rolado. Só R$ (tabelas em US$ ficam com o guia).
+    Retorna {tk: [{"data", "id", "titulo", "anos": {ano: {"lucro", "ebitda", "dl", "eps", "dps"}}}]} em ordem de data."""
+    p = BTG_DIR / "indice.json"
+    if not p.exists():
+        return {}
+    out: dict[str, list[dict]] = {}
+    for r in json.loads(p.read_text(encoding="utf-8")).values():
+        f = BTG_DIR / "txt" / f"{r.get('id')}.txt"
+        d = r.get("data") or ""
+        if not f.exists() or len(d) != 10:
+            continue
+        t = f.read_text(encoding="utf-8", errors="replace")
+        for m in RE_FIN.finditer(t):
+            cab = m.group(1).split()
+            anos = [(int(c[3:7]), c.endswith("E")) for c in cab]
+            est = [a for a, e in anos if e]
+            if not est:
+                continue
+            ano_d, mes_d = int(d[:4]), int(d[5:7])
+            if est[0] < ano_d - (1 if mes_d <= 3 else 0):
+                continue                               # capa não rolada (anos velhos)
+            vals: dict[int, dict] = {a: {} for a in est}
+            for lin in m.group(2).splitlines():
+                tok = lin.split()
+                if len(tok) <= len(cab):
+                    continue
+                rot = " ".join(tok[:-len(cab)])
+                k = ROTULOS_FIN.get(rot)
+                if not k:
+                    continue
+                for (a, e), s in zip(anos, tok[-len(cab):]):
+                    if e:
+                        v = _num_fin(s)
+                        if k == "caixa":
+                            k2, v = "dl", (-v if v is not None else None)
+                        else:
+                            k2 = k
+                        vals[a][k2] = v
+            depois = t[m.end():m.end() + 400]
+            tk = re.search(r"BBG:\s*([A-Z0-9]{4,6})\s+BZ", depois) or re.search(r"RIC:\s*([A-Z0-9]{4,6})\.SA", depois)
+            if not tk or not any(v.get("lucro") is not None for v in vals.values()):
+                continue
+            out.setdefault(tk.group(1), []).append({"data": d, "id": r.get("id"), "titulo": r.get("titulo"), "anos": vals})
+    for v in out.values():
+        v.sort(key=lambda x: (x["data"], str(x["id"])))
+    return out
+
+
+def _aplica_relatorios(btg: dict[str, dict[str, list]]) -> dict[str, dict]:
+    """Troca a estimativa do guia pela do relatório de empresa do BTG quando o relatório é mais novo que a versão do guia.
+    Versão do guia = (lucro ano0, lucro ano1, dívida ano0); a data dela é a 1ª vez que apareceu (um guia avulso no meio,
+    como o de 13/11/2026, não a "rejuvenesce"). Vale para cada guia com data >= a do relatório; preço e valor de mercado
+    seguem do guia. LPA = lucro do relatório ÷ ações implícitas no guia (valor de mercado ÷ preço), na unidade do guia."""
+    try:
+        REL = estimativas_relatorios()
+    except Exception as e:
+        print(f"  relatórios do BTG: {e}", file=sys.stderr)
+        return {}
+    grupo = {t: tks for tks in MAPA_BTG.values() for t in tks}
+    usados: dict[str, dict] = {}
+    for tk, ss in btg.items():
+        rels = next((REL[t] for t in grupo.get(tk, [tk]) if t in REL), None)
+        if not rels:
+            continue
+        versao = lambda v: (round(v[4] or 0), round(v[5] or 0), round(v[11] or 0))
+        primeira: dict = {}
+        for d in sorted(ss):
+            primeira.setdefault(versao(ss[d]), d)
+        for d in sorted(ss):
+            v = ss[d]
+            if v[15] or v[7] != "BRL" or not (v[6] and v[8]):
+                continue
+            rel = next((x for x in reversed(rels) if x["data"] <= d), None)
+            if not rel or rel["data"] <= primeira[versao(v)]:
+                continue                               # o guia já tem estimativa igual ou mais nova que o relatório
+            e0, e1 = rel["anos"].get(v[1]), rel["anos"].get(v[1] + 1)
+            if not (e0 and e1 and e0.get("lucro") is not None and e1.get("lucro") is not None):
+                continue
+            # relatório que só repete o guia (tabela em R$ mn inteiros): o guia já está em dia, fica como está
+            perto = lambda a, b, tol: (a is None and (b is None or b <= 0)) or \
+                (a is not None and b is not None and abs(a - b) <= max(tol * abs(a), 1.0))
+            if perto(v[4], e0["lucro"], 0.005) and perto(v[5], e1["lucro"], 0.005) and \
+                    (e0.get("dl") is None or v[11] is None or perto(v[11], e0["dl"], 0.01)):
+                continue
+            acoes = v[8] / v[6]
+            pos = lambda x: x if (x is not None and x > 0) else None     # o guia não tem lucro negativo (P/L sem sentido)
+            nv = list(v)
+            nv[4], nv[5] = pos(e0["lucro"]), pos(e1["lucro"])
+            nv[2] = round(nv[4] / acoes, 6) if nv[4] else None
+            nv[3] = round(nv[5] / acoes, 6) if nv[5] else None
+            for i, k, e in ((9, "ebitda", e0), (10, "ebitda", e1), (11, "dl", e0), (12, "dl", e1)):
+                if e.get(k) is not None:
+                    nv[i] = e[k]
+            for i, e in ((13, e0), (14, e1)):
+                if e.get("dps") is not None and e.get("eps") and nv[i - 11]:
+                    nv[i] = round(e["dps"] * nv[i - 11] / e["eps"], 6)
+            ss[d] = nv
+            u = usados.setdefault(tk, {"id": rel["id"], "data": rel["data"], "titulo": rel["titulo"], "desde": d})
+            u.update({"id": rel["id"], "data": rel["data"], "titulo": rel["titulo"], "ate": d})
+    return usados
+
+
 def atualiza() -> dict:
     """Relê todos os guias do BTG e regrava data/lucros_casas.json. Um ponto por data de fechamento do guia."""
     btg: dict[str, dict[str, list]] = {}
@@ -326,6 +449,7 @@ def atualiza() -> dict:
             if v[15]:
                 v[4] = round(v[2] * acoes, 2) if v[2] else None
                 v[5] = round(v[3] * acoes, 2) if v[3] else None
+    rel_usados = _aplica_relatorios(btg)                # relatório de empresa mais novo que o guia (Smart Fit, dez/26)
     out = {"atualizado": date.today().isoformat(), "guias": sorted(set(datas)), "arquivos": sorted(f.stem for _, f in guias_btg()),
            "fonte": "BTG Pactual Stock Guide (LatAm Valuation Summary): LPA = último preço ÷ P/L; lucro = valor de mercado ÷ P/L; EBITDA = valor de mercado ÷ (EV/EBITDA − DL/EBITDA); DL = DL/EBITDA × EBITDA; DPA = DY × preço (R$ mn)",
            "campos": ["data_guia", "ano0", "lpa_ano0", "lpa_ano1", "lucro_ano0", "lucro_ano1", "preco_guia", "moeda",
@@ -348,6 +472,8 @@ def atualiza() -> dict:
     if "bba" in ant:
         out["bba"] = ant["bba"]
     out["setor_guia"] = {**(ant.get("setor_guia") or {}), **setor_guia}
+    # sem data/btg/txt (outro PC) não há como reler os relatórios: mantém a marcação anterior
+    out["relatorio_btg"] = rel_usados if (BTG_DIR / "txt").exists() else (ant.get("relatorio_btg") or {})
     try:
         out["eventos"] = eventos_revisao(out)
     except Exception as e:
