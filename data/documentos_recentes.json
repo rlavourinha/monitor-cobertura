@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T00:04",
+"atualizado": "2026-12-04T07:05",
 "documentos": [
 {
 "id": "CVM:1596794",
@@ -1575,13 +1575,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-23",
 "hora": "18:08",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Aquisição de Ações de Emissão da Própria Companhia",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1592556",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592556&numSequencia=1117262&numVersao=2",
 "visto_em": "2026-11-30T09:53"
 },
 {
@@ -1617,13 +1617,13 @@
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-23",
 "hora": "11:27",
 "categoria": "Relatório Proventos",
 "form": null,
 "titulo": "Relatório Proventos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1592379",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592379&numSequencia=1117085&numVersao=2",
 "visto_em": "2026-11-30T12:31"
 },
 {
@@ -1631,13 +1631,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-23",
 "hora": "11:13",
 "categoria": "Comunicado ao Mercado",
 "form": null,
-"titulo": "Aquisição/Alienação de Participação Acionária Relevante",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1592330",
+"titulo": "Comunicado ao Mercado · Aquisição/Alienação de Participação Acionária (art. 12 da Instr. CVM nº 358)",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592330&numSequencia=1117036&numVersao=1",
 "visto_em": "2026-11-30T09:53"
 },
 {
@@ -1645,13 +1645,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-23",
 "hora": "07:55",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Aquisição de Ações de Emissão da Própria Companhia",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1592290",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592290&numSequencia=1116996&numVersao=1",
 "visto_em": "2026-11-30T09:53"
 },
 {
@@ -1659,13 +1659,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-23",
 "hora": "07:53",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Aquisição de Ações de Emissão da Própria Companhia",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1592289",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1592289&numSequencia=1116995&numVersao=1",
 "visto_em": "2026-11-30T09:53"
 },
 {
