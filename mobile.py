@@ -427,7 +427,7 @@ def bloco_ust() -> str:
     g = B.svg_curva_ust(W=400, H=170, cab=False).replace("var(--axis)", "var(--mut)").replace("var(--s3)", VERDE).replace("var(--s4)", AMBAR)
     cores = [("hoje", "var(--s1)", d0), ("dia ant.", AMBAR, ds[-2] if len(ds) > 1 else None), ("1 semana", "var(--s2)", antes(7)),
              ("1 mês", VERDE, antes(30)), ("1 ano", "var(--mut)", antes(365))]
-    leg = "".join(f'<span style="margin-right:10px;white-space:nowrap"><i style="display:inline-block;width:12px;height:3px;background:{c};vertical-align:3px;margin-right:4px"></i>{l} {d[8:]}/{d[5:7]}{"/" + d[2:4] if l == "1 ano" else ""}</span>' for l, c, d in cores if d)
+    leg = "".join(f'<span style="margin-right:10px;white-space:nowrap"><i style="display:inline-block;width:12px;height:0;border-top:{"3px dashed" if l in ("dia ant.", "1 ano") else "3px solid"} {c};vertical-align:3px;margin-right:4px"></i>{l} {d[8:]}/{d[5:7]}{"/" + d[2:4] if l == "1 ano" else ""}</span>' for l, c, d in cores if d)
     h = S[d0]
     rows = ""
     for k in ("2a", "10a", "30a"):

@@ -841,7 +841,7 @@ def svg_curva_ust(W=540, H=150, cab: bool = True) -> str:
     S1, S2, S3, S4, MUT = "var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--axis)"
     d_ant = ds[-2] if len(ds) > 1 else None                # dia anterior com dado (delta do dia)
     comp = [(antes(365), "1 ano", MUT, "stroke-dasharray:5 3;stroke-width:1.4"), (antes(30), "1 mês", S3, "stroke-width:1.4"),
-            (antes(7), "1 semana", S2, "stroke-width:1.4"), (d_ant, "dia anterior", S4, "stroke-width:1.6"), (d0, "hoje", S1, "stroke-width:2.4")]
+            (antes(7), "1 semana", S2, "stroke-width:1.4"), (d_ant, "dia anterior", S4, "stroke-width:1.6;stroke-dasharray:4 3"), (d0, "hoje", S1, "stroke-width:2.4")]
     comp = [c for c in comp if c[0]]
     ys = [v for d, *_ in comp for v in S[d] if v is not None]
     lo, hi = min(ys) - 0.15, max(ys) + 0.15
@@ -868,7 +868,9 @@ def svg_curva_ust(W=540, H=150, cab: bool = True) -> str:
             out.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/><text class="tick" x="{ML - 5}" y="{Y(t) + 4:.1f}" text-anchor="end">{num(t, 1)}</text>')
     for i, r in enumerate(rot):
         out.append(f'<text class="tick" x="{X(i):.1f}" y="{H - 5}" text-anchor="middle">{r}</text>')
-    for d, lab, cor, est in comp:
+    # 04/12/2026: o dia anterior vai POR CIMA de hoje, tracejado. Com Δ de 0-1 bp ele ficava inteiro embaixo da linha grossa
+    # de hoje e sumia ("Cadê o dia anterior?"); tracejado por cima, o azul de hoje continua aparecendo nos vãos.
+    for d, lab, cor, est in sorted(comp, key=lambda c: c[1] == "dia anterior"):
         v = S[d]
         segs, pen = [], "M"
         for i, y in enumerate(v):
