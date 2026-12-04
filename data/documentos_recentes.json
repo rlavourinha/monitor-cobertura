@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T18:28",
+"atualizado": "2026-12-04T18:45",
 "documentos": [
+{
+"id": "SEC:0001403161-26-000170",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-04",
+"hora": "18:41",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Fabara Paul D (CHIEF RISK & CLIENT SVCS OFC): venda de 6,902 ações a US$ 423.99",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000170/xslF345X06/form4.xml",
+"visto_em": "2026-12-04T18:45"
+},
+{
+"id": "SEC:0001403161-26-000169",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-04",
+"hora": "18:38",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Taneja Rajat (PRESIDENT, TECHNOLOGY): venda de 19,239 ações a US$ 425.14",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000169/xslF345X06/form4.xml",
+"visto_em": "2026-12-04T18:45"
+},
 {
 "id": "SEC:0001141391-26-000130",
 "ticker": "MA",
