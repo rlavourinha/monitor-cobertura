@@ -1,0 +1,8 @@
+{
+ "_doc": "Eventos que não estão em documento CVM/SEC; cada um com a fonte primária (site de RI da empresa). agenda.py lê este arquivo.",
+ "eventos": [
+  {"data": "2026-12-08", "hora": "15:30", "quem": "NU", "area": "micro", "pais": "EUA", "evento": "Investor Day 2026 (webcast)",
+   "status": "confirmada", "peso": 2, "fonte": "RI do Nubank (nu.com/en/investors), lido em 04/12/2026: 8/12, 13:30 ET",
+   "link": "https://nu.com/en/investors/investor-day-2026/"}
+ ]
+}

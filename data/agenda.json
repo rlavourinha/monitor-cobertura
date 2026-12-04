@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04 16:46",
+ "atualizado": "2026-12-04 16:48",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -101,6 +101,18 @@
    "peso": 1,
    "fonte": "IBGE",
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
+  },
+  {
+   "data": "2026-12-08",
+   "hora": "15:30",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "NU",
+   "evento": "Investor Day 2026 (webcast)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "RI do Nubank (nu.com/en/investors), lido em 04/12/2026: 8/12, 13:30 ET",
+   "link": "https://nu.com/en/investors/investor-day-2026/"
   },
   {
    "data": "2026-12-08",
