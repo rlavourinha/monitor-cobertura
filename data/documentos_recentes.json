@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T09:34",
+"atualizado": "2026-12-04T14:24",
 "documentos": [
+{
+"id": "CVM:1596992",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-04",
+"hora": "14:21",
+"categoria": "Resultado / Dados Econ.-Financeiros",
+"form": null,
+"titulo": "Relatório Moody´s Rating Action",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596992",
+"visto_em": "2026-12-04T14:24"
+},
 {
 "id": "CVM:1596905",
 "ticker": "BBAS3",
