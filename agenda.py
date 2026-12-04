@@ -5,7 +5,7 @@ Macro, só fonte oficial:
           IBGE (API v3 de calendário: IPCA, IPCA-15, PIB, PNAD, PIM, PMC, PMS)
   EUA     Fed (FOMC, federalreserve.gov/monetarypolicy/fomccalendars.htm), BEA (PIB e PCE, calendário .ics),
           BLS (payroll, CPI, PPI, JOLTS: data/agenda_bls.json, lido à mão porque o BLS devolve 403 a robô)
-Micro (cobertura.json + Localiza/Cyrela/Cury):
+Micro (só cobertura.json):
   - documentos da própria empresa (CVM/SEC, data/documentos_recentes.json): comunicado de data de resultado, teleconferência,
     investor day, calendário de eventos corporativos. O Opus lê o PDF e extrai a data -> data/agenda_docs.json (acumula:
     a data anunciada continua na agenda depois que o documento sai da janela de 45 dias). Status "confirmada".
@@ -35,7 +35,7 @@ MATERIAL = config.OUTPUT / "agenda_material.md"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"}
 BRT, NY = ZoneInfo("America/Sao_Paulo"), ZoneInfo("America/New_York")
 ANTES, DEPOIS = 3, 200                            # janela: 3 dias para trás, ~6 meses para frente
-ACOMPANHA = {"RENT3": "Localiza", "CYRE3": "Cyrela", "CURY3": "Cury"}
+ACOMPANHA: dict[str, str] = {}               # 04/12: Cyrela e Cury fora a pedido dele (Localiza já está no cobertura.json)
 YAHOO = {"NU": "NU", "XP": "XP", "INTR": "INTR", "V": "V", "MA": "MA", "VZ": "VZ", "TEF": "TEF.MC", "TIT": "TIT.MI", "CEF": None}
 
 # BCB: o que entra (Comef e IC-Br ficam de fora). peso 2 = destaque na agenda

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04 15:57",
+ "atualizado": "2026-12-04 16:46",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -27,9 +27,7 @@
   "MA": "Mastercard",
   "VZ": "Verizon",
   "TEF": "Telefónica S.A.",
-  "TIT": "Telecom Italia",
-  "CYRE3": "Cyrela",
-  "CURY3": "Cury"
+  "TIT": "Telecom Italia"
  },
  "eventos": [
   {
@@ -1147,18 +1145,6 @@
    "peso": 2,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-18",
-   "hora": "07:00",
-   "area": "micro",
-   "pais": "BR",
-   "quem": "CYRE3",
-   "evento": "Resultado do trimestre",
-   "status": "confirmada",
-   "peso": 2,
-   "fonte": "Yahoo",
-   "link": "https://finance.yahoo.com/quote/CYRE3.SA/"
   },
   {
    "data": "2027-03-23",
