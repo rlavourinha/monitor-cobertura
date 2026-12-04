@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-03T20:24",
+"atualizado": "2026-12-04T00:04",
 "documentos": [
 {
 "id": "CVM:1596794",
@@ -6315,104 +6315,6 @@
 "titulo": "Aviso de venda de insider (144) · Malady Kyle: 1,100 ações (US$ 0.0 mi)",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/000195917326007427/xsl144X01/primary_doc.xml",
 "visto_em": "2026-11-30T12:31"
-},
-{
-"id": "CVM:1578476",
-"ticker": "BPAC11",
-"nome": "BTG Pactual",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-19",
-"hora": "19:07",
-"categoria": "Calendário de Eventos Corporativos",
-"form": null,
-"titulo": "Calendário de Eventos Corporativos",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578476&numSequencia=1103182&numVersao=2",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001864163-26-000085",
-"ticker": "INTR",
-"nome": "Inter & Co",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-19",
-"hora": "19:03",
-"categoria": null,
-"form": "6-K",
-"titulo": "Aquisição ou fusão",
-"link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000085/intr-20261019.htm",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1578457",
-"ticker": "RENT3",
-"nome": "Localiza Rent a Car",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-19",
-"hora": "18:41",
-"categoria": "Documentos de Oferta de Distribuição Pública",
-"form": null,
-"titulo": "49ª emissão de debêntures da Localiza Rent a Car S.A.",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578457&numSequencia=1103163&numVersao=1",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001141391-26-000118",
-"ticker": "MA",
-"nome": "Mastercard",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-19",
-"hora": "17:10",
-"categoria": null,
-"form": "4",
-"titulo": "Insider · Ling Hai (Chief Financial Officer): exercício de opção de 4,317 ações a US$ 112.31; venda de 4,317 ações a US$ 620.00",
-"link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000118/xslF345X06/wk-form4_1792440656.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001864163-26-000083",
-"ticker": "INTR",
-"nome": "Inter & Co",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-19",
-"hora": "09:02",
-"categoria": null,
-"form": "6-K",
-"titulo": "Comunicado (6-K)",
-"link": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000083/intr-20261019.htm",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1578146",
-"ticker": "RENT3",
-"nome": "Localiza Rent a Car",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-19",
-"hora": "08:47",
-"categoria": "Reunião da Administração (ata)",
-"form": null,
-"titulo": "49ª emissão de debêntures da Localiza Rent a Car S.A.",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578146&numSequencia=1102852&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1578145",
-"ticker": "RENT3",
-"nome": "Localiza Rent a Car",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-19",
-"hora": "08:47",
-"categoria": "Comunicado ao Mercado",
-"form": null,
-"titulo": "49ª emissão de debêntures da Localiza Rent a Car S.A.",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578145&numSequencia=1102851&numVersao=1",
-"visto_em": "2026-11-30T09:53"
 }
 ]
 }
