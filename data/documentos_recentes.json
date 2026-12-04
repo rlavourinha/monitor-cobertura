@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T18:54",
+"atualizado": "2026-12-04T19:04",
 "documentos": [
+{
+"id": "CVM:1597197",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-04",
+"hora": "19:02",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Notícia Divulgada na Mídia",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597197",
+"visto_em": "2026-12-04T19:04"
+},
 {
 "id": "CVM:1597192",
 "ticker": "IRBR3",
