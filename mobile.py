@@ -4,7 +4,8 @@ Gera output/mobile.html (publicado como m.html no GitHub Pages). Chamado no fim 
 `python mobile.py`. Sem JS externo, sem fontes externas (fontes do sistema), SVG inline, modo escuro pelo sistema.
 
 Três abas (30/11/2026), botões no topo, link direto por #main / #divida / #cvm (lembra a última aberta):
-  Main          Hoje → Ibovespa minuto a minuto → Fora do padrão → Setores → Valuation → Fluxo → Liquidez → Curva DI → Curva DAP → Juro real 10 anos → Juros EUA
+  Main          Hoje → Lá fora (lafora.py, só no dia de alerta) → Ibovespa minuto a minuto → Fora do padrão → Setores → Valuation → Fluxo → Liquidez → Curva DI → Curva DAP → Juro real 10 anos → Juros EUA
+  Agenda        Macro (BCB, IBGE, Fed, BLS, BEA) + micro da cobertura (data/agenda.json, de agenda.py; 04/12/2026)
   Dívida Pública  Dívida pública → Contas nacionais
   CVM           Documentos da cobertura (data/documentos_recentes.json, do alerta local documentos_alerta.py)
   Notícias      Sell-side + jornais CIFRADOS (data/pesquisa_cifrada.json, de pesquisa_cifrada.py; senha só no laptop)
@@ -1093,6 +1094,74 @@ def bloco_noticias(P: dict) -> str:
             + f'<script type="application/json" id="nt-blob">{blob}</script>')
 
 
+def bloco_lafora(L: dict) -> str:
+    """Card "Lá fora" na Main (04/12/2026): último alerta do lafora.py (mercado global fora do padrão, 15 em 15 min) com o
+    porquê do Opus; os números e os alertas anteriores do dia ficam recolhidos. Só aparece no dia em que houve alerta."""
+    eps = (L or {}).get("episodios") or []
+    if (L or {}).get("dia") != date.today().isoformat() or not eps:
+        return ""
+    e = eps[-1]
+    porque = (e.get("porque") or "").strip()
+    corpo = (f'<div class="lf">{porque.replace(chr(10), "<br>")}</div>' if porque
+             else '<p class="nota">O porquê não saiu (modelo falhou); só os números.</p>')
+    nums = "".join(f'<p class="dlin">{l}</p>' for l in e.get("linhas") or [])
+    ant = eps[:-1]
+    hist = "".join(f'<p class="dlin"><b>{x["hora"][11:16]}</b> · {html.escape(", ".join(x.get("disparos") or []))}</p>' for x in reversed(ant))
+    gat = html.escape(", ".join(e.get("disparos") or []))
+    return _card("Lá fora", f'<p class="nota" style="margin-top:0">Fora do padrão: {gat}</p>{corpo}'
+                 f'<details><summary><span>Números</span><small>{e["hora"][11:16]}</small></summary>{nums}</details>'
+                 + (f'<details><summary><span>Alertas anteriores hoje</span><small>{len(ant)}</small></summary>{hist}</details>' if ant else "")
+                 + '<p class="nota">Movimento acima do limite de relevância ou de 2.5 desvios-padrão (1 ano). Porquê: Opus com fonte '
+                   'primária primeiro; imprensa só marcada como não verificada.</p>', f'alerta das {e["hora"][11:16]}')
+
+
+DIAS_SEM = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def bloco_agenda(A: dict) -> str:
+    """Aba Agenda (04/12/2026): macro (BCB, IBGE, Fed, BLS, BEA) e micro (resultado, teleconferência, investor day, AGO da
+    cobertura) de data/agenda.json (agenda.py, laptop). Dia a dia a partir de hoje; filtro Tudo / Macro / Micro."""
+    ev = (A or {}).get("eventos") or []
+    if not ev:
+        return _card("Agenda", '<p class="nota">Agenda ainda não gerada (agenda.py).</p>')
+    hoje = date.today()
+    nomes = (A or {}).get("nomes") or {}
+    por: dict[str, list] = {}
+    for e in ev:
+        if e["data"] >= hoje.isoformat():
+            por.setdefault(e["data"], []).append(e)
+    perto, longe = [], []
+    for d in sorted(por):
+        dd = date.fromisoformat(d)
+        rot = "Hoje" if dd == hoje else "Amanhã" if dd == hoje + timedelta(days=1) else DIAS_SEM[dd.weekday()]
+        lis, areas = [], set()
+        for e in sorted(por[d], key=lambda x: (x["hora"] or "99:99", -x["peso"])):
+            areas.add(e["area"])
+            quem = html.escape(e["quem"] or "")
+            nome = html.escape(nomes.get(e["quem"], "")) if e["area"] == "micro" else ""
+            txt = html.escape(e["evento"])
+            txt = f'<a href="{html.escape(e["link"])}" target="_blank" rel="noopener">{txt}</a>' if e.get("link") else txt
+            est = ' <small class="est">data estimada (Yahoo)</small>' if e["status"] == "estimada" else ""
+            pais = "" if e["area"] == "micro" else (" 🇺🇸" if e["pais"] == "EUA" else " 🇧🇷")
+            lis.append(f'<li class="doc ag {e["area"]} p{e["peso"]}"><span class="tk">{quem}</span><div><div class="dt">'
+                       f'{e["hora"] or "—"}{pais}{" · " + nome if nome else ""}</div><div class="tt">{txt}{est}</div></div></li>')
+        cls = " ".join(f"tem{a}" for a in sorted(areas))
+        bloco = f'<h3 class="dia {cls}">{rot} <small>{dd:%d}/{dd:%m}</small></h3><ul class="docs">{"".join(lis)}</ul>'
+        (perto if dd <= hoje + timedelta(days=45) else longe).append(bloco)
+    n_longe = sum(len(por[d]) for d in por if date.fromisoformat(d) > hoje + timedelta(days=45))
+    filtro = ('<div class="filtro agf"><button type="button" class="on" data-f="">Tudo</button>'
+              '<button type="button" data-f="macro">Macro</button><button type="button" data-f="micro">Micro</button></div>')
+    mais = (f'<details><summary><span>Mais adiante</span><small>{n_longe} eventos</small></summary>{"".join(longe)}</details>' if longe else "")
+    falhas = (A or {}).get("falhas") or []
+    aviso = f'<p class="rres at">Fonte que falhou na última atualização: {html.escape("; ".join(falhas))}</p>' if falhas else ""
+    nota = ('<p class="nota">Macro: BCB, IBGE, Federal Reserve, BLS e BEA (calendários oficiais; hora de Brasília). Micro: datas que a '
+            'própria empresa publicou (comunicado, calendário de eventos corporativos, lido pelo Opus no PDF da CVM/SEC); onde ainda '
+            'não há, a data estimada do Yahoo, marcada. Itens em cinza: rotina (Focus, 1º dia do Copom).</p>')
+    at = (A or {}).get("atualizado") or ""
+    return _card("Agenda", f'{aviso}{filtro}<div id="ag-lista">{"".join(perto)}{mais}</div>{nota}',
+                 f'atualizada {at[8:10]}/{at[5:7]} {at[11:16]}' if at else "")
+
+
 NOTICIAS_JS = """<script>
 (function(){
   var pz=document.getElementById('nt-parado');
@@ -1148,7 +1217,7 @@ PWA_JS = """<script>
 
 ABAS_JS = """<script>
 (function(){
-  var abas=['main','divida','cvm','cobertura','recompra','noticias'];
+  var abas=['main','agenda','cvm','noticias','divida','cobertura','recompra'];
   function vai(a,rola){
     if(abas.indexOf(a)<0)a='main';
     abas.forEach(function(x){var s=document.getElementById('aba-'+x),b=document.querySelector('[data-aba="'+x+'"]');
@@ -1164,6 +1233,9 @@ ABAS_JS = """<script>
   document.querySelectorAll('.cvmf button').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.cvmf button').forEach(function(x){x.classList.toggle('on',x===b);});
     var l=document.getElementById('cvm-lista'),f=b.getAttribute('data-f'); if(l){l.classList.toggle('so-rel',f==='rel');l.classList.toggle('so-ins',f==='ins');}});});
+  document.querySelectorAll('.agf button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.agf button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var l=document.getElementById('ag-lista'),f=b.getAttribute('data-f'); if(l){l.classList.toggle('so-macro',f==='macro');l.classList.toggle('so-micro',f==='micro');}});});
 })();
 </script>"""
 
@@ -1171,7 +1243,11 @@ CSS_ABAS = r"""
 [hidden]{display:none!important}
 header.top{margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px + env(safe-area-inset-top))}
 .offline{width:100%;margin:6px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,#d99a00 18%,transparent);color:#b07d00}
-.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
+.abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:4px 0 2px;width:100%}
+.lf{font-size:15px;line-height:1.45;color:var(--ink)}.lf b{font-weight:600}.lf i{font-style:normal;color:var(--ink2);font-weight:500}
+li.ag .tk{min-width:52px}li.ag.p2 .tt{font-weight:600}li.ag.p0 .tt{color:var(--mut);font-size:13.5px}li.ag .est{color:#b07d00;font-weight:400;font-size:12px}
+.so-macro li.ag.micro,.so-micro li.ag.macro{display:none}
+.so-macro h3.dia:not(.temmacro),.so-macro h3.dia:not(.temmacro)+ul.docs,.so-micro h3.dia:not(.temmicro),.so-micro h3.dia:not(.temmicro)+ul.docs{display:none}
 .cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
 .rbar{display:flex;align-items:flex-end;gap:4px;height:46px;margin:6px 0 4px;border-bottom:1px solid var(--grid)}
 .rbar i{flex:1;background:var(--s1);border-radius:3px 3px 0 0;min-height:1px}
@@ -1229,6 +1305,7 @@ ul.rot li small{display:block;font-size:12px;color:var(--ink2);line-height:1.35}
 @media (prefers-color-scheme:dark){.pill.at,.rres.at{color:#f0b429}}
 .abas button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .abas .sel{display:inline-block;min-width:18px;padding:2px 5px;margin-left:6px;border-radius:999px;background:var(--dn);color:#fff;font-size:11px;line-height:14px;vertical-align:1px}
+.abas .sel.cz{background:var(--mut)}
 .filtro{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}
 .filtro button{font:13px/1 system-ui;color:var(--ink2);background:transparent;border:1px solid var(--ring);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
 .filtro button.on{background:var(--chip);color:var(--ink);border-color:var(--mut)}
@@ -1256,8 +1333,9 @@ PAGE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>Screening · celular</title><style>/*CSS*/</style></head><body><main>
 <header class="top"><h1>Screening</h1><span class="chip">v/*VERSAO*/</span><span class="chip" id="chip-build">/*DATA*/</span><a href="./">versão completa</a>
 <p id="offline" class="offline" hidden>Sem internet: mostrando a última versão guardada (build /*DATA*/).</p>
-<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="recompra">Recompra</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button></nav></header>
+<nav class="abas" role="tablist"><button type="button" role="tab" data-aba="main" class="on">Main</button><button type="button" role="tab" data-aba="agenda">Agenda/*SELO_AG*/</button><button type="button" role="tab" data-aba="cvm">CVM/SEC/*SELO_CVM*/</button><button type="button" role="tab" data-aba="noticias">Notícias/*SELO_NT*/</button><button type="button" role="tab" data-aba="divida">Dívida</button><button type="button" role="tab" data-aba="cobertura">Cobertura</button><button type="button" role="tab" data-aba="recompra">Recompra</button></nav></header>
 <div id="aba-main">/*MAIN*/</div>
+<div id="aba-agenda" hidden>/*AGENDA*/</div>
 <div id="aba-divida" hidden>/*DIVIDA*/</div>
 <div id="aba-cvm" hidden>/*CVM*/</div>
 <div id="aba-cobertura" hidden><section class="card" id="cob-trava"><h2>Cobertura</h2><p class="nota">Conteúdo cifrado (rating, alvo e estimativas das casas). <a href="#noticias">Digite a senha na aba Notícias</a>: ela abre as duas abas.</p></section><div id="cob-corpo" hidden></div></div>
@@ -1276,13 +1354,17 @@ def build_mobile() -> None:
     DP = _j("dap_curva.json", {}) or {}                        # juro real (DAP = cupom de IPCA), gravado pelo vigia como o DI
     IB = _ibov_hoje(M)
     # 30/11/2026: três abas (pedido dele). Main = mercado do dia; Dívida Pública = juro real, Tesouro e fiscal; CVM = documentos.
-    main = "".join([bloco_hoje(M, IB, DI), bloco_intraday(IB), bloco_alertas(IB),
+    # 04/12/2026: "Lá fora" (lafora.py) logo abaixo do Hoje; aba Agenda (agenda.py) com selo = eventos de hoje
+    AG = _j("agenda.json", {}) or {}
+    n_ag = sum(1 for e in AG.get("eventos") or [] if e["data"] == date.today().isoformat() and e.get("peso", 1) >= 1)
+    main = "".join([bloco_hoje(M, IB, DI), bloco_lafora(_j("lafora.json", {}) or {}), bloco_intraday(IB), bloco_alertas(IB),
                     bloco_setores(C, IB), bloco_valuation(M), bloco_fluxo(), bloco_liquidez(IB), bloco_di(DI), bloco_dap(DP), bloco_juro_real(M), bloco_ust()])
     divida = "".join([bloco_divida(M), bloco_contas_nacionais(M)])   # curvas de juros e juro real ficam na Main (30/11)
     cvm, n_cvm = bloco_cvm(_j("documentos_recentes.json", {}) or {})
     selo = f'<span class="sel">{n_cvm}</span>' if n_cvm else ""
     page = (PAGE.replace("/*CSS*/", CSS + CSS_ABAS).replace("/*VERSAO*/", B.versao()).replace("/*DATA*/", B.carimbo_build())
-            .replace("/*SELO_CVM*/", selo).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
+            .replace("/*SELO_CVM*/", selo).replace("/*SELO_AG*/", f'<span class="sel cz">{n_ag}</span>' if n_ag else "")
+            .replace("/*AGENDA*/", bloco_agenda(AG)).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
             .replace("/*SELO_NT*/", (lambda n: f'<span class="sel">{n}</span>' if n else "")(((_j("pesquisa_cifrada.json", {}) or {}).get("status") or {}).get("intervir") or 0))
             .replace("/*RECOMPRA*/", bloco_recompra(_j("recompra_cobertura.json", {}) or {}, _j("recompra_programas.json", {}) or {}))
             .replace("/*NOTICIAS*/", bloco_noticias(_j("pesquisa_cifrada.json", {}) or {}))

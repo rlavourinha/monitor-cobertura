@@ -137,6 +137,7 @@ def publicar() -> str:
             config.DATA / "recompra_cobertura.json", config.DATA / "recompra_programas.json",   # aba Recompra
             config.DATA / "recompra_diaria.json",
             config.DATA / "tesouro_ntnb.json", config.DATA / "curva_tesouro.json"]          # NTN-B calculada no laptop
+    arqs += [config.DATA / "agenda.json", config.DATA / "lafora.json"]   # 04/12/2026: aba Agenda e card "Lá fora" da Main
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
