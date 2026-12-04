@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04 16:48",
+ "atualizado": "2026-12-04 19:53",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -104,6 +104,18 @@
   },
   {
    "data": "2026-12-08",
+   "hora": "13:30",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "NU",
+   "evento": "Investor Day 2026 (hora 01:30 pm sem fuso informado na página)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://nu.com/en/investors/investor-day-2026/"
+  },
+  {
+   "data": "2026-12-08",
    "hora": "15:30",
    "area": "micro",
    "pais": "EUA",
@@ -113,6 +125,30 @@
    "peso": 2,
    "fonte": "RI do Nubank (nu.com/en/investors), lido em 04/12/2026: 8/12, 13:30 ET",
    "link": "https://nu.com/en/investors/investor-day-2026/"
+  },
+  {
+   "data": "2026-12-08",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Conferência Safra Financial Day (Rio de Janeiro)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
+  },
+  {
+   "data": "2026-12-08",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "V",
+   "evento": "Conferência Wells Fargo TMT Summit",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investor.visa.com/events-calendar/default.aspx"
   },
   {
    "data": "2026-12-08",
@@ -161,6 +197,18 @@
    "peso": 2,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2026-12-09",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "Investor Day New York (transmissão no YouTube do BB)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://ri.bb.com.br/servicos-para-investidores/calendario-de-eventos-de-ri/"
   },
   {
    "data": "2026-12-10",
@@ -549,6 +597,30 @@
   {
    "data": "2027-01-26",
    "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Conferência UBS (SP), 26 e 27/01",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
+  },
+  {
+   "data": "2027-01-26",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "V",
+   "evento": "Assembleia anual de acionistas 2027",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investor.visa.com/events-calendar/default.aspx"
+  },
+  {
+   "data": "2027-01-26",
+   "hora": "",
    "area": "macro",
    "pais": "BR",
    "quem": "BCB",
@@ -703,6 +775,30 @@
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
   },
   {
+   "data": "2027-02-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-02-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Teleconferência do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
    "data": "2027-02-04",
    "hora": "",
    "area": "micro",
@@ -823,6 +919,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
   },
   {
+   "data": "2027-02-15",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBSE3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/calendario-de-eventos"
+  },
+  {
    "data": "2027-02-16",
    "hora": "09:00",
    "area": "macro",
@@ -845,6 +953,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
+  },
+  {
+   "data": "2027-02-16",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBSE3",
+   "evento": "Reunião virtual de resultados 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/calendario-de-eventos"
   },
   {
    "data": "2027-02-17",
@@ -929,6 +1049,18 @@
    "peso": 2,
    "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/RDOR3.SA/"
+  },
+  {
+   "data": "2027-02-24",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "TEF",
+   "evento": "Resultado 4T26 (jan-dez 2026; data preliminar)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
   },
   {
    "data": "2027-02-24",
@@ -1259,6 +1391,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "BBSE3",
+   "evento": "AGO: edital de convocação e proposta da administração via IPE",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/calendario-de-eventos"
+  },
+  {
+   "data": "2027-03-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "SAUD3",
    "evento": "Pagamento de dividendos (R$1 bi)",
    "status": "confirmada",
@@ -1411,6 +1555,30 @@
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
+   "data": "2027-04-28",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-04-28",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Teleconferência do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
    "data": "2027-04-29",
    "hora": "08:30",
    "area": "macro",
@@ -1531,6 +1699,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
   },
   {
+   "data": "2027-05-11",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBSE3",
+   "evento": "Reunião virtual de resultados 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/calendario-de-eventos"
+  },
+  {
    "data": "2027-05-12",
    "hora": "09:30",
    "area": "macro",
@@ -1553,6 +1733,18 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-05-13",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "TEF",
+   "evento": "Resultado 1T27 (data preliminar)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
   },
   {
    "data": "2027-05-25",
