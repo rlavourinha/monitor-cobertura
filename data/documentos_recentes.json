@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T19:04",
+"atualizado": "2026-12-04T20:14",
 "documentos": [
+{
+"id": "CVM:1597261",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-04",
+"hora": "20:07",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Eleição de Diretor(es)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597261",
+"visto_em": "2026-12-04T20:14"
+},
 {
 "id": "CVM:1597197",
 "ticker": "BBDC4",
