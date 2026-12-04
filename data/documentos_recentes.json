@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T16:54",
+"atualizado": "2026-12-04T18:28",
 "documentos": [
+{
+"id": "SEC:0001141391-26-000130",
+"ticker": "MA",
+"nome": "Mastercard",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-04",
+"hora": "18:19",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Uggla Lance Darrell Gordon (Conselheiro): doação de 9,726 ações",
+"link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000130/xslF345X06/wk-form4_1796419142.xml",
+"visto_em": "2026-12-04T18:28"
+},
+{
+"id": "CVM:1597136",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-04",
+"hora": "18:09",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597136",
+"visto_em": "2026-12-04T18:28"
+},
+{
+"id": "CVM:1597130",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-04",
+"hora": "18:05",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597130",
+"visto_em": "2026-12-04T18:28"
+},
 {
 "id": "SEC:0001950027-26-000059",
 "ticker": "VZ",
