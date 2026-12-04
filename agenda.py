@@ -278,6 +278,20 @@ def docs(cob: dict[str, str], sem_claude: bool) -> list[dict]:
     return out
 
 
+def ri() -> list[dict]:
+    """Eventos lidos nas páginas de eventos dos sites de RI (ri_eventos.py, 2 em 2 horas): fonte primária, "confirmada"."""
+    arq = config.DATA / "agenda_ri.json"
+    if not arq.exists():
+        return []
+    out = []
+    for e in json.loads(arq.read_text(encoding="utf-8")).get("eventos", []):
+        tk = e.get("tk") or ""
+        out.append(_ev(e["data"], e.get("hora") or "", "micro", "EUA" if tk in YAHOO else "BR", tk, e["evento"],
+                       status="confirmada", peso=2 if e.get("tipo") in ("resultado", "investor_day") else 1,
+                       fonte="site de RI", link=e.get("link") or ""))
+    return out
+
+
 def manual() -> list[dict]:
     if not MANUAL.exists():
         return []
@@ -286,7 +300,7 @@ def manual() -> list[dict]:
         quem = e.get("quem", "")
         out.append(_ev(e["data"], e.get("hora", ""), e.get("area") or ("micro" if quem.isupper() and len(quem) <= 6 else "macro"),
                        e.get("pais", "BR"), quem, e["evento"], status=e.get("status", "confirmada"), peso=e.get("peso", 2),
-                       fonte=e.get("fonte", "manual"), link=e.get("link", "")))
+                       fonte="manual", link=e.get("link", "")))     # a origem detalhada fica no agenda_manual.json
     return out
 
 
@@ -298,7 +312,7 @@ def atualiza(sem_claude: bool = False) -> dict:
     ant = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     ev, falhas = [], []
     fontes = [("BCB", bcb), ("IBGE", lambda: ibge(d0, d1)), ("Fed", fomc), ("BEA", bea), ("BLS", bls),
-              ("documentos", lambda: docs(cob, sem_claude)), ("Yahoo", lambda: yahoo(cob)), ("manual", manual)]
+              ("documentos", lambda: docs(cob, sem_claude)), ("RI", ri), ("Yahoo", lambda: yahoo(cob)), ("manual", manual)]
     for nome, fn in fontes:
         try:
             r = fn()
@@ -313,12 +327,26 @@ def atualiza(sem_claude: bool = False) -> dict:
             and re.search(r"(?i)resultado|teleconfer|earnings", e["evento"])]
     ev = [e for e in ev if not (e["status"] == "estimada" and any(q == e["quem"] and abs((d - date.fromisoformat(e["data"])).days) <= 45 for q, d in conf))]
     ev = [e for e in ev if d0.isoformat() <= e["data"] <= d1.isoformat()]
+    # 04/12/2026: o mesmo evento chega por mais de uma fonte (Investor Day do BB: comunicado CVM com hora + site de RI sem
+    # hora; Nubank: manual 15:30 + site de RI "1:30 PM" sem fuso). Micro: chave = dia + empresa + tipo do evento, e fica
+    # o da fonte mais confiável (manual > documento > site de RI > Yahoo); dentro da mesma fonte, o que tem hora.
+    def _cat(e: dict) -> str:
+        t = e["evento"].lower()
+        if e["area"] != "micro":
+            return t
+        for c, rx in (("investor", r"investor day|dia do investidor"), ("call", r"teleconfer|webcast|call|reuni[ãa]o (virtual|p[úu]blica)|videoconfer|apresenta"),
+                      ("resultado", r"resultado|earnings|results"), ("ago", r"\bag[oe]\b|assembleia|annual meeting|shareholders")):
+            if re.search(rx, t):
+                return c
+        return t
+    prio = {"manual": 0, "documento da empresa": 1, "site de RI": 2}
     vistos, uniq = set(), []
-    for e in sorted(ev, key=lambda x: (x["data"], x["hora"] or "99", -x["peso"], x["quem"])):
-        k = (e["data"], e["quem"], e["evento"].lower())
+    for e in sorted(ev, key=lambda x: (prio.get(x["fonte"], 3 if x["area"] == "micro" else 0), not x["hora"], -x["peso"])):
+        k = (e["data"], e["quem"], _cat(e))
         if k not in vistos:
             vistos.add(k)
             uniq.append(e)
+    uniq.sort(key=lambda x: (x["data"], x["hora"] or "99", -x["peso"], x["quem"]))
     D = {"atualizado": datetime.now().strftime("%Y-%m-%d %H:%M"), "falhas": falhas, "nomes": cob, "eventos": uniq}
     if [x for x in uniq] != ant.get("eventos") or falhas != ant.get("falhas"):
         SAIDA.write_text(json.dumps(D, ensure_ascii=False, indent=1), encoding="utf-8")

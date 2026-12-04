@@ -1,0 +1,124 @@
+{
+ "_doc": "Página de eventos/calendário do site de RI de cada empresa da cobertura (ri_eventos.py). js=true: lista montada por JavaScript (lida com Playwright headless). Levantado em 04/12/2026.",
+ "_mz": "mz = id do feed JSON da plataforma MZ (api.mziq.com/mzevents/events/calendar/<id>/pt-br); quando há, é ele que se lê (a página bloqueia robô em alguns casos: Localiza, Vivo).",
+ "RDOR3": {
+  "nome": "Rede D'Or",
+  "url": "https://ri.rededorsaoluiz.com.br/servicos-aos-investidores/calendario-corporativo/",
+  "mz": "5ecded6f-d02b-4439-bd60-b78400f01f1e"
+ },
+ "MATD3": {
+  "nome": "Mater Dei",
+  "url": "https://ri.materdei.com.br/servicos-aos-investidores/calendario-de-eventos/",
+  "mz": "38abe50d-0e4b-4a7c-b461-1a0ff44d650e"
+ },
+ "SAUD3": {
+  "nome": "Bradsaúde",
+  "url": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/",
+  "mz": "c504a4a5-75e7-4404-8af7-524b50cd7e11"
+ },
+ "RADL3": {
+  "nome": "RD Saúde",
+  "url": "https://ri.rdsaude.com.br/calendario-de-eventos"
+ },
+ "RENT3": {
+  "nome": "Localiza",
+  "url": "https://ri.localiza.com/servicos-ri/calendario-de-eventos/",
+  "mz": "08f327aa-e610-4d9d-b683-8ff0f7caae07"
+ },
+ "SMFT3": {
+  "nome": "Smart Fit",
+  "url": "https://investor.smartfit.com.br/informacoes-aos-acionistas/calendario-de-eventos-corporativos/",
+  "mz": "757d3905-6a2d-496a-bbb0-32ddd17de6a0"
+ },
+ "TIMS3": {
+  "nome": "TIM Brasil",
+  "url": "https://ri.tim.com.br/servicos/agenda-de-ri/",
+  "mz": "4c4aa51f-1235-4aa1-8b83-adc92e8dacc3"
+ },
+ "VIVT3": {
+  "nome": "Vivo",
+  "url": "https://ri.telefonica.com.br/servicos/calendario-de-eventos/",
+  "mz": "24165f81-24d6-4648-bf9f-66712905d5a2"
+ },
+ "BBAS3": {
+  "nome": "Banco do Brasil",
+  "url": "https://ri.bb.com.br/servicos-para-investidores/calendario-de-eventos-de-ri/"
+ },
+ "BBDC4": {
+  "nome": "Bradesco",
+  "url": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/",
+  "mz": "80f2e993-0a30-421a-9470-a4d5c8ad5e9f"
+ },
+ "SANB11": {
+  "nome": "Santander Brasil",
+  "url": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/",
+  "mz": "a2595886-9fbb-4339-8a38-71d6ce7c7d36"
+ },
+ "BPAC11": {
+  "nome": "BTG Pactual",
+  "url": "https://ri.btgpactual.com/servicos-aos-investidores/calendario-de-eventos",
+  "js": true
+ },
+ "CEF": {
+  "nome": "Caixa",
+  "url": "https://ri.caixa.gov.br/informacao-ao-mercado/calendario-de-eventos/",
+  "mz": "fb86b0b8-b4e9-407b-a575-ba3668a566a9"
+ },
+ "PSSA3": {
+  "nome": "Porto Seguro",
+  "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/calendario-de-eventos/",
+  "mz": "b77a3922-d280-4451-b3ee-0afec4577834"
+ },
+ "BBSE3": {
+  "nome": "BB Seguridade",
+  "url": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/calendario-de-eventos"
+ },
+ "CXSE3": {
+  "nome": "Caixa Seguridade",
+  "url": "https://www.ri.caixaseguridade.com.br/informacoes-aos-investidores/calendario-de-eventos/",
+  "mz": "3972906b-e50b-4f74-ab74-4d0d32125d11"
+ },
+ "IRBR3": {
+  "nome": "IRB(Re)",
+  "url": "https://ri.irbre.com/servicos-aos-investidores/calendario-de-ri/",
+  "mz": "0d797649-90df-4c56-aa01-6ee9c8a13d75"
+ },
+ "NU": {
+  "nome": "Nubank",
+  "url": "https://nu.com/en/investors/news-events/events-calendar/",
+  "js": true
+ },
+ "NU_ID": {
+  "nome": "Nubank (Investor Day)",
+  "tk": "NU",
+  "url": "https://nu.com/en/investors/investor-day-2026/"
+ },
+ "INTR": {
+  "nome": "Inter & Co",
+  "url": "https://investors.inter.co/en/investor-updates/agenda/",
+  "js": true
+ },
+ "V": {
+  "nome": "Visa",
+  "url": "https://investor.visa.com/events-calendar/default.aspx",
+  "js": true
+ },
+ "MA": {
+  "nome": "Mastercard",
+  "url": "https://investor.mastercard.com/events-and-presentations/events/default.aspx",
+  "js": true
+ },
+ "VZ": {
+  "nome": "Verizon",
+  "url": "https://www.verizon.com/about/investors/investor-calendar"
+ },
+ "TEF": {
+  "nome": "Telefónica S.A.",
+  "url": "https://www.telefonica.com/en/shareholders-investors/calendar/"
+ },
+ "TIT": {
+  "nome": "Telecom Italia",
+  "url": "https://www.gruppotim.it/en/investors/reports-presentations/financial-calendar/financial-events.html"
+ },
+ "_bloqueados": "ITUB4 (itau.com.br) e XP (investors.xpinc.com) barram robô até com navegador headless (403, 04/12/2026); Localiza: o feed MZ está parado (só 4T25) e a página barra robô. Os três ficam cobertos pelos documentos CVM/SEC (calendário de eventos corporativos, comunicados, 6-K) que agenda.py lê."
+}
