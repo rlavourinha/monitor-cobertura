@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-04T16:44",
+"atualizado": "2026-12-04T16:54",
 "documentos": [
+{
+"id": "SEC:0001950027-26-000059",
+"ticker": "VZ",
+"nome": "Verizon",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-04",
+"hora": "16:44",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Venkatesh Vandana (EVP and Chief Legal Officer): só derivativos (opções)",
+"link": "https://www.sec.gov/Archives/edgar/data/732712/000195002726000059/xslF345X06/wk-form4_1796413446.xml",
+"visto_em": "2026-12-04T16:54"
+},
 {
 "id": "SEC:0002111103-26-000049",
 "ticker": "VZ",
