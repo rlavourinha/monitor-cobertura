@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04 19:59",
+ "atualizado": "2026-12-05 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-01",
-   "hora": "12:00",
-   "area": "macro",
-   "pais": "EUA",
-   "quem": "BLS",
-   "evento": "JOLTS (vagas abertas)",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BLS",
-   "link": "https://www.bls.gov/schedule/news_release/"
-  },
   {
    "data": "2026-12-02",
    "hora": "09:00",
@@ -1873,6 +1861,18 @@
    "pais": "BR",
    "quem": "BCB",
    "evento": "Ata da Reunião do Copom",
+   "status": "oficial",
+   "peso": 1,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-06-23",
+   "hora": "",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Reunião da Comoc",
    "status": "oficial",
    "peso": 1,
    "fonte": "BCB",
