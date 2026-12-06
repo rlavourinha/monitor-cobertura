@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-05T07:05",
+"atualizado": "2026-12-06T00:04",
 "documentos": [
 {
 "id": "CVM:1597295",
@@ -6441,104 +6441,6 @@
 "titulo": "Relatório Proventos",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579299&numSequencia=1104005&numVersao=1",
 "visto_em": "2026-11-30T12:31"
-},
-{
-"id": "CVM:1579122",
-"ticker": "SAUD3",
-"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-21",
-"hora": "18:01",
-"categoria": "Resultado / Dados Econ.-Financeiros",
-"form": null,
-"titulo": "Relatório de Resultados 3T26 [Português e Inglês]",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579122&numSequencia=1103828&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1579120",
-"ticker": "BBAS3",
-"nome": "Banco do Brasil",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-21",
-"hora": "17:58",
-"categoria": "Reunião da Administração (ata)",
-"form": null,
-"titulo": "Extrato da ata da reunião ordinária do Conselho de Administração do BB de 09.10.2026",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579120&numSequencia=1103826&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1579115",
-"ticker": "SAUD3",
-"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-21",
-"hora": "17:44",
-"categoria": "Aviso aos Acionistas",
-"form": null,
-"titulo": "Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579115&numSequencia=1103821&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1579113",
-"ticker": "SAUD3",
-"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-10-21",
-"hora": "17:37",
-"categoria": "Reunião da Administração (ata)",
-"form": null,
-"titulo": "Apreciação do Relatório trimestral do Comitê de Auditoria||Aprovação do Regimento Interno do Comitê de Gestão de Riscos, Controle Atuarial e Conformidade||Aprovação dos resultados do 3º Trimestre/2026||Criação do Comitê de Gestão de Riscos, Controle Atuarial e Conformidade||Distribuição de Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579113&numSequencia=1103819&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:SEQ:161789",
-"ticker": "SAUD3",
-"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
-"ambiente": "CVM",
-"fonte": "rad",
-"data": "2026-10-21",
-"hora": "17:14",
-"categoria": "ITR - Informações Trimestrais",
-"form": null,
-"titulo": "ITR · ref. 30/09/2026",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161789&CodigoTipoInstituicao=1",
-"visto_em": "2026-11-30T12:36"
-},
-{
-"id": "SEC:0001760581-26-000071",
-"ticker": "VZ",
-"nome": "Verizon",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-21",
-"hora": "16:08",
-"categoria": null,
-"form": "4",
-"titulo": "Insider · Malady Kyle (EVP and Group CEO-VZ Business): venda de 1,100 ações a US$ 44.48",
-"link": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000071/xslF345X06/wk-form4_1792609729.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "CVM:SEQ:161783",
-"ticker": "BBDC4",
-"nome": "Bradesco",
-"ambiente": "CVM",
-"fonte": "rad",
-"data": "2026-10-21",
-"hora": "13:44",
-"categoria": "FRE - Formulário de Referência",
-"form": null,
-"titulo": "FRE · ref. 2026 · versão 9",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161783&CodigoTipoInstituicao=1",
-"visto_em": "2026-11-30T12:36"
 }
 ]
 }
