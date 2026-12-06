@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-05 06:10",
+ "atualizado": "2026-12-06 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-02",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "IBGE",
-   "evento": "PIB trimestral (3T26)",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "IBGE",
-   "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
   {
    "data": "2026-12-03",
    "hora": "09:00",
@@ -1873,6 +1861,30 @@
    "pais": "BR",
    "quem": "BCB",
    "evento": "Reunião da Comoc",
+   "status": "oficial",
+   "peso": 1,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-06-24",
+   "hora": "08:00",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório de Política Monetária",
+   "status": "oficial",
+   "peso": 1,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-06-24",
+   "hora": "",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Reunião do CMN",
    "status": "oficial",
    "peso": 1,
    "fonte": "BCB",
