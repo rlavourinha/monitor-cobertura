@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T16:54",
+"atualizado": "2026-12-07T17:14",
 "documentos": [
+{
+"id": "CVM:SEQ:162985",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "17:06",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162985&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-07T17:14"
+},
 {
 "id": "CVM:1597625",
 "ticker": "RADL3",
