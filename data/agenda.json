@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07 06:10",
+ "atualizado": "2026-12-07 12:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -656,14 +656,14 @@
   },
   {
    "data": "2027-01-28",
-   "hora": "10:30",
+   "hora": "",
    "area": "micro",
    "pais": "EUA",
    "quem": "MA",
    "evento": "Resultado do trimestre",
-   "status": "confirmada",
+   "status": "estimada",
    "peso": 2,
-   "fonte": "Yahoo",
+   "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/MA/"
   },
   {
@@ -800,18 +800,6 @@
   },
   {
    "data": "2027-02-10",
-   "hora": "18:00",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "INTR",
-   "evento": "Resultado do trimestre",
-   "status": "confirmada",
-   "peso": 2,
-   "fonte": "Yahoo",
-   "link": "https://finance.yahoo.com/quote/INTR/"
-  },
-  {
-   "data": "2027-02-10",
    "hora": "",
    "area": "micro",
    "pais": "BR",
@@ -821,6 +809,18 @@
    "peso": 2,
    "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/BBAS3.SA/"
+  },
+  {
+   "data": "2027-02-10",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Resultado do trimestre",
+   "status": "estimada",
+   "peso": 2,
+   "fonte": "Yahoo (estimativa)",
+   "link": "https://finance.yahoo.com/quote/INTR/"
   },
   {
    "data": "2027-02-11",
@@ -836,18 +836,6 @@
   },
   {
    "data": "2027-02-11",
-   "hora": "18:00",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "XP",
-   "evento": "Resultado do trimestre",
-   "status": "confirmada",
-   "peso": 2,
-   "fonte": "Yahoo",
-   "link": "https://finance.yahoo.com/quote/XP/"
-  },
-  {
-   "data": "2027-02-11",
    "hora": "",
    "area": "micro",
    "pais": "BR",
@@ -857,6 +845,18 @@
    "peso": 2,
    "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/IRBR3.SA/"
+  },
+  {
+   "data": "2027-02-11",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "XP",
+   "evento": "Resultado do trimestre",
+   "status": "estimada",
+   "peso": 2,
+   "fonte": "Yahoo (estimativa)",
+   "link": "https://finance.yahoo.com/quote/XP/"
   },
   {
    "data": "2027-02-12",
@@ -956,14 +956,14 @@
   },
   {
    "data": "2027-02-24",
-   "hora": "18:00",
+   "hora": "",
    "area": "micro",
    "pais": "EUA",
    "quem": "NU",
    "evento": "Resultado do trimestre",
-   "status": "confirmada",
+   "status": "estimada",
    "peso": 2,
-   "fonte": "Yahoo",
+   "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/NU/"
   },
   {
