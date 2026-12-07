@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T17:14",
+"atualizado": "2026-12-07T18:04",
 "documentos": [
+{
+"id": "CVM:1597687",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "18:03",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597687",
+"visto_em": "2026-12-07T18:04"
+},
+{
+"id": "SEC:0001403161-26-000171",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-07",
+"hora": "18:01",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Rottenberg Julie B (GENERAL COUNSEL): doação de 343 ações",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000171/xslF345X06/form4.xml",
+"visto_em": "2026-12-07T18:04"
+},
 {
 "id": "CVM:SEQ:162985",
 "ticker": "RADL3",
