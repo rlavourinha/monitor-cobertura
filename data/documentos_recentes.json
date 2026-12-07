@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T07:05",
+"atualizado": "2026-12-07T10:04",
 "documentos": [
+{
+"id": "CVM:1597380",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "10:01",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Modificação de Projeções Divulgadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597380",
+"visto_em": "2026-12-07T10:04"
+},
 {
 "id": "CVM:1597295",
 "ticker": "RADL3",
