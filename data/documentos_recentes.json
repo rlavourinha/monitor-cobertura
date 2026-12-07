@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T18:14",
+"atualizado": "2026-12-07T18:24",
 "documentos": [
+{
+"id": "CVM:1597710",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "18:21",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Exoneração de Diretores",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597710",
+"visto_em": "2026-12-07T18:24"
+},
 {
 "id": "CVM:SEQ:162990",
 "ticker": "ITUB4",
