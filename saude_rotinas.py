@@ -189,9 +189,25 @@ def checa_github(agora: datetime) -> list[str]:
     if not ag:
         return ["GitHub: nenhuma coleta agendada com sucesso nas últimas 50 execuções."]
     ult = datetime.fromisoformat(ag[0]["created_at"].replace("Z", "+00:00")).astimezone().replace(tzinfo=None)
-    if agora - ult > timedelta(hours=16):
+    # 07/12/2026: o cron do GitHub só roda em dia útil; sábado e domingo no meio não contam (tocava toda segunda cedo)
+    fds = sum(1 for k in range((agora.date() - ult.date()).days + 1) if (ult.date() + timedelta(days=k)).weekday() >= 5)
+    if agora - ult > timedelta(hours=16 + 24 * fds):
         return [f"GitHub: a última coleta agendada com sucesso foi em {ult:%d/%m %H:%M}."]
     return []
+
+
+def checa_publicacao(agora: datetime) -> list[str]:
+    """07/12/2026: o alerta de documentos rodava OK de 10 em 10 min mas não publicava (sobra de rebase no .git); o site do
+    celular ficou parado de sábado 18:45 a segunda 09:11 sem aviso. Agora: sem publicação bem-sucedida há 1 h = problema."""
+    try:
+        E = json.loads((config.DATA / "documentos_alerta_estado.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    ok = E.get("publicar_ok")
+    if not ok or agora - datetime.fromisoformat(ok) <= timedelta(hours=1):
+        return []
+    return [f"Publicação do celular: o alerta de documentos não publica desde {datetime.fromisoformat(ok):%d/%m %H:%M} "
+            f"({str(E.get('publicar', ''))[:90]})."]
 
 
 def checa_cli(agora: datetime) -> list[str]:
@@ -224,7 +240,7 @@ def checa_cli(agora: datetime) -> list[str]:
 def main() -> int:
     agora = datetime.now()
     qd, qd_ja = checa_quedas(agora)
-    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_cli(agora)
+    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_cli(agora)
     E = json.loads(_ler(ESTADO, "{}") or "{}")
     for p in qd_ja:                            # o coletor já tocou: conta como avisado agora (repete só depois de REPETE_H)
         E.setdefault(p, agora.isoformat(timespec="minutes"))

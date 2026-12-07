@@ -123,6 +123,8 @@ def main() -> int:
         from fontes.trava_git import trava
         with trava("documentos") as ok:              # não publicar junto com o vigia (30/11: rebase pendurado)
             est["publicar"] = publicar() if ok else "trava ocupada (vigia publicando); fica para a próxima"
+        if est["publicar"] in ("push ok", "sem mudança"):    # saude_rotinas avisa se isto ficar velho (publicação parada)
+            est["publicar_ok"] = datetime.now().isoformat(timespec="minutes")
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
@@ -151,8 +153,20 @@ def publicar() -> str:
             rels.append(rel)
     if not rels:
         return "sem mudança"
-    if (config.RAIZ / ".git" / "rebase-merge").exists() or (config.RAIZ / ".git" / "rebase-apply").exists():
-        return "repo em rebase (vigia); fica para a próxima"
+    # 07/12/2026: de 06/12 19:20 a 07/12 09:11 nada publicou: sobrou .git/rebase-merge só com o arquivo "autostash" (rebase
+    # que terminou sem limpar a pasta) e esta checagem tomava a sobra por rebase em andamento. Rebase de verdade tem
+    # head-name; sem ele, guarda o stash numa ref (refs/backup/...) e apaga a sobra.
+    for nome in ("rebase-merge", "rebase-apply"):
+        d = config.RAIZ / ".git" / nome
+        if not d.exists():
+            continue
+        if (d / "head-name").exists():
+            return "repo em rebase (vigia); fica para a próxima"
+        import shutil
+        auto = d / "autostash"
+        if auto.exists() and auto.read_text().strip():
+            git("update-ref", f"refs/backup/autostash-{datetime.now():%Y%m%d-%H%M%S}", auto.read_text().strip())
+        shutil.rmtree(d, ignore_errors=True)
     git("add", *rels)
     c = git("commit", "-q", "-m", f"documentos: CVM/SEC e notícias (cifradas) {datetime.now():%Y-%m-%d %H:%M}", "--", *rels)
     if c.returncode != 0:
