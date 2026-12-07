@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-06 06:10",
+ "atualizado": "2026-12-07 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-03",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "IBGE",
-   "evento": "Produção industrial (PIM) de out/26",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "IBGE",
-   "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
   {
    "data": "2026-12-04",
    "hora": "10:30",
@@ -1889,6 +1877,30 @@
    "peso": 1,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-06-25",
+   "hora": "09:30",
+   "area": "macro",
+   "pais": "EUA",
+   "quem": "BEA",
+   "evento": "PIB dos EUA 1T27 (3ª leitura)",
+   "status": "oficial",
+   "peso": 2,
+   "fonte": "BEA",
+   "link": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "data": "2027-06-25",
+   "hora": "09:30",
+   "area": "macro",
+   "pais": "EUA",
+   "quem": "BEA",
+   "evento": "PCE e renda pessoal de mai/27",
+   "status": "oficial",
+   "peso": 2,
+   "fonte": "BEA",
+   "link": "https://www.bea.gov/news/schedule"
   }
  ]
 }
