@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T18:44",
+"atualizado": "2026-12-07T19:35",
 "documentos": [
+{
+"id": "CVM:1597816",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "19:25",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Eleição de Diretor(es)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597816",
+"visto_em": "2026-12-07T19:35"
+},
+{
+"id": "CVM:1597812",
+"ticker": "BPAC11",
+"nome": "BTG Pactual",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "19:09",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812",
+"visto_em": "2026-12-07T19:20"
+},
 {
 "id": "CVM:SEQ:162991",
 "ticker": "BBDC4",
