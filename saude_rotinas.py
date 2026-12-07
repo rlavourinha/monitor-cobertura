@@ -203,10 +203,14 @@ def checa_publicacao(agora: datetime) -> list[str]:
         E = json.loads((config.DATA / "documentos_alerta_estado.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
+    out = []
+    # 07/12/2026: a recompra diária quebrou dentro da rodada das 07:05 de 30/11 a 07/12 sem ninguém ver (erro só no estado)
+    if str(E.get("recompra", "")).startswith("erro"):
+        out.append(f"Aba Recompra: a atualização das 07:05 falhou ({str(E['recompra'])[:100]}).")
     ok = E.get("publicar_ok")
     if not ok or agora - datetime.fromisoformat(ok) <= timedelta(hours=1):
-        return []
-    return [f"Publicação do celular: o alerta de documentos não publica desde {datetime.fromisoformat(ok):%d/%m %H:%M} "
+        return out
+    return out + [f"Publicação do celular: o alerta de documentos não publica desde {datetime.fromisoformat(ok):%d/%m %H:%M} "
             f"({str(E.get('publicar', ''))[:90]})."]
 
 

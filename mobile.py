@@ -912,6 +912,12 @@ def bloco_recompra(R: dict, P: dict) -> str:
 
     linhas_tk = []
     tot_rs_12m, n_vig, n_compra = 0.0, 0, 0
+    # 07/12/2026: selo "✓ nov" no papel quando o formulário CVM 44 (VLMO) do mês anterior já saiu. A entrega vai até o dia 10
+    # do mês seguinte, então em dezembro o esperado é o de novembro. Fonte: ultimo_mes do recompra_diaria.json (IPE, 07:05).
+    hj = date.today()
+    ref44 = f"{hj.year - (hj.month == 1)}-{(hj.month - 2) % 12 + 1:02d}"
+    mes44 = "jan fev mar abr mai jun jul ago set out nov dez".split()[int(ref44[5:]) - 1]
+    n44 = 0
     for tk in sorted(T, key=lambda t: t):
         s = T[tk]
         q = []                                   # [(data, compra_estimada, tesouraria, capital)]
@@ -982,13 +988,18 @@ def bloco_recompra(R: dict, P: dict) -> str:
                 f'<div class="tt"><a href="{html.escape(d["link"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">{html.escape(d["assunto"][:110] or "documento")}</a></div></div></li>'
                 for d in ds) + '</ul>')
         pct_tes = (tes_hoje / cap_hoje * 100) if (tes_hoje is not None and cap_hoje) else None
-        linhas_tk.append((-(rs12 or compra12), f'<details class="cob"><summary class="cr rr"><span class="tk">{tk}</span>{rot}'
+        ok44 = um >= ref44
+        n44 += ok44
+        selo44 = f'<small class="c44" title="formulário CVM 44 de {mes44} já entregue">✓ {mes44}</small>' if ok44 else ""
+        linhas_tk.append((-(rs12 or compra12), f'<details class="cob"><summary class="cr rr"><span class="tk">{tk}{selo44}</span>{rot}'
                           f'<span>{mi(compra12)}<small>{"R$ " + format(rs12 / 1e6, ".0f") + " mi" if rs12 else ""}</small></span>'
                           f'<span>{mi(tes_hoje)}<small>{f"{pct_tes:.1f}% do capital" if pct_tes is not None else ""}</small></span></summary>{"".join(det)}</details>'))
     corpo = "".join(h for _, h in sorted(linhas_tk))
     tiles = (_tile("Programas vigentes", f"{n_vig}", f"de {len(T)} empresas")
              + _tile("Compraram em 12 meses", f"{n_compra}", f"R$ {tot_rs_12m / 1e9:.1f} bi estimados"))
-    cab = '<div class="cr rr cab"><span>Papel</span><span>Programa</span><span>Compra 4 tri</span><span>Tesouraria</span></div>'
+    linha44 = (f'<p class="nota c44n">CVM 44 de {mes44} (prazo dia 10/{hj.month:02d}): <b>{n44} de {len(T)}</b> entregues'
+               + (" · ✓ no papel = já saiu" if n44 else "") + '.</p>')
+    cab = linha44 + '<div class="cr rr cab"><span>Papel</span><span>Programa</span><span>Compra 4 tri</span><span>Tesouraria</span></div>'
     at = R.get("atualizado") or ""
     nota = ('<p class="nota">Programa vigente: lido pelo Opus nos documentos da CVM (fato relevante, comunicado, ata, Anexo G), com o link do '
             'documento de origem para conferir. Tesouraria: composição do capital do ITR/DFP (trimestral). Compra estimada no trimestre = '
@@ -1248,7 +1259,7 @@ header.top{margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px 
 li.ag .tk{min-width:52px}li.ag.p2 .tt{font-weight:600}li.ag.p0 .tt{color:var(--mut);font-size:13.5px}li.ag .est{color:#b07d00;font-weight:400;font-size:12px}
 .so-macro li.ag.micro,.so-micro li.ag.macro{display:none}
 .so-macro h3.dia:not(.temmacro),.so-macro h3.dia:not(.temmacro)+ul.docs,.so-micro h3.dia:not(.temmicro),.so-micro h3.dia:not(.temmicro)+ul.docs{display:none}
-.cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
+.cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr .tk small.c44{display:block;margin-top:3px;font:600 10px/1 system-ui,sans-serif;color:var(--up)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
 .rbar{display:flex;align-items:flex-end;gap:4px;height:46px;margin:6px 0 4px;border-bottom:1px solid var(--grid)}
 .rbar i{flex:1;background:var(--s1);border-radius:3px 3px 0 0;min-height:1px}
 .abas button{font:600 12.5px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 2px;min-height:46px;cursor:pointer;position:relative}

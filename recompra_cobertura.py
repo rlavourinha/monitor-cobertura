@@ -25,20 +25,35 @@ SAIDA = config.DATA / "recompra_cobertura.json"
 ANOS = [date.today().year - 2, date.today().year - 1, date.today().year]
 
 
+_CIM_MODS: tuple | None = None
+
+
 def _cim():
     """Importa os módulos do cvm-insider-monitor (config dele tem os caminhos de data/)."""
-    if str(CIM) not in sys.path:
-        sys.path.insert(0, str(CIM))
-    import importlib
+    # 07/12/2026: dentro do documentos_alerta (rodada das 07:05) o `import config` achava o config DESTE projeto, porque
+    # fontes/*.py põem a raiz do monitor na frente do sys.path; a segunda chamada (recompra_diaria) quebrava com "config has
+    # no attribute DATA_DIR" e a recompra diária ficou parada de 30/11 a 07/12. Agora o config do cvm-insider-monitor é
+    # carregado pelo caminho do arquivo e o CIM vai para a frente do sys.path enquanto os módulos dele são importados.
+    global _CIM_MODS
+    if _CIM_MODS:
+        return _CIM_MODS
+    import importlib, importlib.util
+    if str(CIM) in sys.path:
+        sys.path.remove(str(CIM))
+    sys.path.insert(0, str(CIM))
     cfg_local = sys.modules.pop("config", None)                 # o config deste projeto tem o mesmo nome
     try:
-        cim_config = importlib.import_module("config")
-        import fetch, parse_ipe, parse_vlmo, recompra
-        return cim_config, fetch, parse_ipe, parse_vlmo, recompra
+        spec = importlib.util.spec_from_file_location("config", CIM / "config.py")
+        cim_config = importlib.util.module_from_spec(spec)
+        sys.modules["config"] = cim_config
+        spec.loader.exec_module(cim_config)
+        mods = [importlib.import_module(m) for m in ("fetch", "parse_ipe", "parse_vlmo", "recompra")]
+        _CIM_MODS = (cim_config, *mods)
+        return _CIM_MODS
     finally:
         sys.modules["config_cim"] = sys.modules.get("config")
         if cfg_local is not None:
-            sys.modules["config"] = cfg_local
+            sys.modules["config"] = cfg_local                   # CIM fica no sys.path: extract_tesouraria vem de lá
 
 
 def _empresas() -> dict:
