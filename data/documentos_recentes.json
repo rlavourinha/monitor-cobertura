@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T10:04",
+"atualizado": "2026-12-07T16:54",
 "documentos": [
+{
+"id": "CVM:1597625",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "16:46",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Apresentação RD Saúde Day 2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597625",
+"visto_em": "2026-12-07T16:54"
+},
 {
 "id": "CVM:1597380",
 "ticker": "RADL3",
