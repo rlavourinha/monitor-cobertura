@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-07T18:04",
+"atualizado": "2026-12-07T18:14",
 "documentos": [
+{
+"id": "CVM:SEQ:162990",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "18:08",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 6",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=162990&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-07T18:14"
+},
+{
+"id": "CVM:1597696",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "18:07",
+"categoria": "Código de Conduta",
+"form": null,
+"titulo": "Código de Conduta",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597696",
+"visto_em": "2026-12-07T18:14"
+},
+{
+"id": "CVM:1597689",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-07",
+"hora": "18:05",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597689",
+"visto_em": "2026-12-07T18:14"
+},
 {
 "id": "CVM:1597687",
 "ticker": "RENT3",
