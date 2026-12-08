@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T14:04",
+"atualizado": "2026-12-08T15:14",
 "documentos": [
+{
+"id": "CVM:1598059",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "14:59",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059",
+"visto_em": "2026-12-08T15:14"
+},
 {
 "id": "CVM:1598024",
 "ticker": "BBSE3",
