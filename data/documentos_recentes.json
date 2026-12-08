@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T19:14",
+"atualizado": "2026-12-08T19:24",
 "documentos": [
+{
+"id": "CVM:1598327",
+"ticker": "SMFT3",
+"nome": "Smartfit",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "19:19",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327",
+"visto_em": "2026-12-08T19:24"
+},
 {
 "id": "SEC:0001292814-26-005470",
 "ticker": "NU",
