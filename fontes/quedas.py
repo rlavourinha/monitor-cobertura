@@ -69,6 +69,9 @@ if __name__ == "__main__":
     if a[:1] == ["cai"] and len(a) >= 4:
         print("aviso enviado" if cai(a[1], a[2], a[3]) else "telegram falhou (queda registrada)")
     elif a[:1] == ["volta"] and len(a) >= 2:
+        if a[1] in abertas():                  # 08/12/2026: voltou de queda -> o --registrar do coletor dispara o catch-up
+            from fontes import catchup
+            catchup.marca(a[1])
         resolve(a[1])
         print(f"{a[1]}: ok")
     else:

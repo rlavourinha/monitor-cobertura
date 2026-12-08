@@ -32,8 +32,11 @@ SAIDA = config.DATA / "pesquisa_cifrada.json"
 ESTADO = config.DATA / "pesquisa_cifrada_estado.json"     # gitignored: hash do texto já cifrado
 ITER = 600_000
 DIAS = 3
-ORDEM = {"manha": 0, "jornais": 1, "jornais-complemento": 2, "jornais-evento": 3, "extra": 4, "jornais-tarde": 5, "dia": 6, "noite": 7}
-NOME = {"manha": "Sell-side · manhã", "jornais": "Jornais · madrugada", "jornais-complemento": "Jornais · complemento (08h)",
+# 08/12/2026: madrugada, pré-abertura e ajustes não apareciam no celular (fora desta lista); catch-up por corretora entra
+ORDEM = {"madrugada": -2, "pre-abertura": -1, "ajustes-do-dia": 8, "catch-up": 9, "manha": 0, "jornais": 1, "jornais-complemento": 2, "jornais-evento": 3, "extra": 4, "jornais-tarde": 5, "dia": 6, "noite": 7}
+NOME = {"madrugada": "Sell-side · madrugada (06h40)", "pre-abertura": "Sell-side · pré-abertura",
+        "ajustes-do-dia": "Sell-side · ajustes do dia", "catch-up": "Sell-side · catch-up",
+        "manha": "Sell-side · manhã", "jornais": "Jornais · madrugada", "jornais-complemento": "Jornais · complemento (08h)",
         "jornais-tarde": "Jornais · tarde (17h30)",
         "jornais-evento": "Jornais · meio-dia",
         "extra": "Sell-side · extra", "dia": "Sell-side · tarde", "noite": "Sell-side · noite"}
@@ -54,13 +57,15 @@ def _edicoes() -> list[tuple[str, str, dict]]:
         dia, ed = a.name[:10], a.stem[11:]
         m = re.fullmatch(r"(.+?)-(\d+)", ed)               # 2ª rodada do dia: 2026-11-30-manha-2 (leitura.enviar, 30/11/2026)
         base, n = (m.group(1), int(m.group(2))) if m and m.group(1) in ORDEM else (ed, 1)
+        if ed.startswith("catch-up-"):                       # 2026-12-08-catch-up-ubs(-2): a casa vem no próprio JSON
+            base, n = "catch-up", 1
         if dia not in dias or base not in ORDEM:
             continue
         try:
             d = json.loads(a.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        d["_nome"] = NOME[base] + (f" ({n}ª rodada)" if n > 1 else "")
+        d["_nome"] = (f"{NOME[base]} · {d['casa']}" if base == "catch-up" and d.get("casa") else NOME[base]) + (f" ({n}ª rodada)" if n > 1 else "")
         out.append((dia, base, d, a.stat().st_mtime))
     out.sort(key=lambda x: (x[0], x[3]), reverse=True)          # dia mais novo primeiro; dentro do dia, a rodada mais recente primeiro
     return [(dia, ed, d) for dia, ed, d, _ in out]

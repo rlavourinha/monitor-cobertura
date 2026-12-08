@@ -11,6 +11,7 @@ Modos (um por rotina):
     python leitura_headless.py --dia      # só sell-side, edição noite (ex-cron 4 19)
     python leitura_headless.py --extra    # edição extra dos jornais em dia de evento (ex-cron 33 12)
     python leitura_headless.py --ajustes  # 23:50: sell-side que as coletas refeitas trouxeram depois da leitura da noite
+    python leitura_headless.py --catchup "UBS"  # catch-up de UMA casa cuja coleta falhou e voltou (fontes/catchup.py dispara)
 
 Opções: --sem-telegram (não manda nada), --sem-claude (pula o modelo; só testa o pipe de coleta).
 
@@ -120,9 +121,16 @@ def _prompt_jornais(digest: Path, edicao: str, extra: str = "") -> str:
                                  CAB=cab, GRAFICO=_REGRAS_GRAFICO, EXTRA=extra, COBERTURA=escopo.lista_texto())
 
 
-def _prompt_sellside(digest: Path, edicao: str, nblocos: str) -> str:
-    return PROMPT_SELLSIDE.format(MATERIAL=leitura.MATERIAL_MD, DIGEST=digest, EDICAO=edicao,
-                                  NBLOCOS=nblocos, GRAFICO=_REGRAS_GRAFICO, COBERTURA=escopo.lista_texto())
+def _prompt_sellside(digest: Path, edicao: str, nblocos: str, casa: str | None = None) -> str:
+    p = PROMPT_SELLSIDE.format(MATERIAL=leitura.MATERIAL_MD, DIGEST=digest, EDICAO=edicao,
+                               NBLOCOS=nblocos, GRAFICO=_REGRAS_GRAFICO, COBERTURA=escopo.lista_texto())
+    if casa:
+        p = p.replace('Ao terminar de gravar o arquivo, responda apenas "ok".',
+                      f'- CATCH-UP: a coleta do {casa} falhou e voltou; o material traz SÓ os relatórios do {casa} que a leitura regular '
+                      f'não leu. O cabeçalho diz em uma linha que é o catch-up do {casa} e o que ele traz de mais importante; '
+                      f'"O que dizem" é o {casa} (compare com outras casas só se souber pelo dado, sem inventar).\n'
+                      'Ao terminar de gravar o arquivo, responda apenas "ok".')
+    return p
 
 
 # ---------------------------------------------------------------------------- infra
@@ -251,8 +259,9 @@ def parte_jornais(edicao: str, novos: bool, extra_prompt: str, sem_claude: bool,
     return f"Jornais ({edicao}): {n} matérias, {env.get('blocos')} blocos, push {env.get('push')}"
 
 
-def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool, min_escopo: int = 0) -> str:
-    r = leitura.montar()
+def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool, min_escopo: int = 0,
+                   casa: str | None = None) -> str:
+    r = leitura.montar(casa=casa)
     n = r.get("n", 0)
     if n == 0:
         return "Sell-side: nada novo"
@@ -260,13 +269,13 @@ def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bo
         return f"Sell-side ({edicao}): {n} novo(s), nenhum da cobertura; sem edição"
     t0 = time.time()
     digest = config.OUTPUT / "leitura_digest.json"
-    if _chama_claude(_prompt_sellside(digest, edicao, nblocos), f"sellside/{edicao}", sem_claude) is None and not sem_claude:
+    if _chama_claude(_prompt_sellside(digest, edicao, nblocos, casa), f"sellside/{edicao}", sem_claude) is None and not sem_claude:
         _alerta(f"sellside/{edicao}: digest não gerado pelo modelo")
         return f"Sell-side ({edicao}): modelo falhou"
     if _valida_digest(digest, t0, f"sellside/{edicao}") is None:
         _alerta(f"sellside/{edicao}: digest inválido")
         return f"Sell-side ({edicao}): digest inválido"
-    env = leitura.enviar(str(digest), sem_telegram=sem_telegram)
+    env = leitura.enviar(str(digest), sem_telegram=sem_telegram, catchup=casa)
     _log(f"[sellside/{edicao}] enviar: {json.dumps(env, ensure_ascii=False)}")
     if env.get("falhas"):
         _alerta(f"sellside/{edicao}: {env['falhas']} falha(s) no envio")
@@ -380,6 +389,31 @@ def ajustes(sem_claude: bool, sem_telegram: bool) -> None:
     _log(f"AJUSTES fim · {b}")
 
 
+def catchup(casa: str, sem_claude: bool, sem_telegram: bool) -> None:
+    """08/12/2026 (pedido dele): a coleta de uma casa falhou e voltou -> edição na hora só com o que ela trouxe e nenhuma
+    leitura leu ("Catch-up · <casa>", no Telegram e na aba Notícias do celular). Não anda o marcador da leitura regular."""
+    _log(f"=== CATCH-UP {casa} ===")
+    b = _tenta(lambda: parte_sellside(f"catch-up {casa}", "1 a 5", sem_claude, sem_telegram, casa=casa), f"sellside/catch-up {casa}")
+    _log(f"CATCH-UP {casa} fim · {b}")
+
+
+def _trava():
+    """Uma leitura por vez (08/12/2026): o catch-up pode cair junto de uma leitura agendada, e as duas usam o mesmo
+    material/digest em output/. Espera até 45 min pela outra; a trava some sozinha se o processo morrer."""
+    import msvcrt
+    config.OUTPUT.mkdir(parents=True, exist_ok=True)
+    f = open(config.OUTPUT / "leitura_headless.lock", "a+")
+    fim = time.time() + 45 * 60
+    while True:
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            return f
+        except OSError:
+            if time.time() > fim:
+                raise SystemExit("outra leitura segurou a trava por 45 min")
+            time.sleep(10)
+
+
 def extra(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== EXTRA ===")
     ev = leitura.evento_hoje().get("evento")
@@ -411,8 +445,11 @@ if __name__ == "__main__":
     sem_claude = "--sem-claude" in args
     sem_telegram = "--sem-telegram" in args
     _SILENCIO = sem_telegram
+    _f_trava = _trava()
     try:
-        if "--jornais" in args:
+        if "--catchup" in args:
+            catchup(args[args.index("--catchup") + 1], sem_claude, sem_telegram)
+        elif "--jornais" in args:
             jornais(sem_claude, sem_telegram)
         elif "--tarde" in args:
             tarde(sem_claude, sem_telegram)

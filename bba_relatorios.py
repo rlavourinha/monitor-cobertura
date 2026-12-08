@@ -194,6 +194,11 @@ def _registrar(itens: list[dict], sem_telegram: bool, sem_espelho: bool) -> list
 
 def modo_registrar(arq: str, sem_telegram: bool, sem_espelho: bool) -> int:
     _registrar(json.loads(open(arq, encoding="utf-8").read()), sem_telegram, sem_espelho)
+    try:                                       # 08/12/2026: casa voltou de queda -> catch-up na hora (fontes/catchup.py)
+        from fontes import catchup
+        catchup.se_pendente("Itaú BBA")
+    except Exception as e:
+        print(f"catch-up não disparou: {e!r}")
     return 0
 
 

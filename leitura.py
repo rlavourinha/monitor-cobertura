@@ -33,6 +33,8 @@ RES = config.RAIZ.parent / "btg-research"
 LEIT = RES / "leituras"
 PNG = LEIT / "png"
 ESTADO = LEIT / "estado.json"
+# catch-up por corretora (08/12/2026, fontes/catchup.py): ids já lidos numa edição de catch-up; a leitura regular pula
+LIDOS = LEIT / "catchup_lidos.json"
 MATERIAL_MD = config.OUTPUT / "leitura_material.md"
 MATERIAL_JSON = config.OUTPUT / "leitura_material.json"
 BOT = "sellside"   # bot Resumo_Sellside (fontes/telegram.py, "bots"); cai no bot padrão do Monitor se não configurado
@@ -141,14 +143,29 @@ def _classifica(it: dict, texto: str) -> dict:
     return {"temas": temas, "setores": setores, "cobertura": cob, "fora": fora}
 
 
-def montar(desde: str | None = None, ate: str | None = None) -> dict:
+def _lidos() -> dict:
+    try:
+        return json.loads(LIDOS.read_text(encoding="utf-8")) if LIDOS.exists() else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _chave(it: dict) -> str:
+    return f"{it.get('fonte')}|{it.get('id')}"
+
+
+def montar(desde: str | None = None, ate: str | None = None, casa: str | None = None) -> dict:
+    """casa: catch-up (08/12/2026) = só os relatórios dessa casa (campo fonte) na janela desde a última leitura regular."""
     est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+    lidos = _lidos()
     desde = desde or est.get("ultima") or (date.today() - timedelta(days=1)).isoformat() + " 19:00"
-    ate = ate or datetime.now().strftime("%Y-%m-%d %H:%M")
+    ate = ate or datetime.now().strftime("%Y-%m-%d %H:%M:%S")     # com segundos (08/12/2026): "07:37:07" > "07:37" ficava de fora
     itens = []
     for it in _indices():
         col = it.get("coletado") or ""
         if not (desde < col <= ate):
+            continue
+        if _chave(it) in lidos or (casa and it["fonte"] != casa):    # já saiu num catch-up / catch-up de outra casa
             continue
         texto = it["_txt"].read_text(encoding="utf-8", errors="replace") if it["_txt"].exists() else ""
         texto = re.sub(r"\n{3,}", "\n\n", texto).strip()
@@ -180,7 +197,8 @@ def montar(desde: str | None = None, ate: str | None = None) -> dict:
         if i["fonte"] not in ("BTG", "Itaú BBA", "Bradesco BBI"):
             casas_glob[i["fonte"]] = casas_glob.get(i["fonte"], 0) + 1
     glob_txt = (" + Globais " + ", ".join(f"{k} {v}" for k, v in casas_glob.items())) if casas_glob else ""
-    md = [f"# Leitura do dia — material coletado entre {desde} e {ate}", "",
+    md = [(f"# Catch-up {casa} — relatórios do {casa} que a leitura regular perdeu (a coleta falhou e voltou), coletados entre {desde} e {ate}"
+           if casa else f"# Leitura do dia — material coletado entre {desde} e {ate}"), "",
           f"{len(itens)} relatórios novos (BTG {n_btg}, Itaú BBA {n_bba}, Bradesco BBI {n_bdx}{glob_txt}); {sum(1 for i in itens if i['fora'])} fora do escopo (fora da cobertura e dos setores dela, LatAm ex-Brasil, renda fixa, diários que não citam a cobertura).", ""]
     for tema in ordem:
         lst = por_tema.get(tema)
@@ -210,7 +228,7 @@ def montar(desde: str | None = None, ate: str | None = None) -> dict:
         md += [f"- [{it['fonte']}] {it.get('empresa', '')} — {it.get('titulo', '')}" for it in fora]
     config.OUTPUT.mkdir(parents=True, exist_ok=True)
     MATERIAL_MD.write_text("\n".join(md), encoding="utf-8")
-    MATERIAL_JSON.write_text(json.dumps({"desde": desde, "ate": ate, "itens": [{k: v for k, v in i.items() if k != "texto"} for i in itens]},
+    MATERIAL_JSON.write_text(json.dumps({"desde": desde, "ate": ate, "casa": casa, "itens": [{k: v for k, v in i.items() if k != "texto"} for i in itens]},
                                         ensure_ascii=False, indent=1), encoding="utf-8")
     return {"desde": desde, "ate": ate, "n": len(itens), "btg": n_btg, "bba": n_bba, "bradesco": n_bdx, "globais": n_glob, "fora": len(fora), "temas": {t: len(v) for t, v in por_tema.items()}}
 
@@ -585,8 +603,11 @@ def _lista_relatorios(digest: dict) -> str:
     return "\n".join(linhas)
 
 
-def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False) -> dict:
+def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False, catchup: str | None = None) -> dict:
+    """catchup=<casa>: edição de catch-up (08/12/2026). Não anda o marcador da leitura regular; grava os ids em LIDOS."""
     digest = json.loads(Path(arq).read_text(encoding="utf-8"))
+    if catchup:
+        digest["edicao"], digest["casa"] = f"catch-up {catchup}", catchup
     digest.setdefault("data", date.today().isoformat())
     digest.setdefault("edicao", "manhã" if datetime.now().hour < 13 else "noite")   # duas edições por dia, arquivos separados
     ed = digest["edicao"]
@@ -599,7 +620,11 @@ def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False) -> dict
     while (LEIT / f"{nome}.json").exists():
         nome, k = f"{base}-{k}", k + 1
     pngs, enviados, falhas = {}, 0, []
-    cab = f"<b>Leitura da {digest['edicao']} · {digest['data'][8:]}/{digest['data'][5:7]}</b>\n{digest.get('cabecalho', '')}".strip()
+    if catchup:
+        cab = (f"<b>Catch-up · {catchup} · {digest['data'][8:]}/{digest['data'][5:7]}</b>\n<i>A coleta do {catchup} falhou e voltou; "
+               f"aqui só os relatórios dele que a leitura regular não leu.</i>\n{digest.get('cabecalho', '')}").strip()
+    else:
+        cab = f"<b>Leitura da {digest['edicao']} · {digest['data'][8:]}/{digest['data'][5:7]}</b>\n{digest.get('cabecalho', '')}".strip()
     if not sem_telegram and not telegram.enviar(cab, bot=_bot()):
         falhas.append("cabeçalho")
     lista = _lista_relatorios(digest); digest["_lista"] = lista
@@ -621,7 +646,19 @@ def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False) -> dict
     LEIT.mkdir(parents=True, exist_ok=True)
     (LEIT / f"{nome}.html").write_text(_html(digest, pngs), encoding="utf-8")
     (LEIT / f"{nome}.json").write_text(json.dumps(digest, ensure_ascii=False, indent=1), encoding="utf-8")
-    ESTADO.write_text(json.dumps({"ultima": datetime.now().strftime("%Y-%m-%d %H:%M"), "data": digest["data"]}), encoding="utf-8")
+    if catchup:
+        L, agora = _lidos(), datetime.now()
+        L.update({_chave(it): agora.strftime("%Y-%m-%d %H:%M") for it in _itens_material()})
+        corte = (agora - timedelta(days=10)).strftime("%Y-%m-%d")
+        LIDOS.write_text(json.dumps({k: v for k, v in L.items() if v >= corte}, ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        # 08/12/2026: o marcador vai até o FIM DA JANELA do material (com segundos), não até a hora do envio; antes, o que
+        # chegava durante os minutos da leitura (modelo + envio) ficava atrás do marcador e nunca era lido
+        try:
+            ultima = json.loads(MATERIAL_JSON.read_text(encoding="utf-8")).get("ate") or ""
+        except Exception:
+            ultima = ""
+        ESTADO.write_text(json.dumps({"ultima": ultima or datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "data": digest["data"]}), encoding="utf-8")
     push = "pulado"
     if not sem_push:
         def git(*a):
