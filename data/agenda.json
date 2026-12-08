@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08 06:10",
+ "atualizado": "2026-12-08 18:11",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -768,11 +768,23 @@
    "area": "micro",
    "pais": "BR",
    "quem": "PSSA3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
    "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/PSSA3.SA/"
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
+  },
+  {
+   "data": "2027-02-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "PSSA3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
   },
   {
    "data": "2027-02-05",
@@ -1219,6 +1231,18 @@
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
+   "data": "2027-03-17",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "PSSA3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
+  },
+  {
    "data": "2027-03-23",
    "hora": "08:00",
    "area": "macro",
@@ -1601,6 +1625,30 @@
    "peso": 2,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-05-07",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "PSSA3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
+  },
+  {
+   "data": "2027-05-07",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "PSSA3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
   },
   {
    "data": "2027-05-10",

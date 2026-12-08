@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T18:04",
+"atualizado": "2026-12-08T18:14",
 "documentos": [
+{
+"id": "CVM:1598176",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "18:12",
+"categoria": "Regimento interno de Comitês",
+"form": null,
+"titulo": "Programa de Integridade",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598176",
+"visto_em": "2026-12-08T18:14"
+},
 {
 "id": "CVM:1598162",
 "ticker": "IRBR3",
