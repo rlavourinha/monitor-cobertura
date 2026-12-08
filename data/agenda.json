@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07 12:10",
+ "atualizado": "2026-12-08 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-04",
-   "hora": "10:30",
-   "area": "macro",
-   "pais": "EUA",
-   "quem": "BLS",
-   "evento": "Payroll (Employment Situation)",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BLS",
-   "link": "https://www.bls.gov/schedule/news_release/"
-  },
   {
    "data": "2026-12-07",
    "hora": "08:30",
@@ -701,6 +689,18 @@
    "peso": 1,
    "fonte": "IBGE",
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
+  },
+  {
+   "data": "2027-02-01",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BPAC11",
+   "evento": "Resultado 4T26 (DFP 2026)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
   },
   {
    "data": "2027-02-02",
@@ -1555,6 +1555,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
   },
   {
+   "data": "2027-04-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BPAC11",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
+  },
+  {
    "data": "2027-05-04",
    "hora": "08:00",
    "area": "macro",
@@ -1601,6 +1613,18 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
+  },
+  {
+   "data": "2027-05-10",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BPAC11",
+   "evento": "Resultado 1T27 (ITR)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
   },
   {
    "data": "2027-05-11",
