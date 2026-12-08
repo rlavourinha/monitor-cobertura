@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T18:14",
+"atualizado": "2026-12-08T18:54",
 "documentos": [
+{
+"id": "CVM:1598218",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "18:52",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598218",
+"visto_em": "2026-12-08T18:54"
+},
+{
+"id": "CVM:1598217",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "18:52",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598217",
+"visto_em": "2026-12-08T18:54"
+},
 {
 "id": "CVM:1598176",
 "ticker": "IRBR3",
