@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T15:24",
+"atualizado": "2026-12-08T18:04",
 "documentos": [
+{
+"id": "CVM:1598162",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "18:04",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Proposta de Revisão das Políticas de Conformidade do IRB(Re)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598162",
+"visto_em": "2026-12-08T18:04"
+},
 {
 "id": "CVM:1598061",
 "ticker": "RADL3",
