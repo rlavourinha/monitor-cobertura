@@ -10,6 +10,7 @@ Modos (um por rotina):
     python leitura_headless.py --pre      # só sell-side, pré-abertura (09:50), só se houver relatório da cobertura
     python leitura_headless.py --dia      # só sell-side, edição noite (ex-cron 4 19)
     python leitura_headless.py --extra    # edição extra dos jornais em dia de evento (ex-cron 33 12)
+    python leitura_headless.py --ajustes  # 23:50: sell-side que as coletas refeitas trouxeram depois da leitura da noite
 
 Opções: --sem-telegram (não manda nada), --sem-claude (pula o modelo; só testa o pipe de coleta).
 
@@ -371,6 +372,14 @@ def dia(sem_claude: bool, sem_telegram: bool) -> None:
     _log(f"DIA fim · {b}")
 
 
+def ajustes(sem_claude: bool, sem_telegram: bool) -> None:
+    """23:50 todo dia (07/12/2026, pedido dele): edição extra com os ajustes do dia, ou seja, o que as coletas refeitas
+    trouxeram depois da leitura da noite (sessão do BBA religada, BTG/JPM/GS rodados de novo). Sem relatório novo, não sai."""
+    _log("=== AJUSTES ===")
+    b = _tenta(lambda: parte_sellside("ajustes do dia", "1 a 5", sem_claude, sem_telegram), "sellside/ajustes")
+    _log(f"AJUSTES fim · {b}")
+
+
 def extra(sem_claude: bool, sem_telegram: bool) -> None:
     _log("=== EXTRA ===")
     ev = leitura.evento_hoje().get("evento")
@@ -417,6 +426,8 @@ if __name__ == "__main__":
             dia(sem_claude, sem_telegram)
         elif "--extra" in args:
             extra(sem_claude, sem_telegram)
+        elif "--ajustes" in args:
+            ajustes(sem_claude, sem_telegram)
         else:
             print(__doc__)
             sys.exit(2)
