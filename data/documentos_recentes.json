@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T18:44",
+"atualizado": "2026-12-09T18:54",
 "documentos": [
+{
+"id": "SEC:0001308179-26-000455",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-09",
+"hora": "18:46",
+"categoria": null,
+"form": "ARS",
+"titulo": "Relatório anual aos acionistas (ARS)",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000130817926000455/v015762-ars.pdf",
+"visto_em": "2026-12-09T18:54"
+},
+{
+"id": "SEC:0001308179-26-000454",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-09",
+"hora": "18:46",
+"categoria": null,
+"form": "DEFA14A",
+"titulo": "Material adicional de proxy (DEFA14A)",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000130817926000454/a2027visaincproxystatement.htm",
+"visto_em": "2026-12-09T18:54"
+},
+{
+"id": "SEC:0001308179-26-000453",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-09",
+"hora": "18:45",
+"categoria": null,
+"form": "DEF 14A",
+"titulo": "Proxy da assembleia (DEF 14A)",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000130817926000453/v-20261209.htm",
+"visto_em": "2026-12-09T18:54"
+},
 {
 "id": "CVM:1598848",
 "ticker": "PSSA3",
