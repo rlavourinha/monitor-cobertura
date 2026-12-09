@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T07:05",
+"atualizado": "2026-12-09T08:05",
 "documentos": [
 {
 "id": "CVM:1598398",
@@ -15,6 +15,20 @@
 "titulo": "Política de Prevenção e Combate à Fraude e à Corrupção",
 "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598398",
 "visto_em": "2026-12-08T22:54"
+},
+{
+"id": "SEC:0001292814-26-005472",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-08",
+"hora": "22:15",
+"categoria": null,
+"form": "6-K",
+"titulo": "Comunicado (6-K) · Report on Form 20-F. Medium- and long-term targets, aspirations, ambitions and market opportunity estimates pr",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005472/nu20261208_6k1.htm",
+"visto_em": "2026-12-09T08:05"
 },
 {
 "id": "CVM:1598375",
