@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T18:54",
+"atualizado": "2026-12-09T19:44",
 "documentos": [
+{
+"id": "CVM:1598942",
+"ticker": "CXSE3",
+"nome": "Caixa Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "19:41",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942",
+"visto_em": "2026-12-09T19:44"
+},
 {
 "id": "SEC:0001308179-26-000455",
 "ticker": "V",
