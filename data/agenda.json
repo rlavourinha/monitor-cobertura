@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09 06:11",
+ "atualizado": "2026-12-09 07:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -56,18 +56,6 @@
   },
   {
    "data": "2026-12-08",
-   "hora": "13:00",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "V",
-   "evento": "Conferência Wells Fargo TMT Summit",
-   "status": "confirmada",
-   "peso": 1,
-   "fonte": "site de RI",
-   "link": "https://investor.visa.com/events-calendar/default.aspx"
-  },
-  {
-   "data": "2026-12-08",
    "hora": "15:30",
    "area": "micro",
    "pais": "EUA",
@@ -77,18 +65,6 @@
    "peso": 2,
    "fonte": "manual",
    "link": "https://nu.com/en/investors/investor-day-2026/"
-  },
-  {
-   "data": "2026-12-08",
-   "hora": "",
-   "area": "micro",
-   "pais": "BR",
-   "quem": "BBDC4",
-   "evento": "Conferência Safra Financial Day (RJ)",
-   "status": "confirmada",
-   "peso": 1,
-   "fonte": "site de RI",
-   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
   },
   {
    "data": "2026-12-08",

@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T22:54",
+"atualizado": "2026-12-09T07:05",
 "documentos": [
 {
 "id": "CVM:1598398",
@@ -1449,13 +1449,13 @@
 "ticker": "TIMS3",
 "nome": "TIM Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-11-28",
 "hora": "11:29",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Mapa consolidado de voto a distancia",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1594633",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1594633&numSequencia=1119339&numVersao=1",
 "visto_em": "2026-11-30T09:53"
 },
 {
