@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T12:45",
+"atualizado": "2026-12-09T14:55",
 "documentos": [
+{
+"id": "CVM:1598621",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "14:52",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598621",
+"visto_em": "2026-12-09T14:55"
+},
 {
 "id": "CVM:1598585",
 "ticker": "IRBR3",
