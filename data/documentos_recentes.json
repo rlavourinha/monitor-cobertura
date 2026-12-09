@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T18:24",
+"atualizado": "2026-12-09T18:34",
 "documentos": [
+{
+"id": "CVM:1598829",
+"ticker": "SMFT3",
+"nome": "Smartfit",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "18:24",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598829",
+"visto_em": "2026-12-09T18:34"
+},
 {
 "id": "CVM:1598828",
 "ticker": "SMFT3",
