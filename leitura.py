@@ -488,9 +488,16 @@ def _ultimo_csv(arq: Path, ticker: str, campo: str = "target") -> float | None:
     return val
 
 
-def g_papel(ticker: str) -> Path:
+BDR_GRAF = {"NU": "ROXO34", "XP": "XPBR31", "INTR": "INBR32", "V": "VISA34", "MA": "MSCD34", "VZ": "VERZ34"}
+
+
+def g_papel(ticker: str) -> Path | None:
     from fontes import b3
+    # 08/12/2026: NU (e as outras listadas lá fora) não têm série no COTAHIST -> usa o BDR; sem série, bloco vai sem gráfico
+    ticker = BDR_GRAF.get(ticker, ticker)
     s = [p for p in b3.serie(ticker) if p[0] >= "2019-01-01"]
+    if not s:
+        return None
     fig, ax = _fig(f"{ticker}: fechamento (R$), preço-alvo do consenso e minha estimativa", "B3 COTAHIST (fechamento sem ajuste por proventos/desdobramentos); consenso (Bloomberg/Yahoo); estimativas/minhas.csv")
     xs = [_dt(d) for d, _ in s]; ys = [v for _, v in s]
     ax.plot(xs, ys, color=COR[0], lw=1.4, label="fechamento"); _ultimo(ax, xs, ys, "R$ {:.2f}", COR[0])
