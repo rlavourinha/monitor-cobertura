@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +27,7 @@ import recompra_cobertura as RC
 SAIDA = config.DATA / "recompra_diaria.json"
 CACHE = config.DATA / "recompra_diaria_cache.json"
 ANOS = RC.ANOS                                   # 3 anos: cobre o programa vigente e o anterior
+RAD_DIAS = 45                                    # janela no RAD: o mês de referência mais recente e reapresentações
 
 
 def _modulos():
@@ -39,7 +41,36 @@ def _modulos():
     return cim_config, recompra, ET
 
 
-def _docs(cim_config, cd2tk: dict) -> list[dict]:
+def _docs_rad(cd2tk: dict, tks: set | None, dias: int = RAD_DIAS) -> list[dict]:
+    """09/12/2026: o ZIP do IPE no dados abertos fica dias sem ser regenerado (em 09/12 ainda era o de 06/12) e o formulário do
+    Itaú saiu no RAD às 08:39 sem chegar aqui. Consulta o RAD por empresa (cvm-insider-monitor/rad.py, link de download
+    direto do PDF) nos últimos `dias`; tks=None = todas as da cobertura."""
+    import importlib.util
+    from datetime import timedelta
+    spec = importlib.util.spec_from_file_location("cim_rad", RC.CIM / "rad.py")
+    rad = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rad)
+    hoje = date.today()
+    de, ate = (hoje - timedelta(days=dias)).strftime("%d/%m/%Y"), hoje.strftime("%d/%m/%Y")
+    out = []
+    for cd, tk in cd2tk.items():
+        if tks is not None and tk not in tks:
+            continue
+        try:
+            df = rad.vlmo(cd, de, ate)
+        except Exception as e:
+            print(f"  RAD {tk}: {type(e).__name__} {str(e)[:80]}", file=sys.stderr)
+            continue
+        if df.empty:
+            continue
+        df = df[df["tipo"].str.contains("Individual", na=False) & (df["link"] != "") & (df["data_ref"] != "")]
+        for _, r in df.iterrows():
+            out.append({"tk": tk, "ym": r["data_ref"][:7], "v": int(re.sub(r"\D", "", str(r["versao"])) or 0),
+                        "link": r["link"]})
+    return out
+
+
+def _docs(cim_config, cd2tk: dict, rad_tks: set | None = None) -> list[dict]:
     import pandas as pd
     linhas = []
     for ano in ANOS:
@@ -54,18 +85,20 @@ def _docs(cim_config, cd2tk: dict) -> list[dict]:
         for _, r in df.iterrows():
             linhas.append({"tk": cd2tk[int(r["Codigo_CVM"])], "ym": str(r["Data_Referencia"])[:7],
                            "v": int(pd.to_numeric(r.get("Versao"), errors="coerce") or 0), "link": r.get("Link_Download") or ""})
+    linhas += _docs_rad(cd2tk, rad_tks)
     ult = {}
     for d in sorted(linhas, key=lambda x: x["v"]):      # reapresentação: fica só a maior versão do mês
         ult[(d["tk"], d["ym"])] = d
     return sorted(ult.values(), key=lambda x: (x["tk"], x["ym"]))
 
 
-def atualiza() -> str:
+def atualiza(rad_tks: set | None = None) -> str:
+    """rad_tks: só estas empresas no RAD (rodada de 10 min, quando entra formulário novo); None = todas (rodada das 07:05)."""
     cim_config, recompra, ET = _modulos()
     import pdfplumber
     emp = RC._empresas()
     cd2tk = {int(r["cod_cvm"]): tk for tk, r in emp.items()}
-    docs = _docs(cim_config, cd2tk)
+    docs = _docs(cim_config, cd2tk, rad_tks)
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     novos = [d for d in docs if d["link"] and d["link"] not in cache]
 

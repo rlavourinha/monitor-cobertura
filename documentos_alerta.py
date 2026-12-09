@@ -114,6 +114,15 @@ def main() -> int:
             est["tesouro"] = tesouro_local.atualiza()
         except Exception as e:
             est["tesouro"] = f"erro: {e}"
+    # 09/12/2026: formulário individual da CVM 44 novo no RAD (Itaú às 08:39) -> recompra diária na hora, não só às 07:05
+    vlmo_novo = {d["ticker"] for d in novos if d.get("fonte") == "rad" and "Negociados e Detidos" in (d.get("categoria") or "")
+                 and "Individual" in (d.get("titulo") or "")}
+    if vlmo_novo and not a.ipe:
+        try:
+            import recompra_diaria
+            est["recompra_rad"] = f"{datetime.now():%d/%m %H:%M} {sorted(vlmo_novo)}: " + recompra_diaria.atualiza(rad_tks=vlmo_novo)
+        except Exception as e:
+            est["recompra_rad"] = f"erro: {e}"
     try:                                   # lucro por casa (aba Cobertura): Opus lê só versão NOVA de modelo MS/GS/UBS, até 2 por rodada
         from fontes import lucro_modelos
         est["lucro_modelos"] = lucro_modelos.atualiza(max_novos=2)
