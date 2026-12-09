@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T12:25",
+"atualizado": "2026-12-09T12:45",
 "documentos": [
+{
+"id": "CVM:1598585",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "12:24",
+"categoria": "Regimento interno de Comitês",
+"form": null,
+"titulo": "Política de Conformidade; Política de Prevenção e Combate à Lavagem de Dinheiro e ao Financiamento do Terrorismo e da Proliferação de Armas de Destruição em Massa",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598585",
+"visto_em": "2026-12-09T12:45"
+},
 {
 "id": "CVM:1598584",
 "ticker": "IRBR3",
