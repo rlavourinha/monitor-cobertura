@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T08:44",
+"atualizado": "2026-12-09T11:15",
 "documentos": [
+{
+"id": "CVM:1598556",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "11:11",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Investor Day 2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598556",
+"visto_em": "2026-12-09T11:15"
+},
 {
 "id": "CVM:1598423",
 "ticker": "ITUB4",
