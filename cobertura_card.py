@@ -217,6 +217,9 @@ def _bdrs() -> dict:
         import MetaTrader5 as mt5
     except ImportError:
         return {}
+    from fontes import mt5 as _fm               # 08/12/2026: initialize() ABRE o terminal; fora do pregão só usa se já estiver aberto
+    if not _fm.pode_abrir() and not _fm.terminal_aberto():
+        return {}
     if not mt5.initialize():
         return {}
     out = {}

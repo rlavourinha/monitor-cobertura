@@ -49,13 +49,34 @@ def _caminhos() -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def terminal_aberto() -> bool:
+    """O terminal64.exe já está rodando? (tasklist: barato e não abre nada)."""
+    import subprocess
+    try:
+        r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq terminal64.exe", "/NH"], capture_output=True, text=True, timeout=15)
+        return "terminal64.exe" in r.stdout.lower()
+    except Exception:
+        return False
+
+
+def pode_abrir(agora: datetime | None = None) -> bool:
+    """08/12/2026 (queixa dele: o MT5 da Genial abria sozinho às 23h): `initialize()` ABRE o terminal se ele estiver
+    fechado. Só deixamos abrir em dia útil, das 09:30 às 18:30 (pregão + extrato das 18:10); fora disso, só conecta se
+    ele já estiver aberto. Feriado da B3 não é checado (abre no máximo no horário de pregão)."""
+    a = agora or datetime.now()
+    return a.weekday() < 5 and (9, 30) <= (a.hour, a.minute) <= (18, 30)
+
+
 def disponivel() -> bool:
-    """True se o pacote existe e o terminal MT5 está aberto e logado neste PC (initialize sem login: usa a sessão aberta)."""
+    """True se o pacote existe e o terminal MT5 está aberto e logado neste PC (initialize sem login: usa a sessão aberta).
+    Fora do horário de pregão nunca abre o terminal (pode_abrir)."""
     global _ligado
     if _mt5 is None:
         return False
     if _ligado:
         return True
+    if not pode_abrir() and not terminal_aberto():
+        return False
     try:
         ok = _mt5.initialize()
         if not ok:                       # terminal fora do caminho padrão (Genial: D:\Program Files\terminal64.exe): acha pelo processo aberto
