@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T15:05",
+"atualizado": "2026-12-09T16:04",
 "documentos": [
+{
+"id": "CVM:1598683",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-09",
+"hora": "16:01",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Aquisição/Alienação de Participação Acionária Relevante",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598683",
+"visto_em": "2026-12-09T16:04"
+},
 {
 "id": "CVM:1598634",
 "ticker": "BBDC4",
