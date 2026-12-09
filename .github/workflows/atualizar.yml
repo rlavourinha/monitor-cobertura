@@ -21,6 +21,7 @@ on:
       - "data/intraday_hoje.json"
       - "data/documentos_recentes.json"   # alerta de documentos CVM/SEC (laptop, 10 em 10 min) -> aba CVM do celular
       - "data/pesquisa_cifrada.json"      # sell-side + jornais CIFRADOS (AES-GCM; senha só no laptop) -> aba Notícias
+      - "data/pesquisa_img/**"            # gráficos da aba Notícias, também cifrados (08/12/2026)
       - "data/recompra_cobertura.json"    # recompra da cobertura (CVM, público) -> aba Recompra
       - "data/recompra_programas.json"
       - "data/recompra_diaria.json"       # execução diária da recompra (formulários VLMO individuais) -> gráficos da aba Recompra
@@ -144,7 +145,7 @@ jobs:
           exit 1
 
       - name: Publicar no GitHub Pages
-        run: mkdir -p site && cp output/monitor.html site/index.html && cp output/mobile.html site/m.html && cp pwa/manifest.webmanifest pwa/sw.js pwa/*.png site/   # app instalável (PWA)
+        run: mkdir -p site && cp output/monitor.html site/index.html && cp output/mobile.html site/m.html && cp pwa/manifest.webmanifest pwa/sw.js pwa/*.png site/ && if [ -d data/pesquisa_img ]; then cp -r data/pesquisa_img site/; fi   # app instalável (PWA) + gráficos cifrados da aba Notícias
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

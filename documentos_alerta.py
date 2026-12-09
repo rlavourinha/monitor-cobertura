@@ -151,6 +151,9 @@ def publicar() -> str:
         rel = str(p.relative_to(config.RAIZ))
         if git("ls-files", "--error-unmatch", rel).returncode != 0 or git("diff", "--quiet", "HEAD", "--", rel).returncode != 0:
             rels.append(rel)
+    img = config.DATA / "pesquisa_img"              # 08/12/2026: gráficos cifrados da aba Notícias (novos e apagados)
+    if img.exists() and (git("status", "--porcelain", "--", str(img.relative_to(config.RAIZ))).stdout or "").strip():
+        rels.append(str(img.relative_to(config.RAIZ)))
     if not rels:
         return "sem mudança"
     # 07/12/2026: de 06/12 19:20 a 07/12 09:11 nada publicou: sobrou .git/rebase-merge só com o arquivo "autostash" (rebase

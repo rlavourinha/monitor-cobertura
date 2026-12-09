@@ -1086,7 +1086,7 @@ def bloco_noticias(P: dict) -> str:
     com a senha (WebCrypto, AES-GCM/PBKDF2). Sem o arquivo, mostra aviso."""
     if not P.get("ct"):
         return _card("Notícias e sell-side", '<p class="nota">Ainda sem conteúdo cifrado (pesquisa_cifrada.py roda no laptop, junto do alerta de documentos).</p>')
-    blob = json.dumps({k: P[k] for k in ("iter", "sal", "iv", "ct")}).replace("</", "<\\/")   # dentro de <script>: sem entidades
+    blob = json.dumps({k: P[k] for k in ("iter", "sal", "iv", "ct", "img") if k in P}).replace("</", "<\\/")   # dentro de <script>: sem entidades
     trava = ('<form id="nt-trava" class="trava" autocomplete="on"><p>Conteúdo cifrado: research das casas e resumo dos jornais não ficam abertos no site público.</p>'
              '<input type="text" name="username" value="screening" autocomplete="username" hidden>'
              '<input id="nt-senha" type="password" autocomplete="current-password" placeholder="senha" required>'
@@ -1194,14 +1194,28 @@ NOTICIAS_JS = """<script>
     c.querySelectorAll('.hz button').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-hz');
       c.querySelectorAll('.hz button').forEach(function(x){x.classList.toggle('on',x===b);});
       c.querySelectorAll('[data-h]').forEach(function(s){s.hidden=(s.getAttribute('data-h')!==k);});});});}
+  // 08/12/2026: gráficos dos blocos, cifrados com a mesma senha (pesquisa_img/<id>.bin = iv(12) || AES-GCM(WebP));
+  // chave derivada uma vez com o sal de blob.img; cada edição só baixa as imagens quando é aberta
+  var senhaAtual=null,kImg=null;
+  async function chaveImg(){if(kImg)return kImg;if(!blob.img||!senhaAtual)throw 0;
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(senhaAtual),'PBKDF2',false,['deriveKey']);
+    kImg=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.img.sal),iterations:blob.img.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    return kImg;}
+  function imgs(raiz){raiz.querySelectorAll('img.ng[data-img]:not([src])').forEach(async function(im){
+    try{var k=await chaveImg();var r=await fetch('pesquisa_img/'+im.dataset.img+'.bin');if(!r.ok)throw 0;
+      var u=new Uint8Array(await r.arrayBuffer());
+      var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));
+      im.src=URL.createObjectURL(new Blob([pt],{type:'image/webp'}));}catch(e){im.remove();}});}
   function mostra(h){var p=h.split('<!--COB-->');var c=document.getElementById('nt-corpo');c.innerHTML=p[0];c.hidden=false;f.hidden=true;document.getElementById('nt-rodape').hidden=false;
+    c.querySelectorAll('details.ned').forEach(function(d){if(d.open)imgs(d);d.addEventListener('toggle',function(){if(d.open)imgs(d);});});
     cobertura(p.length>1?p[1]:'<p class="nota">Card da cobertura ainda não gerado.</p>');}
   var g=null; try{g=localStorage.getItem('scr-nt');}catch(e){}
-  if(g){abre(g).then(mostra).catch(function(){try{localStorage.removeItem('scr-nt');}catch(e){}});}
+  if(g){senhaAtual=g;abre(g).then(mostra).catch(function(){senhaAtual=null;try{localStorage.removeItem('scr-nt');}catch(e){}});}
   f.addEventListener('submit',function(ev){ev.preventDefault();
     var s=document.getElementById('nt-senha').value.trim(),btn=f.querySelector('button');btn.disabled=true;btn.textContent='abrindo…';
     document.getElementById('nt-erro').hidden=true;
     abre(s).then(function(h){
+      senhaAtual=s;kImg=null;
       if(document.getElementById('nt-lembra').checked){try{localStorage.setItem('scr-nt',s);}catch(e){}}
       mostra(h);
     }).catch(function(){document.getElementById('nt-erro').hidden=false;}).finally(function(){btn.disabled=false;btn.textContent='Abrir';});
@@ -1300,6 +1314,7 @@ details.ned summary small{font-weight:400;color:var(--mut);font-size:12px;margin
 .nb{padding:8px 0;border-top:1px dashed var(--grid)}
 .nt{font-weight:600;font-size:15px;line-height:1.3;margin-bottom:3px}
 .nx{font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.nb img.ng{display:block;width:100%;height:auto;margin:8px 0 2px;border-radius:6px;background:#fff}
 ul.rot{list-style:none;margin:0 0 6px;padding:0}
 ul.rot li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--grid)}
 ul.rot li b{display:block;font-size:14px}

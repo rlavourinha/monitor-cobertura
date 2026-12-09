@@ -49,6 +49,77 @@ def _limpa(t: str) -> str:
     return re.sub(r"&lt;br\s*/?&gt;|\n", "<br>", s)
 
 
+# 08/12/2026 (pedido dele): gráficos dos blocos no celular. Cada imagem vira um arquivo próprio em data/pesquisa_img/,
+# cifrado com a mesma senha (chave PBKDF2 derivada UMA vez com o sal de chave.json), em WebP ~760 px. Nome = hash do
+# PNG original: cada imagem é gravada e commitada uma vez só (o JSON do texto é recifrado toda hora; imagem dentro dele
+# incharia o repositório). Fonte: o .html da edição, que já traz os PNGs embutidos na ordem dos blocos.
+IMG = config.DATA / "pesquisa_img"
+_CHAVE_IMG: dict = {}
+
+
+def _chave_img(senha: str) -> tuple[bytes, dict]:
+    """(chave AES, {"sal","iter"}). Sal fixo em chave.json; senha trocada (verificador não bate) -> apaga as imagens."""
+    if "k" in _CHAVE_IMG:
+        return _CHAVE_IMG["k"], _CHAVE_IMG["pub"]
+    IMG.mkdir(parents=True, exist_ok=True)
+    arq = IMG / "chave.json"
+    try:
+        pub = json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pub = {}
+    if pub.get("iter") != ITER or not pub.get("sal"):
+        pub = {"sal": base64.b64encode(os.urandom(16)).decode("ascii"), "iter": ITER}
+    k = hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), base64.b64decode(pub["sal"]), ITER, dklen=32)
+    verif = hashlib.sha256(b"verif" + k).hexdigest()[:16]          # local (gitignored), não vai ao site
+    try:
+        est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+    except (OSError, ValueError):
+        est = {}
+    if est.get("img_verif") not in (None, verif) or not arq.exists():
+        for f in IMG.glob("*.bin"):
+            f.unlink()
+        arq.write_text(json.dumps(pub), encoding="utf-8")
+    _CHAVE_IMG.update(k=k, pub=pub, verif=verif)
+    return k, pub
+
+
+def _pngs_da_edicao(json_arq: Path, n: int) -> list[str | None]:
+    """PNG (base64) de cada bloco, tirado do .html da edição (leitura._html: uma <section> por bloco, na ordem)."""
+    h = json_arq.with_suffix(".html")
+    if not h.exists():
+        return [None] * n
+    secs = h.read_text(encoding="utf-8").split("<section>")[1:]
+    out = []
+    for s in secs[:n]:
+        m = re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)', s.split("</section>")[0])
+        out.append(m.group(1) if m else None)
+    return out + [None] * (n - len(out))
+
+
+def _img_id(png_b64: str, senha: str) -> str | None:
+    """Grava data/pesquisa_img/<id>.bin (iv || AES-GCM(WebP)) se ainda não existe; devolve o id."""
+    iid = hashlib.sha256(png_b64.encode("ascii")).hexdigest()[:20]
+    arq = IMG / f"{iid}.bin"
+    if arq.exists():
+        return iid
+    try:
+        import io
+        from PIL import Image
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        im = Image.open(io.BytesIO(base64.b64decode(png_b64))).convert("RGB")
+        if im.width > 760:
+            im = im.resize((760, round(im.height * 760 / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=74, method=6)
+        k, _ = _chave_img(senha)
+        iv = os.urandom(12)
+        arq.write_bytes(iv + AESGCM(k).encrypt(iv, buf.getvalue(), None))
+        return iid
+    except Exception as e:
+        print(f"  imagem não cifrada: {e!r}", file=sys.stderr)
+        return None
+
+
 def _edicoes() -> list[tuple[str, str, dict]]:
     arqs = sorted(LEITURAS.glob("????-??-??-*.json"))
     dias = sorted({a.name[:10] for a in arqs}, reverse=True)[:DIAS]
@@ -66,13 +137,15 @@ def _edicoes() -> list[tuple[str, str, dict]]:
         except (OSError, ValueError):
             continue
         d["_nome"] = (f"{NOME[base]} · {d['casa']}" if base == "catch-up" and d.get("casa") else NOME[base]) + (f" ({n}ª rodada)" if n > 1 else "")
+        d["_arq"] = a
         out.append((dia, base, d, a.stat().st_mtime))
     out.sort(key=lambda x: (x[0], x[3]), reverse=True)          # dia mais novo primeiro; dentro do dia, a rodada mais recente primeiro
     return [(dia, ed, d) for dia, ed, d, _ in out]
 
 
-def conteudo() -> str:
-    """HTML (só tags simples) que vai cifrado."""
+def conteudo(senha: str | None = None, usadas: set | None = None) -> str:
+    """HTML (só tags simples) que vai cifrado. Com senha: cada bloco com gráfico ganha <img data-img=id> (o celular baixa e
+    decifra data/pesquisa_img/<id>.bin quando a edição abre)."""
     eds = _edicoes()
     if not eds:
         return '<p class="nota">Nenhuma leitura salva nos últimos dias.</p>'
@@ -81,8 +154,14 @@ def conteudo() -> str:
         if dia != dia_ant:
             partes.append(f'<h3 class="sub dia">{dia[8:10]}/{dia[5:7]}</h3>')
             dia_ant = dia
-        blocos = "".join(f'<div class="nb"><div class="nt">{_limpa(b.get("titulo"))}</div><div class="nx">{_limpa(b.get("texto"))}</div></div>'
-                         for b in d.get("blocos") or [])
+        bls = d.get("blocos") or []
+        pngs = _pngs_da_edicao(d["_arq"], len(bls)) if senha else [None] * len(bls)
+        ids = [_img_id(p, senha) if p else None for p in pngs]
+        if usadas is not None:
+            usadas.update(x for x in ids if x)
+        blocos = "".join(f'<div class="nb"><div class="nt">{_limpa(b.get("titulo"))}</div><div class="nx">{_limpa(b.get("texto"))}</div>'
+                         + (f'<img class="ng" data-img="{iid}" alt="">' if iid else "") + '</div>'
+                         for b, iid in zip(bls, ids))
         fora = d.get("fora") or []
         extra = (f'<p class="nota">{len(fora)} notícia(s) fora do escopo, só títulos no WhatsApp.</p>'
                  if ed.startswith("jornais") and fora else "")
@@ -127,8 +206,13 @@ def atualiza(forcar: bool = False) -> str:
         cob = cobertura_card.gera()
     except Exception as e:
         cob = f'<p class="nota">Card da cobertura falhou: {html.escape(str(e)[:160])}</p>'
-    texto = quadro + conteudo() + "<!--COB-->" + cob
     senha = _senha()
+    usadas: set = set()
+    _, pub_img = _chave_img(senha)
+    texto = quadro + conteudo(senha, usadas) + "<!--COB-->" + cob
+    for f in IMG.glob("*.bin"):                  # fora da janela de 3 dias: sai do site
+        if f.stem not in usadas:
+            f.unlink()
     h = hashlib.sha256((texto + "\0" + senha).encode("utf-8")).hexdigest()
     try:
         est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
@@ -144,9 +228,12 @@ def atualiza(forcar: bool = False) -> str:
     doc = cifra(texto.replace("{{CONFERIDO}}", f"{agora:%d/%m %H:%M}"), senha)
     doc["atualizado"] = (f"{eds[0][0]} {NOME[eds[0][1]]}" if eds else "")
     doc["status"] = {"hora": agora.isoformat(timespec="minutes"), "intervir": n_i, "atencao": n_a}   # aberto: só contagens
+    doc["img"] = pub_img                          # sal e iterações da chave das imagens (públicos; a senha não)
     SAIDA.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
-    ESTADO.write_text(json.dumps({"hash": h, "quando": agora.isoformat(timespec="seconds")}), encoding="utf-8")
-    return f"recifrado ({len(texto) // 1024} KB de texto, {len(eds)} edições, rotinas: {n_i} intervir / {n_a} atenção)"
+    ESTADO.write_text(json.dumps({"hash": h, "quando": agora.isoformat(timespec="seconds"), "img_verif": _CHAVE_IMG.get("verif")}),
+                      encoding="utf-8")
+    return (f"recifrado ({len(texto) // 1024} KB de texto, {len(eds)} edições, {len(usadas)} gráficos, "
+            f"rotinas: {n_i} intervir / {n_a} atenção)")
 
 
 if __name__ == "__main__":
