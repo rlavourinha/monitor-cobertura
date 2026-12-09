@@ -70,7 +70,7 @@ def _docs_rad(cd2tk: dict, tks: set | None, dias: int = RAD_DIAS) -> list[dict]:
     return out
 
 
-def _docs(cim_config, cd2tk: dict, rad_tks: set | None = None) -> list[dict]:
+def _docs(cim_config, cd2tk: dict, rad_tks: set | None = None, cache: dict | None = None) -> list[dict]:
     import pandas as pd
     linhas = []
     for ano in ANOS:
@@ -86,6 +86,12 @@ def _docs(cim_config, cd2tk: dict, rad_tks: set | None = None) -> list[dict]:
             linhas.append({"tk": cd2tk[int(r["Codigo_CVM"])], "ym": str(r["Data_Referencia"])[:7],
                            "v": int(pd.to_numeric(r.get("Versao"), errors="coerce") or 0), "link": r.get("Link_Download") or ""})
     linhas += _docs_rad(cd2tk, rad_tks)
+    # 09/12/2026: formulário que só existe no RAD (o ZIP do IPE ainda não o tem) fica no cache com "rad": a rodada de 10 min
+    # consulta o RAD só da empresa nova e, sem isto, apagava o nov/26 da Localiza e do Itaú ao recalcular por causa do Bradesco.
+    vistos = {d["link"] for d in linhas}
+    for link, c in (cache or {}).items():
+        if c.get("rad") and link not in vistos and c.get("tk") in cd2tk.values():
+            linhas.append({"tk": c["tk"], "ym": c["ym"], "v": c.get("v", 0), "link": link})
     ult = {}
     for d in sorted(linhas, key=lambda x: x["v"]):      # reapresentação: fica só a maior versão do mês
         ult[(d["tk"], d["ym"])] = d
@@ -98,8 +104,8 @@ def atualiza(rad_tks: set | None = None) -> str:
     import pdfplumber
     emp = RC._empresas()
     cd2tk = {int(r["cod_cvm"]): tk for tk, r in emp.items()}
-    docs = _docs(cim_config, cd2tk, rad_tks)
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    docs = _docs(cim_config, cd2tk, rad_tks, cache)
     novos = [d for d in docs if d["link"] and d["link"] not in cache]
 
     def le(d):
@@ -119,7 +125,7 @@ def atualiza(rad_tks: set | None = None) -> str:
                 falhas += 1                      # não grava no cache: tenta de novo na próxima rodada
                 continue
             rows = ET.buybacks_from_text(txt, d["ym"], d["tk"], set())
-            cache[d["link"]] = {"tk": d["tk"], "ym": d["ym"], "c": [[r["data"], r["quantidade"], r["preco"]] for r in rows]}
+            cache[d["link"]] = {"tk": d["tk"], "ym": d["ym"], "v": d["v"], "rad": "/ENET/frmDownloadDocumento" in d["link"] and "descTipo=IPE&CodigoInstituicao" in d["link"], "c": [[r["data"], r["quantidade"], r["preco"]] for r in rows]}
     CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
     out: dict = {}

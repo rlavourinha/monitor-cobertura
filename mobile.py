@@ -849,6 +849,56 @@ def svg_exec_programa(compras: list, pg: dict, ult_mes: str, W=340, H=150) -> st
     return "".join(o)
 
 
+def resumo_exec_programa(compras: list, pg: dict, ult_mes: str, precos: list, circ: float | None) -> str:
+    """09/12/2026 (pedido: "em Localiza não consegui interpretar quanto a empresa executou"): o gráfico de acumulado ganha o
+    resumo em números — executado (ações, % do teto, R$, preço médio), o que falta (ações, R$ ao preço de hoje, meses de
+    prazo, ritmo necessário contra o do último mês) e a tabela mês a mês. Tudo dos formulários da CVM 44 até `ult_mes`."""
+    from datetime import date as _d
+    ini, fim, cap = pg.get("inicio") or pg.get("data_aprovacao"), pg.get("fim"), pg.get("qtd_max")
+    if not ini:
+        return ""
+    hoje = _d.today().isoformat()
+    cs = [(d, q, p) for d, q, p in compras if ini <= d <= (fim or hoje)]
+    q_ex = sum(q for _, q, _ in cs)
+    rs_ex = sum(q * p for _, q, p in cs)
+    pm = rs_ex / q_ex if q_ex else None
+    p_hoje = precos[-1][1] if precos else None
+    mes = lambda ym: "jan fev mar abr mai jun jul ago set out nov dez".split()[int(ym[5:7]) - 1] + "/" + ym[2:4]
+    ate = f" até {mes(ult_mes)}" if ult_mes else ""
+    lin = [f'<b>Executado{ate}:</b> {q_ex / 1e6:.1f} mi ações'
+           + (f' ({q_ex / cap * 100:.0f}% do teto de {cap / 1e6:.0f} mi)' if cap else "")
+           + (f' · R$ {rs_ex / 1e6:.0f} mi a R$ {pm:.2f} por ação, em média' if pm else " · nenhuma compra no programa")]
+    if cap:
+        falta = max(0.0, cap - q_ex)
+        meses = None
+        if fim and fim > hoje:
+            meses = max(0.5, (_ord(fim) - _ord(hoje)) / 30.44)
+        f_txt = f'<b>Falta:</b> {falta / 1e6:.1f} mi ações'
+        if p_hoje:
+            f_txt += f' (≈ R$ {falta * p_hoje / 1e9:.2f} bi a R$ {p_hoje:.2f}, preço de hoje)'
+        if meses:
+            f_txt += f' · {meses:.0f} meses de prazo = {falta / meses / 1e6:.1f} mi/mês para completar'
+        elif fim:
+            f_txt += " · prazo encerrado"
+        lin.append(f_txt)
+    if circ and q_ex:
+        lin.append(f'Comprado até aqui = {q_ex / circ * 100:.1f}% das ações em circulação na aprovação ({circ / 1e6:.0f} mi).')
+    por = {}
+    for d, q, p in cs:
+        m = por.setdefault(d[:7], [0, 0.0, 0])
+        m[0] += q; m[1] += q * p; m[2] += 1
+    if ult_mes and por and ult_mes in por and len(por) >= 1 and cap:
+        ritmo = por[ult_mes][0]
+        lin.append(f'Ritmo de {mes(ult_mes)}: {ritmo / 1e6:.1f} mi ações no mês.')
+    tab = ""
+    if por:
+        rows = "".join(f'<tr><td>{mes(ym)}</td><td>{v[0] / 1e6:.2f} mi</td><td>R$ {v[1] / 1e6:.1f} mi</td><td>R$ {v[1] / v[0]:.2f}</td><td>{v[2]}</td></tr>'
+                       for ym, v in sorted(por.items(), reverse=True))
+        tab = ('<table class="ctab rex"><thead><tr><th>Mês</th><th>Ações</th><th>Valor</th><th>Preço médio</th><th>Pregões</th></tr></thead>'
+               f'<tbody>{rows}</tbody></table>')
+    return '<p class="dlin">' + "<br>".join(lin) + '</p>' + tab
+
+
 def svg_timing_recompra(compras: list, precos: list, desde: str, W=340, H=150) -> tuple[str, str]:
     """Timing de compra × preço (o 2º gráfico do dossiê): fechamento diário e as compras da tesouraria (bolha = volume em R$)
     na janela dos formulários; tracejado = preço médio pago. Devolve (svg, frase com o percentil do preço médio)."""
@@ -1094,7 +1144,7 @@ def bloco_recompra(R: dict, P: dict) -> str:
         if pg.get("vigente") and (pg.get("inicio") or pg.get("data_aprovacao")):
             g = svg_exec_programa(cd, pg, um)
             if g:
-                det.append('<h4>Execução do programa vigente</h4>' + g
+                det.append('<h4>Execução do programa vigente</h4>' + resumo_exec_programa(cd, pg, um, precos_aj, pg.get("acoes_circulacao")) + g
                            + f'<p class="nota">Ações compradas acumuladas, dia a dia, pelos formulários mensais da CVM (negociação pela '
                              f'própria companhia){f"; último formulário: {um[5:7]}/{um[:4]}" if um else "; nenhum formulário com compra no período"}. '
                              f'Tracejado âmbar = teto do programa; vermelho = validade.</p>')
@@ -1428,6 +1478,7 @@ table.ctab.luc th:nth-child(1){width:40%}table.ctab.luc th:nth-child(4){width:30
 ul.lista.rel li{grid-template-columns:62px 34px minmax(0,1fr);padding:5px 0;font-size:12px}ul.lista.rel li small{font-size:12px}ul.lista.rel li>small:first-child{color:var(--mut);font-size:11px}
 .faixa{position:relative;height:10px;border-radius:5px;background:var(--grid);margin:6px 0 2px}
 .faixa i{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;transform:translateX(-50%)}.faixa .med{background:var(--mut)}.faixa .hoje{background:var(--s1)}
+table.ctab.rex th:nth-child(1){width:17%}table.ctab.rex th:nth-child(5){width:16%}table.ctab.rex td:nth-child(n+2),table.ctab.rex th:nth-child(n+2){text-align:right}
 table.ctab{width:100%;font-size:12px;border-collapse:collapse;table-layout:fixed}table.ctab th{font-weight:500;color:var(--mut);text-align:left;font-size:11px}
 table.ctab td{padding:5px 2px 5px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere}table.ctab small.adt{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}table.ctab th:nth-child(1){width:26%}table.ctab th:nth-child(5){width:27%}
 .trava{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
