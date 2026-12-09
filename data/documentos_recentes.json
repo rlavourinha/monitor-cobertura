@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-08T20:55",
+"atualizado": "2026-12-08T22:54",
 "documentos": [
+{
+"id": "CVM:1598398",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-08",
+"hora": "22:53",
+"categoria": "Regimento interno de Comitês",
+"form": null,
+"titulo": "Política de Prevenção e Combate à Fraude e à Corrupção",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598398",
+"visto_em": "2026-12-08T22:54"
+},
 {
 "id": "CVM:1598375",
 "ticker": "BBAS3",
