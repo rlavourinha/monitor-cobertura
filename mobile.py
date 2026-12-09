@@ -889,6 +889,136 @@ def svg_timing_recompra(compras: list, precos: list, desde: str, W=340, H=150) -
     return "".join(o), frase
 
 
+YH_GLOBAIS = {"TEF": "TEF.MC"}             # ticker do histórico de preço (cobertura_yahoo.json) quando difere
+
+
+def svg_recompra_global(execs: list, progs: list, precos: list, moeda: str, W=340, H=170) -> str:
+    """Globais (09/12/2026): preço diário (linha cinza), janelas dos programas (faixa âmbar, do anúncio ao fim), preço médio
+    pago em cada período (traço verde do início ao fim do período) e, na faixa de baixo, o valor recomprado por período."""
+    from datetime import date as _d
+    if len(precos) < 20:
+        return ""
+    ini, hoje = precos[0][0], _d.today().isoformat()
+    ex = [e for e in execs if (e.get("fim") or "") >= ini]
+    ML, MR, MT, MB, BAND = 34, 10, 10, 18, 34
+    x0, x1 = _ord(ini), _ord(hoje)
+    pm = [e["_pm"] for e in ex if e.get("_pm")]
+    lo = min([p for _, p in precos] + pm) * 0.95
+    hi = max([p for _, p in precos] + pm) * 1.04
+    yb = H - MB                                    # base das barras de valor
+    ytop = H - MB - BAND - 6                       # base do painel de preço
+    X = lambda d: ML + (_ord(max(min(d, hoje), ini)) - x0) / max(1, x1 - x0) * (W - ML - MR)
+    Y = lambda v: ytop - (v - lo) / (hi - lo) * (ytop - MT)
+    o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="recompra contra o preço">']
+    for p in progs:
+        a, b = p.get("inicio") or p.get("anuncio"), p.get("fim") or hoje
+        if a and b >= ini:
+            o.append(f'<rect x="{X(a):.1f}" y="{MT}" width="{max(1.5, X(b) - X(a)):.1f}" height="{ytop - MT:.1f}" '
+                     f'style="fill:#c98500;fill-opacity:.10"><title>programa {html.escape(_fmt_val(p.get("valor_max"), p.get("moeda_valor") or moeda))} '
+                     f'{_dm(a)} a {_dm(b) if p.get("fim") else "hoje"}</title></rect>')
+            if p.get("anuncio") and p["anuncio"] >= ini:
+                o.append(f'<line class="ref" style="stroke:#c98500" x1="{X(p["anuncio"]):.1f}" x2="{X(p["anuncio"]):.1f}" y1="{MT}" y2="{ytop}"/>')
+    for k in (0, 0.5, 1):
+        v = lo + (hi - lo) * k
+        o.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tick" x="{ML - 4}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:.0f}</text>')
+    o.append('<path class="line" style="stroke:var(--mut);stroke-width:1.2" d="M' + " L".join(f"{X(d):.1f},{Y(p):.1f}" for d, p in precos) + '"/>')
+    vmax = max([e.get("_val") or 0 for e in ex] + [1])
+    for e in ex:
+        a, b = max(e["ini"], ini), e["fim"]
+        if e.get("_pm"):
+            o.append(f'<line x1="{X(a):.1f}" x2="{max(X(b), X(a) + 2):.1f}" y1="{Y(e["_pm"]):.1f}" y2="{Y(e["_pm"]):.1f}" '
+                     f'style="stroke:var(--up);stroke-width:3;stroke-linecap:round"><title>{_dm(e["ini"])} a {_dm(e["fim"])}: '
+                     f'preço médio {e["_pm"]:.2f}</title></line>')
+        if e.get("_val"):
+            h = e["_val"] / vmax * BAND
+            acs = f" · {e['acoes'] / 1e6:.2f} mi ações" if e.get("acoes") else ""
+            o.append(f'<rect x="{X(a):.1f}" y="{yb - h:.1f}" width="{max(1.5, X(b) - X(a) - 1):.1f}" height="{h:.1f}" style="fill:var(--up);fill-opacity:.55">'
+                     f'<title>{_dm(e["ini"])} a {_dm(e["fim"])}: {_fmt_val(e["_val"], e.get("moeda_valor") or moeda)}'
+                     f'{acs}</title></rect>')
+    o.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{yb}" y2="{yb}"/>'
+             f'<text class="tick" x="{ML - 4}" y="{yb - BAND + 8}" text-anchor="end">{_fmt_val(vmax, moeda, curto=True)}</text>')
+    for a in sorted({d[:4] for d, _ in precos})[1:]:
+        o.append(f'<text class="tick" x="{X(a + "-01-01"):.1f}" y="{H - 4}" text-anchor="middle">{a}</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def _fmt_val(v, moeda: str, curto: bool = False) -> str:
+    if v is None:
+        return "—"
+    s = {"USD": "US$", "EUR": "€", "BRL": "R$"}.get(moeda or "", moeda or "")
+    if abs(v) >= 1e9:
+        return f"{s} {v / 1e9:.1f} bi" if not curto else f"{v / 1e9:.1f}bi"
+    return f"{s} {v / 1e6:.0f} mi" if not curto else f"{v / 1e6:.0f}mi"
+
+
+def bloco_recompra_globais(G: dict) -> str:
+    """Recompra das globais (SEC), recompra_globais.py (09/12/2026). Uma linha por empresa: programa vigente, recompra dos
+    últimos 12 meses e, aberta, o gráfico e a tabela por período com o link do arquivamento."""
+    E = (G or {}).get("empresas") or {}
+    if not E:
+        return _card("Recompra das globais (SEC)", '<p class="nota">Sem dados (recompra_globais.py roda 1x/dia no laptop).</p>')
+    Y = _j("cobertura_yahoo.json", {}) or {}
+    from datetime import date as _d, timedelta as _td
+    hoje = _d.today().isoformat()
+    corte12 = (_d.today() - _td(days=365)).isoformat()
+    linhas = []
+    for tk, e in E.items():
+        moeda = e.get("moeda") or "USD"
+        progs = sorted(e.get("programas") or [], key=lambda p: p.get("anuncio") or p.get("inicio") or "")
+        execs = []
+        for x in sorted(e.get("execucao") or [], key=lambda x: x.get("ini") or ""):
+            if not x.get("ini") or not x.get("fim"):
+                continue
+            x = dict(x)
+            q, p, v = x.get("acoes"), x.get("preco_medio"), x.get("valor")
+            x["_pm"] = p or ((v / q) if (v and q and (x.get("moeda_valor") or moeda) == moeda) else None)
+            x["_val"] = v or ((q * p) if (q and p) else None)
+            execs.append(x)
+        vig = [p for p in progs if p.get("status") == "vigente"]
+        moeda_v = (execs[-1].get("moeda_valor") if execs else None) or moeda    # XP/Inter informam em R$ (DMPL/fluxo do 6-K)
+        v12 = sum(x["_val"] or 0 for x in execs if x["fim"] > corte12 and (x.get("moeda_valor") or moeda) == moeda_v)
+        ult = max((x["fim"] for x in execs if x.get("_val")), default="")
+        rot = '<span class="sc sp">vigente</span>' if vig else ('<span class="sc s0">sem programa</span>' if progs else '<span class="sc s0">—</span>')
+        det = []
+        precos = [(d, p) for d, p in ((Y.get(YH_GLOBAIS.get(tk, tk)) or {}).get("hist") or []) if p]
+        g = svg_recompra_global(execs, progs, precos, moeda)
+        if g:
+            det.append('<h4>Recompra × preço</h4>' + g + '<p class="nota">Linha cinza = preço; faixa âmbar = vigência de programa '
+                       '(traço = anúncio); traço verde = preço médio pago no período; barras = valor recomprado por período.</p>')
+        for p in progs[::-1][:4]:
+            a = p.get("anuncio") or p.get("inicio")
+            det.append('<p class="dlin">' + f'<b>{html.escape(p.get("status") or "")}</b> · '
+                       + (f'anunciado {_dm(a)} · ' if a else "")
+                       + (f'até {_fmt_val(p["valor_max"], p.get("moeda_valor") or moeda)}' if p.get("valor_max") else (f'até {p["qtd_max"] / 1e6:.1f} mi ações' if p.get("qtd_max") else "limite não informado"))
+                       + (f' · {_dm(p["inicio"])} a {_dm(p["fim"])}' if p.get("inicio") and p.get("fim") else (f' · até {_dm(p["fim"])}' if p.get("fim") else ""))
+                       + (f' · executado {_fmt_val(p["executado_valor"], p.get("moeda_valor") or moeda)}' if p.get("executado_valor") else "")
+                       + (f' · saldo {_fmt_val(p["saldo_valor"], p.get("moeda_valor") or moeda)} em {_dm(p["saldo_em"])}' if p.get("saldo_valor") is not None and p.get("saldo_em") else "")
+                       + (f'<br><span class="mut">{html.escape(p["nota"])}</span>' if p.get("nota") else "")
+                       + (f' · <a href="{html.escape(p["fonte"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">SEC</a>' if str(p.get("fonte") or "").startswith("https://www.sec.gov/") else "")
+                       + '</p>')
+        tab = "".join(f'<tr><td>{_dm(x["ini"])}–{_dm(x["fim"])}</td><td>{"—" if not x.get("acoes") else format(x["acoes"] / 1e6, ".2f") + " mi"}</td>'
+                      f'<td>{"—" if not x.get("_pm") else format(x["_pm"], ".2f")}</td><td>{_fmt_val(x["_val"], x.get("moeda_valor") or moeda)}'
+                      + (f' <a href="{html.escape(x["fonte"], quote=True)}" target="_blank" rel="noopener noreferrer nofollow">↗</a>' if str(x.get("fonte") or "").startswith("https://www.sec.gov/") else "")
+                      + '</td></tr>' for x in execs[::-1][:12])
+        if tab:
+            det.append('<h4>Execução por período</h4><table class="ctab"><thead><tr><th>Período</th><th>Ações</th><th>Preço médio</th>'
+                       f'<th>Valor</th></tr></thead><tbody>{tab}</tbody></table>')
+        if e.get("nota"):
+            det.append(f'<p class="nota">{html.escape(e["nota"])}</p>')
+        linhas.append((-v12, f'<details class="cob"><summary class="cr rr"><span class="tk">{tk}</span>{rot}'
+                       f'<span>{_fmt_val(v12, moeda_v) if v12 else "—"}<small>12 meses</small></span>'
+                       f'<span>{_dm(ult) if ult else "—"}<small>último período</small></span></summary>{"".join(det)}</details>'))
+    cab = '<div class="cr rr cab"><span>Papel</span><span>Programa</span><span>Recompra</span><span>Até</span></div>'
+    at = (G or {}).get("gerado") or ""
+    nota = ('<p class="nota">Fonte: SEC (EDGAR). 10-Q/10-K trazem a tabela mensal de compras do emissor; 20-F, o Item 16E (mensal, '
+            'anual); emissor estrangeiro (Nubank, XP, Inter) informa o trimestre nas demonstrações do 6-K. Lido pelo Opus, com o link '
+            'do arquivamento em cada linha. Telefónica: só o 20-F (a CNMV é o regulador primário). O mês corrente só aparece no '
+            'próximo arquivamento.</p>')
+    return _card("Recompra das globais (SEC)", cab + "".join(h for _, h in sorted(linhas)) + nota,
+                 f"dados de {at[8:10]}/{at[5:7]}" if at else "")
+
+
 def bloco_recompra(R: dict, P: dict) -> str:
     """Aba Recompra (30/11/2026): por empresa da cobertura, o programa vigente (Opus sobre os documentos da CVM,
     recompra_programas.py) e a tesouraria por trimestre (ITR/DFP). Compra líquida estimada no trimestre = Δ ações em
@@ -1392,7 +1522,8 @@ def build_mobile() -> None:
             .replace("/*SELO_CVM*/", selo).replace("/*SELO_AG*/", f'<span class="sel cz">{n_ag}</span>' if n_ag else "")
             .replace("/*AGENDA*/", bloco_agenda(AG)).replace("/*MAIN*/", main).replace("/*DIVIDA*/", divida).replace("/*CVM*/", cvm)
             .replace("/*SELO_NT*/", (lambda n: f'<span class="sel">{n}</span>' if n else "")(((_j("pesquisa_cifrada.json", {}) or {}).get("status") or {}).get("intervir") or 0))
-            .replace("/*RECOMPRA*/", bloco_recompra(_j("recompra_cobertura.json", {}) or {}, _j("recompra_programas.json", {}) or {}))
+            .replace("/*RECOMPRA*/", bloco_recompra(_j("recompra_cobertura.json", {}) or {}, _j("recompra_programas.json", {}) or {})
+                     + bloco_recompra_globais(_j("recompra_globais.json", {}) or {}))
             .replace("/*NOTICIAS*/", bloco_noticias(_j("pesquisa_cifrada.json", {}) or {}))
             .replace("/*JS*/", ABAS_JS + NOTICIAS_JS + PWA_JS))
     config.OUTPUT.mkdir(parents=True, exist_ok=True)

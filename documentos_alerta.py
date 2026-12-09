@@ -104,6 +104,11 @@ def main() -> int:
                                + " | " + recompra_diaria.atualiza())          # execução diária (formulários VLMO individuais)
         except Exception as e:
             est["recompra"] = f"erro: {e}"
+        try:                               # 09/12/2026: recompra das globais (SEC); Opus só se houver arquivamento novo
+            import recompra_globais
+            est["recompra_globais"] = recompra_globais.atualiza()
+        except Exception as e:
+            est["recompra_globais"] = f"erro: {e}"
         try:                               # NTN-B: o runner do GitHub não baixa o CSV do Tesouro (30/11/2026); o laptop calcula
             import tesouro_local
             est["tesouro"] = tesouro_local.atualiza()
@@ -137,7 +142,7 @@ def publicar() -> str:
     raiz = str(config.RAIZ)
     arqs = [D.RECENTES, config.DATA / "pesquisa_cifrada.json",      # aba CVM e aba Notícias (cifrada) do celular
             config.DATA / "recompra_cobertura.json", config.DATA / "recompra_programas.json",   # aba Recompra
-            config.DATA / "recompra_diaria.json",
+            config.DATA / "recompra_diaria.json", config.DATA / "recompra_globais.json",
             config.DATA / "tesouro_ntnb.json", config.DATA / "curva_tesouro.json"]          # NTN-B calculada no laptop
     arqs += [config.DATA / "agenda.json", config.DATA / "lafora.json"]   # 04/12/2026: aba Agenda e card "Lá fora" da Main
 
