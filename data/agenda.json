@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09 07:02",
+ "atualizado": "2026-12-09 11:06",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -1241,6 +1241,18 @@
    "peso": 1,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-03-23",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SMFT3",
+   "evento": "AGO: envio da proposta da administração",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investor.smartfit.com.br/informacoes-aos-acionistas/calendario-de-eventos-corporativos/"
   },
   {
    "data": "2027-03-24",
