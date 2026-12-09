@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09 11:06",
+ "atualizado": "2026-12-09 19:04",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -31,18 +31,6 @@
  },
  "eventos": [
   {
-   "data": "2026-12-07",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Relatório Focus",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2026-12-08",
    "hora": "09:00",
    "area": "macro",
@@ -67,18 +55,6 @@
    "link": "https://nu.com/en/investors/investor-day-2026/"
   },
   {
-   "data": "2026-12-08",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom (1º dia)",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2026-12-09",
    "hora": "11:30",
    "area": "micro",
@@ -101,18 +77,6 @@
    "peso": 2,
    "fonte": "Federal Reserve",
    "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
-  {
-   "data": "2026-12-09",
-   "hora": "18:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom: decisão da Selic",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2026-12-10",
@@ -151,18 +115,6 @@
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
   },
   {
-   "data": "2026-12-11",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Índice de Atividade Econômica do Banco Central (IBC-Br)",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2026-12-14",
    "hora": "08:30",
    "area": "macro",
@@ -171,18 +123,6 @@
    "evento": "Relatório Focus",
    "status": "oficial",
    "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-15",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Ata da Reunião do Copom",
-   "status": "oficial",
-   "peso": 1,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
@@ -199,42 +139,6 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
-   "data": "2026-12-16",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-17",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Relatório de Política Monetária",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-17",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2026-12-17",
    "hora": "",
    "area": "micro",
@@ -245,18 +149,6 @@
    "peso": 1,
    "fonte": "site de RI",
    "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
-  },
-  {
-   "data": "2026-12-18",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2026-12-21",
@@ -312,18 +204,6 @@
    "area": "macro",
    "pais": "BR",
    "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-28",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
    "evento": "Relatório Focus",
    "status": "oficial",
    "peso": 0,
@@ -341,18 +221,6 @@
    "peso": 1,
    "fonte": "IBGE",
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
-  {
-   "data": "2026-12-30",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-01-05",
@@ -451,54 +319,6 @@
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
   },
   {
-   "data": "2027-01-18",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Índice de Atividade Econômica do Banco Central (IBC-Br)",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-01-20",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-01-21",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-01-25",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-01-26",
    "hora": "13:30",
    "area": "micro",
@@ -535,18 +355,6 @@
    "link": "https://investors.inter.co/en/investor-updates/agenda/"
   },
   {
-   "data": "2027-01-26",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom (1º dia)",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-01-27",
    "hora": "16:00",
    "area": "macro",
@@ -557,30 +365,6 @@
    "peso": 2,
    "fonte": "Federal Reserve",
    "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
-  {
-   "data": "2027-01-27",
-   "hora": "18:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom: decisão da Selic",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-01-28",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-01-28",
@@ -632,18 +416,6 @@
   },
   {
    "data": "2027-01-29",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-01-29",
    "hora": "09:00",
    "area": "macro",
    "pais": "BR",
@@ -665,18 +437,6 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
-  },
-  {
-   "data": "2027-02-02",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Ata da Reunião do Copom",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-02",
@@ -895,18 +655,6 @@
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
   },
   {
-   "data": "2027-02-18",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Índice de Atividade Econômica do Banco Central (IBC-Br)",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-02-22",
    "hora": "",
    "area": "micro",
@@ -917,18 +665,6 @@
    "peso": 2,
    "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/VIVT3.SA/"
-  },
-  {
-   "data": "2027-02-24",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-24",
@@ -965,30 +701,6 @@
    "peso": 2,
    "fonte": "site de RI",
    "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
-  },
-  {
-   "data": "2027-02-24",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-02-25",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-25",
@@ -1037,30 +749,6 @@
    "peso": 2,
    "fonte": "Yahoo (estimativa)",
    "link": "https://finance.yahoo.com/quote/RENT3.SA/"
-  },
-  {
-   "data": "2027-02-25",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-02-26",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-26",
@@ -1183,18 +871,6 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
-   "data": "2027-03-16",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom (1º dia)",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-03-17",
    "hora": "15:00",
    "area": "macro",
@@ -1205,18 +881,6 @@
    "peso": 2,
    "fonte": "Federal Reserve",
    "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
-  {
-   "data": "2027-03-17",
-   "hora": "18:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom: decisão da Selic",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-03-17",
@@ -1232,18 +896,6 @@
   },
   {
    "data": "2027-03-23",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Ata da Reunião do Copom",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-23",
    "hora": "",
    "area": "micro",
    "pais": "BR",
@@ -1253,66 +905,6 @@
    "peso": 1,
    "fonte": "site de RI",
    "link": "https://investor.smartfit.com.br/informacoes-aos-acionistas/calendario-de-eventos-corporativos/"
-  },
-  {
-   "data": "2027-03-24",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-25",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Relatório de Política Monetária",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-25",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-29",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-03-30",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-03-30",
@@ -1349,18 +941,6 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579379&numSequencia=1104085&numVersao=1"
-  },
-  {
-   "data": "2027-03-31",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-03-31",
@@ -1423,30 +1003,6 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
-   "data": "2027-04-20",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-04-22",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-04-23",
    "hora": "",
    "area": "micro",
@@ -1459,30 +1015,6 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327"
   },
   {
-   "data": "2027-04-26",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-04-27",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom (1º dia)",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-04-28",
    "hora": "15:00",
    "area": "macro",
@@ -1493,18 +1025,6 @@
    "peso": 2,
    "fonte": "Federal Reserve",
    "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
-  {
-   "data": "2027-04-28",
-   "hora": "18:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom: decisão da Selic",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-04-28",
@@ -1532,18 +1052,6 @@
   },
   {
    "data": "2027-04-29",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-04-29",
    "hora": "09:30",
    "area": "macro",
    "pais": "EUA",
@@ -1568,18 +1076,6 @@
   },
   {
    "data": "2027-04-30",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-04-30",
    "hora": "",
    "area": "micro",
    "pais": "BR",
@@ -1601,18 +1097,6 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
-  },
-  {
-   "data": "2027-05-04",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Ata da Reunião do Copom",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-05-04",
@@ -1759,42 +1243,6 @@
    "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
   },
   {
-   "data": "2027-05-25",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-05-25",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-05-26",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2027-05-27",
    "hora": "09:30",
    "area": "macro",
@@ -1817,30 +1265,6 @@
    "peso": 2,
    "fonte": "BEA",
    "link": "https://www.bea.gov/news/schedule"
-  },
-  {
-   "data": "2027-05-28",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-05-31",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas fiscais",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-05-31",
@@ -1913,78 +1337,6 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
-  },
-  {
-   "data": "2027-06-15",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom (1º dia)",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-06-16",
-   "hora": "18:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Copom: decisão da Selic",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-06-22",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Ata da Reunião do Copom",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-06-23",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-06-24",
-   "hora": "08:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Relatório de Política Monetária",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2027-06-24",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião do CMN",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-06-25",
