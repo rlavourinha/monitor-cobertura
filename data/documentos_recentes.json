@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-09T19:44",
+"atualizado": "2026-12-10T09:34",
 "documentos": [
+{
+"id": "CVM:1599080",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-10",
+"hora": "09:30",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080",
+"visto_em": "2026-12-10T09:34"
+},
 {
 "id": "CVM:1598942",
 "ticker": "CXSE3",
