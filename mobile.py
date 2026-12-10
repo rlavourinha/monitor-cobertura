@@ -892,8 +892,25 @@ def resumo_exec_programa(compras: list, pg: dict, ult_mes: str, precos: list, ci
         lin.append(f'Ritmo de {mes(ult_mes)}: {ritmo / 1e6:.1f} mi ações no mês.')
     tab = ""
     if por:
-        rows = "".join(f'<tr><td>{mes(ym)}</td><td>{v[0] / 1e6:.2f} mi</td><td>R$ {v[1] / 1e6:.1f} mi</td><td>R$ {v[1] / v[0]:.2f}</td><td>{v[2]}</td></tr>'
-                       for ym, v in sorted(por.items(), reverse=True))
+        # 10/12/2026 (pedido: "tabela da RDOR está com outubro apenas"): todo mês do programa com formulário entregue vira linha,
+        # inclusive sem compra (RDOR set/26 e nov/26) — senão a tabela parece parada no último mês com compra.
+        yms, ym = [], ini[:7]
+        while ym <= max(ult_mes or "", max(por)):
+            yms.append(ym)
+            y, m_ = int(ym[:4]), int(ym[5:7]) + 1
+            ym = f"{y + (m_ > 12)}-{(m_ - 1) % 12 + 1:02d}"
+        blocos = []                                          # meses vazios seguidos viram uma linha só ("dez/25 a out/26")
+        for ym in reversed(yms):
+            if ym in por or not blocos or blocos[-1][0] != "vazio":
+                blocos.append(["cheio", ym] if ym in por else ["vazio", ym, ym])
+            else:
+                blocos[-1][1] = ym
+        rows = "".join(
+            (f'<tr><td>{mes(b[1])}</td><td>{(v := por[b[1]])[0] / 1e6:.2f} mi</td><td>R$ {v[1] / 1e6:.1f} mi</td>'
+             f'<td>R$ {v[1] / v[0]:.2f}</td><td>{v[2]}</td></tr>') if b[0] == "cheio" else
+            (f'<tr class="mut"><td colspan="5" style="text-align:left">{mes(b[1])}'
+             + (f' a {mes(b[2])}' if b[1] != b[2] else "") + ' · sem compra</td></tr>')
+            for b in blocos)
         tab = ('<table class="ctab rex"><thead><tr><th>Mês</th><th>Ações</th><th>Valor</th><th>Preço médio</th><th>Pregões</th></tr></thead>'
                f'<tbody>{rows}</tbody></table>')
     return '<p class="dlin">' + "<br>".join(lin) + '</p>' + tab
