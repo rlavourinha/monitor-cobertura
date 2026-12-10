@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10 11:03",
+ "atualizado": "2026-12-10 12:11",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -550,18 +550,6 @@
    "data": "2027-02-10",
    "hora": "",
    "area": "micro",
-   "pais": "BR",
-   "quem": "BBAS3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/BBAS3.SA/"
-  },
-  {
-   "data": "2027-02-10",
-   "hora": "",
-   "area": "micro",
    "pais": "EUA",
    "quem": "INTR",
    "evento": "Resultado do trimestre",
@@ -665,6 +653,30 @@
    "peso": 1,
    "fonte": "IBGE",
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
+  },
+  {
+   "data": "2027-02-17",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
+  },
+  {
+   "data": "2027-02-18",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "Apresentação pública do resultado 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
   },
   {
    "data": "2027-02-22",
@@ -1151,6 +1163,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
+  },
+  {
+   "data": "2027-04-29",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "CXSE3",
    "evento": "AGO",
    "status": "confirmada",
@@ -1343,6 +1367,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
+  },
+  {
+   "data": "2027-05-12",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "RDOR3",
    "evento": "Resultado 1T27",
    "status": "confirmada",
@@ -1373,6 +1409,18 @@
    "peso": 2,
    "fonte": "site de RI",
    "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
+  },
+  {
+   "data": "2027-05-13",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBAS3",
+   "evento": "Apresentação pública do resultado 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
   },
   {
    "data": "2027-05-13",
