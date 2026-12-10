@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09 19:04",
+ "atualizado": "2026-12-10 06:11",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -682,18 +682,6 @@
    "data": "2027-02-24",
    "hora": "",
    "area": "micro",
-   "pais": "BR",
-   "quem": "RDOR3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/RDOR3.SA/"
-  },
-  {
-   "data": "2027-02-24",
-   "hora": "",
-   "area": "micro",
    "pais": "EUA",
    "quem": "TEF",
    "evento": "Resultado 2026 (data preliminar)",
@@ -725,18 +713,6 @@
    "peso": 2,
    "fonte": "BEA",
    "link": "https://www.bea.gov/news/schedule"
-  },
-  {
-   "data": "2027-02-25",
-   "hora": "",
-   "area": "micro",
-   "pais": "BR",
-   "quem": "CXSE3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/CXSE3.SA/"
   },
   {
    "data": "2027-02-25",
@@ -803,6 +779,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
+  },
+  {
+   "data": "2027-03-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "SMFT3",
    "evento": "Apresentação pública do 4T26",
    "status": "confirmada",
@@ -821,6 +809,18 @@
    "peso": 2,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-03-05",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Apresentação de resultados do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
   },
   {
    "data": "2027-03-09",
@@ -905,6 +905,30 @@
    "peso": 1,
    "fonte": "site de RI",
    "link": "https://investor.smartfit.com.br/informacoes-aos-acionistas/calendario-de-eventos-corporativos/"
+  },
+  {
+   "data": "2027-03-24",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
+  },
+  {
+   "data": "2027-03-25",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "Apresentação de resultados do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
   },
   {
    "data": "2027-03-30",
@@ -1075,6 +1099,18 @@
    "link": "https://www.bea.gov/news/schedule"
   },
   {
+   "data": "2027-04-29",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
+  },
+  {
    "data": "2027-04-30",
    "hora": "",
    "area": "micro",
@@ -1099,6 +1135,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
   },
   {
+   "data": "2027-04-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
+  },
+  {
    "data": "2027-05-04",
    "hora": "11:00",
    "area": "macro",
@@ -1121,6 +1169,18 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327"
+  },
+  {
+   "data": "2027-05-06",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
   },
   {
    "data": "2027-05-06",
@@ -1157,6 +1217,18 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
+  },
+  {
+   "data": "2027-05-07",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Apresentação de resultados do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
   },
   {
    "data": "2027-05-07",
@@ -1219,6 +1291,18 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
+   "data": "2027-05-12",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
+  },
+  {
    "data": "2027-05-13",
    "hora": "09:30",
    "area": "macro",
@@ -1241,6 +1325,18 @@
    "peso": 2,
    "fonte": "site de RI",
    "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
+  },
+  {
+   "data": "2027-05-13",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "Apresentação de resultados do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
   },
   {
    "data": "2027-05-27",
