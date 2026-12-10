@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-10T09:34",
+"atualizado": "2026-12-10T10:15",
 "documentos": [
+{
+"id": "CVM:1599119",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-10",
+"hora": "10:10",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599119",
+"visto_em": "2026-12-10T10:15"
+},
+{
+"id": "CVM:1599117",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-10",
+"hora": "10:09",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599117",
+"visto_em": "2026-12-10T10:15"
+},
 {
 "id": "CVM:1599080",
 "ticker": "BBAS3",
