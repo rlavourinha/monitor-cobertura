@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10 06:11",
+ "atualizado": "2026-12-10 11:03",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -305,6 +305,18 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-01-14",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência UBS Apresentação a investidores (São Paulo)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-01-15",
@@ -763,6 +775,18 @@
    "link": "https://finance.yahoo.com/quote/RADL3.SA/"
   },
   {
+   "data": "2027-03-02",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Santander LatAm CEO Conference (Nova Iorque)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
+  },
+  {
    "data": "2027-03-03",
    "hora": "",
    "area": "micro",
@@ -871,12 +895,24 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
+   "data": "2027-03-16",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência BTG Pactual Latam CEO Conference 2027 (Londres)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
+  },
+  {
    "data": "2027-03-17",
    "hora": "15:00",
    "area": "macro",
    "pais": "EUA",
    "quem": "Fed",
-   "evento": "FOMC: decisão de juros",
+   "evento": "FOMC: decisão de juros + projeções",
    "status": "oficial",
    "peso": 2,
    "fonte": "Federal Reserve",
@@ -965,6 +1001,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579379&numSequencia=1104085&numVersao=1"
+  },
+  {
+   "data": "2027-03-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Morgan Stanley 19th Annual LatAm Executive Conference (Nova Iorque)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-03-31",
@@ -1404,7 +1452,7 @@
    "area": "macro",
    "pais": "EUA",
    "quem": "Fed",
-   "evento": "FOMC: decisão de juros",
+   "evento": "FOMC: decisão de juros + projeções",
    "status": "oficial",
    "peso": 2,
    "fonte": "Federal Reserve",
