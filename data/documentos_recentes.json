@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-10T15:14",
+"atualizado": "2026-12-10T15:55",
 "documentos": [
+{
+"id": "CVM:1599252",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-10",
+"hora": "15:51",
+"categoria": "Valores Mobiliários Negociados e Detidos",
+"form": null,
+"titulo": "Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599252",
+"visto_em": "2026-12-10T15:55"
+},
 {
 "id": "CVM:1599235",
 "ticker": "SAUD3",
