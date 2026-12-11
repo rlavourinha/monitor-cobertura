@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-11T18:14",
+"atualizado": "2026-12-11T19:54",
 "documentos": [
+{
+"id": "CVM:1600219",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-11",
+"hora": "19:49",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Complemento ao Comunicado ao Mercado de 10.12.2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600219",
+"visto_em": "2026-12-11T19:54"
+},
 {
 "id": "CVM:1600100",
 "ticker": "PSSA3",
