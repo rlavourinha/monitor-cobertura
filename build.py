@@ -5186,17 +5186,25 @@ def slide(sec: str, sid: str, titulo: str, corpo: str, lede: str = "", nota: str
 # (WebCrypto, mesma senha e mesma chave de localStorage do celular), ordena por coluna e filtra por setor.
 COBW_CSS = r"""
 .cobw-tiles{grid-template-columns:repeat(6,1fr);margin-bottom:14px}.cobw-tiles .tile{padding:12px 14px}.cobw-tiles .tile .v{font-size:24px}.cobw-tiles .tile .l,.cobw-tiles .tile .d{font-size:11.5px}
-.cobw-bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.cobw-bar .resol{display:flex;gap:4px;flex-wrap:wrap}.cobw-bar .mut{font-size:12px}
+.cobw-tiles .tile .d{text-wrap:balance}.cobw-tiles .tile .d .it{white-space:nowrap}
+.cobw-bar{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.cobw-bar .resol{display:flex;gap:4px;flex-wrap:wrap;margin:0}.cobw-bar .mut{font-size:12px}
 .cobw-wrap{padding:6px 12px 8px;overflow-x:auto}
 table.cobw{font-size:12.5px}table.cobw td,table.cobw th{padding:4px 6px}table.cobw th{font-size:10px;letter-spacing:.04em;cursor:pointer;user-select:none}
 table.cobw th.l,table.cobw td.l{text-align:left}table.cobw th:hover{color:var(--ink)}
 table.cobw tr.grp th{cursor:default;text-align:center;border-bottom:0;padding:4px 7px 0;color:var(--ink2);text-transform:none;letter-spacing:0;font-size:11px}
 table.cobw tr.grp th+th{border-left:1px solid var(--grid)}
 table.cobw th.asc::after{content:" \25B2";font-size:8px}table.cobw th.desc::after{content:" \25BC";font-size:8px}
+/* colunas numéricas: a seta fica pendurada à direita do rótulo, fora do fluxo, e a coluna não muda de largura ao ordenar (right = padding lateral do th menos 1px) */
+table.cobw th:not(.l){position:relative}table.cobw th:not(.l).asc::after,table.cobw th:not(.l).desc::after{position:absolute;top:0;bottom:0;right:5px;transform:translateX(100%);display:flex;align-items:center;font-size:7px}
+table.cobw th:not(.l).asc::after{content:"\25B2"}table.cobw th:not(.l).desc::after{content:"\25BC"}
 table.cobw tbody tr:hover{background:var(--chip)}table.cobw .tk small{font-size:11px}
 table.cobw i.ext{font-style:normal;font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--ring);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px}
 table.cobw i.hj{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:1px}
+/* selo JPM e ponto "relatório hoje" vão para a esquerda do número (direction:rtl só na célula que tem o selo): os números da coluna ficam alinhados à direita */
+table.cobw td:not(.tk):has(>i){direction:rtl}table.cobw td:not(.tk)>i.ext{display:inline-block;margin:0 5px 0 0;line-height:1.3}table.cobw td:not(.tk)>i.hj{margin:0 4px 0 0}
 .modo-a .cobw-m-r,.modo-r .cobw-m-a{display:none}
+/* nas células, o modo inativo segue contando na largura (altura zero): a coluna não pula ao trocar α vs índice / retorno total */
+table.cobw td>.cobw-m-a,table.cobw td>.cobw-m-r{display:block}table.cobw.modo-a td>.cobw-m-r,table.cobw.modo-r td>.cobw-m-a{height:0;overflow:hidden;visibility:hidden}
 .fx{display:inline-block;position:relative;width:64px;height:4px;border-radius:2px;background:var(--axis);vertical-align:middle}
 .fx i{position:absolute}.fx i.m{top:-3px;width:2px;height:10px;margin-left:-1px;background:var(--mut)}.fx i.h{top:-2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--sf)}
 .sc{display:inline-block;min-width:36px;text-align:center;padding:1px 7px;border-radius:999px;font-weight:600}
@@ -5208,9 +5216,11 @@ table.cobw i.hj{display:inline-block;width:6px;height:6px;border-radius:50%;back
 .flag-new{display:inline-block;font-family:var(--f-corpo);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1c6b45;background:#e7f5ec;border:1px solid rgba(47,158,99,.35);border-radius:999px;padding:1px 8px 1px 7px;margin-left:10px;vertical-align:middle;line-height:1.5}
 .flag-new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2f9e63;margin-right:5px;vertical-align:1px;animation:newpulse 1.6s ease-in-out infinite}
 .rail .flag-new{font-size:9px;padding:0 6px;margin-left:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .flag-new{color:#8fd9ae;background:rgba(47,158,99,.16);border-color:rgba(47,158,99,.45)}}
+:root[data-theme="dark"] .flag-new{color:#8fd9ae;background:rgba(47,158,99,.16);border-color:rgba(47,158,99,.45)}
 @keyframes newpulse{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.flag-new::before{animation:none}}
-@media (max-width:1700px){table.cobw{font-size:12px}table.cobw td,table.cobw th{padding:4px 4px}table.cobw .tk small{display:none}.fx{width:44px}.sc{min-width:30px;padding:1px 5px}}
-@media (max-width:1300px){.cobw-tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1700px){table.cobw{font-size:12px}table.cobw td,table.cobw th{padding:4px 4px}table.cobw .tk small{display:none}.fx{width:44px}.sc{min-width:30px;padding:1px 5px}table.cobw th:not(.l).asc::after,table.cobw th:not(.l).desc::after{right:3px}}
+@media (max-width:1500px){.cobw-tiles{grid-template-columns:repeat(3,1fr)}}
 """
 
 COBW_JS = r"""<script>

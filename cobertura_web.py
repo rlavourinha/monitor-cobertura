@@ -31,6 +31,7 @@ def _n(x, dec=1, suf="") -> str:
     """pt-BR, como o resto do Painel: 14,3"""
     if x is None:
         return "—"
+    x = round(x, dec) + 0.0            # sem zero negativo ("-0,0%")
     return f"{x:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".") + suf
 
 
@@ -38,7 +39,12 @@ def _p(x, dec=1) -> str:
     if x is None:
         return "—"
     s = _n(x * 100, dec, "%")
-    return ("+" + s) if x > 0 else s
+    return ("+" + s) if round(x * 100, dec) > 0 else s
+
+
+def _sc(v) -> str:
+    """score: +30, -23, 0 (sem '+0')"""
+    return "—" if v is None else ("0" if round(v) == 0 else f"{v:+.0f}")
 
 
 def _c(x) -> str:
@@ -75,14 +81,17 @@ def html_web(D: dict) -> str:
         c = ces.get(k) or {}
         a = (c["ret"] - c["ib"]) if (c.get("ret") is not None and c.get("ib") is not None) else None
         tiles += (f'<div class="tile"><div class="l">Cobertura BR vs Ibov · {rot}</div><div class="v {_c(a)}">{_p(a)}</div>'
-                  f'<div class="d">cesta {_p(c.get("ret"))} · Ibov {_p(c.get("ib"))} · {c.get("acima", 0)} de {c.get("n", 0)} acima</div></div>')
+                  # span.it: cada item fica inteiro na quebra de linha, com o separador preso ao item anterior
+                  f'<div class="d"><span class="it">cesta {_p(c.get("ret"))} ·</span> <span class="it">Ibov {_p(c.get("ib"))} ·</span> '
+                  f'<span class="it">{c.get("acima", 0)} de {c.get("n", 0)} acima</span></div></div>')
     if D.get("di"):
         dc = D.get("di_cesta")
-        tiles += (f'<div class="tile"><div class="l">Sensibilidade ao DI</div><div class="v {_c(dc)}">{"—" if dc is None else ("+" if dc > 0 else "") + _n(dc, 1, "%")}</div>'
-                  f'<div class="d">por +100 bp no DI 1 ano · DI {_n(D["di"][1], 2, "%")} ({(D.get("di_1m") or 0) * 100:+.0f} bp em 1 mês)</div></div>')
+        tiles += (f'<div class="tile"><div class="l">Sensibilidade ao DI</div><div class="v {_c(dc)}">{"—" if dc is None else ("+" if round(dc, 1) > 0 else "") + _n(dc, 1, "%")}</div>'
+                  f'<div class="d"><span class="it">por +100 bp no DI 1 ano ·</span> '
+                  f'<span class="it">DI {_n(D["di"][1], 2, "%")} ({(D.get("di_1m") or 0) * 100:+.0f} bp em 1 mês)</span></div></div>')
     sm = D.get("score_medio")
-    tiles += (f'<div class="tile"><div class="l">Score de revisões</div><div class="v {_c(sm)}">{"—" if sm is None else f"{sm:+.0f}"}</div>'
-              f'<div class="d">média de {len(P)} papéis · −100 a +100</div></div>')
+    tiles += (f'<div class="tile"><div class="l">Score de revisões</div><div class="v {_c(sm)}">{_sc(sm)}</div>'
+              f'<div class="d"><span class="it">média de {len(P)} papéis ·</span> <span class="it">-100 a +100</span></div></div>')
 
     # ---- filtros: setor (o sufixo "· exterior" vira marca na linha) e modo dos retornos
     base = lambda s: (s or "").split(" · ")[0]
@@ -110,7 +119,7 @@ def html_web(D: dict) -> str:
            + th("Múlt. 3M", "mult", "parte do retorno de 3 meses que veio do P/L")
            + th("C · N · V", "casas", "casas com rating de compra, neutro e venda") + th("Upside", "up", "média do upside dos alvos das casas (mesma moeda do preço)")
            + th("30 dias", "mud", "alvos e ratings revistos para cima e para baixo em 30 dias")
-           + th("Rel.", "rel", "relatórios da empresa em 21 dias; ponto = relatório hoje") + th("Score", "score", "score de revisões, −100 a +100")
+           + th("Rel.", "rel", "relatórios da empresa em 21 dias; ponto = relatório hoje") + th("Score", "score", "score de revisões, -100 a +100")
            + th("β", "beta", "beta de 12 meses contra o índice do papel") + th("DI", "di", "variação do papel por +100 bp no juro de referência (regressão de 12 meses)")
            + "</tr>")
 
@@ -132,7 +141,7 @@ def html_web(D: dict) -> str:
         for k, _ in HZ:
             a, r = _alfa(p, k), p["rets"].get(k)
             hz += (f'<td data-a="{_v(a)}" data-r="{_v(r)}" title="{_e(p.get("bench") or "Ibovespa")} {_p(p["ib"].get(k))} · papel {_p(r)}">'
-                   f'<span class="cobw-m-a {_c(a)}">{"—" if a is None else ("+" if a > 0 else "") + _n(a * 100, 1)}</span>'
+                   f'<span class="cobw-m-a {_c(a)}">{"—" if a is None else ("+" if round(a * 100, 1) > 0 else "") + _n(a * 100, 1)}</span>'
                    f'<span class="cobw-m-r {_c(r)}">{_p(r)}</span></td>')
         pl = p["pl"]
         jpm = pl.get("fonte") == "JPM"
@@ -166,9 +175,9 @@ def html_web(D: dict) -> str:
         rel = _td(f'{n_rel}' + ('<i class="hj" title="relatório hoje"></i>' if rel_hoje else ""), n_rel)
         sc = p["score"]
         scc = "sp" if (sc or 0) >= 10 else "sn" if (sc or 0) <= -10 else "s0"
-        score = _td(f'<span class="sc {scc}">{"—" if sc is None else f"{sc:+.0f}"}</span>', sc)
+        score = _td(f'<span class="sc {scc}">{_sc(sc)}</span>', sc)
         beta = _td(_n(p.get("beta"), 2), p.get("beta"))
-        di = _td("—" if p.get("di") is None else ("+" if p["di"] > 0 else "") + _n(p["di"], 1, "%"), p.get("di"), _c(p.get("di")),
+        di = _td("—" if p.get("di") is None else ("+" if round(p["di"], 1) > 0 else "") + _n(p["di"], 1, "%"), p.get("di"), _c(p.get("di")),
                  f'por +100 bp em {p.get("juro") or "juro"}' if p.get("di") is not None else "")
         linhas += (f'<tr data-setor="{_e(base(p["setor"]))}" data-ext="{1 if ext else 0}">{tk}{st}{preco}{_td(_p(dia), dia, _c(dia))}{hz}'
                    f'{plh}{plm}{plf}{rev}{eps}{mult}{casas}{up}{mud}{rel}{score}{beta}{di}</tr>')
