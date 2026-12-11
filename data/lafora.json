@@ -920,6 +920,167 @@
      "hora": "2026-12-11 13:45"
     }
    }
+  },
+  {
+   "hora": "2026-12-11 15:45",
+   "disparos": [
+    "Nasdaq"
+   ],
+   "linhas": [
+    "",
+    "<i>Amplitude:</i> S&P +0.9% x equal weight +0.7%, movimento espalhado",
+    "<i>Setores:</i> Energia -4.1% · Utilities -1.1% · Financeiro +0.0% · Tecnologia +1.8% · Comunicação +1.9%",
+    "<i>Nomes:</i> AVGO +8.9% · MU +7.3% · META +5.8% · XOM -4.6% · AMD +3.6% · ORCL +2.4%",
+    "<i>Ásia hoje:</i> Nikkei -3.8% · Kospi -5.4% · Hang Seng -1.0%",
+    "<i>Juros, dólar e petróleo:</i> Treasury 10a -4 bp · Treasury 5a -4 bp · DXY -0.1% · Brent -5.4%"
+   ],
+   "porque": "<b>Semis/IA puxam NY (SMH +3.9%) e Brent cai 5.4%; gatilho da alta de tech não identificado.</b>\n<i>Petróleo:</i> Valor (imprensa, não verificado) cita expectativa de excesso de oferta em 2027 e estoques maiores nos EUA; o Brent já caía 5.4% às 8h20 BRT, antes de NY abrir.\n<i>Sequência:</i> Kospi -5.4% e Nikkei -3.8% fecharam antes de NY, que sobe; Broadcom só tem 8-K de resultado em 09/12 e não há payroll hoje (o BLS divulgou em 04/12).\n<i>Concentração:</i> S&P +0.9% x equal weight +0.7%; AVGO +8.9%, MU +7.3%, META +5.8%; Energia -4.1% (XOM -4.6%) e Financeiro 0.0%.\n<i>Juros:</i> Treasuries -4 bp com bolsa em alta e petróleo em queda indicam menos inflação via energia, não estresse; VIX -12.4% (23.0).",
+   "medidores": {
+    "S&P 500 (fut)": {
+     "sym": "ES=F",
+     "preco": 7112.75,
+     "var": 0.008471572380547299,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:35"
+    },
+    "Nasdaq 100 (fut)": {
+     "sym": "NQ=F",
+     "preco": 26465.5,
+     "var": 0.01731693253891975,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:35"
+    },
+    "S&P 500": {
+     "sym": "^GSPC",
+     "preco": 7111.87,
+     "var": 0.009266919934095563,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:45"
+    },
+    "Nasdaq": {
+     "sym": "^IXIC",
+     "preco": 23684.451,
+     "var": 0.015004109822690515,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:45"
+    },
+    "Russell 2000": {
+     "sym": "^RUT",
+     "preco": 2662.778,
+     "var": 0.003675802649502957,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:30"
+    },
+    "Semis (SMH)": {
+     "sym": "SMH",
+     "preco": 429.44,
+     "var": 0.03857408885341851,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:45"
+    },
+    "VIX": {
+     "sym": "^VIX",
+     "preco": 22.99,
+     "var": -0.12352268394967603,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:30"
+    },
+    "Treasury 10a": {
+     "sym": "^TNX",
+     "preco": 4.887,
+     "var": -4.20000000000007,
+     "taxa": true,
+     "z": null,
+     "hora": "2026-12-11 15:29"
+    },
+    "Treasury 5a": {
+     "sym": "^FVX",
+     "preco": 4.737,
+     "var": -3.8000000000000256,
+     "taxa": true,
+     "z": null,
+     "hora": "2026-12-11 15:29"
+    },
+    "DXY": {
+     "sym": "DX-Y.NYB",
+     "preco": 105.53,
+     "var": -0.0013248793413457305,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:35"
+    },
+    "Euro Stoxx 50": {
+     "sym": "^STOXX50E",
+     "preco": 6075.43,
+     "var": -0.007438375679631903,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 14:00"
+    },
+    "Nikkei": {
+     "sym": "^N225",
+     "preco": 57564.61,
+     "var": -0.03760705680472343,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 03:45"
+    },
+    "Kospi": {
+     "sym": "^KS11",
+     "preco": 5064.32,
+     "var": -0.05359095062875052,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 08:05"
+    },
+    "Hang Seng": {
+     "sym": "^HSI",
+     "preco": 22227.41,
+     "var": -0.00961935187784324,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 05:08"
+    },
+    "Brent": {
+     "sym": "BZ=F",
+     "preco": 83.37,
+     "var": -0.05444028581150051,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:35"
+    },
+    "Ouro": {
+     "sym": "GC=F",
+     "preco": 3746.9,
+     "var": 0.0002936622350364626,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:35"
+    },
+    "Bitcoin": {
+     "sym": "BTC-USD",
+     "preco": 46788.55,
+     "var": -0.0018572558309107867,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:44"
+    },
+    "USD/JPY": {
+     "sym": "JPY=X",
+     "preco": 161.384,
+     "var": -0.0008605585582239783,
+     "taxa": false,
+     "z": null,
+     "hora": "2026-12-11 15:45"
+    }
+   }
   }
  ]
 }
