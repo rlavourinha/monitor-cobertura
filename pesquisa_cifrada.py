@@ -203,10 +203,18 @@ def atualiza(forcar: bool = False) -> str:
         quadro, n_i, n_a = f'<p class="nota">Quadro das rotinas falhou: {html.escape(str(e)[:120])}</p>', 1, 0
     try:                                   # aba Cobertura (cobertura_card.py), mesma cifra; o navegador separa pelo marcador
         import cobertura_card
-        cob = cobertura_card.gera()
+        Dcob = cobertura_card.dados()
+        cob = cobertura_card.html_card(Dcob)
     except Exception as e:
+        Dcob = None
         cob = f'<p class="nota">Card da cobertura falhou: {html.escape(str(e)[:160])}</p>'
     senha = _senha()
+    if Dcob:                               # 11/12/2026: tabela comparativa da versão web, mesmos dados e mesma senha (cobertura_web.py)
+        try:
+            import cobertura_web
+            print(f"  cobertura web: {cobertura_web.atualiza(Dcob, senha, agora, forcar)}")
+        except Exception as e:
+            print(f"  cobertura web falhou: {str(e)[:160]}")
     usadas: set = set()
     _, pub_img = _chave_img(senha)
     texto = quadro + conteudo(senha, usadas) + "<!--COB-->" + cob

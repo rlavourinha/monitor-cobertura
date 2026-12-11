@@ -29,6 +29,7 @@ on:
       - "data/curva_tesouro.json"
       - "data/agenda.json"                # agenda macro + micro (agenda.py, laptop, 3x/dia) -> aba Agenda
       - "data/lafora.json"                # alerta "Lá fora" (lafora.py, laptop, 15 em 15 min) -> card na Main
+      - "data/cobertura_web_cifrada.json" # tabela comparativa da cobertura (cobertura_web.py, laptop), CIFRADA -> slide Cobertura da web
   schedule:
     - cron: "0 13,15,17,19,21 * * 1-5"   # intraday
     - cron: "45 22 * * 1-5"              # diario (19:45 BRT; o COTAHIST_D ainda não saiu: a B3 publica ~20h30–21h)

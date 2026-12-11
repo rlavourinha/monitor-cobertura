@@ -38,9 +38,9 @@ TOLERANCIA = timedelta(minutes=75)
 GRADE_DESDE = datetime(2026, 12, 1, 21, 30)   # grade nova entrou às ~21h30 de 01/12: horário previsto antes disso não conta
 # tarefas do Windows: nome -> horas máximas desde a última execução (todo dia) (None = só olha o resultado)
 TAREFAS = {"Monitor BTG relatorios": 14, "Monitor JPM relatorios": 14, "Monitor MS relatorios": 14, "Monitor GS relatorios": 14,
-           "Monitor UBS relatorios": 14, "Monitor Santander relatorios": 14,
+           "Monitor UBS relatorios": 14, "Monitor Santander relatorios": 14, "Monitor BofA relatorios": 26,
            "Monitor checagem de precos": 30, "Monitor cartas de gestao": 30}
-SO_DIA_UTIL = {"Monitor checagem de precos"}   # agendar_checagem.ps1: segunda a sexta
+SO_DIA_UTIL = {"Monitor checagem de precos", "Monitor BofA relatorios"}   # agendar_checagem.ps1: segunda a sexta
 CLI_AVISO_DIAS = 3     # avisa quando faltar isso (ou menos) para o login do Claude Code CLI vencer
 
 
@@ -150,6 +150,12 @@ def checa_tarefas(agora: datetime) -> list[str]:
             out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} em {x.get('t')}.{_cauda_log(nome)}")
         try:
             t = datetime.strptime(x["t"], "%Y-%m-%d %H:%M")
+            if nome == "Monitor BofA relatorios":      # 11/12/2026: rodada manual também conta (o coletor grava a hora)
+                try:
+                    ue = json.loads((config.RAIZ.parent / "btg-research" / "globais" / "bofa_estado.json").read_text(encoding="utf-8"))
+                    t = max(t, datetime.strptime(ue["ultima_execucao"], "%Y-%m-%d %H:%M"))
+                except Exception:
+                    pass
             # 06/12/2026: a checagem de preços só roda em dia útil; sábado e domingo no meio não contam (era falso alarme todo fim de semana)
             fds = sum(1 for k in range((agora.date() - t.date()).days) if (t.date() + timedelta(days=k + 1)).weekday() >= 5)
             folga = timedelta(hours=24 * fds) if nome in SO_DIA_UTIL else timedelta(0)

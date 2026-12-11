@@ -21,6 +21,7 @@ data/documentos_novos.json
 data/tesouro_direto.csv
 data/documentos_alerta_estado.json
 data/pesquisa_cifrada_estado.json
+data/cobertura_web_estado.json
 data/saude_ultima.json
 data/saude_estado.json
 data/sec_titulos.json

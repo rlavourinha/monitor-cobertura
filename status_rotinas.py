@@ -7,7 +7,7 @@ cifra só sai o número de itens para intervir (selo do botão da aba).
 Regras (dias úteis; fim de semana só jornais e leitura dos jornais):
 - Jornais: state/coleta.json da rotina ResumoJornais (07:30). Jornal com 0 matérias na última coleta = INTERVIR
   (paywall: entrar no site no Chrome); coleta que não é de hoje depois das 08:15 = INTERVIR (rotina não rodou).
-- Casas com tarefa do Windows (BTG, JPM, MS, GS, UBS, Santander): resultado e hora da última execução. rc 3 = o coletor
+- Casas com tarefa do Windows (BTG, JPM, MS, GS, UBS, Santander, BofA): resultado e hora da última execução. rc 3 = o coletor
   declarou sessão vencida; antes de intervir vale rodar de novo sozinho (lição de 30/11, ver sessao-vencida). Sem rodar há
   mais de N horas em dia útil = INTERVIR.
 - Itaú BBA e Bradesco BBI (rotinas do Claude no Chrome): batimento data/<casa>/ultima_execucao.txt contra os horários
@@ -32,7 +32,8 @@ OK, ATENCAO, INTERVIR = "ok", "atenção", "intervir"
 # tarefa do Windows -> (casa no índice, horas máximas sem rodar em dia útil)
 CASAS_TAREFA = {"Monitor BTG relatorios": ("BTG Pactual", 14), "Monitor JPM relatorios": ("JPMorgan", 12),
                 "Monitor MS relatorios": ("Morgan Stanley", 12), "Monitor GS relatorios": ("Goldman Sachs", 12),
-                "Monitor UBS relatorios": ("UBS", 12), "Monitor Santander relatorios": ("Santander", 12)}
+                "Monitor UBS relatorios": ("UBS", 12), "Monitor Santander relatorios": ("Santander", 12),
+                "Monitor BofA relatorios": ("BofA", 15)}   # 11/12/2026: BofA Mercury via Chrome, 08:30 e 18:30
 # (edição, nome, previsto até, só dia útil, marcador do fim da rodada no data/leitura_headless.log)
 # 30/11/2026: a leitura da manhã (jornais + sell-side) passou a rodar também sábado e domingo; a da noite segue só em dia útil.
 # 30/11/2026 (2): jornais saem de madrugada (coleta 05:05, edição 05:25); complemento das 08:48 é opcional, não entra aqui.
@@ -132,11 +133,21 @@ def sell_side(agora: datetime, T: dict) -> list[tuple]:
         except Exception:
             t = None
         rc = x.get("r")
+        if casa == "BofA":                     # rodada manual também conta: o coletor grava a hora em bofa_estado.json
+            try:
+                ue = json.loads((BTGR / "globais" / "bofa_estado.json").read_text(encoding="utf-8")).get("ultima_execucao")
+                tu = datetime.strptime(ue, "%Y-%m-%d %H:%M")
+                if t is None or tu > t:
+                    t, rc, x = tu, 0 if rc in (267011, None) else rc, dict(x, t=ue)
+            except Exception:
+                pass
         det = f"rodou {_hhmm(x.get('t'))} · {n_hoje} relatório{'s' if n_hoje != 1 else ''} hoje"
         if x.get("s") == "Disabled":
             st, det = INTERVIR, "tarefa desativada"
         elif rc == 3:
             st, det = INTERVIR, f"coletor disse sessão vencida ({_hhmm(x.get('t'))}); rode de novo sozinho antes de entrar no portal"
+        elif rc == 5 and casa == "BofA":
+            st, det = INTERVIR, f"coleta no Chrome não terminou ({_hhmm(x.get('t'))}): Chrome fechado ou extensão desconectada?"
         elif rc not in (0, 267009, 267011):
             st, det = INTERVIR, f"terminou com erro {rc} ({_hhmm(x.get('t'))})"
         elif util and t and agora - t > timedelta(hours=horas) and agora.time() > time(9, 30):
@@ -173,7 +184,7 @@ def sell_side(agora: datetime, T: dict) -> list[tuple]:
         else:
             st = OK
         out.append(("Sell-side", casa, st, det))
-    ordem = ["BTG Pactual", "Itaú BBA", "Bradesco BBI", "JPMorgan", "Morgan Stanley", "Goldman Sachs", "UBS", "Santander"]
+    ordem = ["BTG Pactual", "Itaú BBA", "Bradesco BBI", "JPMorgan", "Morgan Stanley", "Goldman Sachs", "UBS", "Santander", "BofA"]
     return sorted(out, key=lambda r: ordem.index(r[1]) if r[1] in ordem else 99)
 
 

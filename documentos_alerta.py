@@ -154,9 +154,13 @@ def publicar() -> str:
             config.DATA / "recompra_diaria.json", config.DATA / "recompra_globais.json",
             config.DATA / "tesouro_ntnb.json", config.DATA / "curva_tesouro.json"]          # NTN-B calculada no laptop
     arqs += [config.DATA / "agenda.json", config.DATA / "lafora.json"]   # 04/12/2026: aba Agenda e card "Lá fora" da Main
+    arqs += [config.DATA / "cobertura_web_cifrada.json"]                 # 11/12/2026: tabela comparativa da cobertura na versão web (cifrada)
 
     def git(*args):
-        return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, timeout=120)
+        # 11/12/2026: utf-8, não cp1252. Com o caminho "Área" na mensagem de erro do git, a leitura quebrava e o motivo
+        # sumia ("commit falhou: "); um index.lock velho de 10/12 16:44 travou a publicação por ~20 h sem dizer por quê.
+        return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              timeout=120)
 
     rels = []
     for p in arqs:

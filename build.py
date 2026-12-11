@@ -5180,6 +5180,120 @@ def slide(sec: str, sid: str, titulo: str, corpo: str, lede: str = "", nota: str
     return html, f'<a href="#{sid}" data-s="{sid}">{titulo}</a>'
 
 
+# ------------------------------------------------------------------------------------ cobertura · comparativo (web)
+# 11/12/2026: a tabela comparativa da cobertura (cobertura_web.py, laptop) entra CIFRADA, como a aba Cobertura do celular:
+# rating, alvo e estimativa são research das casas e o site é público. Aqui só o texto cifrado, a trava e o JS que decifra
+# (WebCrypto, mesma senha e mesma chave de localStorage do celular), ordena por coluna e filtra por setor.
+COBW_CSS = r"""
+.cobw-tiles{grid-template-columns:repeat(6,1fr);margin-bottom:14px}.cobw-tiles .tile{padding:12px 14px}.cobw-tiles .tile .v{font-size:24px}.cobw-tiles .tile .l,.cobw-tiles .tile .d{font-size:11.5px}
+.cobw-bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.cobw-bar .resol{display:flex;gap:4px;flex-wrap:wrap}.cobw-bar .mut{font-size:12px}
+.cobw-wrap{padding:6px 12px 8px;overflow-x:auto}
+table.cobw{font-size:12.5px}table.cobw td,table.cobw th{padding:4px 6px}table.cobw th{font-size:10px;letter-spacing:.04em;cursor:pointer;user-select:none}
+table.cobw th.l,table.cobw td.l{text-align:left}table.cobw th:hover{color:var(--ink)}
+table.cobw tr.grp th{cursor:default;text-align:center;border-bottom:0;padding:4px 7px 0;color:var(--ink2);text-transform:none;letter-spacing:0;font-size:11px}
+table.cobw tr.grp th+th{border-left:1px solid var(--grid)}
+table.cobw th.asc::after{content:" \25B2";font-size:8px}table.cobw th.desc::after{content:" \25BC";font-size:8px}
+table.cobw tbody tr:hover{background:var(--chip)}table.cobw .tk small{font-size:11px}
+table.cobw i.ext{font-style:normal;font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border:1px solid var(--ring);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px}
+table.cobw i.hj{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--s2);margin-left:4px;vertical-align:1px}
+.modo-a .cobw-m-r,.modo-r .cobw-m-a{display:none}
+.fx{display:inline-block;position:relative;width:64px;height:4px;border-radius:2px;background:var(--axis);vertical-align:middle}
+.fx i{position:absolute}.fx i.m{top:-3px;width:2px;height:10px;margin-left:-1px;background:var(--mut)}.fx i.h{top:-2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--sf)}
+.sc{display:inline-block;min-width:36px;text-align:center;padding:1px 7px;border-radius:999px;font-weight:600}
+.sc.sp{background:rgba(30,122,60,.14);color:var(--up)}.sc.sn{background:rgba(191,58,47,.13);color:var(--dn)}.sc.s0{background:var(--chip);color:var(--ink2)}
+.trava-w[hidden]{display:none}.trava-w{max-width:460px;display:flex;flex-direction:column;gap:10px;font-size:14px}.trava-w p{margin:0;color:var(--ink2)}
+.trava-w input[type=password]{font:inherit;padding:9px 12px;border:1px solid var(--axis);border-radius:10px;background:var(--bg);color:var(--ink)}
+.trava-w label{font-size:12.5px;color:var(--ink2)}.trava-w button{font:inherit;align-self:flex-start;padding:7px 18px;border-radius:999px;border:1px solid var(--s1);background:var(--s1);color:#fff;cursor:pointer}
+.trava-w .erro{color:var(--dn)}button.link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;cursor:pointer}
+.flag-new{display:inline-block;font-family:var(--f-corpo);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1c6b45;background:#e7f5ec;border:1px solid rgba(47,158,99,.35);border-radius:999px;padding:1px 8px 1px 7px;margin-left:10px;vertical-align:middle;line-height:1.5}
+.flag-new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2f9e63;margin-right:5px;vertical-align:1px;animation:newpulse 1.6s ease-in-out infinite}
+.rail .flag-new{font-size:9px;padding:0 6px;margin-left:6px}
+@keyframes newpulse{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.flag-new::before{animation:none}}
+@media (max-width:1700px){table.cobw{font-size:12px}table.cobw td,table.cobw th{padding:4px 4px}table.cobw .tk small{display:none}.fx{width:44px}.sc{min-width:30px;padding:1px 5px}}
+@media (max-width:1300px){.cobw-tiles{grid-template-columns:repeat(3,1fr)}}
+"""
+
+COBW_JS = r"""<script>
+(function(){
+  /* selo "novo": some sozinho 10 dias depois de data-since */
+  document.querySelectorAll('.flag-new[data-since]').forEach(function(e){var m=e.dataset.since.split('-');
+    if((Date.now()-new Date(+m[0],m[1]-1,+m[2]))/864e5>10)e.remove();});
+  var f=document.getElementById('cobw-trava'),bl=document.getElementById('cobw-blob');if(!f||!bl)return;
+  var blob=JSON.parse(bl.textContent),corpo=document.getElementById('cobw-corpo'),rod=document.getElementById('cobw-rodape');
+  function b64(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;}
+  async function abre(senha){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
+    var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.sal),iterations:blob.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.iv)},k,b64(blob.ct)));
+  }
+  function liga(){
+    var t=document.getElementById('cobw-t');if(!t)return;
+    var tb=t.tBodies[0],ths=[].slice.call(t.tHead.rows[t.tHead.rows.length-1].cells),modo='a',atual={i:-1,dir:-1};
+    function val(td,hz){var v=td.getAttribute(hz?'data-'+modo:'data-v');if(v===null||v==='')return null;return isNaN(+v)?v:+v;}
+    function ordena(i,dir){var hz=/^h\d$/.test(ths[i].dataset.k),rows=[].slice.call(tb.rows);
+      rows.sort(function(x,y){var a=val(x.cells[i],hz),b=val(y.cells[i],hz);
+        if(a===null&&b===null)return 0;if(a===null)return 1;if(b===null)return -1;
+        if(typeof a==='string'||typeof b==='string')return dir*String(a).localeCompare(String(b),'pt-BR');return dir*(a-b);});
+      rows.forEach(function(r){tb.appendChild(r);});
+      ths.forEach(function(h,j){h.classList.toggle('asc',j===i&&dir>0);h.classList.toggle('desc',j===i&&dir<0);});atual={i:i,dir:dir};}
+    ths.forEach(function(h,i){if(h.dataset.k==='score'){h.classList.add('desc');atual={i:i,dir:-1};}
+      h.addEventListener('click',function(){ordena(i,atual.i===i?-atual.dir:(h.classList.contains('l')?1:-1));});});
+    var cont=document.getElementById('cobw-n');
+    function filtra(s){var n=0;[].forEach.call(tb.rows,function(r){var ok=!s||(s==='@ext'?r.dataset.ext==='1':r.dataset.setor===s);r.hidden=!ok;if(ok)n++;});
+      if(cont)cont.textContent=n+(n===1?' papel':' papéis');}
+    document.querySelectorAll('#cobw-set button').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('#cobw-set button').forEach(function(x){x.classList.toggle('on',x===b);});filtra(b.dataset.set);});});
+    document.querySelectorAll('#cobw-modo button').forEach(function(b){b.addEventListener('click',function(){modo=b.dataset.modo;
+      document.querySelectorAll('#cobw-modo button').forEach(function(x){x.classList.toggle('on',x===b);});
+      t.classList.toggle('modo-a',modo==='a');t.classList.toggle('modo-r',modo==='r');
+      if(atual.i>=0&&/^h\d$/.test(ths[atual.i].dataset.k))ordena(atual.i,atual.dir);});});
+    filtra('');
+  }
+  function mostra(h){corpo.innerHTML=h;corpo.hidden=false;f.hidden=true;rod.hidden=false;liga();}
+  var g=null;try{g=localStorage.getItem('scr-nt');}catch(e){}
+  if(g&&window.crypto&&crypto.subtle){abre(g).then(mostra).catch(function(){});}
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var s=document.getElementById('cobw-senha').value.trim(),btn=f.querySelector('button');btn.disabled=true;btn.textContent='abrindo…';
+    document.getElementById('cobw-erro').hidden=true;
+    abre(s).then(function(h){if(document.getElementById('cobw-lembra').checked){try{localStorage.setItem('scr-nt',s);}catch(e){}}mostra(h);})
+      .catch(function(){document.getElementById('cobw-erro').hidden=false;}).finally(function(){btn.disabled=false;btn.textContent='Abrir';});});
+  document.getElementById('cobw-sair').addEventListener('click',function(){try{localStorage.removeItem('scr-nt');}catch(e){}
+    corpo.innerHTML='';corpo.hidden=true;rod.hidden=true;f.hidden=false;});
+})();
+</script>"""
+
+
+def slide_cobertura_web() -> tuple[str, str]:
+    """Slide 'Cobertura · comparativo': todos os papéis da cobertura numa tabela (data/cobertura_web_cifrada.json)."""
+    arq = config.DATA / "cobertura_web_cifrada.json"
+    try:
+        P = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    except (OSError, ValueError):
+        P = {}
+    novo = '<span class="flag-new" data-since="2026-12-11">novo</span>'
+    lede = ("Todos os papéis da cobertura lado a lado: retorno contra o índice, P/L contra a própria história, "
+            "o que as casas pensam e o score de revisões.")
+    if not P.get("ct"):
+        corpo = ('<div class="panel"><p class="note" style="font-size:15px">Tabela ainda não publicada: o laptop gera e cifra os dados '
+                 '(cobertura_web.py, junto do alerta de documentos).</p></div>')
+        return slide("Cobertura", "universo", "Cobertura · comparativo" + novo, corpo + COBW_JS, lede)
+    blob = json.dumps({k: P[k] for k in ("iter", "sal", "iv", "ct")}).replace("</", "<\\/")
+    at = P.get("atualizado") or ""
+    quando = f"{at[8:10]}/{at[5:7]} {at[11:16]}" if len(at) >= 16 else "—"
+    trava = ('<form id="cobw-trava" class="panel trava-w" autocomplete="on"><p>Conteúdo cifrado: rating, alvo e estimativa das casas não ficam '
+             'abertos no site público. A senha é a mesma da aba Notícias do celular.</p>'
+             '<input type="text" name="username" value="screening" autocomplete="username" hidden>'
+             '<input id="cobw-senha" type="password" autocomplete="current-password" placeholder="senha" required>'
+             '<label><input id="cobw-lembra" type="checkbox" checked> lembrar neste navegador</label>'
+             '<button type="submit">Abrir</button><p id="cobw-erro" class="erro" hidden>Senha não confere.</p></form>')
+    corpo = (f'{trava}<div id="cobw-corpo" hidden></div>'
+             '<p id="cobw-rodape" class="carimbo" hidden><button type="button" id="cobw-sair" class="link">esquecer a senha neste navegador</button></p>'
+             f'<script type="application/json" id="cobw-blob">{blob}</script>{COBW_JS}')
+    nota = (f"{P.get('n', '—')} papéis · dados cifrados no laptop em {quando} (AES-256-GCM); o site guarda só o texto cifrado. "
+            "Minha estimativa contra o consenso segue nos slides de cada empresa.")
+    return slide("Cobertura", "universo", "Cobertura · comparativo" + novo, corpo, lede, nota)
+
+
 def _ret(hist: list[list], preco: float | None, n: int) -> float | None:
     """Retorno do preço atual contra o fechamento n pregões atrás."""
     if not hist or not preco or len(hist) <= n:
@@ -5610,10 +5724,7 @@ def build() -> None:
     S.append(slide("Setorial", "setorial", "Setorial × Macro · Wrap-up × Consenso",
                    '<div class="panel"><p class="note" style="font-size:15px;max-width:720px">Camada ainda não construída. Desenho do esboço: para cada setor coberto, como o cenário macro bate nos drivers e onde a casa diverge do consenso.</p></div>',
                    "Entra depois da camada Micro."))
-    S.append(slide("Cobertura", "universo", "Universo coberto",
-                   f'''<div class="panel"><table class="big"><thead><tr><th>Empresa</th><th>Preço</th><th>Dia</th><th>Ano*</th><th>P/E 12m</th><th>P/L {a0} meu</th><th>cons.</th><th>P/L {a1} meu</th><th>cons.</th><th>Δ lucro {a0}</th><th>Upside meu</th><th>cons.</th></tr></thead><tbody>{"".join(linhas_resumo)}</tbody></table></div>''',
-                   f"Preço intraday sobre histórico B3. P/L = preço ÷ lucro por ação estimado. Δ = minha estimativa de lucro {a0} contra o consenso.",
-                   "* Ano = desde o 1º pregão do ano; série iniciada este ano (SAUD3) = desde a listagem. P/E 12m: lucro 2026 e 2027 do BTG Stock Guide mais recente (diário) interpolados por dias até 31/12, com o preço de tela. Minha estimativa: estimativas/minhas.csv ou aba E-A do modelo. Consenso: Bloomberg (ponte) > Yahoo."))
+    S.append(slide_cobertura_web())      # 11/12/2026: comparativo cifrado no lugar do "Universo coberto" (só RDOR3 e SAUD3)
     for tk, lst in slides_emp:
         for titulo, sid, corpo, lede, nota in lst:
             S.append(slide(tk, sid, titulo, corpo, lede, nota))
@@ -5629,7 +5740,7 @@ def build() -> None:
             sec_atual = sec
         rail.append(item)
     fonts_css = (config.RAIZ / "assets" / "fonts.css").read_text(encoding="utf-8") if (config.RAIZ / "assets" / "fonts.css").exists() else ""
-    css = CSS.replace("/*ITALICO*/", "").replace("/*FT*/", config.FONTE_TITULO).replace("/*FC*/", config.FONTE_CORPO) + ("\nbody,body *,svg text{font-style:italic}" if config.ESTILO_ITALICO else "")
+    css = CSS.replace("/*ITALICO*/", "").replace("/*FT*/", config.FONTE_TITULO).replace("/*FC*/", config.FONTE_CORPO) + COBW_CSS + ("\nbody,body *,svg text{font-style:italic}" if config.ESTILO_ITALICO else "")
     html = (PAGE.replace("/*FONTS*/", fonts_css).replace("/*CSS*/", css).replace("/*JS*/", JS).replace("/*VERSAO*/", versao())
             .replace("/*DATA*/", carimbo_build()).replace("/*RAIL*/", "".join(rail)).replace("/*SLIDES*/", "".join(h for h, _ in S)))
     SAIDA.write_text(html, encoding="utf-8")

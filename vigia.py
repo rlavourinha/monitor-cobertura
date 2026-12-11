@@ -472,7 +472,7 @@ def _publicar(res: dict) -> None:
     """Commit + push do JSON de alertas (+ intraday de hoje); o push dispara o build no GitHub (exceção em `paths`)."""
     raiz = str(config.RAIZ)
     def git(*a):
-        return subprocess.run(["git", *a], cwd=raiz, capture_output=True, text=True, timeout=120)
+        return subprocess.run(["git", *a], cwd=raiz, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     # Saneamento: um `pull --rebase` que parou em conflito (ex.: 30/09/2026 13:45, contra o commit mensal do GitHub) deixa
     # o repositório em rebase com HEAD solto; commits seguintes caem fora de main e todo push é rejeitado. Aborta e reata.
     for d in (".git/rebase-merge", ".git/rebase-apply"):
