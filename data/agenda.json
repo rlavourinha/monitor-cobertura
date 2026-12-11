@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10 13:04",
+ "atualizado": "2026-12-11 12:25",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -331,6 +331,42 @@
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
   },
   {
+   "data": "2027-01-19",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Conferência 2027 Jefferies Latin America C-Suite Conference",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.tim.com.br/servicos/agenda-de-ri/"
+  },
+  {
+   "data": "2027-01-21",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Início do período de silêncio (4T26)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-01-21",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Conferência Itaú BBA TMT Day 2027",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.tim.com.br/servicos/agenda-de-ri/"
+  },
+  {
    "data": "2027-01-26",
    "hora": "13:30",
    "area": "micro",
@@ -491,12 +527,36 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599235"
+  },
+  {
+   "data": "2027-02-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "SANB11",
    "evento": "Teleconferência do 4T26",
    "status": "confirmada",
    "peso": 1,
    "fonte": "site de RI",
    "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-02-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599408"
   },
   {
    "data": "2027-02-04",
@@ -523,6 +583,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
   },
   {
+   "data": "2027-02-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599235"
+  },
+  {
    "data": "2027-02-05",
    "hora": "10:30",
    "area": "macro",
@@ -535,16 +607,16 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
-   "data": "2027-02-09",
+   "data": "2027-02-05",
    "hora": "",
    "area": "micro",
    "pais": "BR",
-   "quem": "TIMS3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/TIMS3.SA/"
+   "quem": "BBDC4",
+   "evento": "Teleconferência do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
   },
   {
    "data": "2027-02-10",
@@ -569,18 +641,6 @@
    "peso": 2,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
-  },
-  {
-   "data": "2027-02-11",
-   "hora": "",
-   "area": "micro",
-   "pais": "BR",
-   "quem": "IRBR3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/IRBR3.SA/"
   },
   {
    "data": "2027-02-11",
@@ -619,6 +679,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
   },
   {
+   "data": "2027-02-15",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "VIVT3",
+   "evento": "Resultado 4T26 (DFP 2026)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599532"
+  },
+  {
    "data": "2027-02-16",
    "hora": "09:00",
    "area": "macro",
@@ -641,6 +713,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
+  },
+  {
+   "data": "2027-02-16",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência BofA Apresentação a Investidores (São Paulo)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-02-17",
@@ -695,12 +779,24 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
-   "quem": "VIVT3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
+   "quem": "TIMS3",
+   "evento": "Resultado 4T26 (DFP 2026)",
+   "status": "confirmada",
    "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/VIVT3.SA/"
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
+  },
+  {
+   "data": "2027-02-23",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
   },
   {
    "data": "2027-02-24",
@@ -755,24 +851,72 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
-   "quem": "RENT3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
+   "quem": "IRBR3",
+   "evento": "Resultado 4T26 (DFP 2026)",
+   "status": "confirmada",
    "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/RENT3.SA/"
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
+   "data": "2027-02-25",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RENT3",
+   "evento": "Resultado 4T26 (DFP 2026)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
   },
   {
    "data": "2027-02-26",
    "hora": "",
    "area": "micro",
    "pais": "BR",
-   "quem": "SAUD3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/SAUD3.SA/"
+   "quem": "IRBR3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
+   "data": "2027-02-26",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "IRBR3",
+   "evento": "Edital e proposta da AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
+   "data": "2027-02-26",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RENT3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
+  },
+  {
+   "data": "2027-02-26",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Edital e proposta da AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
   },
   {
    "data": "2027-03-02",
@@ -792,11 +936,11 @@
    "area": "micro",
    "pais": "BR",
    "quem": "RADL3",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
    "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/RADL3.SA/"
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
   },
   {
    "data": "2027-03-02",
@@ -811,6 +955,18 @@
    "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
+   "data": "2027-03-02",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "VIVT3",
+   "evento": "Edital e proposta da AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599532"
+  },
+  {
    "data": "2027-03-03",
    "hora": "",
    "area": "micro",
@@ -821,6 +977,30 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327"
+  },
+  {
+   "data": "2027-03-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RADL3",
+   "evento": "Apresentação pública do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
+  },
+  {
+   "data": "2027-03-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Santander LatAm CEO Conference (Nova Iorque)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-03-04",
@@ -907,6 +1087,18 @@
    "link": "https://finance.yahoo.com/quote/TIT.MI/"
   },
   {
+   "data": "2027-03-10",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599408"
+  },
+  {
    "data": "2027-03-12",
    "hora": "10:30",
    "area": "macro",
@@ -955,6 +1147,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
   },
   {
+   "data": "2027-03-17",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência BTG Pactual Latam CEO Conference 2027 (Londres)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
+  },
+  {
    "data": "2027-03-23",
    "hora": "",
    "area": "micro",
@@ -977,6 +1181,18 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
+  },
+  {
+   "data": "2027-03-24",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599235"
   },
   {
    "data": "2027-03-25",
@@ -1031,6 +1247,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "RENT3",
+   "evento": "Edital e proposta da AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
+  },
+  {
+   "data": "2027-03-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "SAUD3",
    "evento": "Pagamento de dividendos (R$1 bi)",
    "status": "confirmada",
@@ -1075,6 +1303,42 @@
    "link": "https://www.bea.gov/news/schedule"
   },
   {
+   "data": "2027-03-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "IRBR3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
+   "data": "2027-03-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Morgan Stanley 19th Annual LatAm Executive Conference (Nova Iorque)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-03-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
+  },
+  {
    "data": "2027-04-02",
    "hora": "09:30",
    "area": "macro",
@@ -1109,6 +1373,42 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-04-16",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "VIVT3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599532"
+  },
+  {
+   "data": "2027-04-20",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Início do período de silêncio (1T27)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-04-22",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RADL3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
   },
   {
    "data": "2027-04-23",
@@ -1243,6 +1543,30 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598808"
   },
   {
+   "data": "2027-04-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RENT3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
+  },
+  {
+   "data": "2027-05-03",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599235"
+  },
+  {
    "data": "2027-05-04",
    "hora": "11:00",
    "area": "macro",
@@ -1255,6 +1579,42 @@
    "link": "https://www.bls.gov/schedule/news_release/"
   },
   {
+   "data": "2027-05-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599408"
+  },
+  {
+   "data": "2027-05-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RADL3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
+  },
+  {
+   "data": "2027-05-04",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599235"
+  },
+  {
    "data": "2027-05-05",
    "hora": "",
    "area": "micro",
@@ -1265,6 +1625,42 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327"
+  },
+  {
+   "data": "2027-05-05",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
+  },
+  {
+   "data": "2027-05-05",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "BBDC4",
+   "evento": "Teleconferência do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-05-05",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RADL3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
   },
   {
    "data": "2027-05-06",
@@ -1283,12 +1679,48 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "RENT3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
+  },
+  {
+   "data": "2027-05-06",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "VIVT3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599532"
+  },
+  {
+   "data": "2027-05-06",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "SMFT3",
    "evento": "Apresentação pública do 1T27",
    "status": "confirmada",
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598327"
+  },
+  {
+   "data": "2027-05-06",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "TIMS3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599507"
   },
   {
    "data": "2027-05-07",
@@ -1339,6 +1771,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598059"
   },
   {
+   "data": "2027-05-07",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RENT3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599497"
+  },
+  {
    "data": "2027-05-10",
    "hora": "",
    "area": "micro",
@@ -1363,6 +1807,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812"
   },
   {
+   "data": "2027-05-10",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "IRBR3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
    "data": "2027-05-11",
    "hora": "",
    "area": "micro",
@@ -1373,6 +1829,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
+  },
+  {
+   "data": "2027-05-11",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "IRBR3",
+   "evento": "Apresentação pública do 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
   },
   {
    "data": "2027-05-12",
@@ -1519,6 +1987,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
   },
   {
+   "data": "2027-05-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "IRBR3",
+   "evento": "Formulário de Referência",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.irbre.com/servicos-aos-investidores/calendario-de-ri/"
+  },
+  {
    "data": "2027-06-02",
    "hora": "11:00",
    "area": "macro",
@@ -1601,6 +2081,18 @@
    "peso": 2,
    "fonte": "BEA",
    "link": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "data": "2027-06-29",
+   "hora": "11:00",
+   "area": "macro",
+   "pais": "EUA",
+   "quem": "BLS",
+   "evento": "JOLTS (vagas abertas)",
+   "status": "oficial",
+   "peso": 1,
+   "fonte": "BLS",
+   "link": "https://www.bls.gov/schedule/news_release/"
   }
  ]
 }
