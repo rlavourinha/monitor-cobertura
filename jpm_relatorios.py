@@ -169,12 +169,23 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
             if not cid:
                 continue
             r = _artigos(p, cid)
-            for d in (r[1] if r else []):
-                dt = _data(d.get("publicationDate", ""))
-                if not dt or dt < corte or d.get("documentType") not in (None, "Document"):
-                    continue
-                vistos.setdefault(d["id"], []).append(tk)
-                docs[d["id"]] = d
+            pag, ini = (r[1] if r else []), 1
+            while pag:
+                for d in pag:
+                    dt = _data(d.get("publicationDate", ""))
+                    if not dt or dt < corte or d.get("documentType") not in (None, "Document"):
+                        continue
+                    if tk not in vistos.setdefault(d["id"], []):
+                        vistos[d["id"]].append(tk)
+                    docs[d["id"]] = d
+                # 12/12/2026: só a 1ª página (20) era lida; numa janela larga (casa fora do ar por dias) o resto se perdia.
+                # Segue enquanto a página veio cheia e o mais antigo dela ainda está na janela (teto de 5 páginas).
+                datas = [x for x in (_data(d.get("publicationDate", "")) for d in pag) if x]
+                if len(pag) < 20 or not datas or min(datas) < corte or ini > 80:
+                    break
+                ini += len(pag)
+                r = _artigos(p, cid, ini)
+                pag = r[1] if r else []
         for did, d in sorted(docs.items(), key=lambda x: _data(x[1].get("publicationDate", ""))):
             if did in indice:
                 continue
