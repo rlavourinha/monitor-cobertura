@@ -120,7 +120,8 @@ def baixa_guias_antigos(meses: int = 6) -> str:
     from datetime import timedelta
     from fontes.btg import Portal
     GUIAS_ANTIGOS.mkdir(parents=True, exist_ok=True)
-    tem = {f.stem for f in (BTG_DIR / "pdf").glob("*.pdf")} | {f.stem for f in GUIAS_ANTIGOS.glob("*.xlsx")}
+    tem = ({f.stem for f in (BTG_DIR / "pdf").glob("*.pdf")} | {f.stem for f in (BTG_DIR / "anexos").glob("*.xlsx")}
+           | {f.stem for f in GUIAS_ANTIGOS.glob("*.xlsx")})
     lim = (date.today() - timedelta(days=int(meses * 30.5))).isoformat()
     novos, vistos, ini = [], 0, 1
     pi = GUIAS_ANTIGOS / "indice.json"
@@ -164,9 +165,11 @@ def guias_btg() -> list[tuple[str, Path]]:
     for k, r in I.items():
         if (r.get("empresa") or "") != "LatAm Valuation Summary":
             continue
-        f = BTG_DIR / "pdf" / f"{k}.pdf"
-        if f.exists() and f.read_bytes()[:2] == b"PK":
-            out.append((r.get("data") or "", f))
+        # 12/12/2026: a coleta passou a gravar planilha em anexos/<id>.xlsx (antes ia para pdf/<id>.pdf com erro de leitura)
+        for f in (BTG_DIR / "anexos" / f"{k}.xlsx", BTG_DIR / "pdf" / f"{k}.pdf"):
+            if f.exists() and f.read_bytes()[:2] == b"PK":
+                out.append((r.get("data") or "", f))
+                break
     pi = GUIAS_ANTIGOS / "indice.json"
     idx = json.loads(pi.read_text(encoding="utf-8")) if pi.exists() else {}
     for f in GUIAS_ANTIGOS.glob("*.xlsx") if GUIAS_ANTIGOS.exists() else []:

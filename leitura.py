@@ -182,12 +182,15 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
     lidos = _lidos()
     desde = desde or est.get("ultima") or (date.today() - timedelta(days=1)).isoformat() + " 19:00"
     ate = ate or datetime.now().strftime("%Y-%m-%d %H:%M:%S")     # com segundos (08/12/2026): "07:37:07" > "07:37" ficava de fora
-    itens = []
+    itens, planilhas = [], []
     for it in _indices():
         col = it.get("coletado") or ""
         if not (desde < col <= ate):
             continue
         if _chave(it) in lidos or (casa and it["fonte"] != casa):    # já saiu num catch-up / catch-up de outra casa
+            continue
+        if str(it.get("arquivo") or "").startswith("anexos/"):       # planilha do BTG (12/12/2026): não tem texto para ler;
+            planilhas.append(f"{it['fonte']}: {it.get('titulo', '')[:70]}")   # entrava como relatório vazio marcado "completo"
             continue
         texto = it["_txt"].read_text(encoding="utf-8", errors="replace") if it["_txt"].exists() else ""
         texto = re.sub(r"\n{3,}", "\n\n", texto).strip()
@@ -222,6 +225,8 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
     md = [(f"# Catch-up {casa} — relatórios do {casa} que a leitura regular perdeu (a coleta falhou e voltou), coletados entre {desde} e {ate}"
            if casa else f"# Leitura do dia — material coletado entre {desde} e {ate}"), "",
           f"{len(itens)} relatórios novos (BTG {n_btg}, Itaú BBA {n_bba}, Bradesco BBI {n_bdx}{glob_txt}); {sum(1 for i in itens if i['fora'])} fora do escopo (fora da cobertura e dos setores dela, LatAm ex-Brasil, renda fixa, diários que não citam a cobertura).", ""]
+    if planilhas:
+        md += [f"Planilhas publicadas na janela (guardadas, sem texto; NÃO são relatório e não entram em bloco): {'; '.join(planilhas)}.", ""]
     for tema in ordem:
         lst = por_tema.get(tema)
         if not lst:
