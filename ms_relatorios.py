@@ -73,7 +73,8 @@ TEMA_RX = re.compile(r"Strategy|Economics|Week Ahead|^Brazil\b|Outlook|Model Por
 # De fora, de propósito: U.S. Data Pulse (23/mês), Global Macro Commentary (diário de juros, 19/mês), podcasts e vídeos.
 EUA_AUTORES = {"Wilson, Michael": r"^US Equity Strategy$",                          # Weekly Warm-up (segunda cedo) e afins
                "Gapen, Michael": r"^US Economics Weekly$|^Federal Reserve Monitor$"}    # economista-chefe EUA
-EUA_TEXTO = {"Sunday Start": r"^Sunday Start\b"}      # autor em rodízio: busca por texto e fica só a série (campo topic)
+EUA_TEXTO = {'"Sunday Start"': r"^Sunday Start\b"}    # autor em rodízio: busca pela expressão (entre aspas; sem elas a busca
+                                                      # devolve qualquer texto) e fica só a série (campo topic)
 TIPO_EUA = "EUA: macro e estratégia"
 
 
@@ -98,6 +99,9 @@ def eua(p, autores: list, janela: str) -> dict:
                 out[c["id"]] = c
     for termo, rx in EUA_TEXTO.items():
         for c in _post_busca(p, f"{janela};(text=={termo})"):
+            for k in ("topic", "hl", "ab"):          # a busca por texto devolve o termo marcado com <span class="highlight">
+                if isinstance(c.get(k), str):
+                    c[k] = re.sub(r"</?span[^>]*>", "", c[k])
             if re.search(rx, c.get("topic") or "", re.I) and not re.match(r"Podcast|Video", c.get("topic") or "", re.I):
                 out[c["id"]] = c
     return out
