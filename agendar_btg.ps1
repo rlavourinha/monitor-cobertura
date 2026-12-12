@@ -7,7 +7,11 @@ $nome = "Monitor BTG relatorios"
 $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path
 if ($Remover) { Unregister-ScheduledTask -TaskName $nome -Confirm:$false -ErrorAction SilentlyContinue; "removida"; exit }
 $py = (& python -c "import sys; print(sys.executable)")   # caminho real (o alias da WindowsApps não serve ao Agendador)
-$acao = New-ScheduledTaskAction -Execute $py -Argument "btg_relatorios.py" -WorkingDirectory $raiz
+# 12/12/2026: o portal passou a barrar o navegador sem janela (Access Denied). A coleta roda pelo Chrome logado do
+# usuário (btg_rotina.py -> Claude no Chrome -> btg_chrome_rotina.js -> btg_receptor.py). Depende de: Chrome aberto no
+# perfil Default, tarefa "Monitor BTG receptor", permissão do Chrome para www.btgpactual.com falar com 127.0.0.1 e a
+# exceção "BTG report collection" em autoMode.allow do settings.json do usuário (gravada por ele).
+$acao = New-ScheduledTaskAction -Execute $py -Argument "btg_rotina.py" -WorkingDirectory $raiz
 $dias = "Monday","Tuesday","Wednesday","Thursday","Friday"
 $gatilhos = @(
   (New-ScheduledTaskTrigger -Weekly -DaysOfWeek $dias -At 08:15),

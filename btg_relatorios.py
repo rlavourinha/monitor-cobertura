@@ -248,6 +248,16 @@ def main() -> int:
     novos: list[dict] = []
     with btg.Portal(headless=not args.headed) as p:
         if not p.abrir_lista():
+            # 12/12/2026: desde 11/12 20:00 o portal devolve "Access Denied" ao navegador sem janela. Não é sessão vencida
+            # (com janela ela respondia logada), então não registra queda nem manda "a sessão expirou". Saída 7.
+            try:
+                titulo = p.page.title()
+            except Exception:
+                titulo = ""
+            if "access denied" in titulo.lower():
+                print("o portal do BTG barrou o navegador sem janela (Access Denied); a sessão não foi testada. "
+                      "Coleta pelo Chrome: btg_rotina.py", file=sys.stderr)
+                return 7
             aviso_sessao()
             return 1
         try:                                   # 01/12/2026: sessão ok -> apaga a queda registrada (fontes/quedas.py)

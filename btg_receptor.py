@@ -13,6 +13,7 @@ Protocolo: o cliente manda um JSON {"id": 122940, "txt": "..."}; resposta "ok <b
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import re
 import sys
@@ -20,6 +21,8 @@ import sys
 import config
 
 TXT = config.DATA / "btg" / "txt"
+PDF = config.DATA / "btg" / "pdf"
+INDICE = config.DATA / "btg" / "indice.json"
 PORTA = 8766
 
 
@@ -29,8 +32,24 @@ async def trata(ws):
             d = json.loads(msg)
             if d.get("ping"):
                 await ws.send("pong"); continue
+            # 12/12/2026: rotina do BTG pelo Chrome do usuário (btg_rotina.py): o portal passou a barrar o navegador sem janela.
+            if d.get("btg") == "conhecidos":                       # ids já indexados, para a página baixar só os novos
+                try:
+                    ids = sorted(int(k) for k in json.loads(INDICE.read_text(encoding="utf-8")))
+                except (OSError, ValueError):
+                    ids = []
+                await ws.send(json.dumps(ids)); continue
+            if d.get("pdf"):                                       # PDF inteiro em base64 -> data/btg/pdf/<id>.pdf
+                id_ = str(d.get("id", ""))
+                dados = base64.b64decode(d["pdf"])
+                if not re.fullmatch(r"\d{3,8}", id_) or not dados.startswith(b"%PDF"):
+                    await ws.send("erro: id inválido ou conteúdo que não é PDF"); continue
+                PDF.mkdir(parents=True, exist_ok=True)
+                (PDF / f"{id_}.pdf").write_bytes(dados)
+                print(f"{id_}.pdf: {len(dados)} bytes", flush=True)
+                await ws.send(f"ok {len(dados)}"); continue
             casa = d.get("casa")
-            if casa in ("bba", "bradesco"):                        # BBA/Bradesco: blocos de texto/listas para os coletores do modo Chrome
+            if casa in ("bba", "bradesco", "btg"):                        # BBA/Bradesco: blocos de texto/listas para os coletores do modo Chrome
                 nome = str(d.get("nome", ""))
                 txt = d.get("txt") or ""
                 if not re.fullmatch(r"[a-z0-9_]{1,40}", nome) or not txt:

@@ -77,6 +77,11 @@ def main() -> int:
         return 3
     if "BOFA TIMEOUT" in saida or "BofA:" not in saida:
         return 5
+    try:                                   # 12/12/2026: a queda registrada no login nunca era apagada quando a casa voltava
+        from fontes import quedas
+        quedas.resolve("bofa")
+    except Exception as e:
+        print(f"queda do BofA não apagada: {e}", file=sys.stderr)
     return 0
 
 
