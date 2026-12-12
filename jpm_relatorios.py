@@ -70,6 +70,14 @@ def _data(s: str) -> str:
     return f"{m.group(3)}-{MESES[m.group(1)]:02d}-{int(m.group(2)):02d}" if m else ""
 
 
+def _quando(s: str) -> tuple[str, str]:
+    """'Sun Nov 15 21:57:41 UTC 2026' -> ('2026-11-15', '18:57'): data e hora de publicação em Brasília (12/12/2026)."""
+    m = re.match(r"\w{3} (\w{3}) (\d{1,2}) (\d{2}):(\d{2}):(\d{2}) UTC (\d{4})$", s or "")
+    if not m:
+        return _data(s), ""
+    return gringas.brt(datetime(int(m.group(6)), MESES[m.group(1)], int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5))))
+
+
 def _artigos(p: gringas.Portal, cid: str, start: int = 1) -> tuple[int, list[dict]] | None:
     """(total, relatórios da página) da empresa `cid` no JPM; None se o código não existe lá."""
     b = dict(QUERY)
@@ -152,7 +160,7 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
     corte = (date.today() - timedelta(days=dias)).isoformat()
     novos = []
     with gringas.Portal("jpm", headless=True) as p:
-        p.page.goto(AQUECE, timeout=60000, wait_until="domcontentloaded")
+        p.abre(AQUECE, timeout=60000)
         p.page.wait_for_timeout(4000)
         ids = resolver(p, forcar_ids)
         vistos = {}                                   # id do documento -> tickers da cobertura que o trazem
@@ -184,9 +192,10 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
             prim = next((a for a in an if a.get("primary")), an[0] if an else {})
             mr = RATING.search(texto[:2500])
             titulo = " - ".join(x for x in (d.get("title"), d.get("subtitle")) if x)
+            data_pub, hora_pub = _quando(d.get("publicationDate", ""))
             reg = {"id": did, "casa": "JPMorgan", "titulo": titulo[:200], "empresa": d.get("title") or "",
                    "analista": prim.get("displayName", ""), "rating": mr.group(1) if mr else "",
-                   "data": _data(d.get("publicationDate", "")), "paginas": npag, "chars": len(texto),
+                   "data": data_pub, "hora": hora_pub, "paginas": npag, "chars": len(texto),
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{did}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_jpm": vistos.get(did, []),
                    "sinopse": (d.get("synopsis") or "")[:400], "fonte_url": PDF_URL.format(id=did)}
@@ -281,7 +290,7 @@ def estimativas(forcar: bool = False) -> Path | None:
     if not (forcar or precisa_foto()):
         return None
     with gringas.Portal("jpm", headless=True) as p:
-        p.page.goto(AQUECE, timeout=60000, wait_until="domcontentloaded")
+        p.abre(AQUECE, timeout=60000)
         p.page.wait_for_timeout(3000)
         foto = foto_estimativas(p, resolver(p))
     return grava_estimativas(foto)
@@ -293,7 +302,7 @@ def inscrever() -> dict:
     out = {}
     JS = r"els=>els.filter(e=>/subscri/i.test(e.innerText)).map(e=>e.innerText.trim().replace(/\s+/g,' '))"
     with gringas.Portal("jpm", headless=True) as p:
-        p.page.goto(AQUECE, timeout=60000, wait_until="domcontentloaded")
+        p.abre(AQUECE, timeout=60000)
         p.page.wait_for_timeout(3000)
         ids = resolver(p)
         for tk, cid in ids.items():
@@ -339,8 +348,10 @@ def main() -> int:
         return 0
     try:
         if not a.estimativas:
-            novos = coletar(a.dias, a.resolver)
-            print(f"JPMorgan: {len(novos)} relatório(s) novo(s) em {a.dias} dia(s)")
+            dias = gringas.janela("jpm", a.dias)       # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
+            novos = coletar(dias, a.resolver)
+            gringas.marca_ok("jpm")
+            print(f"JPMorgan: {len(novos)} relatório(s) novo(s) em {dias} dia(s)")
         arq = estimativas(forcar=a.estimativas)
         if arq:
             print(f"JPMorgan: foto de valuation gravada em {arq}")

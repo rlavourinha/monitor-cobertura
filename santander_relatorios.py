@@ -36,13 +36,13 @@ def _abre(p) -> dict:
     p.page.on("request", lambda req: tok.setdefault("t", req.headers.get("x-xsrf-token")) if req.headers.get("x-xsrf-token") else None)
     # 30/11/2026: sob carga o token x-xsrf passava de 10 s e o coletor declarava sessão vencida à toa (a sessão estava
     # boa). Espera até ~60 s, com uma recarga no meio, antes de desistir.
-    p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
+    p.abre(HOME)
     for i in range(30):
         p.page.wait_for_timeout(2000)
         if tok.get("t") and "login" not in p.page.url and "bluematrix" not in p.page.url:
             break
         if i == 14:
-            p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
+            p.abre(HOME)
     if "login" in p.page.url or "bluematrix" in p.page.url or not tok.get("t"):
         raise SessaoVencida(f"sem sessão ({p.page.url[:60]})")
     return {"content-type": "application/json", "accept": "application/json, text/plain, */*", "x-xsrf-token": tok["t"]}
@@ -96,11 +96,15 @@ def coletar(dias: int) -> list[dict]:
             texto, npag = _texto_pdf(dados)
             (PDFS / f"{enc}.pdf").write_bytes(dados)
             (TXT / f"{enc}.txt").write_text("FONTE: PDF completo\n\n" + texto, encoding="utf-8")
-            an = [a.get("name") or a.get("displayName") or "" for a in (det.get("analysts") or []) if isinstance(a, dict)]
+            # 12/12/2026: o portal manda fullName / firstName + lastName (com * no fim); as chaves antigas (name,
+            # displayName) não existem e o analista ficou vazio em todos os relatórios do Santander.
+            an = [(a.get("fullName") or " ".join(x for x in (a.get("firstName"), a.get("lastName")) if x) or a.get("name")
+                   or a.get("displayName") or "").strip(" *") for a in (det.get("analysts") or d.get("analysts") or []) if isinstance(a, dict)]
+            data_pub, hora_pub = gringas.brt(d.get("published"))          # Brasília (12/12/2026)
             mr = RATING.search(texto[:2500])
             reg = {"id": enc, "casa": "Santander", "titulo": (d.get("title") or "")[:200], "empresa": ", ".join(quem.get(enc, [])),
                    "analista": ", ".join(x for x in an if x)[:80], "rating": mr.group(1) if mr else "",
-                   "data": (d.get("published") or "")[:10], "paginas": npag, "chars": len(texto),
+                   "data": data_pub or (d.get("published") or "")[:10], "hora": hora_pub, "paginas": npag, "chars": len(texto),
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{enc}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_santander": quem.get(enc, []),
                    "sinopse": re.sub(r"\s+", " ", d.get("synopsis") or "")[:400], "fonte_url": f"{S}/report/{enc}"}
@@ -137,7 +141,9 @@ def main() -> int:
     ap.add_argument("--dias", type=int, default=3)
     a = ap.parse_args()
     try:
+        a.dias = gringas.janela("santander", a.dias)   # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
         novos = coletar(a.dias)
+        gringas.marca_ok("santander")
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3

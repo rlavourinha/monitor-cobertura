@@ -28,6 +28,54 @@ PORTAIS: dict[str, tuple[str, str, str]] = {
 }
 
 
+def brt(valor) -> tuple[str, str]:
+    """(data 'AAAA-MM-DD', hora 'HH:MM') da publicação no horário de Brasília (UTC-3; sem horário de verão desde 2019).
+    Aceita época em ms (Goldman), datetime ou texto ISO (com Z/+00:00 ou sem fuso = UTC, como mandam MS, UBS e Santander).
+    12/12/2026: cada coletor guardava só a data, e em UTC (relatório das 21h30 saía com a data do dia seguinte); a hora
+    de publicação que o portal informa era jogada fora. Valor ilegível devolve ('', '')."""
+    from datetime import datetime, timedelta, timezone
+    try:
+        if isinstance(valor, (int, float)):
+            dt = datetime.fromtimestamp(valor / 1000, tz=timezone.utc)
+        elif isinstance(valor, datetime):
+            dt = valor if valor.tzinfo else valor.replace(tzinfo=timezone.utc)
+        else:
+            s = str(valor or "").strip().replace("Z", "+00:00")
+            if not s:
+                return "", ""
+            dt = datetime.fromisoformat(s)
+            if not dt.tzinfo:
+                dt = dt.replace(tzinfo=timezone.utc)
+        loc = dt.astimezone(timezone(timedelta(hours=-3)))
+        return loc.strftime("%Y-%m-%d"), loc.strftime("%H:%M")
+    except (ValueError, OSError, OverflowError):
+        return "", ""
+
+
+def _ultima_ok(casa: str) -> Path:
+    return config.RAIZ / ".playwright" / f"gringas-{casa}-ultima_ok.txt"
+
+
+def janela(casa: str, dias: int) -> int:
+    """Janela de coleta em dias: a pedida, ampliada quando a última coleta boa foi há mais tempo (teto de 30). 12/12/2026:
+    todos os coletores olhavam só 3 dias; uma casa fora do ar por mais que isso perdia relatórios sem aviso."""
+    from datetime import datetime
+    try:
+        ult = datetime.strptime(_ultima_ok(casa).read_text(encoding="utf-8").strip(), "%Y-%m-%d %H:%M")
+    except (OSError, ValueError):
+        return dias
+    return min(30, max(dias, (datetime.now() - ult).days + 2))
+
+
+def marca_ok(casa: str) -> None:
+    """Chamado pelo coletor depois de uma coleta que terminou sem erro (não pelo login nem pelo mantém-sessão)."""
+    from datetime import datetime
+    try:
+        _ultima_ok(casa).write_text(datetime.now().strftime("%Y-%m-%d %H:%M"), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def perfil(casa: str) -> Path:
     return config.RAIZ / ".playwright" / f"gringas-{casa}"
 
@@ -99,6 +147,18 @@ class Portal:
             pass
         finally:
             self._pw.stop()
+
+    def abre(self, url: str, timeout: int = 90000, tentativas: int = 2):
+        """goto com uma segunda tentativa. 12/12/2026: em 10 dias, 7 coletas das casas de fora morreram num único
+        'Page.goto: Timeout' na abertura (máquina carregada), sem tentar de novo; a rodada inteira se perdia."""
+        for i in range(tentativas):
+            try:
+                return self.page.goto(url, timeout=timeout, wait_until="domcontentloaded")
+            except Exception as e:
+                if i == tentativas - 1:
+                    raise
+                print(f"  abertura falhou ({type(e).__name__}); nova tentativa em 8 s", file=__import__("sys").stderr)
+                self.page.wait_for_timeout(8000)
 
     def logado(self) -> tuple[bool, str]:
         """Heurística: navega ao portal e vê se caiu na tela de login (URL ou campo de senha na página)."""

@@ -42,8 +42,15 @@ async def trata(ws):
             if d.get("pdf"):                                       # PDF inteiro em base64 -> data/btg/pdf/<id>.pdf
                 id_ = str(d.get("id", ""))
                 dados = base64.b64decode(d["pdf"])
+                if re.fullmatch(r"\d{3,8}", id_) and dados.startswith(b"PK"):
+                    # 12/12/2026: ~6% do que o BTG publica é planilha (LatAm Valuation Summary, BRAVE...). Era recusada
+                    # aqui e a rotina tentava de novo a cada rodada; guarda como anexo (padrão do coletor do BofA).
+                    (PDF.parent / "anexos").mkdir(parents=True, exist_ok=True)
+                    (PDF.parent / "anexos" / f"{id_}.xlsx").write_bytes(dados)
+                    print(f"{id_}.xlsx: {len(dados)} bytes", flush=True)
+                    await ws.send(f"ok xlsx {len(dados)}"); continue
                 if not re.fullmatch(r"\d{3,8}", id_) or not dados.startswith(b"%PDF"):
-                    await ws.send("erro: id inválido ou conteúdo que não é PDF"); continue
+                    await ws.send("erro: id inválido ou conteúdo que não é PDF nem planilha"); continue
                 PDF.mkdir(parents=True, exist_ok=True)
                 (PDF / f"{id_}.pdf").write_bytes(dados)
                 print(f"{id_}.pdf: {len(dados)} bytes", flush=True)

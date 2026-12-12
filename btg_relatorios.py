@@ -27,6 +27,7 @@ from fontes import btg, telegram, escopo
 
 DIR = config.DATA / "btg"
 PDF, TXT = DIR / "pdf", DIR / "txt"
+ANEXOS = DIR / "anexos"          # planilhas que o portal publica na mesma lista (LatAm Valuation Summary, BRAVE...)
 INDICE, NOVOS, ESTADO = DIR / "indice.json", DIR / "novos.json", DIR / "estado.json"
 ESPELHO = config.RAIZ.parent / "btg-research"          # repo privado opcional (lido pela rotina na nuvem)
 
@@ -130,6 +131,8 @@ def _meta(d: dict) -> dict:
             "analista": _limpa(d.get("main_analyst") or d.get("an") or d.get("analista")), "rating": d.get("rating"),
             "kb": int(d.get("file_size") or d.get("kb") or 0), "paginas": None, "chars": 0, "erro": None,
             "coletado": datetime.now().strftime("%Y-%m-%d %H:%M")}
+    if d.get("arquivo"):                     # planilha guardada em anexos/ (12/12/2026)
+        meta["arquivo"] = d["arquivo"]
     chave = meta["empresa"] + " " + meta["titulo"]
     meta["destaque"] = escopo.destaque(chave) and not EXCLUI.search(chave)   # diários entram desde 02/12/2026
     return meta
@@ -273,6 +276,14 @@ def main() -> int:
             id_ = meta["id"]
             try:
                 dados = p.pdf(id_)
+                if dados[:2] == b"PK":             # planilha: era gravada como .pdf e marcada com erro de leitura (12/12/2026)
+                    ANEXOS.mkdir(parents=True, exist_ok=True)
+                    (ANEXOS / f"{id_}.xlsx").write_bytes(dados)
+                    meta["arquivo"] = f"anexos/{id_}.xlsx"
+                    indice[str(id_)] = meta
+                    novos.append(meta)
+                    print(f"  {meta['data']} planilha {meta['titulo'][:60]} -> anexos/{id_}.xlsx")
+                    continue
                 (PDF / f"{id_}.pdf").write_bytes(dados)
                 txt, n = texto_pdf(dados)
                 (TXT / f"{id_}.txt").write_text(f"{meta['empresa']} — {meta['titulo']} ({meta['analista']}, {meta['data']})\n\n{txt}", encoding="utf-8")

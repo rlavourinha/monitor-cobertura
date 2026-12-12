@@ -143,6 +143,28 @@ def _classifica(it: dict, texto: str) -> dict:
     return {"temas": temas, "setores": setores, "cobertura": cob, "fora": fora}
 
 
+def _pub(it: dict) -> str:
+    """'pub. 11/12 19:58' — data e hora de publicação como o coletor gravou (regra: lista de relatório leva horário; sem
+    hora, dizer 'sem hora'). 12/12/2026: o material não trazia nem a data. Formatos: 'HH:MM' (casas de fora, Brasília),
+    'AAAA-MM-DD HH:MM' (Bradesco), 'HH:MM:SS AM' (BofA antigo). BofA não informa fuso: sai como 'hora do portal'."""
+    d = str(it.get("data") or "")[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        return ""
+    h = str(it.get("hora") or "").strip()
+    m = re.search(r"(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?$", h, re.I)
+    hh = ""
+    if m:
+        n = int(m.group(1))
+        if m.group(3):
+            n = n % 12 + (12 if m.group(3).upper() == "PM" else 0)
+        hh = f" {n:02d}:{m.group(2)}"
+        if it.get("hora_fuso") == "portal" or it.get("fonte") == "BofA":
+            hh += " (hora do portal, fuso não informado)"
+        elif it.get("hora_aprox"):
+            hh += " (aprox.)"
+    return f"pub. {d[8:]}/{d[5:7]}" + (hh or ", sem hora")
+
+
 def _lidos() -> dict:
     try:
         return json.loads(LIDOS.read_text(encoding="utf-8")) if LIDOS.exists() else {}
@@ -207,7 +229,7 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
         md.append(f"## {tema}  (gráfico sugerido: {GRAFICO_POR_TEMA.get(tema, 'setor/papel conforme o caso')})"); md.append("")
         for it in lst:
             tag = (" ★" if it.get("destaque") else "") + (" [DIÁRIO/SEMANAL: use só o que trata da cobertura, dos setores dela ou do macro Brasil]" if it.get("diario") else "")
-            extra = " · ".join(x for x in [it.get("analista") or "", it.get("rating") or "", ", ".join(it.get("cobertura", [])), ", ".join(it.get("setores", []))] if x)
+            extra = " · ".join(x for x in [_pub(it), it.get("analista") or "", it.get("rating") or "", ", ".join(it.get("cobertura", [])), ", ".join(it.get("setores", []))] if x)
             md.append(f"- [{it['fonte']}] **{it.get('empresa', '')}** — {it.get('titulo', '')}{tag}  ({extra})  id={it.get('id')}")
             if it["texto"]:
                 # regra de 13/11/2026: o digest sai do relatório inteiro; o material diz de onde veio cada texto

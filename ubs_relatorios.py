@@ -93,7 +93,7 @@ def entra_neo(p) -> bool:
     """Abre o Neo; se cair no login, tenta renovar sem senha. A sessão da página expira (~12 h), mas o login de fundo
     (servidor de identidade) segue válido: numa janela de verdade o login redireciona sozinho; sem janela às vezes
     para na tela e precisa do "Continue". Espera até 40 s o redirecionamento automático."""
-    p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
+    p.abre(AQUECE)
     p.page.wait_for_timeout(4000)
     if not _no_login(p):
         return True
@@ -107,7 +107,7 @@ def entra_neo(p) -> bool:
             break
     if _no_login(p):
         return False
-    p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
+    p.abre(AQUECE)
     p.page.wait_for_timeout(4000)
     return not _no_login(p)
 
@@ -174,10 +174,14 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
         for wid, d in sorted(docs.items(), key=lambda x: x[1].get("pubDate") or ""):
             if wid in indice or not _arquivo(d).endswith(".pdf"):
                 continue
-            dados = p.ctx.request.get(DOC.format(arq=_arquivo(d)), timeout=180000).body()
+            r = p.ctx.request.get(DOC.format(arq=_arquivo(d)), timeout=180000)
+            dados = r.body()
             if dados[:4] != b"%PDF":
-                print(f"  {wid}: sem PDF — {(d.get('title') or '')[:60]}", file=sys.stderr)
+                if r.status in (401, 403):                 # como no JPM: sem isto, sessão caída no meio passava por "sem PDF"
+                    raise SessaoVencida(f"PDF {wid}: {r.status}")
+                print(f"  {wid}: sem PDF ({r.status}) — {(d.get('title') or '')[:60]}", file=sys.stderr)
                 continue
+            data_pub, hora_pub = gringas.brt(d.get("pubDate"))          # o portal manda UTC sem fuso; Brasília (12/12/2026)
             texto, npag = _texto_pdf(dados)
             (PDFS / f"{wid}.pdf").write_bytes(dados)
             (TXT / f"{wid}.txt").write_text("FONTE: PDF completo\n\n" + texto, encoding="utf-8")
@@ -187,7 +191,7 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
             ric = ", ".join(ric) if isinstance(ric, list) else (ric or "")          # o UBS às vezes manda lista
             reg = {"id": wid, "casa": "UBS", "titulo": titulo[:200], "empresa": ric[:80],
                    "analista": d.get("primaryAnalystName") or d.get("author") or "", "rating": mr.group(1) if mr else "",
-                   "data": (d.get("pubDate") or "")[:10], "paginas": npag, "chars": len(texto),
+                   "data": data_pub or (d.get("pubDate") or "")[:10], "hora": hora_pub, "paginas": npag, "chars": len(texto),
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{wid}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ubs": quem.get(wid, []),
                    "fonte_url": f"{N}/feed/stream/company/{d.get('ric')}/latest/company-research/article/research/{wid}"}
@@ -227,7 +231,10 @@ def main() -> int:
     ap.add_argument("--modelos-base", action="store_true")
     a = ap.parse_args()
     try:
-        novos, mods = coletar(a.dias, a.modelos_base)
+        dias = a.dias if a.modelos_base else gringas.janela("ubs", a.dias)       # mais dias após casa fora do ar (12/12/2026)
+        novos, mods = coletar(dias, a.modelos_base)
+        if not a.modelos_base:
+            gringas.marca_ok("ubs")
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3

@@ -42,12 +42,19 @@ RATING = re.compile(r"\b(Overweight|Underweight|Equal-?weight|Not-Rated)\b", re.
 def _post_busca(p, consulta: str, tam: int = 50) -> list[dict]:
     corpo = {"search": consulta, "sort": "d", "noSearch": False, "gn": False, "didyoumean": False, "countMode": "best",
              "showcard": False, "page": 1, "size": tam}
-    r = p.ctx.request.post(BUSCA, data=json.dumps(corpo), headers={"content-type": "application/json",
-                                                                    "accept": "application/json, text/plain, */*"}, timeout=90000)
+    cab = {"content-type": "application/json", "accept": "application/json, text/plain, */*"}
+    r = p.ctx.request.post(BUSCA, data=json.dumps(corpo), headers=cab, timeout=90000)
     try:
         j = r.json()
     except Exception:
-        raise SessaoVencida(f"busca MS {r.status} não-JSON (login?)")
+        # 12/12/2026: uma resposta 204 vazia (sem ser login) virou aviso urgente de sessão vencida em 05/12. Tenta de novo
+        # uma vez antes de concluir.
+        p.page.wait_for_timeout(5000)
+        r = p.ctx.request.post(BUSCA, data=json.dumps(corpo), headers=cab, timeout=90000)
+        try:
+            j = r.json()
+        except Exception:
+            raise SessaoVencida(f"busca MS {r.status} não-JSON duas vezes (login?)")
     return j.get("reportcards") or []
 
 
@@ -90,7 +97,7 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
     d1, d0 = date.today() + timedelta(days=1), date.today() - timedelta(days=dias)
     novos, mods = [], []
     with gringas.Portal("ms", headless=True) as p:
-        p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
+        p.abre(HOME)
         p.page.wait_for_timeout(4000)
         if "login" in p.page.url:
             raise SessaoVencida("portal redirecionou para o login")
@@ -122,6 +129,8 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                 continue
             if uid in indice:
                 continue
+            d_brt, hora_pub = gringas.brt(c.get("pd"))          # Brasília, não UTC (12/12/2026)
+            data_pub = d_brt or data_pub
             dados = _pdf(p, uid)
             if not dados:
                 print(f"  {uid}: sem PDF — pulado ({(c.get('hl') or '')[:60]})", file=sys.stderr)
@@ -132,7 +141,7 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
             mr = RATING.search(texto[:2500])
             reg = {"id": uid, "casa": "Morgan Stanley", "titulo": (c.get("hl") or "")[:200], "empresa": c.get("topic") or "",
                    "analista": ((c.get("a") or {}).get("n") or "").strip(), "rating": mr.group(1) if mr else "",
-                   "data": data_pub, "paginas": npag, "chars": len(texto),
+                   "data": data_pub, "hora": hora_pub, "paginas": npag, "chars": len(texto),
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{uid}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ms": quem.get(uid, []),
                    "sinopse": re.sub(r"\s+", " ", c.get("ab") or "")[:400], "fonte_url": H + (c.get("reportUrl") or "")}
@@ -153,7 +162,7 @@ def modelos_base() -> list[str]:
     d1, d0 = date.today() + timedelta(days=1), date.today() - timedelta(days=365)
     out = []
     with gringas.Portal("ms", headless=True) as p:
-        p.page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
+        p.abre(HOME)
         p.page.wait_for_timeout(4000)
         for tk, ric in resolver(p).items():
             if not ric:
@@ -213,7 +222,9 @@ def main() -> int:
         if a.modelos_base:
             print(f"Morgan Stanley: {len(modelos_base())} modelo(s) baixado(s) na carga inicial")
             return 0
+        a.dias = gringas.janela("ms", a.dias)          # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
         novos, mods = coletar(a.dias, a.resolver)
+        gringas.marca_ok("ms")
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3

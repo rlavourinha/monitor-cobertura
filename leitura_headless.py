@@ -109,6 +109,9 @@ Regras:
   se for grande) antes de escrever sobre o relatório; todo relatório dentro do escopo é lido por inteiro, não só o trecho do material.
   Se a linha disser "SÓ RESUMO DO PORTAL" ou "SÓ TEXTO DA PÁGINA", escreva isso junto do nome da casa no bloco (ex.: "Itaú BBA
   (só resumo)"), use o item apenas para o que ele afirma e não diga o que a casa deixou de escrever nem apoie a "Nossa leitura" nele.
+- DATA E HORA (12/12/2026): cada relatório traz "pub. DD/MM HH:MM", a publicação no horário de Brasília (salvo quando disser
+  "hora do portal"). Use para separar o que saiu antes e depois de um evento e diga a data quando o relatório for de dia
+  anterior; onde vier "sem hora", não atribua horário.
 Ao terminar de gravar o arquivo, responda apenas "ok"."""
 
 

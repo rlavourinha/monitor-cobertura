@@ -61,13 +61,13 @@ def _busca(p, H, inicio: date, fim: date, guid: str | None = None, page: int = 1
 def _abre(p):
     # 30/11/2026: com a máquina carregada o redirecionamento do login (que entra sozinho) passava de 5 s e o coletor
     # declarava sessão vencida à toa. Espera até ~60 s, com uma recarga no meio, antes de desistir.
-    p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
+    p.abre(AQUECE)
     for i in range(30):
         p.page.wait_for_timeout(2000)
         if "login" not in p.page.url and "idfs" not in p.page.url:
             return
         if i == 14:
-            p.page.goto(AQUECE, timeout=90000, wait_until="domcontentloaded")
+            p.abre(AQUECE)
     raise SessaoVencida("Marquee redirecionou para o login")
 
 
@@ -176,18 +176,20 @@ def coletar(dias: int, so_modelos_base: bool = False, refazer_ids: bool = False)
                 r = p.ctx.request.get(M + d["downloadPath"], timeout=180000)
                 dados = r.body()
                 if dados[:4] != b"%PDF":
+                    if r.status in (401, 403):             # como no JPM: sem isto, sessão caída no meio passava por "sem PDF"
+                        raise SessaoVencida(f"PDF {did}: {r.status}")
                     print(f"  {did}: sem PDF ({r.status}) — {(d.get('distributionHeadline') or '')[:60]}", file=sys.stderr)
                     continue
                 texto, npag = _texto_pdf(dados)
                 (PDFS / f"{did}.pdf").write_bytes(dados)
                 (TXT / f"{did}.txt").write_text("FONTE: PDF completo\n\n" + texto, encoding="utf-8")
                 ts = d.get("publicationDateTime")
-                data_pub = datetime.fromtimestamp(ts / 1000, tz=timezone.utc).date().isoformat() if ts else ""
+                data_pub, hora_pub = gringas.brt(ts) if ts else ("", "")      # Brasília, não UTC (12/12/2026)
                 mr = RATING.search(texto[:2500])
                 reg = {"id": did, "casa": "Goldman Sachs", "titulo": (d.get("distributionHeadline") or d.get("title") or "")[:200],
                        "empresa": ", ".join(d.get("primaryCompanyTickers") or [])[:80],
                        "analista": ", ".join((d.get("authors") or [])[:2]), "rating": mr.group(1) if mr else "",
-                       "data": data_pub, "paginas": npag, "chars": len(texto),
+                       "data": data_pub, "hora": hora_pub, "paginas": npag, "chars": len(texto),
                        "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{did}.pdf",
                        "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_gs": quem.get(did, []),
                        "sinopse": re.sub(r"<[^>]+>|\s+", " ", d.get("synopsis") or "")[:400], "fonte_url": M + (d.get("path") or "")}
@@ -228,7 +230,10 @@ def main() -> int:
     ap.add_argument("--resolver", action="store_true")
     a = ap.parse_args()
     try:
-        novos, mods = coletar(a.dias, a.modelos_base, a.resolver)
+        dias = a.dias if a.modelos_base else gringas.janela("goldman", a.dias)   # mais dias após casa fora do ar (12/12/2026)
+        novos, mods = coletar(dias, a.modelos_base, a.resolver)
+        if not a.modelos_base:
+            gringas.marca_ok("goldman")
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3

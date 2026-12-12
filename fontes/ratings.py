@@ -37,6 +37,7 @@ M = r"(R\$|US\$|BRL|USD|€|\$)"
 # (regex, grupo da moeda, grupo do alvo, grupo do alvo anterior) — formatos estruturados do cabeçalho primeiro; o genérico
 # só com moeda colada no número (senão "increase our price target by 3%" vira alvo 3, caso do UBS em 30/11/2026)
 RX_ALVO = [
+    (re.compile(rf"(?i)\bPO:\s*{N}\s*{M}"), 2, 1, None),          # BofA: "Maintain Rating: UNDERPERFORM | PO: 11.00 USD" (12/12/2026)
     (re.compile(rf"(?i)12m price target\s*{M}\s?{N}(?:\s*Prior\s*:\s*{M}?\s?{N})?"), 1, 2, 4),                     # UBS
     (re.compile(rf"(?i)Ticker:[^\n]*?Target Price:\s*{N}\s*\({M}\)"), 2, 1, None),                                  # BBI
     (re.compile(rf"(?i)Target Price\s*-\s*{M}\s*\(\d{{4}}\)\s*{N}"), 1, 2, None),                                    # Itaú BBA
@@ -145,7 +146,7 @@ def coleta() -> dict[str, list[dict]]:
         casa = r.get("casa")
         if casa == "JPMorgan":
             continue                                         # JPM vem da foto semanal (abaixo), mais confiável
-        lst = r.get(f"cobertura_{ {'Morgan Stanley': 'ms', 'Goldman Sachs': 'gs', 'UBS': 'ubs', 'Santander': 'santander'}.get(casa, '') }")
+        lst = r.get(f"cobertura_{ {'Morgan Stanley': 'ms', 'Goldman Sachs': 'gs', 'UBS': 'ubs', 'Santander': 'santander', 'BofA': 'bofa'}.get(casa, '') }")
         if isinstance(lst, str):
             lst = re.findall(r"[A-Z]{2,6}\d{0,2}", lst)
         tks = [t for t in (lst or []) if t in cob]

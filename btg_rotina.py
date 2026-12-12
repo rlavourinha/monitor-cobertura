@@ -122,6 +122,11 @@ def fecha_passada(inicio: float) -> int:
     for m in metas:
         id_ = int(m["id"])
         pdf = B.PDF / f"{id_}.pdf"
+        anexo = B.ANEXOS / f"{id_}.xlsx"
+        if not m.get("erro") and anexo.exists() and anexo.stat().st_mtime >= inicio - 5:
+            prontos.append({**m, "arquivo": f"anexos/{anexo.name}"})      # planilha: registrada sem texto, fora da leitura
+            print(f"  {m.get('d', '')} planilha {(m.get('t') or '')[:60]} -> anexos/{anexo.name}")
+            continue
         if m.get("erro") or not pdf.exists() or pdf.stat().st_mtime < inicio - 5:
             falhas += 1                      # fica fora do índice: a próxima rodada tenta de novo
             print(f"  {id_}: sem PDF ({m.get('erro') or 'não chegou ao receptor'})", file=sys.stderr)

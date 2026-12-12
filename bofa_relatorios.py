@@ -69,6 +69,16 @@ def _baixa(url: str) -> tuple[bytes, str]:
         return r.read(), (r.headers.get("content-type") or "")
 
 
+def _hora24(h: str) -> str:
+    """'05:00:23 PM' -> '17:00' (12/12/2026: mesmo formato das outras casas). O Mercury não diz o fuso: fica como o portal
+    mostra, e o registro leva hora_fuso = 'portal' para a leitura não tratar como hora de Brasília."""
+    m = re.match(r"(\d{1,2}):(\d{2})(?::\d{2})? ?([AP]M)?$", (h or "").strip(), re.I)
+    if not m:
+        return h or ""
+    hh = int(m.group(1)) % 12 + (12 if (m.group(3) or "").upper() == "PM" else 0) if m.group(3) else int(m.group(1))
+    return f"{hh:02d}:{m.group(2)}"
+
+
 def registrar(lista: dict) -> list[dict]:
     TXT.mkdir(parents=True, exist_ok=True)
     PDFS.mkdir(parents=True, exist_ok=True)
@@ -107,7 +117,7 @@ def registrar(lista: dict) -> list[dict]:
         mr = RATING.search(texto[:4000])
         reg = {"id": rid, "casa": "BofA", "titulo": titulo, "empresa": it.get("titulo", ""),
                "analista": it.get("analista", ""), "rating": mr.group(1).title() if mr else "",
-               "data": it.get("data", ""), "hora": it.get("hora", ""), "paginas": npag, "chars": len(texto),
+               "data": it.get("data", ""), "hora": _hora24(it.get("hora", "")), "hora_fuso": "portal", "paginas": npag, "chars": len(texto),
                "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{it['id']}.pdf",
                "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_bofa": tks,
                "fonte_url": f"BofA Mercury id {it['id']}"}        # nunca o link (tem token)
