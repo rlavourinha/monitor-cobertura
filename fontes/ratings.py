@@ -170,7 +170,42 @@ def coleta() -> dict[str, list[dict]]:
                                            "balde": balde(e.get("rating")), "alvo": e.get("preco_alvo"), "alvo_ant": None,
                                            "prazo": (e.get("preco_alvo_prazo") or "")[:4] or None,
                                            "moeda": "R$" if (e.get("preco_alvo_texto") or "").startswith("R$") else None, "fonte": "foto JPM"})
+    # Itaú BBA: tabela "Atualizações de Rating" da página da empresa (bba_empresas.py, 12/12/2026): rating e alvo com a data
+    # de cada mudança, 2 anos. Onde existe, substitui a leitura do cabeçalho dos relatórios (que falhava em 40% deles).
+    try:
+        hist = json.loads((BTGR / "bba" / "ratings_historico.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = {}
+    for tk, linhas in hist.items():
+        if tk not in cob or not linhas:
+            continue
+        # relatório mais novo que a última linha da tabela continua valendo (mudança entre uma foto e outra)
+        out[tk] = [r for r in out.get(tk, []) if r["casa"] != "Itaú BBA" or r["data"] > linhas[-1]["data"]]
+        for h in linhas:
+            rot = (h.get("rating") or "").strip() or None
+            parado = (rot or "").lower() in SUSPENSO                     # restrito / em revisão: o alvo deixa de valer
+            out[tk].append({"casa": "Itaú BBA", "data": h["data"], "hora": "", "titulo": "tabela de ratings do portal",
+                            "id": f"bba:{tk}:{h['data']}", "rotulo": rot, "balde": balde(rot),
+                            "alvo": None if parado else h.get("alvo"), "alvo_ant": None, "prazo": None,
+                            "moeda": {"BRL": "R$", "USD": "US$"}.get(h.get("moeda") or "", h.get("moeda") or None), "fonte": "foto BBA"})
+    # Bradesco BBI: tabela Companies do portal (rating e alvo vigentes de todas as empresas; sem data da mudança). Entra como
+    # mais um registro, na data em que a foto viu o valor pela 1ª vez; os relatórios continuam dando a data da revisão.
+    try:
+        hist = json.loads((BTGR / "bradesco" / "ratings_historico.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = {}
+    for tk, linhas in hist.items():
+        if tk not in cob or not linhas:
+            continue
+        h = linhas[-1]
+        rot = (h.get("rating") or "").strip().title() or None
+        out.setdefault(tk, []).append({"casa": "Bradesco BBI", "data": h.get("visto") or h["data"], "hora": "", "titulo": "tabela de empresas do portal",
+                                       "id": f"bbi:{tk}:{h['data']}", "rotulo": rot, "balde": balde(rot), "alvo": h.get("alvo"), "alvo_ant": None,
+                                       "prazo": None, "moeda": {"BRL": "R$", "USD": "US$"}.get(h.get("moeda") or "", None), "fonte": "foto BBI"})
     return out
+
+
+SUSPENSO = {"restricted", "under review", "not rated"}
 
 
 def por_casa(regs: list[dict]) -> list[dict]:
@@ -179,12 +214,13 @@ def por_casa(regs: list[dict]) -> list[dict]:
     for casa in sorted({r["casa"] for r in regs}):
         rs = sorted([r for r in regs if r["casa"] == casa], key=lambda r: (r["data"], r.get("foto", ""), r["id"]))
         ult = dict(rs[-1])
-        if not ult.get("balde"):                             # rating do último pode faltar (ex.: só alvo no texto): herda o último conhecido
+        parado = (ult.get("rotulo") or "").lower() in SUSPENSO   # casa restrita / em revisão: não herda rating nem alvo antigos
+        if not ult.get("balde") and not parado:              # rating do último pode faltar (ex.: só alvo no texto): herda o último conhecido
             for r in reversed(rs):
                 if r.get("balde"):
                     ult["balde"], ult["rotulo"] = r["balde"], r["rotulo"]
                     break
-        if not ult.get("alvo"):
+        if not ult.get("alvo") and not parado:
             for r in reversed(rs):
                 if r.get("alvo"):
                     ult["alvo"], ult["moeda"], ult["prazo"] = r["alvo"], r.get("moeda"), r.get("prazo")
@@ -213,7 +249,16 @@ def por_casa(regs: list[dict]) -> list[dict]:
                 mud["alvo_dir"] = -1
         ult["mudanca"], ult["n_relatorios"] = mud, len(rs)
         # data da última revisão = 1º registro com os valores atuais; data do alvo = 1º registro com o alvo atual
-        ult["desde"] = next((r["data"] for r in rs if r.get("alvo") == ult.get("alvo") and r.get("balde") == ult.get("balde")), ult["data"])
-        ult["alvo_data"] = next((r["data"] for r in rs if r.get("alvo") and r.get("alvo") == ult.get("alvo")), None)
+        # 12/12/2026: início da sequência ATUAL de valores iguais (antes era o 1º registro da base com esses valores: um alvo
+        # que foi 47, virou 54 e voltou a 47 aparecia com a data do primeiro 47). Registro sem alvo/rating não quebra a sequência.
+        ult["desde"], ult["alvo_data"] = ult["data"], (ult["data"] if ult.get("alvo") else None)
+        for r in reversed(rs[:-1]):
+            if (r.get("alvo") or ult.get("alvo")) != ult.get("alvo") or (r.get("balde") or ult.get("balde")) != ult.get("balde"):
+                break
+            ult["desde"] = r["data"]
+        for r in reversed(rs[:-1]):
+            if not ult.get("alvo") or (r.get("alvo") or ult["alvo"]) != ult["alvo"]:
+                break
+            ult["alvo_data"] = r["data"]
         out.append(ult)
     return out

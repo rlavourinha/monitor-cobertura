@@ -292,6 +292,24 @@ def checa_yahoo(agora: datetime) -> list[str]:
     return [f"Cobertura: o Yahoo não atualiza {', '.join(velhos)}; preço e retorno desses papéis estão parados."] if velhos else []
 
 
+def checa_fotos(agora: datetime) -> list[str]:
+    """12/12/2026: a foto semanal de rating/alvo (Itaú BBA e Bradesco, tarefa agendada do Claude, segunda ~07:30) não tem
+    tarefa do Windows nem log. Foto com mais de 10 dias = a tarefa parou e a tabela de ratings dessas casas está envelhecendo."""
+    esp = config.RAIZ.parent / "btg-research"
+    out = []
+    fs = sorted((esp / "bba" / "empresas").glob("*.json"))
+    if fs and (agora.date() - datetime.strptime(fs[-1].stem, "%Y-%m-%d").date()).days > 10:
+        out.append(f"Itaú BBA: a foto de rating/alvo e modelos não roda desde {fs[-1].stem[8:]}/{fs[-1].stem[5:7]} (tarefa semanal do Claude).")
+    try:
+        H = json.loads((esp / "bradesco" / "ratings_historico.json").read_text(encoding="utf-8"))
+        visto = max(l.get("visto", "") for ls in H.values() for l in ls)
+    except (OSError, ValueError):
+        visto = ""
+    if visto and (agora.date() - datetime.strptime(visto, "%Y-%m-%d").date()).days > 10:
+        out.append(f"Bradesco: a foto de rating/alvo não roda desde {visto[8:]}/{visto[5:7]} (tarefa semanal do Claude).")
+    return out
+
+
 def checa_cli(agora: datetime) -> list[str]:
     """Login do Claude Code CLI (leituras headless e resumo das cartas dependem dele; o login vence a cada ~28 dias)."""
     import shutil
@@ -322,7 +340,7 @@ def checa_cli(agora: datetime) -> list[str]:
 def main() -> int:
     agora = datetime.now()
     qd, qd_ja = checa_quedas(agora)
-    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_yahoo(agora) + checa_cli(agora)
+    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_yahoo(agora) + checa_cli(agora) + checa_fotos(agora)
     E = json.loads(_ler(ESTADO, "{}") or "{}")
     E_antes = dict(E)
     for p in qd_ja:                            # o coletor já tocou: conta como avisado agora (repete só depois de REPETE_H)

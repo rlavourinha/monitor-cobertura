@@ -104,7 +104,8 @@ Regras:
 - DIÁRIOS E SEMANAIS (marcados [DIÁRIO/SEMANAL]: Morning Bytes/Checkup, Fast Lane, Don't Miz, Daily Roadmap, Talking Points,
   Weekly Brief...) ENTRAM (pedido de 02/12/2026): tire deles só o que trata de empresa da cobertura, setor dela ou macro Brasil e
   junte ao bloco da empresa/setor/macro correspondente, citando a casa e o nome do diário; nunca um bloco "diário" e nunca o resto do diário.
-- DOCUMENTO COMPLETO: cada relatório do material traz uma linha "[texto: ...]". Só conclua a partir de "PDF completo". Quando a linha
+- DOCUMENTO COMPLETO: cada relatório do material traz uma linha "[texto: ...]". Só conclua a partir de "PDF completo" ou de
+  "PÁGINA INTEIRA DO PORTAL" (relatório que a casa publica sem PDF: o texto da página é o documento todo). Quando a linha
   disser "cortado", o material traz logo abaixo "[íntegra: <arquivo>]": leia esse arquivo INTEIRO com Read (em partes com offset/limit
   se for grande) antes de escrever sobre o relatório; todo relatório dentro do escopo é lido por inteiro, não só o trecho do material.
   Se a linha disser "SÓ RESUMO DO PORTAL" ou "SÓ TEXTO DA PÁGINA", escreva isso junto do nome da casa no bloco (ex.: "Itaú BBA

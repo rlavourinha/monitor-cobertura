@@ -241,6 +241,8 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
                 lim = 12000 if it.get("destaque") or it.get("diario") else 3000
                 completo = it["fonte"] == "BTG" or it["texto"].startswith("FONTE: PDF completo")
                 origem = ("PDF completo" if completo else
+                          # 12/12/2026: relatório do BBA sem PDF (Talking Points, Week Ahead): a página é o documento todo
+                          "PÁGINA INTEIRA DO PORTAL (relatório sem PDF: o texto é o documento todo)" if it["texto"].startswith("FONTE: página inteira") else
                           "SÓ RESUMO DO PORTAL" if it["fonte"] == "Itaú BBA" else "SÓ TEXTO DA PÁGINA (sem as tabelas do PDF)")
                 corte = f"; cortado em {lim} de {len(it['texto'])} caracteres" if len(it["texto"]) > lim else ""
                 rec = ("; " + "; ".join(it["recorte"])) if it.get("recorte") else ""
