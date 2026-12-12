@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11 12:25",
+ "atualizado": "2026-12-12 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,30 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-08",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "IBGE",
-   "evento": "Varejo (PMC) de out/26",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "IBGE",
-   "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
-  {
-   "data": "2026-12-08",
-   "hora": "15:30",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "NU",
-   "evento": "Investor Day 2026 (webcast)",
-   "status": "confirmada",
-   "peso": 2,
-   "fonte": "manual",
-   "link": "https://nu.com/en/investors/investor-day-2026/"
-  },
   {
    "data": "2026-12-09",
    "hora": "11:30",
