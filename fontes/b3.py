@@ -11,6 +11,7 @@ import csv
 import io
 import json
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import date
@@ -171,8 +172,13 @@ def atualiza_cotahist_diario(max_dias: int = 40) -> int:
                 if regs:
                     linhas += regs
                     novos += 1
-            except Exception:
+            except zipfile.BadZipFile:
                 pass  # feriado ou arquivo ainda não publicado (sai ~19h)
+            except urllib.error.HTTPError as e:
+                if e.code != 404:      # 12/12/2026: erro do servidor e de rede ficavam iguais a feriado
+                    print(f"  [b3] COTAHIST de {d:%d/%m}: HTTP {e.code}")
+            except Exception as e:
+                print(f"  [b3] COTAHIST de {d:%d/%m} não baixou: {type(e).__name__}: {str(e)[:120]}")
         d += timedelta(days=1)
     if novos:
         linhas = sorted(set(linhas))

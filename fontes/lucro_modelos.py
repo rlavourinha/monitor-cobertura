@@ -232,7 +232,8 @@ def series() -> dict[str, dict[str, list[dict]]]:
     for f in sorted((BTGR / "globais" / "jpm_estimativas").glob("*.json")):
         try:
             J = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as e:
+            print(f"  [lucro_modelos] foto do JPM {f.name} não abriu: {type(e).__name__}: {str(e)[:100]}")
             continue
         for tk, e in (J.get("empresas") or {}).items():
             L = e.get("linhas") or {}

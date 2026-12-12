@@ -18,7 +18,7 @@ import argparse
 import html
 import json
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 import config
 from fontes import documentos as D
@@ -94,6 +94,22 @@ def main() -> int:
             for d in grupo:
                 led.pop(d["id"], None)
             D.LEDGER.write_text(json.dumps(led, ensure_ascii=False, indent=0), encoding="utf-8")
+
+    # 12/12/2026: quem vigia o verificador. saude_rotinas roda de hora em hora (06:35-23:35); se parasse, só o quadro do
+    # celular acusava. Avisa quando ele está parado há mais de 2h30 E esta rotina já viu isso há 70 min (laptop acordado).
+    try:
+        agora = datetime.now()
+        u = datetime.fromisoformat(_carrega(config.DATA / "saude_ultima.json", {}).get("hora"))
+        if agora - u > timedelta(hours=2, minutes=30) and time(8, 30) < agora.time() < time(23, 50):
+            desde = datetime.fromisoformat(est.setdefault("saude_parado_visto", agora.isoformat(timespec="minutes")))
+            if agora - desde >= timedelta(minutes=70) and est.get("aviso_saude") != hoje.isoformat() and not a.teste:
+                if telegram.enviar(f"⚠️ <b>Rotinas do screening</b>\n• o verificador de saúde não roda desde {u:%d/%m %H:%M}. "
+                                   "Os avisos de sessão caída e de site parado dependem dele.", urgente=True):
+                    est["aviso_saude"] = hoje.isoformat()
+        else:
+            est.pop("saude_parado_visto", None)
+    except (TypeError, ValueError):
+        pass
 
     est["ultima"] = datetime.now().isoformat(timespec="seconds")
     est["rad"] = D.RAD_STATUS

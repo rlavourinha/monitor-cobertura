@@ -211,7 +211,7 @@ def leituras(agora: datetime) -> list[tuple]:
     return out
 
 
-def outras(agora: datetime) -> list[tuple]:
+def outras(agora: datetime, casas: list[tuple] = ()) -> list[tuple]:
     out = []
     try:
         E = json.loads((config.DATA / "documentos_alerta_estado.json").read_text(encoding="utf-8"))
@@ -228,7 +228,16 @@ def outras(agora: datetime) -> list[tuple]:
     try:
         U = json.loads((config.DATA / "saude_ultima.json").read_text(encoding="utf-8"))
         t = datetime.fromisoformat(U["hora"])
-        probs = [p for p in U.get("problemas", []) if not p.startswith(("Itaú BBA", "Bradesco", "tarefa 'Monitor BTG"))]
+        # 12/12/2026: o problema do verificador só sai daqui se a casa já está marcada na linha própria (antes saía sempre,
+        # e sumia do quadro quando a linha própria não conseguia ler o estado).
+        ruins = {l[1] for l in casas if l[2] != OK}
+        def _repetido(p: str) -> bool:
+            for casa in ruins:
+                tarefa = next((t for t, (c, _) in CASAS_TAREFA.items() if c == casa), None)
+                if p.startswith(casa.split()[0]) or (tarefa and p.startswith(f"tarefa '{tarefa}'")):
+                    return True
+            return False
+        probs = [p for p in U.get("problemas", []) if not _repetido(p)]
         if agora - t > timedelta(hours=2, minutes=30) and time(8, 30) < agora.time() < time(23, 50):
             out.append(("Outras", "Vigia das rotinas", INTERVIR, f"não roda desde {_hhmm(U['hora'])}"))
         for p in probs:
@@ -244,7 +253,8 @@ def quadro(agora: datetime | None = None) -> tuple[str, int, int]:
     """(html, nº intervir, nº atenção). O html usa só tags simples; o texto é escapado."""
     agora = agora or datetime.now()
     T = _tarefas()
-    linhas = sell_side(agora, T) + leituras(agora) + jornais(agora) + outras(agora)
+    ss = sell_side(agora, T)
+    linhas = ss + leituras(agora) + jornais(agora) + outras(agora, ss)
     n_i = sum(1 for l in linhas if l[2] == INTERVIR)
     n_a = sum(1 for l in linhas if l[2] == ATENCAO)
     resumo = ("Tudo funcionando." if not (n_i or n_a) else

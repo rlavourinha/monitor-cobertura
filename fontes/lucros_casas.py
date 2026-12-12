@@ -94,7 +94,8 @@ def mapa_automatico(guias: list[tuple[str, Path]]) -> dict[str, str]:
     for _, f in guias:
         try:
             wb = openpyxl.load_workbook(io.BytesIO(f.read_bytes()), read_only=True, data_only=True)
-        except Exception:
+        except Exception as e:
+            print(f"  [lucros_casas] guia {f.name} não abriu: {type(e).__name__}: {str(e)[:100]}")
             continue
         if "COMP" in wb.sheetnames:
             for r in wb["COMP"].iter_rows(values_only=True):

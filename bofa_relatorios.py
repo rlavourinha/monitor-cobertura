@@ -52,7 +52,9 @@ def _cob(tk_bofa: str) -> str:
 def _le_clipboard() -> str:
     tmp = Path(tempfile.gettempdir()) / "bofa_clip.json"
     ps = f"[IO.File]::WriteAllText('{tmp}', [string](Get-Clipboard -Raw), [Text.Encoding]::UTF8)"
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+    _r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+    if _r.returncode:                    # 12/12/2026: falha na leitura passava como "nada novo"
+        print(f"  área de transferência: PowerShell saiu com código {_r.returncode}", file=sys.stderr)
     try:
         return tmp.read_text(encoding="utf-8-sig")
     finally:

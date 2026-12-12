@@ -81,7 +81,9 @@ def _clipboard() -> str:
     tmp = DIR / "_clip.txt"
     DIR.mkdir(parents=True, exist_ok=True)
     ps = f"[IO.File]::WriteAllText('{tmp}', [string](Get-Clipboard -Raw), [Text.Encoding]::UTF8)"
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+    _r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+    if _r.returncode:                    # 12/12/2026: falha na leitura passava como "nada novo"
+        print(f"  área de transferência: PowerShell saiu com código {_r.returncode}: {_r.stderr.strip()[:160]}", file=sys.stderr)
     bruto = tmp.read_text(encoding="utf-8-sig") if tmp.exists() else ""   # o PowerShell grava com BOM
     tmp.unlink(missing_ok=True)
     return bruto

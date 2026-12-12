@@ -168,7 +168,9 @@ def checa_tarefas(agora: datetime) -> list[str]:
     for nome, x in sorted(por.items()):
         if nome in TAREFAS or not nome.startswith("Monitor ") or x.get("s") == "Disabled":
             continue
-        if x.get("r") not in (0, 267009, 267011):
+        if x.get("r") == 267014:              # 12/12/2026: a diária das 07:05 era morta aos 8 min e a recompra das globais nunca rodou
+            out.append(f"tarefa '{nome}' foi encerrada pelo Windows antes de terminar (limite de tempo da tarefa).")
+        elif x.get("r") not in (0, 267009, 267011):
             out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} na última execução (log em rotinas-logs).")
     return out
 
@@ -272,6 +274,24 @@ def checa_publicacao(agora: datetime) -> list[str]:
             f"({str(E.get('publicar', ''))[:90]})."]
 
 
+def checa_yahoo(agora: datetime) -> list[str]:
+    """12/12/2026: quando o Yahoo falha para um papel, a Cobertura segue com o dado do cache sem dizer a idade.
+    Mais de 3 dias parado = problema (o cache é refeito a cada 30 min, inclusive no fim de semana)."""
+    try:
+        C = json.loads((config.DATA / "cobertura_yahoo.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    velhos = []
+    for s, e in sorted(C.items()):
+        try:
+            t = datetime.fromisoformat(e.get("t"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if agora - t > timedelta(days=3):
+            velhos.append(f"{s} (desde {t:%d/%m})")
+    return [f"Cobertura: o Yahoo não atualiza {', '.join(velhos)}; preço e retorno desses papéis estão parados."] if velhos else []
+
+
 def checa_cli(agora: datetime) -> list[str]:
     """Login do Claude Code CLI (leituras headless e resumo das cartas dependem dele; o login vence a cada ~28 dias)."""
     import shutil
@@ -302,7 +322,7 @@ def checa_cli(agora: datetime) -> list[str]:
 def main() -> int:
     agora = datetime.now()
     qd, qd_ja = checa_quedas(agora)
-    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_cli(agora)
+    probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_yahoo(agora) + checa_cli(agora)
     E = json.loads(_ler(ESTADO, "{}") or "{}")
     E_antes = dict(E)
     for p in qd_ja:                            # o coletor já tocou: conta como avisado agora (repete só depois de REPETE_H)

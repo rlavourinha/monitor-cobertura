@@ -89,6 +89,14 @@ RAD_STATUS: dict = {"ok": 0, "erro": 0, "empresas": 0}   # saúde da última con
 # listada lá só como TEFOF/TELFY; o emissor Telefónica S.A. tem CIK 814052 (arquiva 20-F/6-K).
 CIK_OVERRIDE = {"TEF": 814052}
 
+# 12/12/2026: emissor estrangeiro não está no cad_cia_aberta (fica no cad_cia_estrang, sem CNPJ), então o BDR nunca
+# resolvia: os documentos da Inter & Co na CVM (16 em 60 dias, inclusive negociação de administradores) não entravam.
+COD_CVM_OVERRIDE = {"INTR": "80217"}
+# Sem registro de emissor na CVM: não é pendência, é "não se aplica". Conferido nos dois cadastros em 12/12/2026.
+SEM_CVM = {"CEF": "não consta no cadastro de companhias abertas da CVM",
+           "NU": "registro de emissor estrangeiro cancelado em 31/10/2023",
+           "XP": "não consta no cadastro de emissores da CVM"}
+
 # Categorias do índice IPE que interessam (comparadas sem acento/caixa). Valor = rótulo exibido.
 # "Ata" vive em Assembleia e Reunião da Administração; release/resultado em Dados Econômico-Financeiros.
 # Ajuste aqui, não espalhado pelo código.
@@ -201,6 +209,8 @@ def resolve_ids(force: bool = False) -> dict:
         if "CVM" in amb:
             cod = _cod(e.get("cod_cvm")) if e.get("cod_cvm") else ""
             fonte = "cobertura.json" if cod else ""
+            if not cod and tk in COD_CVM_OVERRIDE:
+                cod, fonte = _cod(COD_CVM_OVERRIDE[tk]), "override (cad_cia_estrang)"
             if not cod:
                 # ticker (ou BDR tambem_b3) -> CNPJ -> cod_cvm; usa o CNPJ da cobertura quando houver
                 cnpj = e.get("cnpj") or fca.get(tk) or fca.get((e.get("tambem_b3") or "").upper())
@@ -208,6 +218,8 @@ def resolve_ids(force: bool = False) -> dict:
                     cod, rec["cnpj"], fonte = cad[cnpj]["cod_cvm"], cnpj, "cad_cia_aberta"
             if cod:
                 rec["cod_cvm"], rec["cod_cvm_fonte"] = cod, fonte
+            elif tk in SEM_CVM:
+                rec["sem_cvm"] = SEM_CVM[tk]
             else:
                 rec["pendente"].append("cod_cvm")
 

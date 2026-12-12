@@ -92,7 +92,9 @@ def modo_clip(arquivo: str | None = None) -> int:
     else:
         tmp = DIR / "_clip.txt"
         ps = f"[IO.File]::WriteAllText('{tmp}', [string](Get-Clipboard -Raw), [Text.Encoding]::UTF8)"
-        subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+        _r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+        if _r.returncode:                    # 12/12/2026: falha na leitura passava como "nada novo"
+            print(f"  área de transferência: PowerShell saiu com código {_r.returncode}: {_r.stderr.strip()[:160]}", file=sys.stderr)
         bruto = tmp.read_text(encoding="utf-8") if tmp.exists() else ""
     partes = MARCA.split(bruto)
     n = 0

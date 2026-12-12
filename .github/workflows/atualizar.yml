@@ -106,7 +106,11 @@ jobs:
           ult_sem=$(git log -1 --format=%ct --grep='^atualização semanal' origin/${{ github.ref_name }} || echo 0)
           sab=$(date -d "last saturday 00:00" +%s)
           j=""
+          # 12/12/2026: o cron do fechamento (19:45 e 21:30) chega com 4 a 9 horas de atraso (10/12: 01:43 do dia seguinte).
+          # Qualquer push depois das 21:30 (documentos, leitura das 23:50) sem coleta diária desde as 21:00 dispara o fechamento.
+          hoje21=$(date -d "today 21:00" +%s)
           if [ "$dow" -le 5 ] && [ "$hm" -ge 0900 ] && [ "${ult_dia:-0}" -lt "$hoje6" ]; then j=diario
+          elif [ "$dow" -le 5 ] && [ "$hm" -ge 2130 ] && [ "${ult_dia:-0}" -lt "$hoje21" ]; then j=diario
           elif [ "$dow" -le 2 ] && [ "$hm" -ge 0930 ] && [ "${ult_sem:-0}" -lt "$sab" ]; then j=semanal
           elif [ "$dow" -le 5 ] && [ "$hm" -ge 1015 ] && [ "$hm" -le 1830 ] && [ $(( agora - ${ult_col:-0} )) -gt 7800 ]; then j=intraday; fi
           if [ -z "$j" ]; then echo "coleta em dia"; exit 0; fi

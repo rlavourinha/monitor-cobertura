@@ -189,8 +189,8 @@ def _yahoo(syms: list[str]) -> dict:
             if h:
                 C[s] = {"t": agora.isoformat(timespec="seconds"), "hist": h, "div": dv}
                 mudou = True
-        except Exception:
-            pass
+        except Exception as ex:            # 12/12/2026: fica com o cache; saude_rotinas avisa se passar de 3 dias
+            print(f"  [yahoo] {s}: {type(ex).__name__}: {str(ex)[:100]} (mantido o cache de {str(e.get('t'))[:16]})")
     if mudou:
         YCACHE.write_text(json.dumps(C), encoding="utf-8")
     return C

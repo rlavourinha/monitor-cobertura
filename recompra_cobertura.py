@@ -58,7 +58,8 @@ def _cim():
 
 def _empresas() -> dict:
     ids = json.loads((config.RAIZ / "cobertura_ids.json").read_text(encoding="utf-8"))["ids"]
-    return {tk: r for tk, r in ids.items() if "CVM" in r.get("ambiente", []) and r.get("cod_cvm")}
+    # 12/12/2026: a Inter & Co passou a ter cod_cvm (documentos); a recompra dela segue pela SEC (recompra_globais)
+    return {tk: r for tk, r in ids.items() if "CVM" in r.get("ambiente", []) and r.get("cod_cvm") and not r.get("cik")}
 
 
 def _cnpj_to_cd(cim_config, cods: set[int]) -> dict[str, int]:
