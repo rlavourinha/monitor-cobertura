@@ -60,7 +60,12 @@ def _arquivo(d: dict) -> str:
 
 
 def _modelo(p, ric: str, d: dict, vistos: set) -> str | None:
-    if d["wireId"] in vistos:
+    # 12/12/2026: o UBS mantém UM documento de modelo por empresa (mesmo wireId) e troca o arquivo a cada revisão.
+    # Marcar só o wireId como visto fazia toda revisão posterior ser pulada (Verizon: parado em 27/10, revisto em 11/12).
+    # Visto = esta versão (wireId + data); as marcas antigas, só com o wireId, valem se o arquivo daquela data existe.
+    chave = f"{d['wireId']}@{(d.get('pubDate') or '')[:10]}"
+    if chave in vistos or any(MODELOS.glob(f"{ric}_{chave.split('@')[1]}_{d['wireId']}*")):
+        vistos.add(chave)
         return None
     b = p.ctx.request.get(DOC.format(arq=_arquivo(d)), timeout=180000).body()
     if b[:2] != b"PK":
@@ -75,7 +80,7 @@ def _modelo(p, ric: str, d: dict, vistos: set) -> str | None:
     except Exception:
         arq = MODELOS / f"{ric}_{dt}_{d['wireId']}.zip"
         arq.write_bytes(b)
-    vistos.add(d["wireId"])
+    vistos.add(chave)
     print(f"  modelo {dt} {arq.name} ({arq.stat().st_size // 1024} KB)")
     return arq.name
 
