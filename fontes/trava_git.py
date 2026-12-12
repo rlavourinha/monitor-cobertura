@@ -16,6 +16,25 @@ import config
 
 ARQ = config.RAIZ / ".git" / "monitor-publica.lock"
 VELHA_S = 300
+INDEX_LOCK = config.RAIZ / ".git" / "index.lock"
+INDEX_VELHO_S = 900
+
+
+def limpa_index_lock() -> str:
+    """11/12/2026: um .git/index.lock de 10/12 16:44 (git morto no meio) travou toda publicação por ~20 h, e cada rodada
+    falhava calada. As operações de git daqui duram segundos: lock com mais de 15 min não é de nenhum git vivo.
+    Apaga o velho e devolve o que fez (para o log de quem chamou); "" se não havia lock."""
+    try:
+        idade = time.time() - INDEX_LOCK.stat().st_mtime
+    except OSError:
+        return ""
+    if idade < INDEX_VELHO_S:
+        return f"index.lock recente ({idade:.0f}s): outro git em andamento"
+    try:
+        INDEX_LOCK.unlink()
+        return f"index.lock velho ({idade / 60:.0f} min) apagado"
+    except OSError as e:
+        return f"index.lock velho ({idade / 60:.0f} min) NÃO apagado: {e}"
 
 
 @contextmanager

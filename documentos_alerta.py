@@ -97,6 +97,10 @@ def main() -> int:
 
     est["ultima"] = datetime.now().isoformat(timespec="seconds")
     est["rad"] = D.RAD_STATUS
+    # 11/12/2026: a SEC não tinha contagem; se bloqueasse todas as consultas, 8-K/6-K paravam de chegar sem aviso.
+    # saude_rotinas avisa com 3 rodadas seguidas sem nenhuma empresa respondida.
+    est["sec"] = D.SEC_STATUS
+    est["sec_falhas"] = est.get("sec_falhas", 0) + 1 if D.SEC_STATUS.get("empresas") and not D.SEC_STATUS.get("ok") else 0
     if a.ipe:                              # 1x/dia (07:05): aba Recompra (tesouraria ITR/DFP + programas; Opus só se houver doc novo)
         try:
             import recompra_cobertura, recompra_programas, recompra_diaria
@@ -174,6 +178,10 @@ def publicar() -> str:
         rels.append(str(img.relative_to(config.RAIZ)))
     if not rels:
         return "sem mudança"
+    from fontes.trava_git import limpa_index_lock
+    lk = limpa_index_lock()                 # 11/12/2026: lock de git morto travou a publicação por ~20 h
+    if lk:
+        print(f"  git: {lk}")
     # 07/12/2026: de 06/12 19:20 a 07/12 09:11 nada publicou: sobrou .git/rebase-merge só com o arquivo "autostash" (rebase
     # que terminou sem limpar a pasta) e esta checagem tomava a sobra por rebase em andamento. Rebase de verdade tem
     # head-name; sem ele, guarda o stash numa ref (refs/backup/...) e apaga a sobra.

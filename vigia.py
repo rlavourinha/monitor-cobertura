@@ -347,6 +347,7 @@ def notificar(res: dict) -> int:
     if est.get("dia") != hoje:
         est = {"dia": hoje, "enviados": {}}
     novos = []
+    enviados_antes = dict(est["enviados"])
     for a in res["alertas"]:
         chave = a["cod"]; nivel = max(abs(a["z"] or 0), a["vrel"] or 0)
         antes = est["enviados"].get(chave)
@@ -355,7 +356,11 @@ def notificar(res: dict) -> int:
     if novos and telegram.disponivel():
         linhas = [f"<b>{a['cod']}</b> {_num(a['r1'] * 100, 1, True)}% · {a['txt']}" for a in novos[:12]]
         ib = _linha_ibov(res)
-        telegram.enviar(f"<b>Monitor · fora do padrão</b> ({res['hora'][11:]})" + (f"\n<i>{ib}</i>" if ib else "") + "\n" + "\n".join(linhas))
+        if not telegram.enviar(f"<b>Monitor · fora do padrão</b> ({res['hora'][11:]})" + (f"\n<i>{ib}</i>" if ib else "") + "\n" + "\n".join(linhas)):
+            # 11/12/2026: a rede desta máquina às vezes derruba a conexão com o Telegram (telegram_erros.log); o alerta era
+            # marcado como enviado e nunca mais saía. Agora volta ao estado anterior e a próxima rodada (5 min) tenta de novo.
+            est["enviados"] = enviados_antes
+            print(f"telegram falhou ({telegram.ultimo_erro[:80]}): {len(novos)} alerta(s) ficam para a próxima rodada")
     ESTADO.write_text(json.dumps(est, ensure_ascii=False), encoding="utf-8")
     return len(novos)
 
@@ -473,6 +478,14 @@ def _publicar(res: dict) -> None:
     raiz = str(config.RAIZ)
     def git(*a):
         return subprocess.run(["git", *a], cwd=raiz, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    def log(msg: str) -> None:
+        # uma linha por registro: o stderr do git tem quebras e a saúde das rotinas lê este arquivo linha a linha
+        with open(config.DATA / "vigia.log", "a", encoding="utf-8") as f:
+            f.write(f"{res['hora']} {' '.join(str(msg).split())[:220]}\n")
+    from fontes.trava_git import limpa_index_lock
+    lk = limpa_index_lock()
+    if lk:
+        log(lk)
     # Saneamento: um `pull --rebase` que parou em conflito (ex.: 30/09/2026 13:45, contra o commit mensal do GitHub) deixa
     # o repositório em rebase com HEAD solto; commits seguintes caem fora de main e todo push é rejeitado. Aborta e reata.
     for d in (".git/rebase-merge", ".git/rebase-apply"):
@@ -481,7 +494,11 @@ def _publicar(res: dict) -> None:
                 shutil.rmtree(config.RAIZ / d, ignore_errors=True)
     if git("symbolic-ref", "-q", "HEAD").returncode != 0:          # HEAD solto: reata main aqui (mantém os commits locais)
         git("checkout", "-q", "-B", "main")
-    git("add", str(ARQ.relative_to(config.RAIZ)))
+    ad = git("add", str(ARQ.relative_to(config.RAIZ)))
+    if ad.returncode != 0:
+        # 11/12/2026: com index.lock preso o add falhava, o diff abaixo dizia "nada a publicar" e a rodada saía sem registro
+        log(f"add falhou: {ad.stderr or ad.stdout}")
+        return
     if INTRADAY.exists():
         git("add", str(INTRADAY.relative_to(config.RAIZ)))
     if DIARIO.exists():
@@ -491,7 +508,9 @@ def _publicar(res: dict) -> None:
             git("add", str(p.relative_to(config.RAIZ)))
     if git("diff", "--cached", "--quiet").returncode == 0:
         return
-    git("commit", "-q", "-m", f"vigia: alertas em tempo real {res['hora']}")
+    cm = git("commit", "-q", "-m", f"vigia: alertas em tempo real {res['hora']}")
+    if cm.returncode != 0:
+        log(f"commit falhou: {cm.stderr or cm.stdout}")
     # Rebase favorecendo os commits locais (-X theirs = o que está sendo reaplicado); se ainda assim travar, aborta e
     # funde origin/main preferindo a versão local dos arquivos gerados (nunca fica em rebase pela metade).
     # --autostash: outras rotinas locais (cartas, leitura, trades) mexem em data/*.json versionados sem commitar; sem ele o
@@ -519,8 +538,7 @@ def _publicar(res: dict) -> None:
     # O build do site é disparado pelo próprio push (o workflow tem exceção para data/alertas_tempo_real.json). Não usar
     # `gh workflow run` aqui: o Python do Python Install Manager (MSIX) virtualiza o AppData dos processos filhos e o gh
     # não enxerga o login (diz "not logged in") quando chamado de dentro do Python.
-    with open(config.DATA / "vigia.log", "a", encoding="utf-8") as f:
-        f.write(f"{res['hora']} push rc={push.returncode} {push.stderr.strip()[:160]}\n")
+    log(f"push rc={push.returncode} {push.stderr.strip()[:160]}")
 
 
 def main() -> int:

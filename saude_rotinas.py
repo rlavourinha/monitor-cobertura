@@ -163,6 +163,13 @@ def checa_tarefas(agora: datetime) -> list[str]:
                 out.append(f"tarefa '{nome}' não roda desde {t:%d/%m %H:%M}.")
         except Exception:
             pass
+    # 11/12/2026: tarefa fora da lista acima (agenda, lá fora, RI, MT5, leituras, vigia...) que terminava com erro não
+    # aparecia em lugar nenhum. Sem a hora na frase: várias rodam de 5 em 5 min e a frase tem de ser estável (aviso a cada 6 h).
+    for nome, x in sorted(por.items()):
+        if nome in TAREFAS or not nome.startswith("Monitor ") or x.get("s") == "Disabled":
+            continue
+        if x.get("r") not in (0, 267009, 267011):
+            out.append(f"tarefa '{nome}' terminou com erro {x.get('r')} na última execução (log em rotinas-logs).")
     return out
 
 
@@ -170,36 +177,74 @@ def checa_vigia(agora: datetime) -> list[str]:
     fim = (datetime.combine(agora.date(), config.fecha_pregao(agora.date())) + timedelta(minutes=30)).time()
     if agora.weekday() >= 5 or not (time(10, 30) <= agora.time() <= fim):
         return []
-    linhas = (_ler(config.DATA / "vigia.log", "") or "").splitlines()
+    import re
+    # 11/12/2026: só linha que começa com data. O erro do git tem várias linhas; a última do arquivo era um pedaço dele,
+    # a data não lia e esta checagem devolvia "sem problema" justamente quando o envio falhava.
+    linhas = [l for l in (_ler(config.DATA / "vigia.log", "") or "").splitlines() if re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d ", l)]
     if not linhas:
         return ["vigia de preços: sem log."]
-    try:
-        t = datetime.strptime(linhas[-1][:16], "%Y-%m-%d %H:%M")
-    except ValueError:
-        return []
-    if t.date() == agora.date() and agora - t <= timedelta(minutes=25):
-        return []
-    # feriado na B3: o vigia escreve "sem pregão" e não publica; não é falha
-    return [f"vigia de preços: última publicação {linhas[-1][:16]} (pregão aberto). MT5 fechado ou tarefa parada?"]
+    out = []
+    t = datetime.strptime(linhas[-1][:16], "%Y-%m-%d %H:%M")
+    if not (t.date() == agora.date() and agora - t <= timedelta(minutes=25)):
+        # feriado na B3: o vigia escreve "sem pregão" e não publica; não é falha
+        out.append(f"vigia de preços: última publicação {linhas[-1][:16]} (pregão aberto). MT5 fechado ou tarefa parada?")
+    # 11/12/2026: de 10:26 a 12:55 foram 24 envios recusados seguidos e nada avisou: a linha "push rc=1" renovava a hora
+    # do log. Três falhas seguidas (15 min) viram problema; a frase leva a hora da 1ª falha para ficar estável.
+    hoje = f"{agora:%Y-%m-%d}"
+    falhas = []
+    for l in reversed([l for l in linhas if l.startswith(hoje) and any(k in l for k in (" push rc=", " commit falhou", " add falhou"))]):
+        if " push rc=0" in l:
+            break
+        falhas.append(l)
+    if len(falhas) >= 3:
+        out.append(f"vigia de preços: o envio para o site falha desde {falhas[-1][11:16]} ({falhas[0][17:110].strip()}). "
+                   f"O celular não recebe preço novo.")
+    return out
 
 
 def checa_github(agora: datetime) -> list[str]:
     import urllib.request                      # repositório público: API sem login (o gh da tarefa do Windows não tem token)
-    try:
-        req = urllib.request.Request("https://api.github.com/repos/rlavourinha/monitor-cobertura/actions/runs?per_page=50",
+    def runs(filtro: str) -> list[dict]:
+        req = urllib.request.Request("https://api.github.com/repos/rlavourinha/monitor-cobertura/actions/runs?" + filtro,
                                      headers={"User-Agent": "saude-rotinas", "Accept": "application/vnd.github+json"})
-        R = json.loads(urllib.request.urlopen(req, timeout=60).read()).get("workflow_runs", [])
+        return json.loads(urllib.request.urlopen(req, timeout=60).read()).get("workflow_runs", [])
+
+    def hora(x: dict, campo: str = "created_at") -> datetime:
+        return datetime.fromisoformat(x[campo].replace("Z", "+00:00")).astimezone().replace(tzinfo=None)
+
+    try:
+        # 11/12/2026: consulta por tipo. Com o push do vigia de 5 em 5 min, as 50 últimas execuções cobriam só ~4 h e a
+        # coleta agendada podia sair da janela (falso "nenhuma coleta").
+        ag = sorted(runs("event=schedule&status=success&per_page=3") + runs("event=workflow_dispatch&status=success&per_page=3"),
+                    key=lambda x: x["created_at"], reverse=True)
+        P = runs("event=push&per_page=40")
     except Exception as e:
         return [f"GitHub: não consegui consultar as execuções ({e})"]
-    ag = [x for x in R if x["event"] in ("schedule", "workflow_dispatch") and x.get("conclusion") == "success"]
+    out = []
     if not ag:
-        return ["GitHub: nenhuma coleta agendada com sucesso nas últimas 50 execuções."]
-    ult = datetime.fromisoformat(ag[0]["created_at"].replace("Z", "+00:00")).astimezone().replace(tzinfo=None)
-    # 07/12/2026: o cron do GitHub só roda em dia útil; sábado e domingo no meio não contam (tocava toda segunda cedo)
-    fds = sum(1 for k in range((agora.date() - ult.date()).days + 1) if (ult.date() + timedelta(days=k)).weekday() >= 5)
-    if agora - ult > timedelta(hours=16 + 24 * fds):
-        return [f"GitHub: a última coleta agendada com sucesso foi em {ult:%d/%m %H:%M}."]
-    return []
+        out.append("GitHub: nenhuma coleta agendada com sucesso.")
+    else:
+        ult = hora(ag[0])
+        # 07/12/2026: o cron do GitHub só roda em dia útil; sábado e domingo no meio não contam (tocava toda segunda cedo)
+        fds = sum(1 for k in range((agora.date() - ult.date()).days + 1) if (ult.date() + timedelta(days=k)).weekday() >= 5)
+        if agora - ult > timedelta(hours=16 + 24 * fds):
+            out.append(f"GitHub: a última coleta agendada com sucesso foi em {ult:%d/%m %H:%M}.")
+    # 11/12/2026: build disparado por push que quebra (ex.: erro no build.py) deixava o site na versão anterior sem aviso.
+    # "cancelled" não conta: o push seguinte cancela o build em andamento de propósito.
+    feitos = [x for x in P if x.get("status") == "completed" and x.get("conclusion") in ("success", "failure", "timed_out", "startup_failure")]
+    if feitos and feitos[0]["conclusion"] != "success":
+        x = feitos[0]
+        out.append(f"GitHub: o build do site falhou ({x['conclusion']}) no envio de {hora(x):%d/%m %H:%M} "
+                   f"(commit {x.get('head_sha', '')[:7]}). O site está na versão anterior.")
+    # ponta a ponta: no pregão o vigia envia de 5 em 5 min; 1 h sem nenhum build com sucesso = site parado, seja qual for a causa
+    fim = (datetime.combine(agora.date(), config.fecha_pregao(agora.date())) + timedelta(minutes=30)).time()
+    if agora.weekday() < 5 and time(11, 15) <= agora.time() <= fim:
+        oks = [x for x in P + ag if x.get("conclusion") == "success"]
+        ult_ok = max((hora(x, "updated_at") for x in oks), default=None)
+        if ult_ok is None or agora - ult_ok > timedelta(hours=1):
+            out.append("Site: nenhum build com sucesso desde " + (f"{ult_ok:%d/%m %H:%M}" if ult_ok else "antes da janela consultada")
+                       + " (pregão aberto). O celular e a web estão parados.")
+    return out
 
 
 def checa_publicacao(agora: datetime) -> list[str]:
@@ -213,6 +258,13 @@ def checa_publicacao(agora: datetime) -> list[str]:
     # 07/12/2026: a recompra diária quebrou dentro da rodada das 07:05 de 30/11 a 07/12 sem ninguém ver (erro só no estado)
     if str(E.get("recompra", "")).startswith("erro"):
         out.append(f"Aba Recompra: a atualização das 07:05 falhou ({str(E['recompra'])[:100]}).")
+    # 11/12/2026: as outras etapas (notícias cifradas, lucro por casa, recompra das globais, NTN-B...) também só gravavam
+    # "erro: ..." no estado e ninguém lia.
+    for k, v in sorted(E.items()):
+        if k != "recompra" and isinstance(v, str) and v.startswith("erro"):
+            out.append(f"Alerta de documentos: a etapa '{k}' falhou ({v[:100]}).")
+    if E.get("sec_falhas", 0) >= 3:
+        out.append("Documentos SEC: a SEC não respondeu em 3 rodadas seguidas; 8-K/6-K podem estar passando sem alerta.")
     ok = E.get("publicar_ok")
     if not ok or agora - datetime.fromisoformat(ok) <= timedelta(hours=1):
         return out
@@ -252,6 +304,7 @@ def main() -> int:
     qd, qd_ja = checa_quedas(agora)
     probs = qd + checa_coletas(agora) + checa_tarefas(agora) + checa_vigia(agora) + checa_github(agora) + checa_publicacao(agora) + checa_cli(agora)
     E = json.loads(_ler(ESTADO, "{}") or "{}")
+    E_antes = dict(E)
     for p in qd_ja:                            # o coletor já tocou: conta como avisado agora (repete só depois de REPETE_H)
         E.setdefault(p, agora.isoformat(timespec="minutes"))
     novos = [p for p in probs if not E.get(p) or datetime.fromisoformat(E[p]) < agora - timedelta(hours=REPETE_H)]
@@ -267,6 +320,16 @@ def main() -> int:
         from fontes import telegram
         # 01/12/2026: aviso de queda/rotina parada TOCA (urgente), mas só entre 06:30 e 22:00 (telegram.HORA_SOM)
         ok = telegram.enviar("⚠️ <b>Rotinas do screening</b>\n" + "\n".join(f"• {p}" for p in novos), urgente=True)
+        if not ok:
+            # 11/12/2026: o Telegram recusou (a rede desta máquina às vezes derruba a conexão) e o problema ficava marcado
+            # como avisado por 6 h. Agora volta ao que era antes e a rodada seguinte tenta de novo.
+            for p in novos:
+                if E_antes.get(p):
+                    E[p] = E_antes[p]
+                else:
+                    E.pop(p, None)
+            ESTADO.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"  telegram falhou ({telegram.ultimo_erro[:80]}): {len(novos)} aviso(s) ficam para a próxima rodada", file=sys.stderr)
         if ok and not telegram.pode_tocar():
             # saiu sem som (noite): fica "avisado" só até as 06:30, quando a rodada das 06:35 repete com som
             acorda = datetime.combine(agora.date() + timedelta(days=agora.hour >= 12), time(6, 30))

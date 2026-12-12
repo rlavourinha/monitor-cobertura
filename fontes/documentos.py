@@ -82,6 +82,7 @@ RAD_HDR = {"User-Agent": UA, "Content-Type": "application/json; charset=UTF-8",
            "X-Requested-With": "XMLHttpRequest", "Referer": RAD_BASE,
            "Origin": "https://www.rad.cvm.gov.br"}
 RAD_DIAS = 10   # janela retroativa por rodada; o ledger deduplica, então reconsultar é barato
+SEC_STATUS: dict = {"ok": 0, "erro": 0, "empresas": 0}   # idem para a SEC (11/12/2026: falha de consulta era pulada calada)
 RAD_STATUS: dict = {"ok": 0, "erro": 0, "empresas": 0}   # saúde da última consulta (o alerta avisa se o RAD calar)
 
 # Override de CIK quando o ticker não bate no company_tickers.json: TEF é ADR na NYSE,
@@ -538,15 +539,19 @@ def _coleta_sec(ids: dict, limite: int = 40) -> list[dict]:
     novos_tit = 0
     recente = (date.today() - timedelta(days=RECENTES_DIAS)).isoformat()
     alvos = [(tk, r) for tk, r in ids.get("ids", {}).items() if "SEC" in r.get("ambiente", []) and r.get("cik")]
+    SEC_STATUS.update(ok=0, erro=0, empresas=len(alvos))
     for tk, r in alvos:
         cik = int(r["cik"])
         try:
             resp = requests.get(SEC_SUB.format(cik10=f"{cik:010d}"), headers=HDR_SEC, timeout=TIMEOUT)
             if resp.status_code != 200:
+                SEC_STATUS["erro"] += 1
                 continue
             rec = resp.json().get("filings", {}).get("recent", {})
         except (requests.RequestException, ValueError):
+            SEC_STATUS["erro"] += 1
             continue
+        SEC_STATUS["ok"] += 1
         forms = rec.get("form", [])
         nome = r.get("nome") or tk
         corte_sec = (date.today() - timedelta(days=SEC_DIAS)).isoformat()
