@@ -1187,19 +1187,33 @@ def bloco_recompra(R: dict, P: dict) -> str:
         pct_tes = (tes_hoje / cap_hoje * 100) if (tes_hoje is not None and cap_hoje) else None
         ok44 = um >= ref44
         n44 += ok44
+        # 12/12/2026 (pedido): coluna com o volume comprado no ÚLTIMO formulário CVM 44 entregue (mês `um`). É dado realizado
+        # (compras dia a dia, já sem exercício de opção a preço fixo), diferente do "Compra 4 tri", que é estimativa pela tesouraria.
+        cm = [(q_, p_) for d_, q_, p_ in cd if um and d_[:7] == um]
+        q_um, rs_um = sum(q_ for q_, _ in cm), sum(q_ * p_ for q_, p_ in cm)
+        mes_um = ("jan fev mar abr mai jun jul ago set out nov dez".split()[int(um[5:7]) - 1] if um else "")
+        pre_um = f"{mes_um} · " if (um and um != ref44) else ""          # só mostra o mês quando não é o esperado
+        if not um:
+            cel44 = '<span class="mut">—</span>'
+        elif not q_um:
+            cel44 = f'<span>0<small>{pre_um}sem compra</small></span>'
+        else:
+            cel44 = (f'<span>{mi(q_um, 1 if q_um >= 1e7 else 2)}<small>{pre_um}R$ {rs_um / 1e6:.{0 if rs_um >= 1e7 else 1}f} mi</small></span>')
         selo44 = f'<small class="c44" title="formulário CVM 44 de {mes44} já entregue">✓ {mes44}</small>' if ok44 else ""
-        linhas_tk.append((-(rs12 or compra12), f'<details class="cob"><summary class="cr rr"><span class="tk">{tk}{selo44}</span>{rot}'
+        linhas_tk.append((-(rs12 or compra12), f'<details class="cob"><summary class="cr rr r5"><span class="tk">{tk}{selo44}</span>{rot}{cel44}'
                           f'<span>{mi(compra12)}<small>{"R$ " + format(rs12 / 1e6, ".0f") + " mi" if rs12 else ""}</small></span>'
-                          f'<span>{mi(tes_hoje)}<small>{f"{pct_tes:.1f}% do capital" if pct_tes is not None else ""}</small></span></summary>{"".join(det)}</details>'))
+                          f'<span>{mi(tes_hoje)}<small>{f"{pct_tes:.1f}% capital" if pct_tes is not None else ""}</small></span></summary>{"".join(det)}</details>'))
     corpo = "".join(h for _, h in sorted(linhas_tk))
     tiles = (_tile("Programas vigentes", f"{n_vig}", f"de {len(T)} empresas")
              + _tile("Compraram em 12 meses", f"{n_compra}", f"R$ {tot_rs_12m / 1e9:.1f} bi estimados"))
     linha44 = (f'<p class="nota c44n">CVM 44 de {mes44} (prazo dia 10/{hj.month:02d}): <b>{n44} de {len(T)}</b> entregues'
                + (" · ✓ no papel = já saiu" if n44 else "") + '.</p>')
-    cab = linha44 + '<div class="cr rr cab"><span>Papel</span><span>Programa</span><span>Compra 4 tri</span><span>Tesouraria</span></div>'
+    cab = linha44 + '<div class="cr rr r5 cab"><span>Papel</span><span>Programa</span><span>Últ. CVM 44</span><span>Compra 4 tri</span><span>Tesouraria</span></div>'
     at = R.get("atualizado") or ""
     nota = ('<p class="nota">Programa vigente: lido pelo Opus nos documentos da CVM (fato relevante, comunicado, ata, Anexo G), com o link do '
-            'documento de origem para conferir. Tesouraria: composição do capital do ITR/DFP (trimestral). Compra estimada no trimestre = '
+            'documento de origem para conferir. Últ. CVM 44: ações que a companhia comprou no mês do último formulário mensal '
+            'entregue (realizado, dia a dia; exercício de opção de plano de remuneração a preço fixo fica de fora); o mês só aparece '
+            'quando não é o esperado. Tesouraria: composição do capital do ITR/DFP (trimestral). Compra estimada no trimestre = '
             'variação das ações em tesouraria + ações canceladas (queda do capital); entrega a planos de remuneração não aparece, então é '
             'estimativa POR BAIXO. R$ = quantidade × preço médio do trimestre (só papéis do Ibov). Bancos como o Itaú compram e cancelam '
             'rápido: a tesouraria fica perto de zero. O VLMO estruturado da CVM não traz a tesouraria (só insiders).</p>')
@@ -1470,7 +1484,7 @@ header.top{margin-top:calc(-1 * env(safe-area-inset-top));padding-top:calc(12px 
 li.ag .tk{min-width:52px}li.ag.p2 .tt{font-weight:600}li.ag.p0 .tt{color:var(--mut);font-size:13.5px}li.ag .est{color:#b07d00;font-weight:400;font-size:12px}
 .so-macro li.ag.micro,.so-micro li.ag.macro{display:none}
 .so-macro h3.dia:not(.temmacro),.so-macro h3.dia:not(.temmacro)+ul.docs,.so-micro h3.dia:not(.temmicro),.so-micro h3.dia:not(.temmicro)+ul.docs{display:none}
-.cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr .tk small.c44{display:block;margin-top:3px;font:600 10px/1 system-ui,sans-serif;color:var(--up)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
+.cr.rr{grid-template-columns:58px 92px minmax(0,1fr) minmax(0,1fr)}.cr.rr.r5{grid-template-columns:58px 62px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.cr.rr .tk small.c44{display:block;margin-top:3px;font:600 10px/1 system-ui,sans-serif;color:var(--up)}.cr.rr small{display:block;font-size:11px;color:var(--mut)}
 .rbar{display:flex;align-items:flex-end;gap:4px;height:46px;margin:6px 0 4px;border-bottom:1px solid var(--grid)}
 .rbar i{flex:1;background:var(--s1);border-radius:3px 3px 0 0;min-height:1px}
 .abas button{font:600 12.5px/1.15 -apple-system,system-ui,sans-serif;color:var(--ink2);background:var(--chip);border:1px solid var(--ring);border-radius:12px;padding:8px 2px;min-height:46px;cursor:pointer;position:relative}
