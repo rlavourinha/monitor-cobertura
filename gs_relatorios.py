@@ -150,7 +150,12 @@ def coletar(dias: int, so_modelos_base: bool = False, refazer_ids: bool = False)
     with gringas.Portal("goldman", headless="fora") as p:
         _abre(p)
         H = _token(p)
-        ids = resolver(p, H) if (refazer_ids or not IDS.exists()) else _carrega(IDS, {})
+        ids = {} if refazer_ids else _carrega(IDS, {})
+        # 12/12/2026: papel novo no cobertura.json nunca entrava na lista (RADL3 ficou fora desde a inclusão): a lista só
+        # era montada quando o arquivo não existia. Refaz sempre que faltar algum papel da cobertura.
+        cobertura = json.loads((config.RAIZ / "cobertura.json").read_text(encoding="utf-8"))["empresas"]
+        if not ids or any(tk not in ids for tk in cobertura):
+            ids = resolver(p, H)
         if so_modelos_base:
             for tk, g in ids.items():
                 if g:

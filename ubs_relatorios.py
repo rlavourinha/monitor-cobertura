@@ -140,6 +140,18 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
     corte = (date.today() - timedelta(days=dias)).isoformat()
     novos, mods = [], []
     with abre_portal() as p:
+        # 12/12/2026: a lista de RICs era feita à mão e papel novo no cobertura.json ficava fora sem aviso (RADL3). Papel da
+        # B3 que falte é testado como <ticker>.SA; sem resultado (ou papel de fora) fica marcado sem cobertura (None).
+        for tk in json.loads((config.RAIZ / "cobertura.json").read_text(encoding="utf-8"))["empresas"]:
+            if tk in ids:
+                continue
+            ric = tk + ".SA" if tk[-1].isdigit() else None
+            try:
+                ids[tk] = ric if ric and _busca(p, ric, 1) else None
+            except SessaoVencida:
+                ids[tk] = None
+            print(f"  papel novo na cobertura: {tk} -> {ids[tk] or 'sem cobertura achada no UBS (conferir à mão)'}", file=sys.stderr)
+            _grava(IDS, ids)
         docs, quem = {}, {}
         for tk, ric in ids.items():
             if not ric:
