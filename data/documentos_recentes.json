@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-12T07:05",
+"atualizado": "2026-12-12T13:02",
 "documentos": [
 {
 "id": "CVM:1600284",
@@ -1487,6 +1487,20 @@
 "visto_em": "2026-12-03T18:14"
 },
 {
+"id": "CVM:1596588",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-03",
+"hora": "18:02",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Emissa~o de Letras Financeiras",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596588",
+"visto_em": "2026-12-12T13:02"
+},
+{
 "id": "SEC:0001864163-26-000095",
 "ticker": "INTR",
 "nome": "Inter & Co",
@@ -2045,6 +2059,20 @@
 "titulo": "Dividendos/Juros sobre Capital Próprio",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595244&numSequencia=1119950&numVersao=1",
 "visto_em": "2026-12-01T08:34"
+},
+{
+"id": "CVM:1595484",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-12-01",
+"hora": "",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Banco Inter Torna-se Único Acionista Da Inter Seguros",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595484&numSequencia=1120190&numVersao=1",
+"visto_em": "2026-12-12T13:02"
 },
 {
 "id": "CVM:1595105",
@@ -3629,6 +3657,20 @@
 "visto_em": "2026-11-30T09:53"
 },
 {
+"id": "CVM:1590105",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-16",
+"hora": "",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Descontinuidade Programa BDRs - Encerramento da Venda Facilitada (Valor Final)",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590105&numSequencia=1114811&numVersao=1",
+"visto_em": "2026-12-12T13:02"
+},
+{
 "id": "CVM:1589594",
 "ticker": "BPAC11",
 "nome": "BTG Pactual",
@@ -4187,6 +4229,62 @@
 "titulo": "Demonstrações Financeiras Intermediárias 3T26 - Português",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588086&numSequencia=1112792&numVersao=1",
 "visto_em": "2026-11-30T09:53"
+},
+{
+"id": "CVM:1588710",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-12",
+"hora": "",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Apresentação de Resultados 3T26",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588710&numSequencia=1113416&numVersao=1",
+"visto_em": "2026-12-12T13:02"
+},
+{
+"id": "CVM:1588490",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-12",
+"hora": "",
+"categoria": "Resultado / Dados Econ.-Financeiros",
+"form": null,
+"titulo": "Release de Resultados 3T2",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588490&numSequencia=1113196&numVersao=1",
+"visto_em": "2026-12-12T13:02"
+},
+{
+"id": "CVM:1588469",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-12",
+"hora": "",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Aprovação Demonstrações Financeiras 3T26",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588469&numSequencia=1113175&numVersao=1",
+"visto_em": "2026-12-12T13:02"
+},
+{
+"id": "CVM:1588458",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-12",
+"hora": "",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Parecer acerca das Demonstrações Financeiras",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1588458&numSequencia=1113164&numVersao=1",
+"visto_em": "2026-12-12T13:02"
 },
 {
 "id": "CVM:1588035",
@@ -4803,6 +4901,20 @@
 "titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) · Posição Individual - Cia, Controladas e Coligadas",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586717&numSequencia=1111423&numVersao=1",
 "visto_em": "2026-11-30T12:31"
+},
+{
+"id": "CVM:1586825",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "CVM",
+"fonte": "ipe",
+"data": "2026-11-10",
+"hora": "",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Descontinuidade Programa BDRs - Encerramento da Venda Facilitada",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1586825&numSequencia=1111531&numVersao=1",
+"visto_em": "2026-12-12T13:02"
 },
 {
 "id": "CVM:1586697",
