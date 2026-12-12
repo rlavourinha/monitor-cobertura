@@ -55,6 +55,72 @@ class SessaoVencida(RuntimeError):
     pass
 
 
+# 12/12/2026 (pedido dele: "comece por JPMorgan e Morgan Stanley"): a busca era só por empresa, então macro Brasil e
+# estratégia Brasil/LatAm só entravam quando marcavam um papel da cobertura. Duas buscas a mais, fora da empresa:
+#   macro      = país Brasil + disciplina Economia (Data Watch - Brazil semanal, comentários de dado, COPOM, EMOS, Latin
+#                America Data Watch); sai o calendário semanal da região (série 9000731), que é só agenda
+#   estrategia = séries de estratégia de ações Brasil/LatAm + tudo que a estrategista-chefe assina
+# Volume medido em 12/11-12/12/2026: 22 de macro e 5 de estratégia em 30 dias. Ficaram de fora, de propósito: LatAm First
+# to Market (diário, 22/mês, resumo dos próprios relatórios), EM Money Trail e EM Equity Strategy (emergentes em geral).
+QUERY_TEMA = ("query($n: [ResearchQueryNode], $s: Int) { researchService { research(q: {queryNode: {operator: AND, children: $n}, "
+              "options: {count: 20, start: $s, sortOrder: PUBLICATION_DATE, sortDirection: DESCENDING}}) { count results { "
+              "id publicationDate pageCount title subtitle synopsis documentType publications { results { id } } "
+              "analysts { results { displayName primary } } } } } }")
+QUERY_SERIES = ("query($v: [String]) { referenceDataService { publications(q: {queryNode: {operator: EQUALS, item: ID, values: $v}, "
+                "options: {count: 50}}) { results { id displayName } } } }")
+SERIES_ESTRATEGIA = ["9000968",    # Brazil Equity Strategy
+                     "9000967",    # LatAm Portfolio Managers' Review (LatAm Monthly Wrap, mensal)
+                     "9000555",    # LatAm Equity Year Ahead (carteira do ano)
+                     "9001139",    # LatAm 2H Outlook
+                     "9001810",    # LatAm Equity Strategy
+                     "9000225",    # LatAm Strategy Dashboards
+                     "9000973"]    # LatAm Equity Question Book
+ESTRATEGISTAS = ["O089612"]        # Emy Shayo Cherman (Head of LatAm and Brazil Strategy): pega as notas fora de série
+_FILTRO_BASE = QUERY["variables"]["researchQueryNodeChildren"]      # mesmas exclusões da busca por empresa (e-mail de vendas, modelo...)
+TEMAS = {
+    "macro": _FILTRO_BASE + [{"item": "COUNTRY", "operator": "EQUALS", "values": "BR"},
+                             {"item": "DISCIPLINE", "operator": "EQUALS", "values": "Economics"},
+                             {"item": "PUBLICATION_ID", "operator": "NOT_EQUALS", "values": ["9000731"]}],
+    "estrategia": _FILTRO_BASE + [{"operator": "OR", "children": [
+        {"item": "PUBLICATION_ID", "operator": "EQUALS", "values": SERIES_ESTRATEGIA},
+        {"item": "PRIMARY_ANALYST", "operator": "EQUALS", "values": ESTRATEGISTAS}]}],
+}
+
+
+def _gql(p: gringas.Portal, query: str, variaveis: dict) -> dict:
+    r = p.ctx.request.post(GQL, data=json.dumps({"query": query, "variables": variaveis}),
+                           headers={"content-type": "application/json"}, timeout=90000)
+    try:
+        j = r.json()
+    except Exception:
+        raise SessaoVencida(f"GraphQL devolveu {r.status} não-JSON")
+    if r.status in (401, 403) or not j.get("data"):
+        raise SessaoVencida(f"GraphQL {r.status}: {str(j)[:160]}")
+    return j["data"]
+
+
+def _tema(p: gringas.Portal, nos: list, start: int = 1) -> list[dict]:
+    """Página (20) da busca fora da empresa, mais recente primeiro."""
+    return ((_gql(p, QUERY_TEMA, {"n": nos, "s": start}).get("researchService") or {}).get("research") or {}).get("results") or []
+
+
+def _series(p: gringas.Portal, ids: list[str]) -> dict:
+    """{id da série: nome} — o título de vários relatórios de macro é só "Brazil"; o nome da série diz o que é."""
+    if not ids:
+        return {}
+    rs = ((_gql(p, QUERY_SERIES, {"v": ids}).get("referenceDataService") or {}).get("publications") or {}).get("results") or []
+    return {x["id"]: x.get("displayName") or "" for x in rs}
+
+
+def _tipo(tema: str, titulo: str) -> str:
+    """Rótulo que a leitura usa para o escopo (fontes/escopo.MACRO_BR e GERAL): macro/estratégia Brasil entra sempre;
+    o que é da região (sem Brasil no título) entra como semanal/estratégia, lido inteiro e aproveitado só o que é Brasil."""
+    brasil = bool(re.search(r"Bra[sz]il|COPOM", titulo, re.I))
+    if tema == "macro":
+        return "Macroeconomic Research - Brazil" + ("" if brasil else " · LatAm Weekly")
+    return "Brazil Equity Strategy" if brasil else "LatAm Equity Strategy"
+
+
 def _carrega(arq, padrao):
     return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else padrao
 
@@ -186,6 +252,24 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
                 ini += len(pag)
                 r = _artigos(p, cid, ini)
                 pag = r[1] if r else []
+        # macro Brasil e estratégia Brasil/LatAm, fora da busca por empresa (12/12/2026)
+        temas = {}
+        for tema, nos in TEMAS.items():
+            ini = 1
+            while True:
+                pag = _tema(p, nos, ini)
+                for d in pag:
+                    dt = _data(d.get("publicationDate", ""))
+                    if not dt or dt < corte or d.get("documentType") not in (None, "Document"):
+                        continue
+                    docs.setdefault(d["id"], d)
+                    temas[d["id"]] = tema
+                datas = [x for x in (_data(d.get("publicationDate", "")) for d in pag) if x]
+                if len(pag) < 20 or not datas or min(datas) < corte or ini > 80:
+                    break
+                ini += len(pag)
+        _serie_de = lambda d: next((x["id"] for x in ((d.get("publications") or {}).get("results") or [])), "")
+        nomes = _series(p, sorted({_serie_de(docs[i]) for i in temas if i not in indice} - {""}))
         for did, d in sorted(docs.items(), key=lambda x: _data(x[1].get("publicationDate", ""))):
             if did in indice:
                 continue
@@ -203,6 +287,9 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
             prim = next((a for a in an if a.get("primary")), an[0] if an else {})
             mr = RATING.search(texto[:2500])
             titulo = " - ".join(x for x in (d.get("title"), d.get("subtitle")) if x)
+            tema, serie = temas.get(did), nomes.get(_serie_de(d), "")
+            if tema and serie and not d.get("subtitle"):           # "Brazil" sozinho -> "Data Watch - Brazil"
+                titulo = serie if (d.get("title") or "").lower() in serie.lower() else f"{serie} - {titulo}"
             data_pub, hora_pub = _quando(d.get("publicationDate", ""))
             reg = {"id": did, "casa": "JPMorgan", "titulo": titulo[:200], "empresa": d.get("title") or "",
                    "analista": prim.get("displayName", ""), "rating": mr.group(1) if mr else "",
@@ -210,10 +297,12 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{did}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_jpm": vistos.get(did, []),
                    "sinopse": (d.get("synopsis") or "")[:400], "fonte_url": PDF_URL.format(id=did)}
+            if tema:
+                reg.update({"tema": tema, "tipo": _tipo(tema, titulo), "serie": serie})
             indice[did] = reg
             _grava(INDICE, indice)                     # grava a cada um: se cair no meio, não perde o que já veio
             novos.append(reg)
-            print(f"  + {reg['data']} [{', '.join(reg['cobertura_jpm'])}] {titulo[:80]} · {npag}p")
+            print(f"  + {reg['data']} [{', '.join(reg['cobertura_jpm']) or tema or ''}] {titulo[:80]} · {npag}p")
     return novos
 
 

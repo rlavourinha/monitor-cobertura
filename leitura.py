@@ -189,6 +189,8 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
             continue
         if _chave(it) in lidos or (casa and it["fonte"] != casa):    # já saiu num catch-up / catch-up de outra casa
             continue
+        if it.get("retro"):       # 12/12/2026: carga retroativa (relatório antigo baixado para o acervo); a janela é pela hora
+            continue              # da coleta, então sem isto uma carga de 30 dias entrava inteira na edição seguinte
         if str(it.get("arquivo") or "").startswith("anexos/"):       # planilha do BTG (12/12/2026): não tem texto para ler;
             planilhas.append(f"{it['fonte']}: {it.get('titulo', '')[:70]}")   # entrava como relatório vazio marcado "completo"
             continue

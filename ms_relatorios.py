@@ -22,7 +22,7 @@ import sys
 from datetime import date, datetime, timedelta
 
 import config
-from fontes import gringas
+from fontes import escopo, gringas
 from jpm_relatorios import ESPELHO, INDICE, TXT, SessaoVencida, _carrega, _grava, _texto_pdf
 
 H = "https://ny.matrix.ms.com"
@@ -56,6 +56,41 @@ def _post_busca(p, consulta: str, tam: int = 50) -> list[dict]:
         except Exception:
             raise SessaoVencida(f"busca MS {r.status} não-JSON duas vezes (login?)")
     return j.get("reportcards") or []
+
+
+# 12/12/2026 (pedido dele: "comece por JPMorgan e Morgan Stanley"): a busca era só por empresa, então macro Brasil e
+# estratégia Brasil/LatAm só entravam quando marcavam um papel da cobertura. A busca do portal não filtra por disciplina
+# (devolve 204); o que funciona é por analista. Os estrategistas de ações e economistas de América Latina saem do
+# cadastro do próprio portal (papel "Equity Strategist" / "Economist"), sem nome fixo no código, e de cada um entra o
+# que é de estratégia/economia e não é de outro país (fontes/escopo.FORA: México, Chile, Peru, Colômbia, Argentina...).
+# Volume medido em 12/11-12/12/2026: ~15 em 30 dias (Brazil Economics, Week Ahead in Latin America quando o assunto é
+# Brasil, Brazil/LatAm Equity Strategy, Stock Guide, Ibovespa Rebalancing, carteira-modelo quando sair).
+TEMA_RX = re.compile(r"Strategy|Economics|Week Ahead|^Brazil\b|Outlook|Model Portfolio|Macro", re.I)
+
+
+def estrategistas(p) -> dict:
+    """{id do analista: 'estrategia' | 'macro'} — América Latina, pelo cadastro do portal."""
+    r = p.ctx.request.get(LOOKUP, timeout=90000)
+    try:
+        autores = next(g for g in r.json() if g.get("type") == "AUTHOR")["sl"]
+    except Exception:
+        raise SessaoVencida(f"lookup MS {r.status}")
+    out = {}
+    for a in autores:
+        if "Latin America" not in (a.get("dn") or ""):
+            continue
+        papel = next((e.get("v") for e in a.get("exl") or [] if e.get("k") == "functionrole"), "") or ""
+        if papel in ("Equity Strategist", "Economist"):
+            out[a["id"]] = "estrategia" if papel == "Equity Strategist" else "macro"
+    return out
+
+
+def _tipo(tema: str, titulo: str) -> str:
+    """Rótulo que a leitura usa para o escopo (fontes/escopo.MACRO_BR e GERAL); mesma regra do jpm_relatorios._tipo."""
+    brasil = bool(re.search(r"Bra[sz]il|Copom|Ibovespa", titulo, re.I))
+    if tema == "macro":
+        return "Macroeconomic Research - Brazil" + ("" if brasil else " · LatAm Weekly")
+    return "Brazil Equity Strategy" if brasil else "LatAm Equity Strategy"
 
 
 def resolver(p, forcar: bool = False) -> dict:
@@ -109,9 +144,24 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
             for c in _post_busca(p, f"date==1M={d0:%d/%m/%Y}..{d1:%d/%m/%Y};(company=={ric})"):
                 docs[c["id"]] = c
                 quem.setdefault(c["id"], []).append(tk)
+        # macro Brasil e estratégia Brasil/LatAm, fora da busca por empresa (12/12/2026)
+        temas = {}
+        for aid, tema in estrategistas(p).items():
+            for c in _post_busca(p, f"date==1M={d0:%d/%m/%Y}..{d1:%d/%m/%Y};(analyst=={aid})"):
+                base = f"{c.get('topic') or ''}: {c.get('hl') or ''}"
+                if not TEMA_RX.search(c.get("topic") or "") or re.search(escopo.FORA, base, re.I):
+                    continue
+                docs.setdefault(c["id"], c)
+                # um relatório assinado por economista e estrategista: vale o assunto ("... Economics" = macro)
+                tp = c.get("topic") or ""
+                temas[c["id"]] = ("macro" if re.search(r"Economics|Week Ahead", tp, re.I) else
+                                  "estrategia" if re.search(r"Strategy|Model Portfolio", tp, re.I) else
+                                  "macro" if re.match(r"Brazil\b", tp, re.I) else tema)
         for uid, c in sorted(docs.items(), key=lambda x: x[1].get("pd", "")):
             data_pub = (c.get("pd") or "")[:10]
             modelo = c.get("pcat1") == "Model" or "xls" in (c.get("dt") or "")
+            if modelo and uid not in quem:          # planilha de estrategista sem papel da cobertura: fica de fora
+                continue
             if modelo:
                 if uid in vistos_mod:
                     continue
@@ -145,10 +195,12 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{uid}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ms": quem.get(uid, []),
                    "sinopse": re.sub(r"\s+", " ", c.get("ab") or "")[:400], "fonte_url": H + (c.get("reportUrl") or "")}
+            if uid in temas:
+                reg.update({"tema": temas[uid], "tipo": _tipo(temas[uid], reg["titulo"])})
             indice[uid] = reg
             _grava(INDICE, indice)
             novos.append(reg)
-            print(f"  + {data_pub} [{', '.join(reg['cobertura_ms'])}] {reg['titulo'][:80]} · {npag}p")
+            print(f"  + {data_pub} [{', '.join(reg['cobertura_ms']) or temas.get(uid, '')}] {reg['titulo'][:80]} · {npag}p")
     est["modelos"] = sorted(vistos_mod)
     _grava(ESTADO, est)
     return novos, mods
