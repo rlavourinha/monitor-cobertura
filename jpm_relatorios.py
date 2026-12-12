@@ -76,6 +76,14 @@ SERIES_ESTRATEGIA = ["9000968",    # Brazil Equity Strategy
                      "9000225",    # LatAm Strategy Dashboards
                      "9000973"]    # LatAm Equity Question Book
 ESTRATEGISTAS = ["O089612"]        # Emy Shayo Cherman (Head of LatAm and Brazil Strategy): pega as notas fora de série
+# Bloco EUA (12/12/2026, pedido dele: "ligue o núcleo no bloco EUA"): macro e estratégia dos EUA/global, só as peças
+# semanais. Volume medido em 12/11-12/12/2026: 15 em 30 dias. De fora, de propósito: Global Data Watch (90 p por semana;
+# ele ficou de decidir), Daily Economic Briefing (16/mês), Federal Reserve NLP Report e os pacotes diários de juros.
+SERIES_EUA = ["33",          # US Weekly Prospects (Michael Feroli, economista-chefe EUA; semanal, ~19 p)
+              "155504",      # The J.P. Morgan View (multi-ativos; semanal, ~16 p)
+              "9002091",     # Global Equity Strategy (Dubravko Lakos-Bujas; ~2 por mês, ~96 p)
+              "470966"]      # Flows & Liquidity (Nikolaos Panigirtzoglou; semanal, ~34 p)
+TIPO_EUA = "EUA: macro e estratégia"
 _FILTRO_BASE = QUERY["variables"]["researchQueryNodeChildren"]      # mesmas exclusões da busca por empresa (e-mail de vendas, modelo...)
 TEMAS = {
     "macro": _FILTRO_BASE + [{"item": "COUNTRY", "operator": "EQUALS", "values": "BR"},
@@ -84,6 +92,8 @@ TEMAS = {
     "estrategia": _FILTRO_BASE + [{"operator": "OR", "children": [
         {"item": "PUBLICATION_ID", "operator": "EQUALS", "values": SERIES_ESTRATEGIA},
         {"item": "PRIMARY_ANALYST", "operator": "EQUALS", "values": ESTRATEGISTAS}]}],
+    # a leitura guarda estes para o bloco EUA das edições da manhã (leitura.EUA_LIDOS); não passam pelo escopo do Brasil
+    "eua": _FILTRO_BASE + [{"item": "PUBLICATION_ID", "operator": "EQUALS", "values": SERIES_EUA}],
 }
 
 
@@ -115,6 +125,8 @@ def _series(p: gringas.Portal, ids: list[str]) -> dict:
 def _tipo(tema: str, titulo: str) -> str:
     """Rótulo que a leitura usa para o escopo (fontes/escopo.MACRO_BR e GERAL): macro/estratégia Brasil entra sempre;
     o que é da região (sem Brasil no título) entra como semanal/estratégia, lido inteiro e aproveitado só o que é Brasil."""
+    if tema == "eua":
+        return TIPO_EUA
     brasil = bool(re.search(r"Bra[sz]il|COPOM", titulo, re.I))
     if tema == "macro":
         return "Macroeconomic Research - Brazil" + ("" if brasil else " · LatAm Weekly")

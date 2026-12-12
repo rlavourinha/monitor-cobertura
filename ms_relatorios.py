@@ -68,13 +68,44 @@ def _post_busca(p, consulta: str, tam: int = 50) -> list[dict]:
 TEMA_RX = re.compile(r"Strategy|Economics|Week Ahead|^Brazil\b|Outlook|Model Portfolio|Macro", re.I)
 
 
-def estrategistas(p) -> dict:
-    """{id do analista: 'estrategia' | 'macro'} — América Latina, pelo cadastro do portal."""
+# Bloco EUA (12/12/2026, pedido dele: "ligue o núcleo no bloco EUA"): macro e estratégia dos EUA/global. Por analista
+# (nome no cadastro do portal) e, de cada um, só as séries abaixo. Volume medido em 12/11-12/12/2026: ~18 em 30 dias.
+# De fora, de propósito: U.S. Data Pulse (23/mês), Global Macro Commentary (diário de juros, 19/mês), podcasts e vídeos.
+EUA_AUTORES = {"Wilson, Michael": r"^US Equity Strategy$",                          # Weekly Warm-up (segunda cedo) e afins
+               "Gapen, Michael": r"^US Economics Weekly$|^Federal Reserve Monitor$"}    # economista-chefe EUA
+EUA_TEXTO = {"Sunday Start": r"^Sunday Start\b"}      # autor em rodízio: busca por texto e fica só a série (campo topic)
+TIPO_EUA = "EUA: macro e estratégia"
+
+
+def _autores(p) -> list:
     r = p.ctx.request.get(LOOKUP, timeout=90000)
     try:
-        autores = next(g for g in r.json() if g.get("type") == "AUTHOR")["sl"]
+        return next(g for g in r.json() if g.get("type") == "AUTHOR")["sl"]
     except Exception:
         raise SessaoVencida(f"lookup MS {r.status}")
+
+
+def eua(p, autores: list, janela: str) -> dict:
+    """{id do relatório: card} das séries do bloco EUA."""
+    out = {}
+    for nome, rx in EUA_AUTORES.items():
+        a = next((x for x in autores if x.get("name") == nome), None)
+        if not a:
+            print(f"  bloco EUA: {nome} não está mais no cadastro do portal", file=sys.stderr)
+            continue
+        for c in _post_busca(p, f"{janela};(analyst=={a['id']})"):
+            if re.search(rx, c.get("topic") or "", re.I):
+                out[c["id"]] = c
+    for termo, rx in EUA_TEXTO.items():
+        for c in _post_busca(p, f"{janela};(text=={termo})"):
+            if re.search(rx, c.get("topic") or "", re.I) and not re.match(r"Podcast|Video", c.get("topic") or "", re.I):
+                out[c["id"]] = c
+    return out
+
+
+def estrategistas(p, autores: list | None = None) -> dict:
+    """{id do analista: 'estrategia' | 'macro'} — América Latina, pelo cadastro do portal."""
+    autores = autores or _autores(p)
     out = {}
     for a in autores:
         if "Latin America" not in (a.get("dn") or ""):
@@ -145,11 +176,16 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                 docs[c["id"]] = c
                 quem.setdefault(c["id"], []).append(tk)
         # macro Brasil e estratégia Brasil/LatAm, fora da busca por empresa (12/12/2026)
-        temas = {}
-        for aid, tema in estrategistas(p).items():
+        temas, autores = {}, _autores(p)
+        for uid, c in eua(p, autores, f"date==1M={d0:%d/%m/%Y}..{d1:%d/%m/%Y}").items():
+            docs.setdefault(uid, c)
+            temas[uid] = "eua"       # a leitura guarda para o bloco EUA das edições da manhã (leitura.EUA_LIDOS)
+        for aid, tema in estrategistas(p, autores).items():
             for c in _post_busca(p, f"date==1M={d0:%d/%m/%Y}..{d1:%d/%m/%Y};(analyst=={aid})"):
                 base = f"{c.get('topic') or ''}: {c.get('hl') or ''}"
                 if not TEMA_RX.search(c.get("topic") or "") or re.search(escopo.FORA, base, re.I):
+                    continue
+                if temas.get(c["id"]) == "eua":
                     continue
                 docs.setdefault(c["id"], c)
                 # um relatório assinado por economista e estrategista: vale o assunto ("... Economics" = macro)
@@ -196,7 +232,7 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ms": quem.get(uid, []),
                    "sinopse": re.sub(r"\s+", " ", c.get("ab") or "")[:400], "fonte_url": H + (c.get("reportUrl") or "")}
             if uid in temas:
-                reg.update({"tema": temas[uid], "tipo": _tipo(temas[uid], reg["titulo"])})
+                reg.update({"tema": temas[uid], "tipo": TIPO_EUA if temas[uid] == "eua" else _tipo(temas[uid], reg["titulo"])})
             indice[uid] = reg
             _grava(INDICE, indice)
             novos.append(reg)

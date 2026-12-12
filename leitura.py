@@ -35,6 +35,12 @@ PNG = LEIT / "png"
 ESTADO = LEIT / "estado.json"
 # catch-up por corretora (08/12/2026, fontes/catchup.py): ids já lidos numa edição de catch-up; a leitura regular pula
 LIDOS = LEIT / "catchup_lidos.json"
+# Bloco EUA (12/12/2026, pedido dele: "ligue o núcleo no bloco EUA"): macro e estratégia dos EUA/global que os coletores
+# marcam com tema "eua" (JPMorgan, Morgan Stanley). Só entram nas edições da MANHÃ (madrugada 06:40; a das 08:48 pega o
+# que chegar depois), num bloco próprio; por isso não seguem a janela da leitura: ficam à espera até uma edição da manhã
+# sair e aí vão para EUA_LIDOS.
+EUA_LIDOS = LEIT / "eua_lidos.json"
+EUA_DIAS = 10        # relatório dos EUA parado há mais que isso não entra mais (edição da manhã que não saiu por dias)
 MATERIAL_MD = config.OUTPUT / "leitura_material.md"
 MATERIAL_JSON = config.OUTPUT / "leitura_material.json"
 BOT = "sellside"   # bot Resumo_Sellside (fontes/telegram.py, "bots"); cai no bot padrão do Monitor se não configurado
@@ -100,7 +106,17 @@ def _indices() -> list[dict]:
     return out
 
 
+def _eua_lidos() -> dict:
+    try:
+        return json.loads(EUA_LIDOS.read_text(encoding="utf-8")) if EUA_LIDOS.exists() else {}
+    except (OSError, ValueError):
+        return {}
+
+
 def _classifica(it: dict, texto: str) -> dict:
+    if it.get("tema") == "eua":     # bloco EUA: não passa pelo escopo do Brasil; a cobertura citada (V, MA, VZ...) vai de aviso
+        cob = [tk for tk, rx in COBERTURA.items() if tk in ("V", "MA", "VZ") and len(re.findall(rx, recorte.corta_avisos(texto)[0], re.I)) >= 2]
+        return {"temas": ["eua"], "setores": [], "cobertura": cob, "fora": False, "eua": True}
     if not it.get("empresa"):   # o índice do BTG às vezes vem sem empresa; o texto começa com "Empresa — título (analista, data)"
         m = re.match(r"\s*([^\n—]{2,60}?) — ", texto[:200])
         if m:
@@ -176,16 +192,22 @@ def _chave(it: dict) -> str:
     return f"{it.get('fonte')}|{it.get('id')}"
 
 
-def montar(desde: str | None = None, ate: str | None = None, casa: str | None = None) -> dict:
-    """casa: catch-up (08/12/2026) = só os relatórios dessa casa (campo fonte) na janela desde a última leitura regular."""
+def montar(desde: str | None = None, ate: str | None = None, casa: str | None = None, eua: bool = False) -> dict:
+    """casa: catch-up (08/12/2026) = só os relatórios dessa casa (campo fonte) na janela desde a última leitura regular.
+    eua: edição da manhã = traz também os relatórios do bloco EUA que ainda não saíram (ver EUA_LIDOS)."""
     est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     lidos = _lidos()
     desde = desde or est.get("ultima") or (date.today() - timedelta(days=1)).isoformat() + " 19:00"
     ate = ate or datetime.now().strftime("%Y-%m-%d %H:%M:%S")     # com segundos (08/12/2026): "07:37:07" > "07:37" ficava de fora
     itens, planilhas = [], []
+    eua_lidos = _eua_lidos()
+    eua_piso = (datetime.now() - timedelta(days=EUA_DIAS)).strftime("%Y-%m-%d")
     for it in _indices():
         col = it.get("coletado") or ""
-        if not (desde < col <= ate):
+        if it.get("tema") == "eua":
+            if not eua or casa or col > ate or col < eua_piso or _chave(it) in eua_lidos:
+                continue
+        elif not (desde < col <= ate):
             continue
         if _chave(it) in lidos or (casa and it["fonte"] != casa):    # já saiu num catch-up / catch-up de outra casa
             continue
@@ -200,7 +222,10 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
         it["arquivo"] = str(it.pop("_txt"))  # íntegra no disco: o modelo lê com Read quando o trecho do material vier cortado
         # autorização de 26/11/2026: aviso legal não se lê (corta onde começa); relatório genérico longo fica com o
         # começo + as páginas da cobertura. O modelo lê a cópia recortada, não o original.
-        texto, notas = recorte.recorta(texto, RELEVANCIA, diario=it.get("diario", False))
+        if it.get("eua"):     # bloco EUA: o relatório inteiro, só sem os avisos legais (não recorta pelas páginas da cobertura)
+            texto, n1 = recorte.corta_avisos(texto); notas = [n1] if n1 else []
+        else:
+            texto, notas = recorte.recorta(texto, RELEVANCIA, diario=it.get("diario", False))
         it["texto"], it["recorte"] = texto, notas
         if notas:
             RECORTES.mkdir(parents=True, exist_ok=True)
@@ -210,7 +235,7 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
         itens.append(it)
     itens.sort(key=lambda i: (i.get("fora", False), not i.get("destaque"), i.get("fonte"), i.get("titulo", "")))
     # material em Markdown
-    ordem = ["cobertura", "fiscal", "juros", "inflacao", "atividade", "emprego", "cambio", "fluxo", "credito", "commodities", "setores", "outros"]
+    ordem = ["cobertura", "fiscal", "juros", "inflacao", "atividade", "emprego", "cambio", "fluxo", "credito", "commodities", "setores", "outros", "eua"]
     por_tema: dict[str, list] = {}
     for it in itens:
         if it["fora"]:
@@ -233,14 +258,17 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
         lst = por_tema.get(tema)
         if not lst:
             continue
-        md.append(f"## {tema}  (gráfico sugerido: {GRAFICO_POR_TEMA.get(tema, 'setor/papel conforme o caso')})"); md.append("")
+        if tema == "eua":
+            md.append("## eua  (BLOCO EUA: macro e estratégia dos Estados Unidos e global; um bloco só, o último, sem gráfico; não misturar com os blocos do Brasil)"); md.append("")
+        else:
+            md.append(f"## {tema}  (gráfico sugerido: {GRAFICO_POR_TEMA.get(tema, 'setor/papel conforme o caso')})"); md.append("")
         for it in lst:
             tag = (" ★" if it.get("destaque") else "") + (" [DIÁRIO/SEMANAL: use só o que trata da cobertura, dos setores dela ou do macro Brasil]" if it.get("diario") else "")
             extra = " · ".join(x for x in [_pub(it), it.get("analista") or "", it.get("rating") or "", ", ".join(it.get("cobertura", [])), ", ".join(it.get("setores", []))] if x)
             md.append(f"- [{it['fonte']}] **{it.get('empresa', '')}** — {it.get('titulo', '')}{tag}  ({extra})  id={it.get('id')}")
             if it["texto"]:
                 # regra de 13/11/2026: o digest sai do relatório inteiro; o material diz de onde veio cada texto
-                lim = 12000 if it.get("destaque") or it.get("diario") else 3000
+                lim = 12000 if it.get("destaque") or it.get("diario") or it.get("eua") else 3000
                 completo = it["fonte"] == "BTG" or it["texto"].startswith("FONTE: PDF completo")
                 origem = ("PDF completo" if completo else
                           # 12/12/2026: relatório do BBA sem PDF (Talking Points, Week Ahead): a página é o documento todo
@@ -261,7 +289,8 @@ def montar(desde: str | None = None, ate: str | None = None, casa: str | None = 
     MATERIAL_MD.write_text("\n".join(md), encoding="utf-8")
     MATERIAL_JSON.write_text(json.dumps({"desde": desde, "ate": ate, "casa": casa, "itens": [{k: v for k, v in i.items() if k != "texto"} for i in itens]},
                                         ensure_ascii=False, indent=1), encoding="utf-8")
-    return {"desde": desde, "ate": ate, "n": len(itens), "btg": n_btg, "bba": n_bba, "bradesco": n_bdx, "globais": n_glob, "fora": len(fora), "temas": {t: len(v) for t, v in por_tema.items()}}
+    return {"desde": desde, "ate": ate, "n": len(itens), "btg": n_btg, "bba": n_bba, "bradesco": n_bdx, "globais": n_glob, "fora": len(fora),
+            "eua": len(por_tema.get("eua") or []), "temas": {t: len(v) for t, v in por_tema.items()}}
 
 
 # ----------------------------------------------------------------------------------------------------- gráficos
@@ -697,6 +726,12 @@ def enviar(arq: str, sem_telegram: bool = False, sem_push: bool = False, catchup
         except Exception:
             ultima = ""
         ESTADO.write_text(json.dumps({"ultima": ultima or datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "data": digest["data"]}), encoding="utf-8")
+        eua = [it for it in _itens_material() if it.get("eua")]
+        if eua:               # bloco EUA saiu nesta edição: não volta na próxima manhã
+            L, agora = _eua_lidos(), datetime.now()
+            L.update({_chave(it): agora.strftime("%Y-%m-%d %H:%M") for it in eua})
+            corte = (agora - timedelta(days=EUA_DIAS + 20)).strftime("%Y-%m-%d")
+            EUA_LIDOS.write_text(json.dumps({k: v for k, v in L.items() if v >= corte}, ensure_ascii=False, indent=1), encoding="utf-8")
     push = "pulado"
     if not sem_push:
         def git(*a):

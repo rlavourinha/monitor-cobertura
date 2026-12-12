@@ -101,6 +101,14 @@ Regras:
   dado não sustenta a casa; o que muda para as teses da cobertura).
 - {GRAFICO}
 - LatAm ex-Brasil e renda fixa ficam fora.
+- BLOCO EUA (pedido de 12/12/2026): se o material trouxer a seção "## eua" (macro e estratégia dos Estados Unidos e global:
+  US Weekly Prospects, The J.P. Morgan View, Global Equity Strategy, Flows & Liquidity, US Equity Strategy, US Economics
+  Weekly, Federal Reserve Monitor, Sunday Start), faça com ela UM bloco só, o ÚLTIMO, além dos blocos acima (não conta no
+  limite), com o título "EUA · macro e estratégia", "grafico": null e até ~1500 caracteres: <i>O que dizem.</i> por casa e
+  relatório (atividade, inflação, Fed e juros, ações: lucro, múltiplo, posicionamento e fluxo; números e onde as casas
+  divergem) e <i>Nossa leitura.</i> (o que muda para o Brasil via juro, dólar e fluxo, e para V, MA e VZ quando o relatório
+  tratar delas). Leia cada relatório dessa seção INTEIRO pelo arquivo de "[íntegra: ...]". Nada dessa seção vai para os
+  blocos do Brasil, e sem a seção não há bloco EUA.
 - DIÁRIOS E SEMANAIS (marcados [DIÁRIO/SEMANAL]: Morning Bytes/Checkup, Fast Lane, Don't Miz, Daily Roadmap, Talking Points,
   Weekly Brief...) ENTRAM (pedido de 02/12/2026): tire deles só o que trata de empresa da cobertura, setor dela ou macro Brasil e
   junte ao bloco da empresa/setor/macro correspondente, citando a casa e o nome do diário; nunca um bloco "diário" e nunca o resto do diário.
@@ -265,7 +273,8 @@ def parte_jornais(edicao: str, novos: bool, extra_prompt: str, sem_claude: bool,
 
 def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool, min_escopo: int = 0,
                    casa: str | None = None) -> str:
-    r = leitura.montar(casa=casa)
+    # bloco EUA só nas edições da manhã (12/12/2026); fora delas os relatórios ficam à espera
+    r = leitura.montar(casa=casa, eua=edicao in ("madrugada", "manhã") and not casa)
     n = r.get("n", 0)
     if n == 0:
         return "Sell-side: nada novo"
