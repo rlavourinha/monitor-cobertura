@@ -64,7 +64,7 @@ FORA = (r"LatAm ex-Bra[sz]il|\bChile\b|Chilean|Argentin|Colombia|\bPeru\b|\bMexi
 GERAL = (r"\bDaily\b|\bMorning\b|Fast Lane|Oil Column|Don'?t Miz|Earlybird|Roadmap|Briefing|Talking Points|"
          r"Evening Edition|\bWeekly\b|Week Ahead|Weekly Brief|Pulse Check|Pocket Guide|Market Data Monitor|"
          r"Charts? of the Week|Catch-?Up|Watts Up|Call to Action|Macro Thoughts|Semanal|Channel #|News Wall|"
-         r"\bStrategy\b|Best Ideas|Top Picks")
+         r"\bStrategy\b|Best Ideas|Top Picks|Financial Espresso")      # Financial Espresso: diário de financeiras do UBS (12/12/2026)
 RENDA_FIXA = r"Deb[êe]ntures?|Bonds Weekly|Fixed Income|Credit Research|Credit Market|Renda Fixa"
 
 

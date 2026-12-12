@@ -39,8 +39,10 @@ MODELOS = PDFS / "modelos"
 RATING = re.compile(r"\((Buy|Neutral|Sell|Not Rated)\)")
 
 
-def _busca(p, ric: str, lim: int = 25, so_modelo: bool = False) -> list[dict]:
-    filtros = {"focus": ["company"], "primaryIssuerRicCode": [ric]}
+def _busca(p, ric: str, lim: int = 25, so_modelo: bool = False, citado: bool = False) -> list[dict]:
+    """citado=True (12/12/2026): tudo o que MARCA o papel, não só o relatório da empresa. A busca só "de empresa" deixava
+    de fora os setoriais e diários do UBS (Brazilian Banks, Retail Daily, Financial Espresso), que as outras casas trazem."""
+    filtros = {"ric": [ric]} if citado else {"focus": ["company"], "primaryIssuerRicCode": [ric]}
     if so_modelo:
         filtros["fileType"] = ["ZIP"]
     corpo = {"filters": {"andFilters": filtros}, "notFilters": {"researchTypeCode": ["PT.PACKAGE"]}}
@@ -171,6 +173,14 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
                     continue
                 docs[d["wireId"]] = d
                 quem.setdefault(d["wireId"], []).append(tk)
+            for d in _busca(p, ric, 40 if dias <= 7 else 100, citado=True):      # setoriais e diários que citam o papel
+                if (d.get("pubDate") or "")[:10] < corte:
+                    continue
+                if (d.get("fileType") or "").upper() == "ZIP" or "Company Model" in (d.get("title") or ""):
+                    continue                                   # modelo só pela busca da empresa (não baixar o de outro papel)
+                docs[d["wireId"]] = d
+                if tk not in quem.setdefault(d["wireId"], []):
+                    quem[d["wireId"]].append(tk)
         for wid, d in sorted(docs.items(), key=lambda x: x[1].get("pubDate") or ""):
             if wid in indice or not _arquivo(d).endswith(".pdf"):
                 continue
@@ -186,15 +196,17 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
             (PDFS / f"{wid}.pdf").write_bytes(dados)
             (TXT / f"{wid}.txt").write_text("FONTE: PDF completo\n\n" + texto, encoding="utf-8")
             titulo = d.get("distributionTitle") or d.get("title") or ""
-            mr = RATING.search(titulo) or RATING.search(texto[:2500])
             ric = d.get("ric")
+            varios = isinstance(ric, list) and len(ric) > 1          # setorial/diário: o "(Buy)" do texto é de uma das empresas
+            mr = None if varios else (RATING.search(titulo) or RATING.search(texto[:2500]))
+            ric1 = (ric[0] if ric else "") if isinstance(ric, list) else (ric or "")
             ric = ", ".join(ric) if isinstance(ric, list) else (ric or "")          # o UBS às vezes manda lista
             reg = {"id": wid, "casa": "UBS", "titulo": titulo[:200], "empresa": ric[:80],
                    "analista": d.get("primaryAnalystName") or d.get("author") or "", "rating": mr.group(1) if mr else "",
                    "data": data_pub or (d.get("pubDate") or "")[:10], "hora": hora_pub, "paginas": npag, "chars": len(texto),
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{wid}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ubs": quem.get(wid, []),
-                   "fonte_url": f"{N}/feed/stream/company/{d.get('ric')}/latest/company-research/article/research/{wid}"}
+                   "fonte_url": f"{N}/feed/stream/company/{ric1}/latest/company-research/article/research/{wid}"}
             indice[wid] = reg
             _grava(INDICE, indice)
             novos.append(reg)
