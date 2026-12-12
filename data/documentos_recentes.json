@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-11T19:54",
+"atualizado": "2026-12-11T23:34",
 "documentos": [
+{
+"id": "CVM:1600283",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-11",
+"hora": "23:30",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Cancelamento de ações em Tesouraria",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600283",
+"visto_em": "2026-12-11T23:34"
+},
 {
 "id": "CVM:1600219",
 "ticker": "BBAS3",
