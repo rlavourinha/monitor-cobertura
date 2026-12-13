@@ -32,7 +32,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
-from jpm_relatorios import ESPELHO, INDICE, TXT, _carrega, _grava, _texto_pdf
+from jpm_relatorios import ESPELHO, INDICE, TXT, _carrega, _grava, _texto_pdf, _tipo
 
 PDFS = config.RAIZ.parent / "research-pdfs" / "bofa"
 MODELOS = PDFS / "modelos"
@@ -100,6 +100,7 @@ def registrar(lista: dict) -> list[dict]:
             continue
         tks = sorted({_cob(t) for t in it.get("tickers", [])})
         titulo = " - ".join(x for x in (it.get("titulo"), it.get("subtitulo")) if x)[:200]
+        tema = it.get("tema") if it.get("tema") in ("macro", "estrategia", "eua") else ""   # 12/12/2026: página do analista
         if dados[:4] != b"%PDF":                       # modelo (Excel) ou outro anexo: guarda, não entra na leitura
             MODELOS.mkdir(parents=True, exist_ok=True)
             ext = ".xlsx" if dados[:2] == b"PK" else ".bin"
@@ -114,17 +115,19 @@ def registrar(lista: dict) -> list[dict]:
         texto, npag = _texto_pdf(dados)
         (PDFS / f"{it['id']}.pdf").write_bytes(dados)
         (TXT / f"{rid}.txt").write_text("FONTE: PDF completo\n\n" + texto, encoding="utf-8")
-        mr = RATING.search(texto[:4000])
-        reg = {"id": rid, "casa": "BofA", "titulo": titulo, "empresa": it.get("titulo", ""),
+        mr = None if (tema and not tks) else RATING.search(texto[:4000])   # macro/estratégia não tem recomendação
+        reg = {"id": rid, "casa": "BofA", "titulo": titulo, "empresa": "" if (tema and not tks) else it.get("titulo", ""),
                "analista": it.get("analista", ""), "rating": mr.group(1).title() if mr else "",
                "data": it.get("data", ""), "hora": _hora24(it.get("hora", "")), "hora_fuso": "portal", "paginas": npag, "chars": len(texto),
                "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{it['id']}.pdf",
                "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_bofa": tks,
                "fonte_url": f"BofA Mercury id {it['id']}"}        # nunca o link (tem token)
+        if tema:                                       # mesmos campos do JPMorgan e do Morgan Stanley: a leitura decide o bloco
+            reg.update(tema=tema, tipo=_tipo(tema, titulo), serie=it.get("serie") or it.get("titulo", ""))
         indice[rid] = reg
         _grava(INDICE, indice)                         # grava a cada um: se cair no meio, não perde o que já veio
         novos.append(reg)
-        print(f"  + {reg['data']} [{', '.join(tks)}] {titulo[:80]} · {npag}p")
+        print(f"  + {reg['data']} [{', '.join(tks) or tema}] {titulo[:80]} · {npag}p")
     return novos
 
 

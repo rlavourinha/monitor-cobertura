@@ -53,6 +53,56 @@ async function lista(tk) {
   return out;
 }
 
+// Macro e estratégia FORA da busca por empresa (12/12/2026, pedido: "algo como o David Beker"). A página do analista (ou
+// da equipe) lista os 10 mais recentes (25 na de estratégia dos EUA); só entram as SÉRIES abaixo, o resto é convite de
+// call, calendário e nota de mesa. tema macro/estrategia = blocos do Brasil; tema eua = bloco EUA das edições da manhã.
+// Nomes conferidos no portal em 12/12/2026 (busca por analista devolve "Sobrenome, Nome"; nome errado vira busca por texto).
+const AN = n => { const k = encodeURIComponent(n).replace(/%20/g, '+');
+  return '/researchlibrary/non-equityanalyst?keyword=' + k + '&themeName=' + k + '&issuerId=0&hasOtherVersion=false&header=&businessType=Equity&themeType=NonEquityAnalyst&secondaryTicker='; };
+const TEMAS = [
+  {nome: 'Beker, David', url: AN('Beker, David'), regras: [[/^Brazil Watch$|^BofA Brazil Activity|^Brazil (Economic|Viewpoint)/i, 'macro'],
+    [/^LatAm Equity Strategy$|^LatAm Equity Quant$/i, 'estrategia']]},
+  {nome: 'Hartnett, Michael', url: AN('Hartnett, Michael'), regras: [[/^The Flow Show$|^Global Fund Manager Survey$|^The Thundering Word$/i, 'eua']]},
+  {nome: 'US Economics', url: AN('US Economics'), regras: [[/^US Economic Weekly$|^US Watch$/i, 'eua']]},
+  {nome: 'US Equity Strategy', url: '/researchlibrary/us-equity-strategy', regras: [[/^Strategy Snippet$|^US Equity Strategy|Equity Client Flow Trends$/i, 'eua']]},
+];
+
+async function listaTema(t) {
+  const r = await fetch(location.origin + t.url, {credentials: 'include'});
+  if (r.url.includes('login')) throw new Error('login');
+  const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+  const tx = e => (e.textContent || '').replace(/\s+/g, ' ').trim();
+  const lidos = []; let cur = null;
+  // a página vem em ordem de documento: link do relatório (série), subtítulo (.white-text), autor (a), tamanho (.grey-text), data (.dark-grey-text)
+  for (const e of d.querySelectorAll('[onclick*="htmlIconClickOnCachedPortlet"], .white-text, .grey-text, .dark-grey-text, a')) {
+    const id = ((e.getAttribute('onclick') || '').match(/htmlIconClickOnCachedPortlet\('(\d+)'/) || [])[1];
+    if (id) {
+      if (!cur || cur.id !== id) { if (cur && cur.data) lidos.push(cur); cur = {id, titulo: '', subtitulo: '', analista: '', paginas_portal: '', data: '', hora: ''}; }
+      if (!cur.titulo) cur.titulo = tx(e.querySelector('.bold-text') || e);
+      continue;
+    }
+    if (!cur) continue;
+    const c = String(e.className || '');
+    if (/dark-grey-text/.test(c)) {
+      const m = tx(e).match(/(\d{2})-([A-Z][a-z]{2})-(\d{4}) (\d{2}:\d{2}:\d{2} [AP]M)/);
+      if (m && !cur.data) { cur.data = `${m[3]}-${MES[m[2]]}-${m[1]}`; cur.hora = m[4]; }
+    } else if (/white-text/.test(c)) { if (!cur.subtitulo) cur.subtitulo = tx(e); }
+    else if (/grey-text/.test(c)) { if (!cur.paginas_portal) cur.paginas_portal = tx(e); }
+    else if (e.tagName === 'A' && !cur.analista && !cur.data && /^[A-Z]/.test(tx(e)) && tx(e).length < 40) cur.analista = tx(e);
+  }
+  if (cur && cur.data) lidos.push(cur);
+  const out = [], vistos = new Set();
+  for (const it of lidos) {
+    if (vistos.has(it.id)) continue;
+    vistos.add(it.id);
+    const regra = t.regras.find(([rx]) => rx.test(it.titulo));
+    if (!regra) continue;
+    it.tema = regra[1]; it.serie = it.titulo; it.fonte_tema = t.nome;
+    out.push(it);
+  }
+  return {lidos: vistos.size, itens: out};
+}
+
 async function linkPdf(id) {
   const r = await fetch(PROXY + 'getPdfUrl&_SearchProxyPortlet_WAR_rlapp_portlet_pid=' + id, {method: 'POST', credentials: 'include'});
   const u = (await r.text()).trim();
@@ -89,11 +139,24 @@ async function linkPdf(id) {
   await Promise.all([trabalhador(), trabalhador(), trabalhador(), trabalhador()]);
   const sem = TICKERS.filter(t => cobertos[t] === 0);
   if (sem.length) erros.push('sem relatórios no BofA: ' + sem.join(', '));
+  let temas = 0;
+  if (!erros.some(e => e.includes('login'))) for (const t of TEMAS) {           // macro e estratégia (Brasil e EUA)
+    try {
+      const r = await listaTema(t);
+      if (!r.lidos) erros.push('tema sem relatórios (página mudou?): ' + t.nome);
+      for (const it of r.itens) {
+        if (it.data < corte) continue;
+        if (itens[it.id]) { itens[it.id].tema = it.tema; itens[it.id].serie = it.serie; continue; }   // já veio por empresa: só marca
+        it.tickers = [];
+        itens[it.id] = it; temas++;
+      }
+    } catch (e) { erros.push('tema ' + t.nome + ': ' + String(e).slice(0, 60)); }
+  }
   for (const it of Object.values(itens)) {
     try { it.pdf = await linkPdf(it.id); } catch (e) { it.pdf = ''; }
   }
   sessionStorage.setItem('bofa_lista', JSON.stringify({gerado: new Date().toISOString(), dias: DIAS, erros, itens: Object.values(itens)}));
   sessionStorage.setItem('bofa_status', JSON.stringify({fim: true, feitas: TICKERS.length, total: TICKERS.length,
-    itens: Object.keys(itens).length, com_pdf: Object.values(itens).filter(x => x.pdf).length, erros}));
+    itens: Object.keys(itens).length, temas, com_pdf: Object.values(itens).filter(x => x.pdf).length, erros}));
 })();
 ({iniciado: true, empresas: TICKERS.length});
