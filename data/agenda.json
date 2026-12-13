@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12 06:10",
+ "atualizado": "2026-12-13 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,30 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-09",
-   "hora": "11:30",
-   "area": "micro",
-   "pais": "BR",
-   "quem": "BBAS3",
-   "evento": "Investor Day 2026",
-   "status": "confirmada",
-   "peso": 2,
-   "fonte": "documento da empresa",
-   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596905"
-  },
-  {
-   "data": "2026-12-09",
-   "hora": "16:00",
-   "area": "macro",
-   "pais": "EUA",
-   "quem": "Fed",
-   "evento": "FOMC: decisão de juros + projeções",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "Federal Reserve",
-   "link": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
   {
    "data": "2026-12-10",
    "hora": "09:00",
