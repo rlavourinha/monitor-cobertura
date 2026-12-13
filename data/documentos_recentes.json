@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-13T00:04",
+"atualizado": "2026-12-13T07:05",
 "documentos": [
 {
 "id": "CVM:1600284",
@@ -1589,13 +1589,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "21:02",
 "categoria": "Documentos de Oferta de Distribuição Pública",
 "form": null,
 "titulo": "Aviso ao Mercado",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596273",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596273&numSequencia=1120979&numVersao=1",
 "visto_em": "2026-12-02T21:04"
 },
 {
@@ -1603,13 +1603,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "20:57",
 "categoria": "Escrituras e aditamentos de debêntures",
 "form": null,
 "titulo": "Escritura da 12ª Emissão de Debêntures",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596272",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596272&numSequencia=1120978&numVersao=1",
 "visto_em": "2026-12-02T21:04"
 },
 {
@@ -1617,13 +1617,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "20:12",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
-"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance; Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596239",
+"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance||Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596239&numSequencia=1120945&numVersao=2",
 "visto_em": "2026-12-02T20:14"
 },
 {
@@ -1631,13 +1631,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "19:56",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
-"titulo": "AGE",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596237",
+"titulo": "Assembleia (ata/edital) · AGE",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596237&numSequencia=1120943&numVersao=1",
 "visto_em": "2026-12-02T20:04"
 },
 {
@@ -1659,13 +1659,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "19:49",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
-"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance; Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596235",
+"titulo": "Aprovação de novo Plano de Outorga de Ações de Performance||Autorização aos administradores da Companhia para praticarem todos os atos necessários à implementação do novo Plano de Outorga de Ações de Performance, caso aprovado",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596235&numSequencia=1120941&numVersao=1",
 "visto_em": "2026-12-02T19:54"
 },
 {
@@ -1799,13 +1799,13 @@
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "16:54",
 "categoria": "Contratos de Indenidade",
 "form": null,
 "titulo": "Márcio Hamilton Ferreira",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596022",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596022&numSequencia=1120728&numVersao=1",
 "visto_em": "2026-12-02T16:54"
 },
 {
@@ -1841,13 +1841,13 @@
 "ticker": "ITUB4",
 "nome": "Itaú Unibanco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "10:53",
 "categoria": "Ato Homologatório emitido pelo Banco Central",
 "form": null,
 "titulo": "Eleição de Diretor(a)",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595825",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595825&numSequencia=1120531&numVersao=1",
 "visto_em": "2026-12-02T10:54"
 },
 {
@@ -1855,13 +1855,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-02",
 "hora": "08:27",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "12ª Emissão de Debêntures",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1595779",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1595779&numSequencia=1120485&numVersao=1",
 "visto_em": "2026-12-02T08:34"
 },
 {
