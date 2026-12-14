@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T19:04",
+"atualizado": "2026-12-14T19:14",
 "documentos": [
+{
+"id": "CVM:1600692",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "19:06",
+"categoria": "Comunicação sobre Transação entre Partes Relacionadas",
+"form": null,
+"titulo": "Contrato de Licenciamento de Uso de Marca",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600692",
+"visto_em": "2026-12-14T19:14"
+},
 {
 "id": "CVM:1600689",
 "ticker": "TIMS3",
