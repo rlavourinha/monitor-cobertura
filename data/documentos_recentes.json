@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T19:24",
+"atualizado": "2026-12-14T19:54",
 "documentos": [
+{
+"id": "CVM:1600706",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "19:45",
+"categoria": "Relatório Proventos",
+"form": null,
+"titulo": "Relatório Proventos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600706",
+"visto_em": "2026-12-14T19:54"
+},
 {
 "id": "CVM:1600700",
 "ticker": "PSSA3",
