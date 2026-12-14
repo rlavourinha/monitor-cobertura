@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T18:24",
+"atualizado": "2026-12-14T18:44",
 "documentos": [
+{
+"id": "CVM:1600602",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:40",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600602",
+"visto_em": "2026-12-14T18:44"
+},
+{
+"id": "CVM:1600598",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:39",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio; Aprovação da proposta de orçamento anual da Companhia para o ano de 2027; Aprovação do orçamento do Comitê de Auditoria Estatutário para o ano de 2027 e da Auditoria Interna da Companhia; Aprovação da revisão da Política de Gestão de Continuidade de Negócios",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600598",
+"visto_em": "2026-12-14T18:44"
+},
 {
 "id": "CVM:1600580",
 "ticker": "VIVT3",
