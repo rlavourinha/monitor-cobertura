@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-13",
+ "gerado": "2026-12-14",
  "empresas": {
   "NU": {
    "moeda": "USD",
@@ -18,7 +18,7 @@
      "saldo_valor": 0,
      "saldo_em": "2026-12-08",
      "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426003326/nu20260604_6k.htm",
-     "nota": "Ações classe A, 12 meses. 6-K de 08/12/2026 informa que foi totalmente utilizado (US$1,0 bi); até 30/06/2026 foram 40.659.600 ações / US$500,4 mi, sem compras no 3T26."
+     "nota": "Ações classe A, 12 meses (release datado de 04/06/2026; o 6-K de 08/12/2026 cita o anúncio como 03/06/2026). 6-K de 08/12/2026 informa que foi totalmente utilizado (US$1,0 bi); até 30/06/2026 foram 40.659.600 ações / US$500,4 mi, sem compras no 3T26."
     },
     {
      "anuncio": "2026-12-08",
@@ -1340,6 +1340,6 @@
    "nota": "Material só traz o sumário e as declarações prospectivas dos 20-F de 2023 e 2024 (cortado antes do Item 16E e das notas de patrimônio/ações em tesouraria); nenhum programa nem execução de recompra pôde ser extraído. 20-F de 2025 e 6-Ks não estão no material."
   }
  },
- "_hash": "ebfef34776e1420ff1206529dc73d06e3b0803879da561c801585e1be64f5ac0",
+ "_hash": "548cabc5a46c21884d237c68b40b964d859e669577ea307059bbb08f06c94a64",
  "_doc": "Recompra das globais (SEC: 10-Q/10-K mensal, 20-F Item 16E, 6-K), lida pelo Opus em recompra_globais.py. Programas e execução por período, com o link do arquivamento."
 }

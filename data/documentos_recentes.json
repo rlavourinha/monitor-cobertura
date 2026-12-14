@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T00:04",
+"atualizado": "2026-12-14T07:05",
 "documentos": [
 {
 "id": "CVM:1600284",
@@ -1393,13 +1393,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "20:15",
 "categoria": "Comunicação sobre Transação entre Partes Relacionadas",
 "form": null,
 "titulo": "Transações entre Partes Relacionadas - Banco Votorantim S.A.",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596794",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596794&numSequencia=1121500&numVersao=1",
 "visto_em": "2026-12-03T20:24"
 },
 {
@@ -1421,13 +1421,13 @@
 "ticker": "ITUB4",
 "nome": "Itaú Unibanco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "18:28",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Letras Financeiras Subordinadas Perpétuas",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596674",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596674&numSequencia=1121380&numVersao=1",
 "visto_em": "2026-12-03T18:34"
 },
 {
@@ -1435,13 +1435,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "18:11",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Recompra de Letras Financeiras",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596596",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596596&numSequencia=1121302&numVersao=1",
 "visto_em": "2026-12-03T18:14"
 },
 {
@@ -1449,13 +1449,13 @@
 "ticker": "IRBR3",
 "nome": "IRB (Re)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "18:09",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Deliberar acerca da eleição de membro suplente do Presidente do CA, conforme voto da União na qualidade de titular da Golden Share, para completar o mandato unificado em curso",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596593",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596593&numSequencia=1121299&numVersao=2",
 "visto_em": "2026-12-03T18:14"
 },
 {
@@ -1491,13 +1491,13 @@
 "ticker": "INTR",
 "nome": "Inter & Co",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "18:02",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Emissa~o de Letras Financeiras",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596588",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596588&numSequencia=1121294&numVersao=1",
 "visto_em": "2026-12-12T13:02"
 },
 {
@@ -1519,13 +1519,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "17:08",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Renúncia de Diretor",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596554",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596554&numSequencia=1121260&numVersao=2",
 "visto_em": "2026-12-03T17:14"
 },
 {
@@ -1533,13 +1533,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "16:45",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596548",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596548&numSequencia=1121254&numVersao=2",
 "visto_em": "2026-12-03T16:54"
 },
 {
@@ -1547,13 +1547,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-03",
 "hora": "16:35",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Eleição de Diretor(es)",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596541",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596541&numSequencia=1121247&numVersao=2",
 "visto_em": "2026-12-03T16:44"
 },
 {

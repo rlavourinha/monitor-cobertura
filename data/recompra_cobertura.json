@@ -1,6 +1,6 @@
 {
 "_doc": "Recompra da cobertura: documentos de programa (IPE/PDF) e ações em tesouraria por trimestre (ITR/DFP, composição do capital). recompra_cobertura.py; programa vigente lido pelo Opus em recompra_programas.py.",
-"atualizado": "2026-12-07T07:05",
+"atualizado": "2026-12-14T07:05",
 "anos": [
 2024,
 2025,
@@ -831,6 +831,24 @@
 "data_aprovacao": "2026-06-01",
 "acoes_circulacao": null,
 "acoes_tesouraria": 2080900.0,
+"valor_autorizado": null,
+"qtd_executada": null,
+"valor_executado": null,
+"texto_ok": true
+},
+{
+"tk": "MATD3",
+"data": "2026-12-11",
+"tipo": "cancelamento",
+"assunto": "Cancelamento de ações em Tesouraria",
+"categoria": "Fato Relevante",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600283&numSequencia=1124989&numVersao=1",
+"qtd_autorizada": null,
+"pct_float": null,
+"prazo_meses": null,
+"data_aprovacao": null,
+"acoes_circulacao": null,
+"acoes_tesouraria": null,
 "valor_autorizado": null,
 "qtd_executada": null,
 "valor_executado": null,
