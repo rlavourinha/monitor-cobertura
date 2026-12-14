@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T18:04",
+"atualizado": "2026-12-14T18:14",
 "documentos": [
+{
+"id": "CVM:1600572",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:09",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Distribuição de Juros Sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600572",
+"visto_em": "2026-12-14T18:14"
+},
+{
+"id": "SEC:0001403161-26-000172",
+"ticker": "V",
+"nome": "Visa",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-14",
+"hora": "18:07",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Mcinerney Ryan (Chief Executive Officer): doação de 16,820 ações",
+"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000172/xslF345X06/form4.xml",
+"visto_em": "2026-12-14T18:14"
+},
+{
+"id": "CVM:1600571",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:06",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Examinar, discutir e deliberar sobre os seguintes assuntos: (i) aprovar a declaração e pagamento de juros sobre capital próprio;; (ii) autorizar os diretores da Companhia a praticar todos os atos necessários para efetivar o quanto aprovado na presente reunião.",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600571",
+"visto_em": "2026-12-14T18:14"
+},
 {
 "id": "CVM:1600561",
 "ticker": "SANB11",
