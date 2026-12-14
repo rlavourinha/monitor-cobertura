@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T15:54",
+"atualizado": "2026-12-14T18:04",
 "documentos": [
+{
+"id": "CVM:1600561",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:00",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Mapa Sintético Consolidado",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600561",
+"visto_em": "2026-12-14T18:04"
+},
 {
 "id": "CVM:1600456",
 "ticker": "BBAS3",
