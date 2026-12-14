@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T18:54",
+"atualizado": "2026-12-14T19:04",
 "documentos": [
+{
+"id": "CVM:1600689",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "19:00",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600689",
+"visto_em": "2026-12-14T19:04"
+},
+{
+"id": "CVM:1600660",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:58",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600660",
+"visto_em": "2026-12-14T19:04"
+},
+{
+"id": "CVM:1600608",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:54",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "(1) Avaliação sobre a proposta de pagamento de juros sobre o capital próprio da Companhia;; (2) Apresentação sobre a metodologia utilizada para avaliação anual de impairment da Companhia; e; (3) Apresentação sobre os trabalhos internos relacionados à norma IFRS 18.",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600608",
+"visto_em": "2026-12-14T19:04"
+},
 {
 "id": "CVM:1600604",
 "ticker": "VIVT3",
