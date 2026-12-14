@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14 06:10",
+ "atualizado": "2026-12-14 17:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -1889,6 +1889,18 @@
    "peso": 2,
    "fonte": "BEA",
    "link": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "data": "2027-05-28",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "PSSA3",
+   "evento": "Formulário de Referência",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-05-31",
