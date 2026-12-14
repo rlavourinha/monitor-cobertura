@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-13T07:05",
+"atualizado": "2026-12-14T00:04",
 "documentos": [
 {
 "id": "CVM:1600284",
@@ -6874,62 +6874,6 @@
 "form": null,
 "titulo": "Esclarecimentos sobre questionamentos da CVM/B3 - Notícia veiculada na imprensa",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1581920&numSequencia=1106626&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:SEQ:161895",
-"ticker": "BBSE3",
-"nome": "BB Seguridade",
-"ambiente": "CVM",
-"fonte": "rad",
-"data": "2026-10-29",
-"hora": "12:09",
-"categoria": "FRE - Formulário de Referência",
-"form": null,
-"titulo": "FRE · ref. 2026 · versão 2",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=161895&CodigoTipoInstituicao=1",
-"visto_em": "2026-11-30T12:36"
-},
-{
-"id": "SEC:0001141391-26-000124",
-"ticker": "MA",
-"nome": "Mastercard",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-29",
-"hora": "11:19",
-"categoria": null,
-"form": "10-Q",
-"titulo": "Relatório trimestral (10-Q)",
-"link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "SEC:0000732712-26-000052",
-"ticker": "VZ",
-"nome": "Verizon",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-29",
-"hora": "10:50",
-"categoria": null,
-"form": "10-Q",
-"titulo": "Relatório trimestral (10-Q)",
-"link": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "SEC:0001141391-26-000122",
-"ticker": "MA",
-"nome": "Mastercard",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-10-29",
-"hora": "09:04",
-"categoria": null,
-"form": "8-K",
-"titulo": "Resultado do trimestre · Mastercard Incorporated Reports Third Quarter 2026 Financial Results",
-"link": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma-20261029.htm",
 "visto_em": "2026-11-30T09:53"
 }
 ]
