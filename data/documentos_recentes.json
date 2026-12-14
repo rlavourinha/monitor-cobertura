@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T09:44",
+"atualizado": "2026-12-14T11:14",
 "documentos": [
+{
+"id": "CVM:1600374",
+"ticker": "CXSE3",
+"nome": "Caixa Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "11:09",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Relatórios de Desempenho Mensal Setembro e Outubro 2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600374",
+"visto_em": "2026-12-14T11:14"
+},
 {
 "id": "CVM:1600334",
 "ticker": "BBSE3",
