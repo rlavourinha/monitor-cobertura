@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T18:44",
+"atualizado": "2026-12-14T18:54",
 "documentos": [
+{
+"id": "CVM:1600604",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "18:45",
+"categoria": "Comunicação sobre Transação entre Partes Relacionadas",
+"form": null,
+"titulo": "Telefônica Brasil e a Telefónica Innovación Digital, S.L.U. - Celebração do Contrato de Desenvolvimento Conjunto e Licenciamento de Propriedade Intelectual",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600604",
+"visto_em": "2026-12-14T18:54"
+},
 {
 "id": "CVM:1600602",
 "ticker": "SAUD3",
