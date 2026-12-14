@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T19:14",
+"atualizado": "2026-12-14T19:24",
 "documentos": [
+{
+"id": "CVM:1600700",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "19:21",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Reporte Setorial - Out/26",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600700",
+"visto_em": "2026-12-14T19:24"
+},
+{
+"id": "CVM:1600698",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "19:18",
+"categoria": "Documentos de Oferta de Distribuição Pública",
+"form": null,
+"titulo": "Anuncio de Início da 12ª Emissão de Debêntures da Companhia",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600698",
+"visto_em": "2026-12-14T19:24"
+},
 {
 "id": "CVM:1600692",
 "ticker": "TIMS3",
