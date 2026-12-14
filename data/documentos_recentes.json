@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T11:44",
+"atualizado": "2026-12-14T15:54",
 "documentos": [
+{
+"id": "CVM:1600456",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "15:44",
+"categoria": "Resultado / Dados Econ.-Financeiros",
+"form": null,
+"titulo": "Relatório de revisão de Rating da S&P",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600456",
+"visto_em": "2026-12-14T15:54"
+},
 {
 "id": "CVM:1600377",
 "ticker": "PSSA3",
