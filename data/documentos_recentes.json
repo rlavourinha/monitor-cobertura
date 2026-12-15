@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T19:44",
+"atualizado": "2026-12-15T20:04",
 "documentos": [
+{
+"id": "CVM:SEQ:163134",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "20:01",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 4",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=163134&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-15T20:04"
+},
 {
 "id": "SEC:0002070979-26-000310",
 "ticker": "INTR",
