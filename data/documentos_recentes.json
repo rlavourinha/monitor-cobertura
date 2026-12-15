@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T09:54",
+"atualizado": "2026-12-15T12:54",
 "documentos": [
+{
+"id": "CVM:1600875",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "12:48",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Mapa sintético consolidado - AGE 2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600875",
+"visto_em": "2026-12-15T12:54"
+},
 {
 "id": "CVM:1600817",
 "ticker": "CXSE3",
