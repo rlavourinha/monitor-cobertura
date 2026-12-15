@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14 17:02",
+ "atualizado": "2026-12-15 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-11",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "IBGE",
-   "evento": "IPCA de nov/26",
-   "status": "oficial",
-   "peso": 2,
-   "fonte": "IBGE",
-   "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
   {
    "data": "2026-12-14",
    "hora": "08:30",
