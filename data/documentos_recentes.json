@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T18:04",
+"atualizado": "2026-12-15T18:34",
 "documentos": [
+{
+"id": "CVM:1601063",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "18:33",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Eleição de membro suplente do Presidente do CA, indicado pela União, na qualidade de titular Golden Share, para completar o mandato unificado em curso.",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601063",
+"visto_em": "2026-12-15T18:34"
+},
 {
 "id": "CVM:1601010",
 "ticker": "SANB11",
