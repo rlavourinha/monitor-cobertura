@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T18:34",
+"atualizado": "2026-12-15T18:54",
 "documentos": [
+{
+"id": "CVM:1601070",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "18:53",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "aprovar, com fundamento no artigo 16, alínea “e”, do estatuto social da Companhia, a outorga de garantia fidejussória, na modalidade de aval, pela Companhia",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601070",
+"visto_em": "2026-12-15T18:54"
+},
 {
 "id": "CVM:1601063",
 "ticker": "IRBR3",
