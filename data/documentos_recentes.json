@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T18:54",
+"atualizado": "2026-12-15T19:24",
 "documentos": [
+{
+"id": "CVM:1601191",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "19:17",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Aprovação do orçamento; Aprovação do cancelamento do saldo das ações mantidas em sua tesouraria, no montante total de 3.433.000 ações ordinárias; Aprovação da realização de aditamentos aos contratos de locação dos imóveis em uso pela Companhia, com a acionista controladora",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601191",
+"visto_em": "2026-12-15T19:24"
+},
 {
 "id": "CVM:1601070",
 "ticker": "PSSA3",
