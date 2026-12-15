@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T00:04",
+"atualizado": "2026-12-15T07:05",
 "documentos": [
 {
 "id": "CVM:1600759",
@@ -1449,13 +1449,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "22:42",
-"categoria": "Valores Mobiliários Negociados e Detidos",
+"categoria": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)",
 "form": null,
-"titulo": "Posição Consolidada",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597295",
+"titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) · Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597295&numSequencia=1122001&numVersao=1",
 "visto_em": "2026-12-04T22:44"
 },
 {
@@ -1463,13 +1463,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "22:41",
-"categoria": "Valores Mobiliários Negociados e Detidos",
+"categoria": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)",
 "form": null,
-"titulo": "Posição Individual - Cia, Controladas e Coligadas",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597294",
+"titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) · Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597294&numSequencia=1122000&numVersao=1",
 "visto_em": "2026-12-04T22:44"
 },
 {
@@ -1477,13 +1477,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "20:07",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Eleição de Diretor(es)",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597261",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597261&numSequencia=1121967&numVersao=1",
 "visto_em": "2026-12-04T20:14"
 },
 {
@@ -1491,13 +1491,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "19:02",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Notícia Divulgada na Mídia",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597197",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597197&numSequencia=1121903&numVersao=1",
 "visto_em": "2026-12-04T19:04"
 },
 {
@@ -1505,13 +1505,13 @@
 "ticker": "IRBR3",
 "nome": "IRB (Re)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "18:45",
 "categoria": "Regimento interno de Comitês",
 "form": null,
 "titulo": "Programa de Integridade",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597192",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597192&numSequencia=1121898&numVersao=1",
 "visto_em": "2026-12-04T18:54"
 },
 {
@@ -1561,13 +1561,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "18:09",
 "categoria": "Aviso aos Acionistas",
 "form": null,
 "titulo": "Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597136",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597136&numSequencia=1121842&numVersao=1",
 "visto_em": "2026-12-04T18:28"
 },
 {
@@ -1575,13 +1575,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "18:05",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597130",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597130&numSequencia=1121836&numVersao=1",
 "visto_em": "2026-12-04T18:28"
 },
 {
@@ -1687,13 +1687,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "14:21",
 "categoria": "Resultado / Dados Econ.-Financeiros",
 "form": null,
 "titulo": "Relatório Moody´s Rating Action",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596992",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596992&numSequencia=1121698&numVersao=1",
 "visto_em": "2026-12-04T14:24"
 },
 {
@@ -1701,13 +1701,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-04",
 "hora": "09:25",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Investor Day 2026",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596905",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1596905&numSequencia=1121611&numVersao=1",
 "visto_em": "2026-12-04T09:34"
 },
 {
