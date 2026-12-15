@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-14T21:04",
+"atualizado": "2026-12-14T22:04",
 "documentos": [
+{
+"id": "CVM:1600759",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-14",
+"hora": "21:54",
+"categoria": "Política de Gerenciamento de Riscos",
+"form": null,
+"titulo": "Política de Gerenciamento de Riscos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600759",
+"visto_em": "2026-12-14T22:04"
+},
 {
 "id": "CVM:SEQ:163112",
 "ticker": "RENT3",
