@@ -43,6 +43,9 @@ from fontes import telegram, escopo  # noqa: E402
 
 # regra do Rafael (17/11/2026): relatório se analisa com o Opus, a partir do PDF baixado (era claude-sonnet-5)
 MODELO = "claude-opus-5-5"
+# 15/12/2026 (pedido dele, depois da frase invertida das DTAs): toda edição passa por um REVISOR antes de sair. Modelo
+# diferente do redator (Fable), para não repetir o mesmo ponto cego; se o Fable falhar, o Opus revisa.
+MODELO_REVISOR = "claude-fable-5-2"
 LOG = config.DATA / "leitura_headless.log"
 JORNAIS_DIR = RAIZ.parent / "jornais-resumo-diario"
 
@@ -185,7 +188,8 @@ def _claude_exe() -> str | None:
     return None
 
 
-def _chama_claude(prompt: str, rotulo: str, sem_claude: bool = False) -> Path | None:
+def _chama_claude(prompt: str, rotulo: str, sem_claude: bool = False, modelo: str | None = None,
+                  timeout: int = 3600) -> Path | None:
     """Roda `claude -p` com o prompt (via stdin), restrito a Read/Write/Glob/Grep. Devolve None em falha."""
     if sem_claude:
         _log(f"[{rotulo}] --sem-claude: pulando o modelo")
@@ -196,16 +200,17 @@ def _chama_claude(prompt: str, rotulo: str, sem_claude: bool = False) -> Path | 
         _alerta(f"{rotulo}: CLI claude não encontrado")
         return None
     t0 = time.time()
-    cmd = [exe, "-p", "--model", MODELO, "--output-format", "text",
+    modelo = modelo or MODELO
+    cmd = [exe, "-p", "--model", modelo, "--output-format", "text",
            "--permission-mode", "acceptEdits",
            "--allowedTools", "Read", "Write", "Glob", "Grep",
            "--add-dir", str(RAIZ.parent / "btg-research"),  # íntegras do BTG ficam fora do monitor-investimentos
            "--max-turns", "150"]  # 17/11/2026: lê a íntegra de cada relatório cortado no material (um Read por arquivo)
     try:
         r = subprocess.run(cmd, input=prompt, cwd=str(RAIZ), capture_output=True,
-                           text=True, encoding="utf-8", timeout=3600)  # Opus + íntegras: mais folga (era 2700)
+                           text=True, encoding="utf-8", timeout=timeout)  # Opus + íntegras: mais folga (era 2700)
     except subprocess.TimeoutExpired:
-        _log(f"[{rotulo}] claude TIMEOUT (3600s)")
+        _log(f"[{rotulo}] claude TIMEOUT ({timeout}s)")
         return None
     dt = time.time() - t0
     saida = (r.stdout or "").strip()
@@ -216,7 +221,7 @@ def _chama_claude(prompt: str, rotulo: str, sem_claude: bool = False) -> Path | 
     if r.returncode != 0:
         _log(f"[{rotulo}] claude rc={r.returncode} em {dt:.0f}s · stderr={(r.stderr or '')[:300]}")
         return None
-    _log(f"[{rotulo}] claude ok em {dt:.0f}s · modelo={MODELO} · resposta={saida[:80]!r}")
+    _log(f"[{rotulo}] claude ok em {dt:.0f}s · modelo={modelo} · resposta={saida[:80]!r}")
     return RAIZ  # marcador de sucesso; o arquivo é validado por quem chamou
 
 
@@ -245,6 +250,170 @@ def _valida_digest(arq: Path, t0: float, rotulo: str) -> dict | None:
     return d
 
 
+# ---------------------------------------------------------------------------- revisor
+PROMPT_REVISOR = """Tarefa automática (não é um pedido interativo; não faça perguntas). Você é o REVISOR de um digest que outro
+modelo acabou de escrever e que vai ser publicado em seguida. Seu trabalho é só achar ERRO. Não melhore o estilo, não acrescente
+conteúdo, não troque a opinião do redator pela sua.
+NÃO rode comandos de shell, NÃO baixe nada: só Read para ler e Write para gravar o arquivo de revisão. NÃO altere o digest.
+
+1. Leia o digest INTEIRO: {DIGEST}
+2. Leia INTEIRO o material de onde ele saiu: {MATERIAL}
+   (se for grande, leia em partes com offset/limit no Read). {INTEGRAS}
+3. Confira o cabeçalho e CADA bloco, frase a frase:
+   a) DIREÇÃO E SINAL: quem ganha e quem perde, quem paga e quem recebe, sobe ou cai, acima ou abaixo, melhora ou piora,
+      de quem para quem. Refaça o raciocínio a partir dos fatos do próprio bloco e do material; frase invertida é o erro
+      mais comum e o mais grave.
+   b) COERÊNCIA: a "Nossa leitura" não pode contradizer o "O que dizem" nem outra frase do mesmo bloco; o cabeçalho não
+      pode contradizer os blocos.
+   c) NÚMEROS: cada número, data, percentual e unidade (mi x bi, % x p.p., ano x trimestre) do digest tem que estar no
+      material com o mesmo valor e o mesmo sentido.
+   d) CONTAS: refaça toda conta que o digest faz em cima dos números (somas, percentuais, "5% de R$ 98 bi").
+   e) ATRIBUIÇÃO: a casa, o jornal, a pessoa ou a empresa a quem o digest atribui cada afirmação é a que o material mostra.
+   f) SÓ RESUMO: afirmação sobre o que uma casa "não escreveu", ou conclusão apoiada em item marcado como só resumo.
+4. Escreva (Write) o arquivo: {SAIDA}
+   com este JSON exato: {{"blocos_conferidos": <n>, "correcoes": [{{"bloco": <índice do bloco, começando em 0; -1 para o
+   cabeçalho>, "tipo": "direcao|coerencia|numero|conta|atribuicao|so_resumo", "de": "<trecho EXATO do digest, copiado
+   caractere a caractere, de preferência a frase inteira, que apareça UMA só vez no bloco>", "para": "<o mesmo trecho,
+   corrigido>", "motivo": "<uma linha: o que estava errado e onde o material mostra o certo>"}}],
+   "duvidas": [{{"bloco": <índice>, "motivo": "<uma linha que se entende sozinha: qual afirmação e por que não deu para confirmar>"}}]}}
+
+Regras:
+- CORREÇÃO só para erro objetivo, quando o material, a aritmética ou o resto do próprio bloco mostram a resposta certa.
+  Troque o mínimo: a frase errada, não o parágrafo. O "para" fica no mesmo formato (HTML simples <b>, <i>; nada de & < >
+  soltos), no mesmo tom e com tamanho parecido.
+- DÚVIDA é exceção: afirmação factual que pesa na conclusão, parece errada e o material não permite confirmar nem corrigir.
+  Não use para opinião, para estilo nem para número de conhecimento geral que não muda a conclusão.
+- "Nossa leitura" é opinião do redator. Não corrija a opinião; corrija só fato, direção, conta e contradição dentro dela.
+- Sem erro, "correcoes": [] e "duvidas": []. Não invente erro para mostrar serviço: digest limpo é resultado normal.
+Ao terminar de gravar o arquivo, responda apenas "ok"."""
+
+_INTEGRAS = {
+    "jornais": "As matérias vêm com texto integral e um índice [n]; os \"ids\" de cada bloco apontam para elas.",
+    "sellside": ("Cada relatório traz uma linha \"[texto: ...]\"; quando ela disser \"cortado\", há logo abaixo "
+                 "\"[íntegra: <arquivo>]\": para conferir o que o digest diz desse relatório, leia a íntegra com Read."),
+}
+REVISOES = leitura.LEIT / "_revisoes.jsonl"     # histórico do que o revisor mexeu (repositório privado das leituras)
+
+
+def _html_ok(t: str) -> bool:
+    """Só <b> e <i>; nenhum < ou > solto (o Telegram recusa a mensagem inteira)."""
+    import re
+    resto = re.sub(r"</?(b|i)>", "", t)
+    return "<" not in resto and ">" not in resto
+
+
+def _aplica_revisao(d: dict, rev: dict) -> tuple[list[dict], list[dict]]:
+    """Aplica as correções no digest (troca ancorada: o trecho tem que existir UMA vez no bloco) e anexa as dúvidas ao
+    fim do bloco. Correção que não der para aplicar vira dúvida, para o erro apontado não sumir calado."""
+    import html as _h
+    blocos = d.get("blocos") or []
+    feitas, duvidas = [], []
+    for c in rev.get("correcoes") or []:
+        try:
+            i, de, para = int(c.get("bloco")), str(c.get("de") or ""), str(c.get("para") or "")
+        except (TypeError, ValueError):
+            continue
+        motivo = str(c.get("motivo") or "").strip()
+        if not (-1 <= i < len(blocos)):
+            continue
+        alvo, campo = (d, "cabecalho") if i == -1 else (blocos[i], "texto")
+        if i >= 0 and de and (alvo.get("texto") or "").count(de) == 0 and (alvo.get("titulo") or "").count(de) == 1:
+            campo = "titulo"
+        txt = alvo.get(campo) or ""
+        if de and para and de != para and txt.count(de) == 1 and _html_ok(para) and len(para) <= 2 * len(de) + 300:
+            alvo[campo] = txt.replace(de, para)
+            feitas.append({"bloco": i, "tipo": c.get("tipo"), "de": de, "para": para, "motivo": motivo})
+        elif motivo:
+            duvidas.append({"bloco": i, "motivo": "o revisor apontou erro, mas a troca não pôde ser aplicada: " + motivo})
+    for q in rev.get("duvidas") or []:
+        try:
+            i = int(q.get("bloco"))
+        except (TypeError, ValueError):
+            continue
+        if -1 <= i < len(blocos) and str(q.get("motivo") or "").strip():
+            duvidas.append({"bloco": i, "motivo": str(q["motivo"]).strip()})
+    por_bloco: dict = {}
+    for q in duvidas:
+        por_bloco.setdefault(q["bloco"], []).append(q["motivo"])
+    for i, ms in por_bloco.items():
+        nota = "".join(f"\n<i>Em dúvida (revisor): {_h.escape(m[:260], quote=False)}</i>" for m in ms[:2])
+        if i == -1:
+            d["cabecalho"] = (d.get("cabecalho") or "").rstrip() + nota
+        else:
+            blocos[i]["texto"] = (blocos[i].get("texto") or "").rstrip() + nota
+    return feitas, duvidas
+
+
+def _revisa(digest: Path, material: Path, tipo: str, rotulo: str, sem_claude: bool) -> str:
+    """Segunda passada antes de publicar (15/12/2026). O revisor lê material + digest e grava só uma lista de correções;
+    quem aplica é o Python. Falha do revisor NÃO segura a edição: ela sai marcada como "sem revisão"."""
+    if sem_claude:
+        return "revisão pulada"
+    original = digest.read_text(encoding="utf-8")
+    try:
+        return _revisa_impl(digest, material, tipo, rotulo, original)
+    except Exception as e:                      # erro do revisor nunca derruba a edição: sai como o redator escreveu
+        import traceback
+        _log(f"[{rotulo}/revisor] EXCEÇÃO: {e}\n{traceback.format_exc()}")
+        try:
+            d = json.loads(original)
+            d["_revisao"] = {"status": "falhou"}
+            d["cabecalho"] = (d.get("cabecalho") or "").rstrip() + "\n<i>Edição sem revisão (o revisor falhou).</i>"
+            digest.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            digest.write_text(original, encoding="utf-8")
+        _alerta(f"{rotulo}: revisor falhou ({type(e).__name__}); edição saiu sem revisão")
+        return "sem revisão (erro no revisor)"
+
+
+def _revisa_impl(digest: Path, material: Path, tipo: str, rotulo: str, original: str) -> str:
+    saida = digest.with_name(digest.stem + "_revisao.json")
+    prompt = PROMPT_REVISOR.format(DIGEST=digest, MATERIAL=material, SAIDA=saida, INTEGRAS=_INTEGRAS[tipo])
+    rev, usado, t0 = None, None, time.time()
+    for modelo, limite in ((MODELO_REVISOR, 1200), (MODELO, 900)):   # teste de 15/12: 447 s na edição grande dos jornais
+        saida.unlink(missing_ok=True)
+        ok = _chama_claude(prompt, f"{rotulo}/revisor", modelo=modelo, timeout=limite)
+        if digest.read_text(encoding="utf-8") != original:      # o revisor não mexe no digest; se mexeu, desfaz
+            digest.write_text(original, encoding="utf-8")
+            _log(f"[{rotulo}/revisor] o revisor alterou o digest; restaurado")
+        if ok is None or not saida.exists():
+            _log(f"[{rotulo}/revisor] {modelo}: sem arquivo de revisão")
+            continue
+        try:
+            rev = json.loads(saida.read_text(encoding="utf-8"))
+            if not isinstance(rev, dict):
+                raise ValueError("não é objeto")
+            usado = modelo
+            break
+        except Exception as e:
+            _log(f"[{rotulo}/revisor] {modelo}: revisão inválida ({e})")
+            rev = None
+    d = json.loads(original)
+    if rev is None:
+        d["_revisao"] = {"status": "falhou"}
+        d["cabecalho"] = (d.get("cabecalho") or "").rstrip() + "\n<i>Edição sem revisão (o revisor falhou).</i>"
+        digest.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        _alerta(f"{rotulo}: revisor falhou; edição saiu sem revisão")
+        return "sem revisão (revisor falhou)"
+    feitas, duvidas = _aplica_revisao(d, rev)
+    d["_revisao"] = {"status": "ok", "modelo": usado, "correcoes": len(feitas), "duvidas": len(duvidas),
+                     "segundos": round(time.time() - t0)}
+    if feitas or duvidas:
+        partes = ([f"{len(feitas)} correç{'ão' if len(feitas) == 1 else 'ões'}"] if feitas else []) + \
+                 ([f"{len(duvidas)} dúvida{'' if len(duvidas) == 1 else 's'}"] if duvidas else [])
+        d["cabecalho"] = (d.get("cabecalho") or "").rstrip() + f"\n<i>Revisão: {' e '.join(partes)}.</i>"
+        try:
+            with REVISOES.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "rotulo": rotulo, "modelo": usado,
+                                     "correcoes": feitas, "duvidas": duvidas}, ensure_ascii=False) + "\n")
+        except OSError as e:
+            _log(f"[{rotulo}/revisor] não gravou o histórico: {e}")
+    digest.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    _log(f"[{rotulo}/revisor] {usado} · {len(feitas)} correção(ões) · {len(duvidas)} dúvida(s) · "
+         f"{rev.get('blocos_conferidos', '?')} blocos conferidos")
+    return f"revisão {len(feitas)}c/{len(duvidas)}d"
+
+
 # ---------------------------------------------------------------------------- partes
 def parte_jornais(edicao: str, novos: bool, extra_prompt: str, sem_claude: bool, sem_telegram: bool) -> str:
     r = leitura.montar_jornais(novos=novos)
@@ -264,11 +433,12 @@ def parte_jornais(edicao: str, novos: bool, extra_prompt: str, sem_claude: bool,
     if _valida_digest(digest, t0, f"jornais/{edicao}") is None:
         _alerta(f"jornais/{edicao}: digest inválido")
         return f"Jornais ({edicao}): digest inválido"
+    rv = _revisa(digest, leitura.JORNAIS_MD, "jornais", f"jornais/{edicao}", sem_claude)
     env = leitura.enviar_jornais(str(digest), sem_telegram=sem_telegram)
     _log(f"[jornais/{edicao}] enviar: {json.dumps(env, ensure_ascii=False)}")
     if env.get("falhas"):
         _alerta(f"jornais/{edicao}: {env['falhas']} falha(s) no envio")
-    return f"Jornais ({edicao}): {n} matérias, {env.get('blocos')} blocos, push {env.get('push')}"
+    return f"Jornais ({edicao}): {n} matérias, {env.get('blocos')} blocos, {rv}, push {env.get('push')}"
 
 
 def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bool, min_escopo: int = 0,
@@ -288,11 +458,12 @@ def parte_sellside(edicao: str, nblocos: str, sem_claude: bool, sem_telegram: bo
     if _valida_digest(digest, t0, f"sellside/{edicao}") is None:
         _alerta(f"sellside/{edicao}: digest inválido")
         return f"Sell-side ({edicao}): digest inválido"
+    rv = _revisa(digest, leitura.MATERIAL_MD, "sellside", f"sellside/{edicao}", sem_claude)
     env = leitura.enviar(str(digest), sem_telegram=sem_telegram, catchup=casa)
     _log(f"[sellside/{edicao}] enviar: {json.dumps(env, ensure_ascii=False)}")
     if env.get("falhas"):
         _alerta(f"sellside/{edicao}: {env['falhas']} falha(s) no envio")
-    return f"Sell-side ({edicao}): {n} relatórios, {env.get('blocos')} blocos, push {env.get('push')}"
+    return f"Sell-side ({edicao}): {n} relatórios, {env.get('blocos')} blocos, {rv}, push {env.get('push')}"
 
 
 # ---------------------------------------------------------------------------- rotinas
