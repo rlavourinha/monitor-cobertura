@@ -208,7 +208,37 @@ def _texto_pdf(dados: bytes) -> tuple[str, int]:
         except Exception:
             t = ""
         partes.append(f"[página {i + 1}]\n{t.strip()}")
-    return re.sub(r"\n{3,}", "\n\n", "\n\n".join(partes)), len(rd.pages)
+    texto, n = re.sub(r"\n{3,}", "\n\n", "\n\n".join(partes)), len(rd.pages)
+    # 15/12/2026: o pypdf não lê os "packets" do Santander (2027 Outlook de varejo: 119 páginas, 19 mil caracteres;
+    # "Impossible to decode XFormObject") e o texto saía marcado como completo com 2% do conteúdo. Texto ralo demais
+    # para o número de páginas -> pdftotext (poppler, vem com o Git), que lê esses arquivos inteiros.
+    if n >= 3 and len(texto) / min(n, MAX_PAGINAS) < 900:
+        alt = _texto_pdftotext(dados)
+        if len(alt) > 2 * len(texto):
+            texto = alt
+    return texto, n
+
+
+def _texto_pdftotext(dados: bytes) -> str:
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path as _P
+    exe = shutil.which("pdftotext") or next((c for c in (r"C:\Program Files\Git\mingw64\bin\pdftotext.exe",
+                                                         r"C:\Program Files\Git\usr\bin\pdftotext.exe") if _P(c).exists()), None)
+    if not exe:
+        return ""
+    with tempfile.TemporaryDirectory() as tmp:
+        arq = _P(tmp) / "r.pdf"
+        arq.write_bytes(dados)
+        try:
+            r = subprocess.run([exe, "-enc", "UTF-8", "-layout", "-l", str(MAX_PAGINAS), str(arq), "-"],
+                               capture_output=True, timeout=240)
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    pags = r.stdout.decode("utf-8", "replace").split("\f")
+    partes = [f"[página {i + 1}]\n" + re.sub(r"[ \t]{3,}", "  ", t).strip() for i, t in enumerate(pags) if t.strip()]
+    return re.sub(r"\n{3,}", "\n\n", "\n\n".join(partes))
 
 
 def aviso_sessao(motivo: str) -> None:
