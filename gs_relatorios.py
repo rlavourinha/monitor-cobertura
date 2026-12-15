@@ -26,7 +26,8 @@ from datetime import date, datetime, timedelta, timezone
 
 import config
 from fontes import gringas
-from jpm_relatorios import ESPELHO, INDICE, TXT, SessaoVencida, _carrega, _grava, _texto_pdf
+from jpm_relatorios import (ESPELHO, INDICE, PAUSA_MS, RETRO, TXT, SessaoVencida, _carrega, _erro, _falhou, _fecha, _fila,
+                            _grava, _pega, _retro, _teto, _texto_pdf, _tipo, setorial)
 
 M = "https://marquee.gs.com"
 AQUECE = M + "/content/companies/7e32f54e-de00-11d5-9be0-f05e055bbe70.html"     # página da Verizon
@@ -36,6 +37,12 @@ MODELOS = PDFS / "modelos"
 ALIAS = {"ITUB4": ["ITUB"], "BBDC4": ["BBD"], "VIVT3": ["VIV"], "TIMS3": ["TIMB"], "SANB11": ["BSBR"],
          "TIT": ["TLIT.MI", "TIT.MI"], "TEF": ["TEF.MC", "TEF"]}
 RATING = re.compile(r"\b(Buy|Neutral|Sell|Not Rated)\b")
+# 15/12/2026: a busca era só pelo papel PRINCIPAL (id_companies_primary). Medido em 01-15/12/2026 no feed do portal: ficavam
+# de fora os setoriais que só citam a cobertura (Brazil Healthcare: ANS Chartbook, ocupação hospitalar) e todo o macro
+# Brasil (15 relatórios em 14 dias: Copom, IPCA, PIB, expectativas). Agora: por empresa com id_companies (principal ou
+# citada) e uma passada pelo país (id_countries = Brasil) de onde entram macro (disciplina Economics Research com Brasil
+# como país principal) e setorial dentro do escopo pelo título (jpm_relatorios.setorial).
+BRASIL = "366074f8-c18b-11d5-8ba1-d5767450fa6b"      # GUID do país no Marquee
 
 
 def _token(p) -> dict:
@@ -46,11 +53,12 @@ def _token(p) -> dict:
         raise SessaoVencida(f"session-exchange {r.status}")
 
 
-def _busca(p, H, inicio: date, fim: date, guid: str | None = None, page: int = 1, size: int = 50) -> list[dict]:
+def _busca(p, H, inicio: date, fim: date, guid: str | None = None, page: int = 1, size: int = 50,
+           faceta: str = "id_companies_primary") -> list[dict]:
     q = {"language": '["en"]', "filter": f"(publicationDateTime IN [{inicio:%Y-%m-%d}T00:00:00,{fim:%Y-%m-%d}T00:00:00])",
          "page": str(page), "size": str(size), "sort": "time"}
     if guid:
-        q["facetIds"] = f'(id_companies_primary CTS_ALL ["{guid}"])'
+        q["facetIds"] = f'({faceta} CTS_ALL ["{guid}"])'
     r = p.ctx.request.get(M + "/research/search/reports/advanced-search?" + urllib.parse.urlencode(q), headers=H, timeout=120000)
     try:
         return r.json().get("documents") or []
@@ -166,15 +174,39 @@ def coletar(dias: int, so_modelos_base: bool = False, refazer_ids: bool = False)
             for tk, g in ids.items():
                 if not g:
                     continue
-                for d in _busca(p, H, ini, fim, g):
+                for d in _busca(p, H, ini, fim, g, faceta="id_companies"):       # papel principal ou citado
                     docs[d["id"]] = d
                     quem.setdefault(d["id"], []).append(tk)
                 mods += _modelos(p, tk, g, vistos, so_ultimo=False, desde=ini)
-            for did, d in sorted(docs.items(), key=lambda x: x[1].get("publicationDateTime") or 0):
-                if did in indice or not str(d.get("downloadPath", "")).endswith(".pdf"):
+            # macro Brasil e setoriais do Brasil sem empresa da cobertura marcada (15/12/2026)
+            temas = {}
+            for pg in range(1, 16):
+                pag = _busca(p, H, ini, fim, BRASIL, page=pg, size=200, faceta="id_countries")
+                for d in pag:
+                    if d["id"] in docs:
+                        continue
+                    titulo = d.get("distributionHeadline") or d.get("title") or ""
+                    tags = d.get("aemTags") or []
+                    if ("Economics Research" in (d.get("disciplines") or [])
+                            and any(t.startswith(f"research:countries/{BRASIL}/") for t in tags)):
+                        docs[d["id"]], temas[d["id"]] = d, "macro"
+                    elif setorial(titulo):
+                        docs[d["id"]], temas[d["id"]] = d, "setor"
+                if len(pag) < 200:
+                    break
+                p.page.wait_for_timeout(1500)
+            docs = {k: d for k, d in docs.items() if str(d.get("downloadPath", "")).endswith(".pdf")}
+            fila = _fila(docs, indice, lambda d: d.get("publicationDateTime") or 0)
+            for n, (did, d) in enumerate(fila):
+                if _teto(n, fila, novos):
+                    break
+                p.page.wait_for_timeout(PAUSA_MS)
+                try:
+                    r = _pega(p, M + d["downloadPath"], timeout=180000)
+                    dados = r.body()
+                except RuntimeError as e:
+                    _falhou(did, e)
                     continue
-                r = p.ctx.request.get(M + d["downloadPath"], timeout=180000)
-                dados = r.body()
                 if dados[:4] != b"%PDF":
                     if r.status in (401, 403):             # como no JPM: sem isto, sessão caída no meio passava por "sem PDF"
                         raise SessaoVencida(f"PDF {did}: {r.status}")
@@ -193,10 +225,13 @@ def coletar(dias: int, so_modelos_base: bool = False, refazer_ids: bool = False)
                        "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{did}.pdf",
                        "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_gs": quem.get(did, []),
                        "sinopse": re.sub(r"<[^>]+>|\s+", " ", d.get("synopsis") or "")[:400], "fonte_url": M + (d.get("path") or "")}
-                indice[did] = reg
+                if did in temas:
+                    reg.update({"tema": temas[did], "tipo": _tipo(temas[did], reg["titulo"])})
+                indice[did] = _retro(reg)
                 _grava(INDICE, indice)
                 novos.append(reg)
-                print(f"  + {data_pub} [{', '.join(reg['cobertura_gs'])}] {reg['titulo'][:80]} · {npag}p")
+                print(f"  + {data_pub} {hora_pub} [{', '.join(reg['cobertura_gs']) or temas.get(did, '')}] {reg['titulo'][:80]} · {npag}p"
+                      f"{' · retro' if reg.get('retro') else ''}")
     est["modelos"] = sorted(vistos)
     _grava(ESTADO, est)
     return novos, mods
@@ -228,15 +263,21 @@ def main() -> int:
     ap.add_argument("--dias", type=int, default=3)
     ap.add_argument("--modelos-base", action="store_true")
     ap.add_argument("--resolver", action="store_true")
+    ap.add_argument("--retro-antes", default="", metavar="AAAA-MM-DD",
+                    help="carga do acervo: relatório publicado antes desta data entra com retro=true (não vai para a leitura)")
     a = ap.parse_args()
+    if a.retro_antes:
+        RETRO.append(a.retro_antes)
     try:
-        dias = a.dias if a.modelos_base else gringas.janela("goldman", a.dias)   # mais dias após casa fora do ar (12/12/2026)
+        fixo = a.modelos_base or a.retro_antes
+        dias = a.dias if fixo else gringas.janela("goldman", a.dias)   # mais dias após casa fora do ar (12/12/2026)
         novos, mods = coletar(dias, a.modelos_base, a.resolver)
-        if not a.modelos_base:
-            gringas.marca_ok("goldman")
+        _fecha("Goldman Sachs", "goldman", marcar=not fixo)
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3
+    except Exception as e:
+        return _erro("Goldman Sachs", e)
     print(f"Goldman Sachs: {len(novos)} relatório(s) e {len(mods)} modelo(s) novo(s)")
     return 0
 

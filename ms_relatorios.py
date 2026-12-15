@@ -23,7 +23,8 @@ from datetime import date, datetime, timedelta
 
 import config
 from fontes import escopo, gringas
-from jpm_relatorios import ESPELHO, INDICE, TXT, SessaoVencida, _carrega, _grava, _texto_pdf
+from jpm_relatorios import (ESPELHO, INDICE, PAUSA_MS, PENDENTES, RETRO, TETO_DOCS, TXT, SessaoVencida, _carrega, _erro,
+                            _falhou, _fecha, _grava, _pega, _retro, _texto_pdf, setorial)
 
 H = "https://ny.matrix.ms.com"
 BUSCA = H + "/eqr/research/webapp/portalservices/portal-content-service/search/reports"
@@ -122,6 +123,8 @@ def estrategistas(p, autores: list | None = None) -> dict:
 
 def _tipo(tema: str, titulo: str) -> str:
     """Rótulo que a leitura usa para o escopo (fontes/escopo.MACRO_BR e GERAL); mesma regra do jpm_relatorios._tipo."""
+    if tema == "setor":        # setorial sem empresa da cobertura marcada (15/12/2026)
+        return "Sector"
     brasil = bool(re.search(r"Bra[sz]il|Copom|Ibovespa", titulo, re.I))
     if tema == "macro":
         return "Macroeconomic Research - Brazil" + ("" if brasil else " · LatAm Weekly")
@@ -148,12 +151,12 @@ def resolver(p, forcar: bool = False) -> dict:
 
 
 def _pdf(p, uuid: str) -> bytes | None:
-    fm = p.ctx.request.get(f"{ART}article/frontmatter?uuid={uuid}", timeout=60000).text()
+    fm = _pega(p, f"{ART}article/frontmatter?uuid={uuid}", timeout=60000).text()
     cob = re.search(r'cobalt\w*"?\s*[:=]\s*"?([0-9a-f-]{20,})', fm, re.I)
     fn = re.search(r"[A-Za-z0-9]+_\d{8}_\d{4}\.pdf", fm)
     if not (cob and fn):
         return None
-    b = p.ctx.request.get(f"{ART}rendition/pdf/{fn.group(0)}?cobaltId={cob.group(1)}&uuid={uuid}", timeout=120000).body()
+    b = _pega(p, f"{ART}rendition/pdf/{fn.group(0)}?cobaltId={cob.group(1)}&uuid={uuid}", timeout=120000).body()
     return b if b[:4] == b"%PDF" else None
 
 
@@ -197,7 +200,17 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                 temas[c["id"]] = ("macro" if re.search(r"Economics|Week Ahead", tp, re.I) else
                                   "estrategia" if re.search(r"Strategy|Model Portfolio", tp, re.I) else
                                   "macro" if re.match(r"Brazil\b", tp, re.I) else tema)
-        for uid, c in sorted(docs.items(), key=lambda x: x[1].get("pd", "")):
+        # setoriais do Brasil sem empresa da cobertura marcada (15/12/2026). A busca aceita país (country==BR). Medido em
+        # 01-15/12/2026 (85 relatórios): ficavam de fora "Brazil Car Rentals: Ahead of FIPE" (15/12) e "LatAm Healthcare:
+        # GLP-1 Brazil Tracker" (04/12). Entra o que passa em setorial() pela série + título; modelo, podcast e vídeo não.
+        for c in _post_busca(p, f"date==1M={d0:%d/%m/%Y}..{d1:%d/%m/%Y};(country==BR)", 200):
+            tp = c.get("topic") or ""
+            if c["id"] in docs or c.get("pcat1") == "Model" or "xls" in (c.get("dt") or "") or re.match(r"Podcast|Video", tp, re.I):
+                continue
+            if setorial(f"{tp}: {c.get('hl') or ''}"):
+                docs[c["id"]] = c
+                temas[c["id"]] = "setor"
+        for uid, c in sorted(docs.items(), key=lambda x: x[1].get("pd", ""), reverse=True):       # mais novos primeiro
             data_pub = (c.get("pd") or "")[:10]
             modelo = c.get("pcat1") == "Model" or "xls" in (c.get("dt") or "")
             if modelo and uid not in quem:          # planilha de estrategista sem papel da cobertura: fica de fora
@@ -205,8 +218,12 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
             if modelo:
                 if uid in vistos_mod:
                     continue
-                r = p.ctx.request.get(f"{ART}rendition/excel?uuid={uid}", timeout=180000)
-                b = r.body()
+                try:
+                    r = _pega(p, f"{ART}rendition/excel?uuid={uid}", timeout=180000)
+                    b = r.body()
+                except RuntimeError as e:
+                    _falhou(f"modelo {uid}", e)
+                    continue
                 if b[:2] != b"PK" and b[:4] != b"\xd0\xcf\x11\xe0":
                     print(f"  modelo {uid}: sem arquivo ({r.status})", file=sys.stderr)
                     continue
@@ -219,9 +236,17 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                 continue
             if uid in indice:
                 continue
+            if len(novos) + len(PENDENTES) >= TETO_DOCS:        # teto por rodada: o mais antigo fica para a próxima
+                PENDENTES.append(uid)
+                continue
             d_brt, hora_pub = gringas.brt(c.get("pd"))          # Brasília, não UTC (12/12/2026)
             data_pub = d_brt or data_pub
-            dados = _pdf(p, uid)
+            p.page.wait_for_timeout(PAUSA_MS)
+            try:
+                dados = _pdf(p, uid)
+            except RuntimeError as e:
+                _falhou(uid, e)
+                continue
             if not dados:
                 print(f"  {uid}: sem PDF — pulado ({(c.get('hl') or '')[:60]})", file=sys.stderr)
                 continue
@@ -237,10 +262,11 @@ def coletar(dias: int, forcar_ids: bool = False) -> tuple[list[dict], list[str]]
                    "sinopse": re.sub(r"\s+", " ", c.get("ab") or "")[:400], "fonte_url": H + (c.get("reportUrl") or "")}
             if uid in temas:
                 reg.update({"tema": temas[uid], "tipo": TIPO_EUA if temas[uid] == "eua" else _tipo(temas[uid], reg["titulo"])})
-            indice[uid] = reg
+            indice[uid] = _retro(reg)
             _grava(INDICE, indice)
             novos.append(reg)
-            print(f"  + {data_pub} [{', '.join(reg['cobertura_ms']) or temas.get(uid, '')}] {reg['titulo'][:80]} · {npag}p")
+            print(f"  + {data_pub} {hora_pub} [{', '.join(reg['cobertura_ms']) or temas.get(uid, '')}] {reg['titulo'][:80]} · {npag}p"
+                  f"{' · retro' if reg.get('retro') else ''}")
     est["modelos"] = sorted(vistos_mod)
     _grava(ESTADO, est)
     return novos, mods
@@ -309,17 +335,24 @@ def main() -> int:
     ap.add_argument("--dias", type=int, default=3)
     ap.add_argument("--resolver", action="store_true")
     ap.add_argument("--modelos-base", action="store_true", help="baixa a última versão do modelo de cada empresa coberta")
+    ap.add_argument("--retro-antes", default="", metavar="AAAA-MM-DD",
+                    help="carga do acervo: relatório publicado antes desta data entra com retro=true (não vai para a leitura)")
     a = ap.parse_args()
+    if a.retro_antes:
+        RETRO.append(a.retro_antes)
     try:
         if a.modelos_base:
             print(f"Morgan Stanley: {len(modelos_base())} modelo(s) baixado(s) na carga inicial")
             return 0
-        a.dias = gringas.janela("ms", a.dias)          # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
+        if not a.retro_antes:
+            a.dias = gringas.janela("ms", a.dias)      # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
         novos, mods = coletar(a.dias, a.resolver)
-        gringas.marca_ok("ms")
+        _fecha("Morgan Stanley", "ms", marcar=not a.retro_antes)
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3
+    except Exception as e:
+        return _erro("Morgan Stanley", e)
     print(f"Morgan Stanley: {len(novos)} relatório(s) e {len(mods)} modelo(s) novo(s) em {a.dias} dia(s)")
     return 0
 

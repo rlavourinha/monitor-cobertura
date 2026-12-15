@@ -55,6 +55,7 @@ EXCLUI = re.compile(escopo.FORA + "|" + escopo.RENDA_FIXA, re.I)
 BRASIL = re.compile(r"Bra[sz]il|\bCopom\b|\bSelic\b|\bIPCA\b|\bBCB\b|\bBRL|IBC-?Br|\bPNAD\b|\bCAGED\b|\bCMN\b|\bIBGE\b", re.I)
 FALHA_FEED: list[str] = []        # preenchido por coletar(); main() devolve 4 quando o feed falha (a rotina fica marcada)
 FALHA_DOC: list[str] = []         # documentos que não baixaram depois de 3 tentativas (ficam para a próxima rodada)
+SOBRA: list[int] = []             # rodada que bateu no teto: quantos ficaram para a próxima
 # 15/12/2026: a 1ª carga de 45 dias (13 páginas do feed + 39 PDFs em ~3 min, sem pausa) terminou com "socket hang up" e o
 # portal parou de responder ao nosso IP por um tempo. Pausa entre documentos e teto por rodada: a carga grande se faz em
 # várias rodadas (o que sobra fica para a seguinte, o índice deduplica).
@@ -208,6 +209,7 @@ def coletar(dias: int, retro_antes: str = "") -> list[dict]:
             if len(novos) + len(FALHA_DOC) >= TETO_DOCS:
                 resta = sum(1 for e in docs if e not in indice)
                 print(f"  teto de {TETO_DOCS} documentos por rodada: {resta} ficam para a próxima")
+                SOBRA.append(resta)
                 break
             p.page.wait_for_timeout(PAUSA_MS)
             try:
@@ -284,11 +286,17 @@ def main() -> int:
         if not a.retro_antes:
             a.dias = gringas.janela("santander", a.dias)   # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
         novos = coletar(a.dias, a.retro_antes)
-        if not FALHA_FEED:
+        # só conta como coleta boa se nada ficou para trás (teto ou download que falhou): senão a próxima rodada abre a
+        # janela de novo desde a última boa (gringas.janela) e pega o que faltou
+        if not FALHA_FEED and not FALHA_DOC and not SOBRA and not a.retro_antes:
             gringas.marca_ok("santander")
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3
+    except Exception as e:             # erro de rede do Playwright traz os cabeçalhos da requisição: sai curto
+        linhas = str(e).splitlines()
+        print(f"Santander: falhou — {type(e).__name__}: {(linhas[0] if linhas else '')[:160]}", file=sys.stderr)
+        return 1
     print(f"Santander: {len(novos)} relatório(s) novo(s) em {a.dias} dia(s)"
           + (f"; {len(FALHA_DOC)} não baixaram (ficam para a próxima rodada)" if FALHA_DOC else ""))
     if FALHA_FEED:        # a busca por ticker rodou, mas setoriais/estratégia/macro ficaram de fora: a rotina sai com erro

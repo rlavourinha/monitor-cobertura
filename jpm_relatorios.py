@@ -29,11 +29,12 @@ import io
 import json
 import re
 import sys
+import traceback
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import config
-from fontes import gringas
+from fontes import escopo, gringas
 
 ESPELHO = config.RAIZ.parent / "btg-research" / "globais"
 TXT, INDICE, IDS, ESTADO = ESPELHO / "txt", ESPELHO / "indice.json", ESPELHO / "jpm_ids.json", ESPELHO / "jpm_estado.json"
@@ -95,6 +96,7 @@ TEMAS = {
     # a leitura guarda estes para o bloco EUA das edições da manhã (leitura.EUA_LIDOS); não passam pelo escopo do Brasil
     "eua": _FILTRO_BASE + [{"item": "PUBLICATION_ID", "operator": "EQUALS", "values": SERIES_EUA}],
 }
+SETOR_NOS = _FILTRO_BASE + [{"item": "COUNTRY", "operator": "EQUALS", "values": "BR"}]      # tudo do Brasil; filtro em setorial()
 
 
 def _gql(p: gringas.Portal, query: str, variaveis: dict) -> dict:
@@ -127,6 +129,8 @@ def _tipo(tema: str, titulo: str) -> str:
     o que é da região (sem Brasil no título) entra como semanal/estratégia, lido inteiro e aproveitado só o que é Brasil."""
     if tema == "eua":
         return TIPO_EUA
+    if tema == "setor":        # setorial sem empresa da cobertura marcada: o escopo sai do título (ver setorial())
+        return "Sector"
     brasil = bool(re.search(r"Bra[sz]il|COPOM", titulo, re.I))
     if tema == "macro":
         return "Macroeconomic Research - Brazil" + ("" if brasil else " · LatAm Weekly")
@@ -241,6 +245,90 @@ def _texto_pdftotext(dados: bytes) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(partes))
 
 
+# ---- Rodada de downloads, igual para todas as casas globais (15/12/2026, a partir do que o Santander mostrou) ----
+# O Santander parou de responder ao nosso IP depois de 39 PDFs em ~3 min sem pausa, e a exceção de rede do Playwright
+# ("socket hang up") matou a coleta e imprimiu os cabeçalhos da requisição (cookie de sessão) no log. Daí, para todas:
+# pausa entre documentos, teto por rodada (mais novos primeiro; o resto fica para a seguinte), 3 tentativas por
+# download, documento que não baixa é pulado sem derrubar a rodada, e erro sai curto, sem os cabeçalhos.
+PAUSA_MS = 2000
+TETO_DOCS = 40
+PENDENTES: list[str] = []     # ficaram para a próxima rodada (teto ou falha): a rodada não conta como completa (marca_ok)
+RETRO: list[str] = []         # [AAAA-MM-DD] quando o coletor roda com --retro-antes (carga do acervo)
+SETOR_RX = re.compile("|".join(f"(?:{p})" for p in escopo.SETORES_COB.values()), re.I)
+EXCLUI_RX = re.compile(escopo.FORA + "|" + escopo.RENDA_FIXA, re.I)
+
+
+def _curto(e: BaseException) -> str:
+    """Tipo e 1ª linha do erro. A mensagem inteira do Playwright traz o "Call log" com os cabeçalhos (cookie, token)."""
+    linhas = str(e).splitlines()
+    return f"{type(e).__name__}: {(linhas[0] if linhas else '')[:160]}"
+
+
+def _rastro(e: BaseException) -> str:
+    """Onde o erro aconteceu (arquivo, linha, código), sem a mensagem."""
+    return "".join(traceback.format_tb(e.__traceback__)[-4:]).rstrip()
+
+
+def _pega(p, url: str, **kw):
+    """GET com 3 tentativas (espera 4 s e 8 s). O erro final sai curto, sem o log de cabeçalhos."""
+    for i in range(3):
+        try:
+            return p.ctx.request.get(url, **kw)
+        except Exception as e:
+            if i == 2:
+                raise RuntimeError(_curto(e)) from None
+            p.page.wait_for_timeout(4000 * (i + 1))
+
+
+def _fila(docs: dict, indice: dict, quando) -> list[tuple]:
+    """Documentos que ainda não estão no índice, do mais novo para o mais antigo (com o teto, sobra o mais velho)."""
+    return [(k, d) for k, d in sorted(docs.items(), key=lambda x: quando(x[1]), reverse=True) if k not in indice]
+
+
+def _teto(n: int, fila: list, novos: list) -> bool:
+    """True quando a rodada chegou ao teto: o resto da fila fica para a próxima (o índice deduplica)."""
+    if len(novos) + len(PENDENTES) < TETO_DOCS:
+        return False
+    PENDENTES.extend(str(k) for k, _ in fila[n:])
+    print(f"  teto de {TETO_DOCS} documentos por rodada: {len(fila) - n} ficam para a próxima")
+    return True
+
+
+def _falhou(doc_id, e: Exception) -> None:
+    PENDENTES.append(str(doc_id))
+    print(f"  {doc_id}: não baixou ({e}) — fica para a próxima rodada", file=sys.stderr)
+
+
+def _retro(reg: dict) -> dict:
+    """Carga do acervo (--retro-antes): publicado antes da data entra com retro=true e a leitura pula (leitura.montar)."""
+    if RETRO and (reg.get("data") or "") < RETRO[0]:
+        reg["retro"] = True
+    return reg
+
+
+def setorial(titulo: str) -> bool:
+    """Relatório sem empresa da cobertura marcada pelo portal que mesmo assim é do escopo pelo título: cita empresa coberta
+    ou é de setor dela (fontes/escopo.SETORES_COB), e não é de outro país nem de renda fixa."""
+    if escopo.cita_cobertura(titulo):
+        return True
+    return bool(SETOR_RX.search(titulo)) and not EXCLUI_RX.search(titulo)
+
+
+def _fecha(casa: str, chave: str, marcar: bool = True) -> None:
+    """Fim da rodada: só conta como coleta boa (gringas.marca_ok) se nada ficou pendente; senão a próxima rodada abre a
+    janela de novo desde a última boa e pega o que faltou."""
+    if PENDENTES:
+        print(f"{casa}: {len(PENDENTES)} documento(s) ficaram para a próxima rodada")
+    elif marcar:
+        gringas.marca_ok(chave)
+
+
+def _erro(casa: str, e: Exception) -> int:
+    """Erro inesperado (rede, formato): sai curto, com o lugar do erro e sem os cabeçalhos da requisição."""
+    print(f"{casa}: falhou — {_curto(e)}\n{_rastro(e)}", file=sys.stderr)
+    return 1
+
+
 def aviso_sessao(motivo: str) -> None:
     try:                                   # 01/12/2026: registro central de quedas (saúde repete com som às 06:35)
         from fontes import quedas
@@ -310,13 +398,36 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
                 if len(pag) < 20 or not datas or min(datas) < corte or ini > 80:
                     break
                 ini += len(pag)
+        # setoriais do Brasil sem empresa da cobertura marcada (15/12/2026): a busca por empresa só traz o que o portal
+        # liga ao papel. Medido em 01-15/12/2026 (país = Brasil, 91 relatórios): ficavam de fora, entre outros, o início de
+        # cobertura de Movida. Entra o que passa em setorial() pelo título; empresa e setor fora da cobertura continuam fora.
+        ini = 1
+        while True:
+            pag = _tema(p, SETOR_NOS, ini)
+            for d in pag:
+                dt = _data(d.get("publicationDate", ""))
+                if not dt or dt < corte or d.get("documentType") not in (None, "Document") or d["id"] in docs:
+                    continue
+                if setorial(" - ".join(x for x in (d.get("title"), d.get("subtitle")) if x)):
+                    docs[d["id"]] = d
+                    temas[d["id"]] = "setor"
+            datas = [x for x in (_data(d.get("publicationDate", "")) for d in pag) if x]
+            if len(pag) < 20 or not datas or min(datas) < corte or ini > 200:
+                break
+            ini += len(pag)
         _serie_de = lambda d: next((x["id"] for x in ((d.get("publications") or {}).get("results") or [])), "")
         nomes = _series(p, sorted({_serie_de(docs[i]) for i in temas if i not in indice} - {""}))
-        for did, d in sorted(docs.items(), key=lambda x: _data(x[1].get("publicationDate", ""))):
-            if did in indice:
+        fila = _fila(docs, indice, lambda d: _data(d.get("publicationDate", "")))
+        for n, (did, d) in enumerate(fila):
+            if _teto(n, fila, novos):
+                break
+            p.page.wait_for_timeout(PAUSA_MS)
+            try:
+                r = _pega(p, PDF_URL.format(id=did), timeout=120000)
+                dados = r.body()
+            except RuntimeError as e:
+                _falhou(did, e)
                 continue
-            r = p.ctx.request.get(PDF_URL.format(id=did), timeout=120000)
-            dados = r.body()
             if dados[:4] != b"%PDF":
                 if r.status in (401, 403) or b"login" in dados[:3000].lower():
                     raise SessaoVencida(f"PDF {did}: {r.status}")
@@ -341,7 +452,7 @@ def coletar(dias: int, forcar_ids: bool = False) -> list[dict]:
                    "sinopse": (d.get("synopsis") or "")[:400], "fonte_url": PDF_URL.format(id=did)}
             if tema:
                 reg.update({"tema": tema, "tipo": _tipo(tema, titulo), "serie": serie})
-            indice[did] = reg
+            indice[did] = _retro(reg)
             _grava(INDICE, indice)                     # grava a cada um: se cair no meio, não perde o que já veio
             novos.append(reg)
             print(f"  + {reg['data']} [{', '.join(reg['cobertura_jpm']) or tema or ''}] {titulo[:80]} · {npag}p")
@@ -482,7 +593,11 @@ def main() -> int:
     ap.add_argument("--resolver", action="store_true", help="refaz o mapa ticker -> código JPM")
     ap.add_argument("--inscrever", action="store_true", help="inscreve nos alertas do JPM todas as empresas da cobertura")
     ap.add_argument("--estimativas", action="store_true", help="grava a foto de valuation agora (sem coletar relatórios)")
+    ap.add_argument("--retro-antes", default="", metavar="AAAA-MM-DD",
+                    help="carga do acervo: relatório publicado antes desta data entra com retro=true (não vai para a leitura)")
     a = ap.parse_args()
+    if a.retro_antes:
+        RETRO.append(a.retro_antes)
     if a.inscrever:
         r = inscrever()
         print(f"JPMorgan: {sum(v == 'inscrito' for v in r.values())} inscritas agora, "
@@ -490,9 +605,9 @@ def main() -> int:
         return 0
     try:
         if not a.estimativas:
-            dias = gringas.janela("jpm", a.dias)       # mais dias se a última coleta boa foi há mais de 3 (12/12/2026)
+            dias = a.dias if a.retro_antes else gringas.janela("jpm", a.dias)   # mais dias após casa fora do ar (12/12/2026)
             novos = coletar(dias, a.resolver)
-            gringas.marca_ok("jpm")
+            _fecha("JPMorgan", "jpm", marcar=not a.retro_antes)
             print(f"JPMorgan: {len(novos)} relatório(s) novo(s) em {dias} dia(s)")
         arq = estimativas(forcar=a.estimativas)
         if arq:
@@ -500,6 +615,8 @@ def main() -> int:
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3
+    except Exception as e:
+        return _erro("JPMorgan", e)
     return 0
 
 

@@ -41,7 +41,7 @@ SETORES_COB = {
                   r"cr[ée]dito banc|spreads? banc|BCB measures|macroprudential|macroprudenciais",
     "Seguros": r"insurance|insurer|seguro|segurad|reinsur|resseguro|previd[êe]ncia|capitaliza[çc]",
     "Telecom": r"telecom|\btelcos?\b|mobile pricing|wireless|fibra|fiber|spectrum|espectro|\bTMT\b",
-    "Pagamentos": r"payments?|pagamentos|acquir|adquir[êe]n|\bcards?\b|cart[ãa]o|cart[õo]es|interchange|\bPix\b",
+    "Pagamentos": r"payments?|pagamentos|acquir(?:ers?|ing)\b|adquir[êe]n|\bcards?\b|cart[ãa]o|cart[õo]es|interchange|\bPix\b",
     "Aluguel de carros": r"car rental|rent-?a-?car|aluguel de (carros|ve[íi]culos)|loca[çc][ãa]o de (carros|ve[íi]culos)|"
                          r"\bfleet\b|\bMovida\b|used cars?|seminovos",
     "Academias": r"\bgyms?\b|fitness|academias?",

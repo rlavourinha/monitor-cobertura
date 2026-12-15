@@ -25,7 +25,8 @@ from datetime import date, datetime, timedelta
 
 import config
 from fontes import gringas
-from jpm_relatorios import ESPELHO, INDICE, TXT, SessaoVencida, _carrega, _grava, _texto_pdf
+from jpm_relatorios import (ESPELHO, INDICE, PAUSA_MS, RETRO, TXT, SessaoVencida, _carrega, _erro, _falhou, _fecha, _fila,
+                            _grava, _pega, _retro, _teto, _texto_pdf, _tipo, setorial)
 
 N = "https://neo.ubs.com"
 BUSCA = N + "/api/search/v2/research-stream-advanced?q=*&limit={lim}&offset=0"
@@ -39,10 +40,10 @@ MODELOS = PDFS / "modelos"
 RATING = re.compile(r"\((Buy|Neutral|Sell|Not Rated)\)")
 
 
-def _busca(p, ric: str, lim: int = 25, so_modelo: bool = False, citado: bool = False) -> list[dict]:
+def _busca(p, ric: str, lim: int = 25, so_modelo: bool = False, citado: bool = False, filtros: dict | None = None) -> list[dict]:
     """citado=True (12/12/2026): tudo o que MARCA o papel, não só o relatório da empresa. A busca só "de empresa" deixava
     de fora os setoriais e diários do UBS (Brazilian Banks, Retail Daily, Financial Espresso), que as outras casas trazem."""
-    filtros = {"ric": [ric]} if citado else {"focus": ["company"], "primaryIssuerRicCode": [ric]}
+    filtros = dict(filtros) if filtros else {"ric": [ric]} if citado else {"focus": ["company"], "primaryIssuerRicCode": [ric]}
     if so_modelo:
         filtros["fileType"] = ["ZIP"]
     corpo = {"filters": {"andFilters": filtros}, "notFilters": {"researchTypeCode": ["PT.PACKAGE"]}}
@@ -54,6 +55,22 @@ def _busca(p, ric: str, lim: int = 25, so_modelo: bool = False, citado: bool = F
     if "categories" not in j:
         raise SessaoVencida(f"busca UBS sem resultados ({str(j)[:80]})")
     return (j["categories"].get("research") or {}).get("results") or []
+
+
+def _tema_brasil(d: dict) -> str | None:
+    """Tema de um resultado da busca por país (countryCode = BR) que não marca papel da cobertura (15/12/2026). Medido em
+    26/11-15/12/2026 (200 resultados): o UBS não tinha NENHUM macro Brasil no acervo (10 no período: Copom, IPCA, IBC-Br,
+    fiscal, PIB), nem a estratégia de ações do Brasil, e perdia o diário setorial nos dias em que ele não marcava um papel
+    coberto (TMT Daily, Latam Healthcare Daily Pulse)."""
+    t = d.get("distributionTitle") or d.get("title") or ""
+    area, so_brasil = d.get("businessArea"), d.get("country") == "Brazil"
+    if area == "Economics":          # o comentário de outro país (Colombia CPI...) também vem marcado com Brasil: fica fora
+        return "macro" if so_brasil or re.search(r"Bra[sz]il|Week Ahead", t, re.I) else None
+    if area == "Equity Strategy":
+        return "estrategia" if so_brasil else None
+    if area == "Stock" and setorial(t):
+        return "setor"
+    return None
 
 
 def _arquivo(d: dict) -> str:
@@ -181,11 +198,29 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
                 docs[d["wireId"]] = d
                 if tk not in quem.setdefault(d["wireId"], []):
                     quem[d["wireId"]].append(tk)
-        for wid, d in sorted(docs.items(), key=lambda x: x[1].get("pubDate") or ""):
-            if wid in indice or not _arquivo(d).endswith(".pdf"):
+        # macro Brasil, estratégia Brasil e setoriais sem papel da cobertura marcado (15/12/2026; ver _tema_brasil)
+        temas = {}
+        if not modelos_base:
+            for d in _busca(p, "", 60 if dias <= 7 else 200, filtros={"countryCode": ["BR"]}):
+                if (d.get("pubDate") or "")[:10] < corte or d["wireId"] in docs:
+                    continue
+                if (d.get("fileType") or "").upper() == "ZIP" or "Company Model" in (d.get("title") or ""):
+                    continue
+                tema = _tema_brasil(d)
+                if tema:
+                    docs[d["wireId"]], temas[d["wireId"]] = d, tema
+        docs = {k: d for k, d in docs.items() if _arquivo(d).endswith(".pdf")}
+        fila = _fila(docs, indice, lambda d: d.get("pubDate") or "")
+        for n, (wid, d) in enumerate(fila):
+            if _teto(n, fila, novos):
+                break
+            p.page.wait_for_timeout(PAUSA_MS)
+            try:
+                r = _pega(p, DOC.format(arq=_arquivo(d)), timeout=180000)
+                dados = r.body()
+            except RuntimeError as e:
+                _falhou(wid, e)
                 continue
-            r = p.ctx.request.get(DOC.format(arq=_arquivo(d)), timeout=180000)
-            dados = r.body()
             if dados[:4] != b"%PDF":
                 if r.status in (401, 403):                 # como no JPM: sem isto, sessão caída no meio passava por "sem PDF"
                     raise SessaoVencida(f"PDF {wid}: {r.status}")
@@ -207,10 +242,13 @@ def coletar(dias: int, modelos_base: bool = False) -> tuple[list[dict], list[str
                    "coletado": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "arquivo": f"{wid}.pdf",
                    "sha1": hashlib.sha1(dados).hexdigest()[:16], "cobertura_ubs": quem.get(wid, []),
                    "fonte_url": f"{N}/feed/stream/company/{ric1}/latest/company-research/article/research/{wid}"}
-            indice[wid] = reg
+            if wid in temas:
+                reg.update({"tema": temas[wid], "tipo": _tipo(temas[wid], titulo)})
+            indice[wid] = _retro(reg)
             _grava(INDICE, indice)
             novos.append(reg)
-            print(f"  + {reg['data']} [{', '.join(reg['cobertura_ubs'])}] {titulo[:80]} · {npag}p")
+            print(f"  + {reg['data']} {hora_pub} [{', '.join(reg['cobertura_ubs']) or temas.get(wid, '')}] {titulo[:80]} · {npag}p"
+                  f"{' · retro' if reg.get('retro') else ''}")
     est["modelos"] = sorted(vistos)
     _grava(ESTADO, est)
     return novos, mods
@@ -241,15 +279,21 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Coletor de research do UBS Neo (headless).")
     ap.add_argument("--dias", type=int, default=3)
     ap.add_argument("--modelos-base", action="store_true")
+    ap.add_argument("--retro-antes", default="", metavar="AAAA-MM-DD",
+                    help="carga do acervo: relatório publicado antes desta data entra com retro=true (não vai para a leitura)")
     a = ap.parse_args()
+    if a.retro_antes:
+        RETRO.append(a.retro_antes)
     try:
-        dias = a.dias if a.modelos_base else gringas.janela("ubs", a.dias)       # mais dias após casa fora do ar (12/12/2026)
+        fixo = a.modelos_base or a.retro_antes
+        dias = a.dias if fixo else gringas.janela("ubs", a.dias)       # mais dias após casa fora do ar (12/12/2026)
         novos, mods = coletar(dias, a.modelos_base)
-        if not a.modelos_base:
-            gringas.marca_ok("ubs")
+        _fecha("UBS", "ubs", marcar=not fixo)
     except SessaoVencida as e:
         aviso_sessao(str(e))
         return 3
+    except Exception as e:
+        return _erro("UBS", e)
     print(f"UBS: {len(novos)} relatório(s) e {len(mods)} modelo(s) novo(s)")
     return 0
 
