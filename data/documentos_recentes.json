@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T08:34",
+"atualizado": "2026-12-15T09:54",
 "documentos": [
+{
+"id": "CVM:1600817",
+"ticker": "CXSE3",
+"nome": "Caixa Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-15",
+"hora": "09:45",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Renúncia de Conselheiro de Administração",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600817",
+"visto_em": "2026-12-15T09:54"
+},
 {
 "id": "CVM:1600785",
 "ticker": "RADL3",
