@@ -80,11 +80,29 @@ for _tk, _rx in {"TEF": r"Telef[oó]nica(?! Brasil)", "TIT": r"Telecom Italia|\b
 RECORTES = config.RAIZ.parent / "research-pdfs" / "_leitura"     # textos recortados que o modelo lê (fora do git)
 # diários/semanais saíram daqui em 02/12/2026 ("Entra os diários, porque sempre vão falar das empresas"): entram e são
 # julgados pelo texto inteiro (escopo.e_geral); renda fixa continua fora
-# 16/12/2026: empresa que a casa rotula com um setor da cobertura mas não é da cobertura (o Itaú BBA põe a Totvs em "TMT" e
-# ela entrava como Telecom). Só na leitura: os coletores seguem baixando. Título que cita empresa coberta continua dentro.
-FORA_COBERTURA = r"\bTotvs\b|\bTOTS3\b"
-EXCLUI = escopo.FORA + "|" + escopo.RENDA_FIXA + "|" + FORA_COBERTURA   # FORA traz FIBRA (REIT mexicano; o padrão de telecom pega "fibra")
+EXCLUI = escopo.FORA + "|" + escopo.RENDA_FIXA      # FORA traz FIBRA (REIT mexicano; o padrão de telecom pega "fibra")
 MACRO_DIARIO = r"Macro|Econom|Strateg|Estrat|Talking Points|Earlybird|Briefing|Week Ahead"   # diário de macro/estratégia
+# 16/12/2026 ("Totvs não está na minha cobertura"; "vamos aumentar as exclusões"): relatório de UMA empresa/tema que entra só
+# por rótulo ou palavra de setor e não é da cobertura. Vale só na leitura (os coletores seguem baixando), só para relatório
+# que não é diário/semanal (esses são lidos pelo texto inteiro) e nunca quando o título cita empresa coberta.
+FORA_COBERTURA = "|".join([
+    # tecnologia que as casas põem em "TMT" / pagamentos
+    r"\bTotvs\b|\bTOTS3\b|Locaweb|\bLWSA|Intelbras|\bINTB3\b|on Positivo:|Positivo Tecnologia|\bPOSI3\b|\bVTEX\b|Bemobi|\bBMOB|"
+    r"CI&T|Globant|Multilaser|on Multi:|\bTSMC\b|Tencent|\bMicron\b|\bAlphabet\b|NVIDIA|Global Tech:|on IT Services:",
+    # bancos e telecom de outros países (o nome não traz o país, então escapa do escopo.FORA)
+    r"\bBci\b|Baj[íi]o|Cibest|Bancolombia|Credicorp|Gentera|Banorte|Intercorp|Davivienda|Supervielle|Galicia|Banco Macro|"
+    r"BBVA Argentina|on Regional:|Banregio|Megacable|on MEGA:",
+    # palavra de setor fora de contexto: "insurance" na Klabin, "financials" no Assaí, "hospitality" no Iguatemi,
+    # "fiber" em celulose, "medical education" nas de ensino
+    r"Klabin|Suzano|\bpulp\b|celulose|Assa[íi]\b|Iguatemi|Multiplan|hospitality|Vitru|Pravaler|YDUQS?\b|[ÂA]nima\b|\bCogna\b|"
+    r"Cruzeiro do Sul|\bENADE\b|\bAfya\b",
+])
+# rótulo "TMT" do Itaú BBA (campo empresa) sozinho não faz Telecom: o TÍTULO tem que falar de telecom ou de uma operadora
+TELECOM_TITULO = (escopo.SETORES_COB["Telecom"] + r"|Anatel|Unifique|Brisanet|\bDesktop\b|\bClaro\b|Am[ée]rica M[óo]vil|\bAMX\b|"
+                  r"\bOi\b|Algar|V\.?tal\b|Nucel|Ligga|Alloha|Starlink|broadband|banda larga|\bmobile\b|m[óo]vel|\b5G\b|portab")
+# nome solto de empresa coberta no título (o padrão formal da cobertura evita "Itaú" e "Bradesco" por causa das casas):
+# "Itaú vs. Banorte", "Swapping Itaú for BAP" continuam dentro. Sem re.I, por causa de NU.
+COBERTA_SOLTA = r"\bIta[úu]\b(?!\s*BBA)|\bBradesco\b(?!\s*BBI)|\bSantander\b|\bNubank\b|\bNU\b"
 GRAFICO_POR_TEMA = {"fiscal": "fiscal", "inflacao": "inflacao", "juros": "juros", "atividade": "atividade", "emprego": "emprego",
                     "cambio": "cambio", "fluxo": "fluxo", "credito": "credito", "commodities": "commodities"}
 
@@ -150,6 +168,15 @@ def _classifica(it: dict, texto: str) -> dict:
     macro = esc["macro"] or (geral and bool(re.search(MACRO_DIARIO, base, re.I)) and bool(re.search(r"\bBra[sz]il", amostra))
                              and bool(re.search(escopo.MACRO_BR, amostra, re.I)))
     fora = (bool(re.search(EXCLUI, base, re.I)) and not escopo.cita_cobertura(base)) or not (cob or esc["setores_cob"] or macro)
+    # 16/12/2026: ver FORA_COBERTURA. "Itaú BBA on <empresa>:" é relatório de empresa mesmo quando o título tem palavra de
+    # diário ("Roadmap" no Investor Day da Intelbras)
+    de_empresa = not geral or bool(re.search(FORA_COBERTURA, " ".join(re.findall(r"Itaú BBA (on [^:]{2,40}:)", it.get("titulo", ""))), re.I))
+    if (de_empresa and not fora and not escopo.cita_cobertura(base)
+            and not re.search(COBERTA_SOLTA, it.get("titulo", ""))):
+        so_rotulo = (it.get("fonte") == "Itaú BBA" and esc["setores_cob"] == ["Telecom"] and not cob and not macro
+                     and not re.search(TELECOM_TITULO, it.get("titulo", ""), re.I))
+        if so_rotulo or re.search(FORA_COBERTURA, base, re.I):
+            fora = True
     if geral and not fora:
         return {"temas": (["cobertura"] if cob else []) + (temas or ["setores" if esc["setores_cob"] else "outros"]),
                 "setores": setores, "cobertura": cob, "fora": False, "diario": True}
