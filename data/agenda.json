@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16 06:10",
+ "atualizado": "2026-12-16 17:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -1499,6 +1499,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "AGO: Edital de Convocação",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.rededorsaoluiz.com.br/servicos-aos-investidores/calendario-corporativo/"
+  },
+  {
+   "data": "2027-03-30",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "RENT3",
    "evento": "Edital e proposta da AGO",
    "status": "confirmada",
@@ -2429,6 +2441,18 @@
    "peso": 1,
    "fonte": "site de RI",
    "link": "https://ri.irbre.com/servicos-aos-investidores/calendario-de-ri/"
+  },
+  {
+   "data": "2027-05-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "RDOR3",
+   "evento": "Formulário de Referência",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://ri.rededorsaoluiz.com.br/servicos-aos-investidores/calendario-corporativo/"
   },
   {
    "data": "2027-06-02",
