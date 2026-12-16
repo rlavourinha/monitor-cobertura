@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T15:54",
+"atualizado": "2026-12-16T18:14",
 "documentos": [
+{
+"id": "CVM:1601437",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:11",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Examinar, discutir e deliberar sobre os seguintes assuntos: (i) o orçamento anual da Companhia para o exercício social de 2027;; (ii) autorizar os diretores da Companhia a praticar todos os atos necessários para efetivar o quanto aprovado na presente reunião.",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601437",
+"visto_em": "2026-12-16T18:14"
+},
+{
+"id": "CVM:1601430",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:07",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Deliberar sobre a aprovação de captação de recursos financeiros junto ao International Finance Corporation",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601430",
+"visto_em": "2026-12-16T18:14"
+},
+{
+"id": "CVM:SEQ:163147",
+"ticker": "ITUB4",
+"nome": "Itaú Unibanco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:04",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 7",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=163147&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-16T18:14"
+},
 {
 "id": "CVM:1601404",
 "ticker": "BBSE3",
