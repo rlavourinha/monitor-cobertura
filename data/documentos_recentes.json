@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T19:34",
+"atualizado": "2026-12-16T19:44",
 "documentos": [
+{
+"id": "SEC:0002070979-26-000314",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-16",
+"hora": "19:35",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Horacio Stel Santiago (Chief Financial Officer): compra de 37,939 ações a US$ 3.98",
+"link": "https://www.sec.gov/Archives/edgar/data/1864163/000207097926000314/xslF345X06/wk-form4_1797460507.xml",
+"visto_em": "2026-12-16T19:44"
+},
 {
 "id": "SEC:0002070979-26-000313",
 "ticker": "INTR",
