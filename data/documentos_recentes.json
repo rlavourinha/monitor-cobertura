@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T18:14",
+"atualizado": "2026-12-16T18:44",
 "documentos": [
+{
+"id": "CVM:1601462",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:34",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Investimento IFC - Porto Saúde",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601462",
+"visto_em": "2026-12-16T18:44"
+},
+{
+"id": "CVM:1601458",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:31",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Pagamento de juros sobre o capital próprio complementares",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601458",
+"visto_em": "2026-12-16T18:34"
+},
+{
+"id": "CVM:1601457",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:29",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Autoridade suíça aprova licença do IRB(Re)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601457",
+"visto_em": "2026-12-16T18:34"
+},
 {
 "id": "CVM:1601437",
 "ticker": "RDOR3",
