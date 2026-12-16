@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T18:44",
+"atualizado": "2026-12-16T18:54",
 "documentos": [
+{
+"id": "CVM:1601471",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "18:46",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601471",
+"visto_em": "2026-12-16T18:54"
+},
 {
 "id": "CVM:1601462",
 "ticker": "PSSA3",
