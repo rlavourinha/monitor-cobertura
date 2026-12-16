@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T15:44",
+"atualizado": "2026-12-16T15:54",
 "documentos": [
+{
+"id": "CVM:1601404",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "15:53",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Mapa Final de Votação Detalhado",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601404",
+"visto_em": "2026-12-16T15:54"
+},
+{
+"id": "CVM:1601403",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "15:47",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Eleição de Membros dos Conselhos de Administração e Fiscal",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601403",
+"visto_em": "2026-12-16T15:54"
+},
 {
 "id": "CVM:1601395",
 "ticker": "BBAS3",
