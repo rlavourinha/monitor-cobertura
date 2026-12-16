@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T19:44",
+"atualizado": "2026-12-16T20:14",
 "documentos": [
+{
+"id": "CVM:1601727",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "20:08",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Constituição do Conselho Consultivo e nomeação de seus membros",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601727",
+"visto_em": "2026-12-16T20:14"
+},
 {
 "id": "SEC:0002070979-26-000314",
 "ticker": "INTR",
