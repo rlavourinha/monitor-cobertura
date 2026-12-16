@@ -80,7 +80,10 @@ for _tk, _rx in {"TEF": r"Telef[oó]nica(?! Brasil)", "TIT": r"Telecom Italia|\b
 RECORTES = config.RAIZ.parent / "research-pdfs" / "_leitura"     # textos recortados que o modelo lê (fora do git)
 # diários/semanais saíram daqui em 02/12/2026 ("Entra os diários, porque sempre vão falar das empresas"): entram e são
 # julgados pelo texto inteiro (escopo.e_geral); renda fixa continua fora
-EXCLUI = escopo.FORA + "|" + escopo.RENDA_FIXA      # FORA traz FIBRA (REIT mexicano; o padrão de telecom pega "fibra")
+# 16/12/2026: empresa que a casa rotula com um setor da cobertura mas não é da cobertura (o Itaú BBA põe a Totvs em "TMT" e
+# ela entrava como Telecom). Só na leitura: os coletores seguem baixando. Título que cita empresa coberta continua dentro.
+FORA_COBERTURA = r"\bTotvs\b|\bTOTS3\b"
+EXCLUI = escopo.FORA + "|" + escopo.RENDA_FIXA + "|" + FORA_COBERTURA   # FORA traz FIBRA (REIT mexicano; o padrão de telecom pega "fibra")
 MACRO_DIARIO = r"Macro|Econom|Strateg|Estrat|Talking Points|Earlybird|Briefing|Week Ahead"   # diário de macro/estratégia
 GRAFICO_POR_TEMA = {"fiscal": "fiscal", "inflacao": "inflacao", "juros": "juros", "atividade": "atividade", "emprego": "emprego",
                     "cambio": "cambio", "fluxo": "fluxo", "credito": "credito", "commodities": "commodities"}
