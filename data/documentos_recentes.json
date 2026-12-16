@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-15T20:04",
+"atualizado": "2026-12-16T09:34",
 "documentos": [
+{
+"id": "CVM:1601297",
+"ticker": "PSSA3",
+"nome": "Porto Seguro",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "09:28",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Mudança na Diretoria Executiva",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601297",
+"visto_em": "2026-12-16T09:34"
+},
 {
 "id": "CVM:SEQ:163134",
 "ticker": "MATD3",
