@@ -740,6 +740,170 @@
      "hora": "2026-12-16 14:30"
     }
    }
+  },
+  {
+   "hora": "2026-12-16 16:00",
+   "disparos": [
+    "S&P 500 (fut)",
+    "Nasdaq 100 (fut)",
+    "S&P 500",
+    "Nasdaq"
+   ],
+   "linhas": [
+    "DXY +0.8% (2.5σ) · Semis (SMH) +5.3% (1.7σ) · Hang Seng -1.7% (1.4σ) · Nasdaq 100 (fut) +2.1% (1.4σ) · S&P 500 +1.3% (1.3σ) · S&P 500 (fut) +1.3% (1.3σ)",
+    "<i>Amplitude:</i> S&P +1.3% x equal weight +1.0%, movimento espalhado",
+    "<i>Setores:</i> Consumo básico +0.0% · Consumo discr. +0.1% · Imobiliário +0.5% · Financeiro +0.9% · Tecnologia +2.9%",
+    "<i>Nomes:</i> AMD +9.0% · MU +7.9% · TSM +4.6% · AVGO +3.4% · NVDA +2.6% · META +2.6%",
+    "<i>Ásia hoje:</i> Nikkei -0.3% · Kospi +0.6% · Hang Seng -1.7%",
+    "<i>Juros, dólar e petróleo:</i> Treasury 10a +5 bp (1.1σ) · Treasury 5a +4 bp (0.9σ) · DXY +0.8% (2.5σ) · Brent +3.6% (1.0σ)"
+   ],
+   "porque": "<b>Dólar forte com mercado precificando mais aperto do Fed, e bolsa americana subindo puxada por semis:</b> DXY +0.8% (2.5σ), ouro -2.2% e bitcoin -2.0%; S&P +1.3% e SMH +5.3% (1.7σ).\n<i>Gatilho citado no dólar e nos juros:</i> núcleo do PPI de novembro acima do esperado e John Williams (Fed NY) dizendo que mais aperto \"provavelmente será apropriado\"; FedWatch em 80% para alta em janeiro (Valor Econômico, imprensa, não verificado; BLS e Fed não conferidos). DXY já subia 0.6% às 8h30, antes da abertura de NY.\n<i>Juros sobem junto com a bolsa:</i> Treasury 10a +5 bp (1.1σ), 5a +4 bp (0.9σ); juro e bolsa em alta é leitura de inflação/Fed, não de crescimento ou aversão a risco (VIX -3.2%).\n<i>Alta concentrada em chips:</i> tecnologia +2.9% contra consumo básico +0.0% e consumo discr. +0.1%; AMD +9.0%, MU +7.9%, TSM +4.6%, AVGO +3.4%; Russell -0.8%. Gatilho citado: Citi relata demanda de chips sem desaceleração para 2027 (Bloomberg Línea, imprensa, não verificado); para AMD +9.0% especificamente, gatilho não identificado.\n<i>Ásia é outra história:</i> Hang Seng -1.7% fechou antes do PPI, então o dado não é a causa; Nikkei -0.3% e Kospi +0.6% não acompanharam.",
+   "medidores": {
+    "S&P 500 (fut)": {
+     "sym": "ES=F",
+     "preco": 7047.0,
+     "var": 0.012536369840870698,
+     "taxa": false,
+     "z": 1.2829407459458007,
+     "hora": "2026-12-16 15:50"
+    },
+    "Nasdaq 100 (fut)": {
+     "sym": "NQ=F",
+     "preco": 26560.25,
+     "var": 0.02091000816797184,
+     "taxa": false,
+     "z": 1.3836708935722193,
+     "hora": "2026-12-16 15:50"
+    },
+    "S&P 500": {
+     "sym": "^GSPC",
+     "preco": 6984.48,
+     "var": 0.013203819272179729,
+     "taxa": false,
+     "z": 1.349033289120966,
+     "hora": "2026-12-16 16:00"
+    },
+    "Nasdaq": {
+     "sym": "^IXIC",
+     "preco": 23487.312,
+     "var": 0.016483897900618993,
+     "taxa": false,
+     "z": 1.1882096186482813,
+     "hora": "2026-12-16 16:00"
+    },
+    "Russell 2000": {
+     "sym": "^RUT",
+     "preco": 2599.077,
+     "var": -0.008205435437956377,
+     "taxa": false,
+     "z": -0.6855008614630337,
+     "hora": "2026-12-16 15:45"
+    },
+    "Semis (SMH)": {
+     "sym": "SMH",
+     "preco": 431.17,
+     "var": 0.052712534791737875,
+     "taxa": false,
+     "z": 1.6750324423025085,
+     "hora": "2026-12-16 16:00"
+    },
+    "VIX": {
+     "sym": "^VIX",
+     "preco": 23.83,
+     "var": -0.03169443315725318,
+     "taxa": false,
+     "z": -0.3599117974094785,
+     "hora": "2026-12-16 15:45"
+    },
+    "Treasury 10a": {
+     "sym": "^TNX",
+     "preco": 4.891,
+     "var": 5.200030000000044,
+     "taxa": true,
+     "z": 1.1379150245484375,
+     "hora": "2026-12-16 15:44"
+    },
+    "Treasury 5a": {
+     "sym": "^FVX",
+     "preco": 4.716,
+     "var": 4.300000000000015,
+     "taxa": true,
+     "z": 0.8569106437210048,
+     "hora": "2026-12-16 15:44"
+    },
+    "DXY": {
+     "sym": "DX-Y.NYB",
+     "preco": 106.612,
+     "var": 0.008427843096451948,
+     "taxa": false,
+     "z": 2.5149059122955664,
+     "hora": "2026-12-16 15:50"
+    },
+    "Euro Stoxx 50": {
+     "sym": "^STOXX50E",
+     "preco": 5948.72,
+     "var": -0.009916282475908367,
+     "taxa": false,
+     "z": -0.9624667402887452,
+     "hora": "2026-12-16 14:00"
+    },
+    "Nikkei": {
+     "sym": "^N225",
+     "preco": 58033.11,
+     "var": -0.0028368570098633583,
+     "taxa": false,
+     "z": -0.14831980854700041,
+     "hora": "2026-12-16 03:45"
+    },
+    "Kospi": {
+     "sym": "^KS11",
+     "preco": 5039.69,
+     "var": 0.005918116422224173,
+     "taxa": false,
+     "z": 0.16127625717849195,
+     "hora": "2026-12-16 08:05"
+    },
+    "Hang Seng": {
+     "sym": "^HSI",
+     "preco": 21956.81,
+     "var": -0.016818165535276153,
+     "taxa": false,
+     "z": -1.4380733867913775,
+     "hora": "2026-12-16 05:08"
+    },
+    "Brent": {
+     "sym": "BZ=F",
+     "preco": 84.75,
+     "var": 0.03631694790902418,
+     "taxa": false,
+     "z": 0.9762896796892643,
+     "hora": "2026-12-16 15:49"
+    },
+    "Ouro": {
+     "sym": "GC=F",
+     "preco": 3656.0,
+     "var": -0.02196302934645944,
+     "taxa": false,
+     "z": -1.2008064832263892,
+     "hora": "2026-12-16 15:50"
+    },
+    "Bitcoin": {
+     "sym": "BTC-USD",
+     "preco": 43340.76,
+     "var": -0.020301753974958703,
+     "taxa": false,
+     "z": -0.8380806668988473,
+     "hora": "2026-12-16 16:00"
+    },
+    "USD/JPY": {
+     "sym": "JPY=X",
+     "preco": 162.253,
+     "var": 0.003004321029628887,
+     "taxa": false,
+     "z": 0.6423722870747389,
+     "hora": "2026-12-16 16:00"
+    }
+   }
   }
  ]
 }
