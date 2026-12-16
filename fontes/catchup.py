@@ -31,6 +31,7 @@ TAREFA_CASA = {
     "Monitor MS relatorios": "Morgan Stanley",
     "Monitor UBS relatorios": "UBS",
     "Monitor Santander relatorios": "Santander",
+    "Monitor BofA relatorios": "BofA",                # 16/12/2026: faltava; a volta de 14-16/12 não gerou catch-up
 }
 QUEDA_CASA = {"bba": "Itaú BBA", "bradesco": "Bradesco BBI"}     # chave em quedas_sessao.json -> fonte no material
 PEND = config.DATA / "catchup_pendente.json"
