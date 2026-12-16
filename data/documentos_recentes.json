@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-16T15:14",
+"atualizado": "2026-12-16T15:44",
 "documentos": [
+{
+"id": "CVM:1601395",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-16",
+"hora": "15:31",
+"categoria": "Política de Gerenciamento de Riscos",
+"form": null,
+"titulo": "Política de Gerenciamento de Riscos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601395",
+"visto_em": "2026-12-16T15:44"
+},
 {
 "id": "CVM:1601393",
 "ticker": "SAUD3",
