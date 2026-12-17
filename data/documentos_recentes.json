@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-17T18:04",
+"atualizado": "2026-12-17T18:44",
 "documentos": [
+{
+"id": "CVM:1602103",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-17",
+"hora": "18:41",
+"categoria": "Documentos de Oferta de Distribuição Pública",
+"form": null,
+"titulo": "Oferta Pública da 12ª Emissão - Anuncio de Encerramento",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602103",
+"visto_em": "2026-12-17T18:44"
+},
 {
 "id": "CVM:1602039",
 "ticker": "IRBR3",
