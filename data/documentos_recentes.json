@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-17T18:44",
+"atualizado": "2026-12-17T18:54",
 "documentos": [
+{
+"id": "CVM:1602111",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-17",
+"hora": "18:52",
+"categoria": "Regimento interno de Comitês",
+"form": null,
+"titulo": "Regimento interno do conselho consultivo dos acionistas de referência da Localiza",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602111",
+"visto_em": "2026-12-17T18:54"
+},
 {
 "id": "CVM:1602103",
 "ticker": "RADL3",
