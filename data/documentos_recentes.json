@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-17T18:54",
+"atualizado": "2026-12-17T20:44",
 "documentos": [
+{
+"id": "CVM:SEQ:163176",
+"ticker": "IRBR3",
+"nome": "IRB (Re)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-17",
+"hora": "20:38",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 10",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=163176&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-17T20:44"
+},
 {
 "id": "CVM:1602111",
 "ticker": "RENT3",
