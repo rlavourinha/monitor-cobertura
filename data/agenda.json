@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16 17:02",
+ "atualizado": "2026-12-17 19:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -1625,6 +1625,30 @@
    "peso": 2,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-04-06",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Bradesco BBI 13th Brazil Investment Forum (São Paulo)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-04-07",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SAUD3",
+   "evento": "Conferência Bradesco BBI 13th Brazil Investment Forum (São Paulo)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.saud3.com.br/informacoes-aos-acionistas/calendario-de-eventos/"
   },
   {
    "data": "2027-04-13",
