@@ -17,13 +17,43 @@ from fontes import gringas
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-def login(casa: str, max_min: int = 20) -> int:
+def _poe_de_lado(casa: str) -> None:
+    """Tira do caminho os cookies gravados da sessão morta (renomeia, não apaga), para o Portal não reinjetá-los."""
+    from datetime import datetime
+    est = gringas.estado_sessao(casa)
+    if est.exists():
+        est.rename(est.with_name(f"gringas-{casa}-sessao_velha_{datetime.now():%Y%m%d_%H%M}.json"))
+
+
+def _limpa(p) -> None:
+    """Login limpo: apaga cookies, cache e dados de site do perfil da casa (o mesmo que 'Clear browsing data' feito na
+    mão). 18/12/2026: com a sessão do UBS morta, os cookies velhos (do perfil e os reinjetados) travavam a tela de
+    login, que não carregava; só entrava depois de apagar o histórico."""
+    try:
+        p.ctx.clear_cookies()
+    except Exception:
+        pass
+    try:
+        cdp = p.ctx.new_cdp_session(p.page)
+        cdp.send("Network.clearBrowserCookies")
+        cdp.send("Network.clearBrowserCache")
+        cdp.send("Storage.clearDataForOrigin", {"origin": p.url, "storageTypes": "all"})
+        cdp.detach()
+    except Exception as e:
+        print(f"limpeza parcial (só cookies): {type(e).__name__}", file=sys.stderr)
+
+
+def login(casa: str, max_min: int = 20, limpo: bool = False) -> int:
     """Abre a janela e ESPERA VOCÊ FECHÁ-LA depois de entrar no portal (não adivinha o login: a página pública de
     apresentação engana). Enquanto isso, guarda URL/título/texto da página aberta em .playwright/gringas-<casa>-logado.txt,
-    para aprender como é o portal logado."""
+    para aprender como é o portal logado. limpo=True: começa sem os cookies/cache da sessão anterior."""
     import time
     snap = gringas.perfil(casa).with_name(f"gringas-{casa}-logado.txt")
+    if limpo:
+        _poe_de_lado(casa)
     with gringas.Portal(casa, headless=False) as p:
+        if limpo:
+            _limpa(p)
         print(f"[{p.rotulo}] abrindo {p.url}\n  1) faça o login nesta janela (2FA incluso)\n  2) espere a área logada carregar"
               f" (research/home do portal)\n  3) FECHE a janela — a sessão fica salva. Aguardo até {max_min} min.", flush=True)
         try:
@@ -69,9 +99,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Sonda de viabilidade dos portais globais.")
     ap.add_argument("--login", metavar="CASA", help="abre janela para login (jpm|ms|goldman|bofa)")
     ap.add_argument("--check", metavar="CASA", help="testa headless (jpm|ms|goldman|bofa|todas)")
+    ap.add_argument("--limpo", action="store_true", help="com --login: apaga cookies/cache da sessão anterior antes de abrir")
+    ap.add_argument("--min", type=int, default=20, help="com --login: minutos de espera pela janela (padrão 20)")
     a = ap.parse_args()
     if a.login:
-        return login(a.login)
+        return login(a.login, a.min, a.limpo)
     if a.check:
         if a.check == "todas":
             rc = 0
