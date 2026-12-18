@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T00:04",
+"atualizado": "2026-12-18T07:05",
 "documentos": [
 {
 "id": "CVM:SEQ:163176",
@@ -1799,13 +1799,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "19:25",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Eleição de Diretor(es)",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597816",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597816&numSequencia=1122522&numVersao=2",
 "visto_em": "2026-12-07T19:35"
 },
 {
@@ -1813,13 +1813,13 @@
 "ticker": "BPAC11",
 "nome": "BTG Pactual",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "19:09",
 "categoria": "Calendário de Eventos Corporativos",
 "form": null,
 "titulo": "Calendário de Eventos Corporativos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597812",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597812&numSequencia=1122518&numVersao=1",
 "visto_em": "2026-12-07T19:20"
 },
 {
@@ -1841,13 +1841,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "18:21",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Exoneração de Diretores",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597710",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597710&numSequencia=1122416&numVersao=1",
 "visto_em": "2026-12-07T18:24"
 },
 {
@@ -1869,13 +1869,13 @@
 "ticker": "ITUB4",
 "nome": "Itaú Unibanco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "18:07",
 "categoria": "Código de Conduta",
 "form": null,
 "titulo": "Código de Conduta",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597696",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597696&numSequencia=1122402&numVersao=1",
 "visto_em": "2026-12-07T18:14"
 },
 {
@@ -1883,13 +1883,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "18:05",
-"categoria": "Valores Mobiliários Negociados e Detidos",
+"categoria": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)",
 "form": null,
-"titulo": "Posição Individual - Cia, Controladas e Coligadas",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597689",
+"titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) · Posição Individual - Cia, Controladas e Coligadas",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597689&numSequencia=1122395&numVersao=1",
 "visto_em": "2026-12-07T18:14"
 },
 {
@@ -1897,13 +1897,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "18:03",
-"categoria": "Valores Mobiliários Negociados e Detidos",
+"categoria": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)",
 "form": null,
-"titulo": "Posição Consolidada",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597687",
+"titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) · Posição Consolidada",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597687&numSequencia=1122393&numVersao=1",
 "visto_em": "2026-12-07T18:04"
 },
 {
@@ -1939,13 +1939,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "16:46",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Apresentação RD Saúde Day 2026",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597625",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597625&numSequencia=1122331&numVersao=1",
 "visto_em": "2026-12-07T16:54"
 },
 {
@@ -1953,13 +1953,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-07",
 "hora": "10:01",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Modificação de Projeções Divulgadas",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1597380",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1597380&numSequencia=1122086&numVersao=1",
 "visto_em": "2026-12-07T10:04"
 },
 {
