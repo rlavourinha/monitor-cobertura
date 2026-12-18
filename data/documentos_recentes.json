@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-17T20:44",
+"atualizado": "2026-12-18T00:04",
 "documentos": [
 {
 "id": "CVM:SEQ:163176",
@@ -7351,76 +7351,6 @@
 "titulo": "Registro com efeito (EFFECT)",
 "link": "https://www.sec.gov/Archives/edgar/data/732712/999999999526003409/xslEFFECTX01/primary_doc.xml",
 "visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001950047-26-010574",
-"ticker": "MA",
-"nome": "Mastercard",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-02",
-"hora": "18:36",
-"categoria": null,
-"form": "144",
-"titulo": "Aviso de venda de insider (144) · Hai Ling: 4,317 ações (US$ 2.8 mi)",
-"link": "https://www.sec.gov/Archives/edgar/data/1141391/000195004726010574/xsl144X01/primary_doc.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001964306-26-000491",
-"ticker": "V",
-"nome": "Visa",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-02",
-"hora": "18:32",
-"categoria": null,
-"form": "144",
-"titulo": "Aviso de venda de insider (144) · Mcinerney Ryan: 5,875 ações (US$ 2.4 mi)",
-"link": "https://www.sec.gov/Archives/edgar/data/1403161/000196430626000491/xsl144X01/primary_doc.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001964306-26-000486",
-"ticker": "V",
-"nome": "Visa",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-02",
-"hora": "18:22",
-"categoria": null,
-"form": "144",
-"titulo": "Aviso de venda de insider (144) · Taneja Rajat: 34,418 ações (US$ 14.6 mi)",
-"link": "https://www.sec.gov/Archives/edgar/data/1403161/000196430626000486/xsl144X01/primary_doc.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001403161-26-000128",
-"ticker": "V",
-"nome": "Visa",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-02",
-"hora": "18:04",
-"categoria": null,
-"form": "4",
-"titulo": "Insider · Carney Lloyd (Conselheiro): venda de 605 ações a US$ 415.28",
-"link": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000128/xslF345X06/form4.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "SEC:0001193125-26-442969",
-"ticker": "VZ",
-"nome": "Verizon",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-02",
-"hora": "12:42",
-"categoria": null,
-"form": "424B3",
-"titulo": "Prospecto de emissão (424B)",
-"link": "https://www.sec.gov/Archives/edgar/data/732712/000119312526442969/d13100d424b3.htm",
-"visto_em": "2026-11-30T09:53"
 }
 ]
 }
