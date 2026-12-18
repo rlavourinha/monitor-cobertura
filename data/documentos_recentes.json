@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T18:04",
+"atualizado": "2026-12-18T18:14",
 "documentos": [
+{
+"id": "CVM:1602626",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "18:09",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "ALTERAÇÕES NA COMPOSIÇÃO DO CONSELHO DE ADMINISTRAÇÃO DO BRADESCO",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602626",
+"visto_em": "2026-12-18T18:14"
+},
+{
+"id": "CVM:1602620",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "18:05",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Mudança de Auditores Independentes",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602620",
+"visto_em": "2026-12-18T18:14"
+},
 {
 "id": "CVM:1602614",
 "ticker": "TIMS3",
