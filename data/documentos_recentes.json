@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T18:24",
+"atualizado": "2026-12-18T19:44",
 "documentos": [
+{
+"id": "CVM:1602791",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "19:38",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Nova composição do Conselho de Administração",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602791",
+"visto_em": "2026-12-18T19:44"
+},
+{
+"id": "CVM:1602790",
+"ticker": "SAUD3",
+"nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "19:35",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Alteração de Membros do Conselho de Administração; Alteração de membros do Comitê de Nomeação, Sucessão e Remuneração; autorizar a Diretoria a tomar todas as providências e praticar todos os atos necessários à implementação das deliberações ora tomadas",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602790",
+"visto_em": "2026-12-18T19:44"
+},
 {
 "id": "CVM:1602636",
 "ticker": "BBSE3",
