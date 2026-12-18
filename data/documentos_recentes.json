@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T19:44",
+"atualizado": "2026-12-18T20:45",
 "documentos": [
+{
+"id": "SEC:0000950103-26-019547",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-18",
+"hora": "20:35",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Osorno David Velez (Chairman and CEO): só derivativos (opções)",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000095010326019547/xslF345X06/ownership.xml",
+"visto_em": "2026-12-18T20:45"
+},
 {
 "id": "CVM:1602791",
 "ticker": "SAUD3",
