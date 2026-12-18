@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17 19:02",
+ "atualizado": "2026-12-18 15:01",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -77,18 +77,6 @@
    "peso": 1,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-17",
-   "hora": "",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "TEF",
-   "evento": "Conferência Bernstein European TMT Virtual Forum",
-   "status": "confirmada",
-   "peso": 1,
-   "fonte": "site de RI",
-   "link": "https://www.telefonica.com/en/shareholders-investors/calendar/"
   },
   {
    "data": "2026-12-18",
@@ -1447,6 +1435,18 @@
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
+   "data": "2027-03-29",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Proposta da Administração (AGO)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.ri.caixaseguridade.com.br/informacoes-aos-investidores/calendario-de-eventos/"
+  },
+  {
    "data": "2027-03-30",
    "hora": "08:30",
    "area": "macro",
@@ -2453,6 +2453,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1593555"
+  },
+  {
+   "data": "2027-05-31",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "CXSE3",
+   "evento": "Formulário de Referência",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.ri.caixaseguridade.com.br/informacoes-aos-investidores/calendario-de-eventos/"
   },
   {
    "data": "2027-05-31",
