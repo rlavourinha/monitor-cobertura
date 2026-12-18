@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T09:54",
+"atualizado": "2026-12-18T16:04",
 "documentos": [
+{
+"id": "CVM:1602534",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "15:57",
+"categoria": "Relatório Proventos",
+"form": null,
+"titulo": "Relatório Proventos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602534",
+"visto_em": "2026-12-18T16:04"
+},
 {
 "id": "CVM:1602401",
 "ticker": "RENT3",
