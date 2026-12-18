@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T16:04",
+"atualizado": "2026-12-18T18:04",
 "documentos": [
+{
+"id": "CVM:1602614",
+"ticker": "TIMS3",
+"nome": "TIM Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "18:00",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "(1) Tomar conhecimento sobre as atividades desenvolvidas pelo Comitê de Controle e Riscos;; (2) Tomar conhecimento sobre as atividades desenvolvidas pelo Comitê de Auditoria Estatutário;; (3) Tomar conhecimento sobre o Plano Industrial e deliberar sobre o orçamento da Companhia para o ano de 2027;; (4) Apresentação sobre o processo de transição dos Auditores Independentes da Companhia;; (5) Deliberar sobre a proposta de pagamento de juros sobre o capital próprio da Companhia;; (6) Deliberar sobre a celebração de aditivo ao contrato de licença de uso de marca entre a Companhia e a Telecom Italia S.p.A; (7) Deliberar sobre a proposta de alteração da Política de Gestão de Riscos Corporativos da Companhia;; (8) Deliberar sobre a proposta de alteração do Regimento Interno da Auditoria Interna;; (9) Deliberar sobre o orçamento do Comitê de Auditoria Estatutário da Companhia para o ano de 2027;; (10) Deliberar sobre o Calendário de Eventos Corporativos para o ano de 2027; e; (11) Deliberar sobre o Plano de Trabalho do Conselho de Administração da Companhia para o ano de 2027",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602614",
+"visto_em": "2026-12-18T18:04"
+},
 {
 "id": "CVM:1602534",
 "ticker": "BBDC4",
