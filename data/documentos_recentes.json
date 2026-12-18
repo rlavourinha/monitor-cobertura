@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T18:14",
+"atualizado": "2026-12-18T18:24",
 "documentos": [
+{
+"id": "CVM:1602636",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "18:14",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Lucro ou Prejuízo e Atribuição de Proventos em Dinheiro",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602636",
+"visto_em": "2026-12-18T18:24"
+},
 {
 "id": "CVM:1602626",
 "ticker": "BBDC4",
