@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T07:05",
+"atualizado": "2026-12-18T08:54",
 "documentos": [
+{
+"id": "CVM:1602371",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "08:53",
+"categoria": "Documentos de Oferta de Distribuição Pública",
+"form": null,
+"titulo": "Anúncio de Início da 41ª Emissão de Debêntures da Rede DOr São Luiz",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602371",
+"visto_em": "2026-12-18T08:54"
+},
 {
 "id": "CVM:SEQ:163176",
 "ticker": "IRBR3",
