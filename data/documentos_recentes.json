@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-18T08:54",
+"atualizado": "2026-12-18T09:54",
 "documentos": [
+{
+"id": "CVM:1602401",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "09:47",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Proposta da administração AGOE 30/04/2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602401",
+"visto_em": "2026-12-18T09:54"
+},
+{
+"id": "CVM:1602400",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-18",
+"hora": "09:47",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Aquisição/Alienação de Participação Acionária Relevante",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602400",
+"visto_em": "2026-12-18T09:54"
+},
 {
 "id": "CVM:1602371",
 "ticker": "RDOR3",
