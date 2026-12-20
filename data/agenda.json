@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19 06:10",
+ "atualizado": "2026-12-20 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-16",
-   "hora": "",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Reunião da Comoc",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
   {
    "data": "2026-12-17",
    "hora": "08:00",
