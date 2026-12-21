@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-21T15:04",
+"atualizado": "2026-12-21T18:04",
 "documentos": [
+{
+"id": "CVM:1603271",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-21",
+"hora": "18:01",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Declaração de juros sobre capital próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603271",
+"visto_em": "2026-12-21T18:04"
+},
+{
+"id": "CVM:1603270",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-21",
+"hora": "18:01",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Juros sobre capital próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603270",
+"visto_em": "2026-12-21T18:04"
+},
+{
+"id": "CVM:1603269",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-21",
+"hora": "18:00",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Alteração da Diretoria",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603269",
+"visto_em": "2026-12-21T18:04"
+},
 {
 "id": "SEC:0002111103-26-000051",
 "ticker": "VZ",
