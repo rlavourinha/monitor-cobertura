@@ -1,920 +1,113 @@
 {
- "dia": "2026-12-18",
+ "dia": "2026-12-21",
  "episodios": [
   {
-   "hora": "2026-12-18 10:45",
+   "hora": "2026-12-21 06:00",
    "disparos": [
-    "Ouro"
+    "Kospi"
    ],
    "linhas": [
-    "Ouro -2.1% (1.1σ) · Bitcoin -1.8% (0.8σ) · Nikkei +1.2% (0.6σ) · DXY +0.2% (0.4σ) · Euro Stoxx 50 +0.4% (0.4σ) · Nasdaq 100 (fut) -0.6% (0.4σ)",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +1 bp (0.1σ) · Treasury 5a +0 bp (0.1σ) · DXY +0.2% (0.4σ) · Brent +0.0% (0.0σ)"
+    "Bitcoin -2.3% (1.0σ) · Nikkei +1.6% (0.8σ) · Hang Seng +0.9% (0.8σ) · Kospi +2.7% (0.7σ) · Euro Stoxx 50 +0.6% (0.5σ) · Nasdaq 100 (fut) +0.6% (0.4σ)",
+    "<i>Ásia hoje:</i> Nikkei +1.6% · Kospi +2.7% · Hang Seng +0.9%",
+    "<i>Juros, dólar e petróleo:</i> DXY +0.0% (0.1σ) · Brent -0.4% (0.1σ)"
    ],
-   "porque": "<b>Ouro -2.1% (1.1σ), queda isolada do metal; gatilho não identificado.</b>",
+   "porque": "<b>Alta na Ásia puxada pelo Kospi (+2.7%, gatilho 1.1σ); gatilho não identificado.</b>",
    "medidores": {
     "S&P 500 (fut)": {
      "sym": "ES=F",
-     "preco": 7242.5,
-     "var": -0.0025135144441000845,
+     "preco": 7397.5,
+     "var": 0.0034590341833966587,
      "taxa": false,
-     "z": -0.253405536598798,
-     "hora": "2026-12-18 10:35"
+     "z": 0.34854607203380417,
+     "hora": "2026-12-21 05:50"
     },
     "Nasdaq 100 (fut)": {
      "sym": "NQ=F",
-     "preco": 27511.5,
-     "var": -0.005656353910654888,
+     "preco": 28290.75,
+     "var": 0.006134805686698108,
      "taxa": false,
-     "z": -0.3723233131118613,
-     "hora": "2026-12-18 10:35"
+     "z": 0.40272466760563935,
+     "hora": "2026-12-21 05:50"
     },
     "VIX": {
      "sym": "^VIX",
-     "preco": 20.77,
-     "var": 0.019136408243375813,
+     "preco": 17.73,
+     "var": 0.019551466359976954,
      "taxa": false,
-     "z": 0.21141952407940062,
-     "hora": "2026-12-18 10:30"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.977,
-     "var": 0.600030000000018,
-     "taxa": true,
-     "z": 0.13072704709977975,
-     "hora": "2026-12-18 10:29"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.809,
-     "var": 0.40000000000004476,
-     "taxa": true,
-     "z": 0.07934374491114203,
-     "hora": "2026-12-18 10:29"
+     "z": 0.21478776297538865,
+     "hora": "2026-12-21 05:45"
     },
     "DXY": {
      "sym": "DX-Y.NYB",
-     "preco": 106.205,
-     "var": 0.00150879343674859,
+     "preco": 106.327,
+     "var": 0.0003292816016255973,
      "taxa": false,
-     "z": 0.44426105787863324,
-     "hora": "2026-12-18 10:35"
+     "z": 0.09701202348691261,
+     "hora": "2026-12-21 05:50"
     },
     "Euro Stoxx 50": {
      "sym": "^STOXX50E",
-     "preco": 6076.76,
-     "var": 0.004210679393450656,
+     "preco": 6154.27,
+     "var": 0.005502737481190678,
      "taxa": false,
-     "z": 0.40288653312266376,
-     "hora": "2026-12-18 10:30"
+     "z": 0.5253584200826231,
+     "hora": "2026-12-21 05:45"
     },
     "Nikkei": {
      "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
+     "preco": 61438.76,
+     "var": 0.015813042978654268,
      "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
+     "z": 0.8174060588665304,
+     "hora": "2026-12-21 03:45"
     },
     "Kospi": {
      "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
+     "preco": 5290.34,
+     "var": 0.027154750625184576,
      "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
+     "z": 0.7312452346177752,
+     "hora": "2026-12-21 03:30"
     },
     "Hang Seng": {
      "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
+     "preco": 22214.8,
+     "var": 0.009458963294714628,
      "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
+     "z": 0.8016470901920971,
+     "hora": "2026-12-21 05:08"
     },
     "Brent": {
      "sym": "BZ=F",
-     "preco": 87.74,
-     "var": 0.00034203625584305897,
+     "preco": 87.41,
+     "var": -0.004441913439635514,
      "taxa": false,
-     "z": 0.009335925324560554,
-     "hora": "2026-12-18 10:34"
+     "z": -0.12155498076317445,
+     "hora": "2026-12-21 05:50"
     },
     "Ouro": {
      "sym": "GC=F",
-     "preco": 3655.4,
-     "var": -0.02120709045145397,
+     "preco": 3661.4,
+     "var": -0.0044862557437668205,
      "taxa": false,
-     "z": -1.1497264207211162,
-     "hora": "2026-12-18 10:35"
+     "z": -0.24101890123319875,
+     "hora": "2026-12-21 05:50"
     },
     "Bitcoin": {
      "sym": "BTC-USD",
-     "preco": 43944.16,
-     "var": -0.018434660941932024,
+     "preco": 45331.19,
+     "var": -0.023151330638540135,
      "taxa": false,
-     "z": -0.7604631584829901,
-     "hora": "2026-12-18 10:45"
+     "z": -0.9626980448343967,
+     "hora": "2026-12-21 06:00"
     },
     "USD/JPY": {
      "sym": "JPY=X",
-     "preco": 161.594,
-     "var": 0.000860920999659287,
-     "taxa": false,
-     "z": 0.1841086438596724,
-     "hora": "2026-12-18 10:45"
-    }
-   }
-  },
-  {
-   "hora": "2026-12-18 11:30",
-   "disparos": [
-    "MU"
-   ],
-   "linhas": [
-    "Ouro -2.1% (1.1σ) · DXY +0.2% (0.7σ) · Nikkei +1.2% (0.6σ) · Bitcoin -1.4% (0.6σ) · Semis (SMH) -1.6% (0.5σ) · Euro Stoxx 50 +0.5% (0.5σ)",
-    "<i>Amplitude:</i> S&P +0.1% x equal weight +0.1%, movimento espalhado",
-    "<i>Setores:</i> Tecnologia -0.4% · Materiais -0.1% · Imobiliário -0.0% · Comunicação +0.5% · Energia +0.8%",
-    "<i>Nomes:</i> MU -7.3% · XOM +1.3% · MSFT +1.2% · TSM -1.2% · AAPL +1.0% · AVGO -1.0%",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +2 bp (0.3σ) · Treasury 5a +2 bp (0.4σ) · DXY +0.2% (0.7σ) · Brent +0.4% (0.1σ)"
-   ],
-   "porque": "<b>Queda concentrada em semis (MU -7.3%, 1.5σ) após as projeções da Micron; ouro -2.1% (1.1σ) com gatilho não identificado.</b>\n<i>Micron:</i> projeção de vendas abaixo do esperado esfriou a aposta em IA; MU já caía 6% no pós-mercado (Bloomberg Línea, imprensa, não verificado).\n<i>Concentrado:</i> SMH -1.6%, TSM -1.2%, AVGO -1.0%, Tecnologia -0.4%; S&P +0.1% e equal weight +0.1%, com Energia +0.8% e MSFT/AAPL +1.0% a +1.2%.\n<i>Sem contágio macro:</i> Treasury 10a +2 bp e VIX estável com bolsa no zero a zero, sem sinal de fuga para segurança nem de choque de crescimento.\n<i>Ouro:</i> gatilho não identificado.",
-   "medidores": {
-    "S&P 500 (fut)": {
-     "sym": "ES=F",
-     "preco": 7256.0,
-     "var": -0.0006542023895602656,
-     "taxa": false,
-     "z": -0.06589349786145472,
-     "hora": "2026-12-18 11:20"
-    },
-    "Nasdaq 100 (fut)": {
-     "sym": "NQ=F",
-     "preco": 27573.0,
-     "var": -0.0034335694665317273,
-     "taxa": false,
-     "z": -0.2257589552679249,
-     "hora": "2026-12-18 11:20"
-    },
-    "S&P 500": {
-     "sym": "^GSPC",
-     "preco": 7205.55,
-     "var": 0.001243642831336933,
-     "taxa": false,
-     "z": 0.12480964626383217,
-     "hora": "2026-12-18 11:30"
-    },
-    "Semis (SMH)": {
-     "sym": "SMH",
-     "preco": 460.94,
-     "var": -0.015674382847868706,
-     "taxa": false,
-     "z": -0.5076319022130065,
-     "hora": "2026-12-18 11:30"
-    },
-    "VIX": {
-     "sym": "^VIX",
-     "preco": 20.32,
-     "var": -0.0029440628066731422,
-     "taxa": false,
-     "z": -0.0328847447611895,
-     "hora": "2026-12-18 11:15"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.987,
-     "var": 1.6000299999999967,
-     "taxa": true,
-     "z": 0.34859456555681195,
-     "hora": "2026-12-18 11:14"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.827,
-     "var": 2.200000000000024,
-     "taxa": true,
-     "z": 0.4363905970112371,
-     "hora": "2026-12-18 11:14"
-    },
-    "DXY": {
-     "sym": "DX-Y.NYB",
-     "preco": 106.297,
-     "var": 0.0023763496628790293,
-     "taxa": false,
-     "z": 0.6994082028459199,
-     "hora": "2026-12-18 11:19"
-    },
-    "Euro Stoxx 50": {
-     "sym": "^STOXX50E",
-     "preco": 6080.85,
-     "var": 0.004886569453074419,
-     "taxa": false,
-     "z": 0.46739970953784654,
-     "hora": "2026-12-18 11:15"
-    },
-    "Nikkei": {
-     "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
-     "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
-    },
-    "Kospi": {
-     "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
-     "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
-    },
-    "Hang Seng": {
-     "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
-     "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
-    },
-    "Brent": {
-     "sym": "BZ=F",
-     "preco": 88.08,
-     "var": 0.004218447155398541,
-     "taxa": false,
-     "z": 0.11492054637037265,
-     "hora": "2026-12-18 11:19"
-    },
-    "Ouro": {
-     "sym": "GC=F",
-     "preco": 3657.1,
-     "var": -0.02075188775236969,
-     "taxa": false,
-     "z": -1.1247873543945979,
-     "hora": "2026-12-18 11:19"
-    },
-    "Bitcoin": {
-     "sym": "BTC-USD",
-     "preco": 44160.09,
-     "var": -0.013611508020979546,
-     "taxa": false,
-     "z": -0.5601285931404708,
-     "hora": "2026-12-18 11:30"
-    },
-    "USD/JPY": {
-     "sym": "JPY=X",
-     "preco": 161.654,
-     "var": 0.0012325415750518154,
-     "taxa": false,
-     "z": 0.2635310722673656,
-     "hora": "2026-12-18 11:30"
-    }
-   }
-  },
-  {
-   "hora": "2026-12-18 13:15",
-   "disparos": [
-    "S&P 500"
-   ],
-   "linhas": [
-    "S&P 500 +1.3% (1.3σ) · Ouro -2.1% (1.1σ) · S&P 500 (fut) +1.1% (1.1σ) · VIX -9.5% (1.1σ) · Euro Stoxx 50 +1.1% (1.1σ) · Nasdaq +1.2% (0.9σ)",
-    "<i>Amplitude:</i> S&P +1.3% x equal weight +1.6%, movimento espalhado",
-    "<i>Setores:</i> Saúde +0.4% · Utilities +0.8% · Tecnologia +0.8% · Consumo discr. +2.4% · Comunicação +2.4%",
-    "<i>Nomes:</i> MU -9.0% · TSLA +4.4% · MSFT +2.7% · AMZN +2.4% · AAPL +2.3% · XOM +2.1%",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +2 bp (0.3σ) · Treasury 5a +2 bp (0.4σ) · DXY +0.3% (0.8σ) · Brent +0.6% (0.2σ)"
-   ],
-   "porque": "<b>Bolsa americana subiu ampla (S&P +1.3%, equal weight +1.6%, VIX -9.5%) com semis para trás; gatilho de dado ou de banco central não identificado.</b>\n<i>Sequência:</i> futuros caíram antes da abertura com Micron -6% após guidance (Bloomberg Línea, imprensa, não verificado); a virada veio no pregão à vista, MU segue -9.0%, SMH -1.2%, NVDA -0.2%.\n<i>Amplitude:</i> 11 de 11 setores no positivo, liderança em Comunicação +2.4%, Consumo discr. +2.4% e Energia +2.2%; Tecnologia +0.8% e Saúde +0.4% atrás. Não é movimento de IA.\n<i>Juros:</i> Treasuries +2 bp com bolsa subindo e DXY +0.3%: precifica apetite a risco, não medo de crescimento nem choque de inflação. Euro Stoxx +1.1% acompanha.\n<i>Contexto:</i> hoje é o maior vencimento trimestral de opções (US$ 7.6 tri, \"triple witching\") com dealers em gamma negativo e fluxo de rebalanceamento de fundos de pensão (Valor, imprensa, não verificado). Ouro -2.1%: gatilho não identificado.",
-   "medidores": {
-    "S&P 500 (fut)": {
-     "sym": "ES=F",
-     "preco": 7343.25,
-     "var": 0.011362462555521091,
-     "taxa": false,
-     "z": 1.1376405897587347,
-     "hora": "2026-12-18 13:05"
-    },
-    "Nasdaq 100 (fut)": {
-     "sym": "NQ=F",
-     "preco": 27885.75,
-     "var": 0.007870102645655574,
-     "taxa": false,
-     "z": 0.5145522631631629,
-     "hora": "2026-12-18 13:05"
-    },
-    "S&P 500": {
-     "sym": "^GSPC",
-     "preco": 7289.84,
-     "var": 0.012956118166912223,
-     "taxa": false,
-     "z": 1.2927036677751165,
-     "hora": "2026-12-18 13:15"
-    },
-    "Nasdaq": {
-     "sym": "^IXIC",
-     "preco": 24723.676,
-     "var": 0.012428247855379881,
-     "taxa": false,
-     "z": 0.8829430201260527,
-     "hora": "2026-12-18 13:15"
-    },
-    "Russell 2000": {
-     "sym": "^RUT",
-     "preco": 2692.0217,
-     "var": 0.009055525643972384,
-     "taxa": false,
-     "z": 0.7453798099798755,
-     "hora": "2026-12-18 13:00"
-    },
-    "Semis (SMH)": {
-     "sym": "SMH",
-     "preco": 462.43,
-     "var": -0.01249252583924143,
-     "taxa": false,
-     "z": -0.4039332173762971,
-     "hora": "2026-12-18 13:15"
-    },
-    "VIX": {
-     "sym": "^VIX",
-     "preco": 18.45,
-     "var": -0.09470068694798817,
-     "taxa": false,
-     "z": -1.1096480617189908,
-     "hora": "2026-12-18 13:00"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.987,
-     "var": 1.6000299999999967,
-     "taxa": true,
-     "z": 0.34859456555681195,
-     "hora": "2026-12-18 12:59"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.827,
-     "var": 2.200000000000024,
-     "taxa": true,
-     "z": 0.4363905970112371,
-     "hora": "2026-12-18 12:59"
-    },
-    "DXY": {
-     "sym": "DX-Y.NYB",
-     "preco": 106.349,
-     "var": 0.002866707529822321,
-     "taxa": false,
-     "z": 0.8435241415646163,
-     "hora": "2026-12-18 13:05"
-    },
-    "Euro Stoxx 50": {
-     "sym": "^STOXX50E",
-     "preco": 6118.04,
-     "var": 0.011032376621144646,
-     "taxa": false,
-     "z": 1.0520289292638427,
-     "hora": "2026-12-18 13:00"
-    },
-    "Nikkei": {
-     "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
-     "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
-    },
-    "Kospi": {
-     "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
-     "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
-    },
-    "Hang Seng": {
-     "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
-     "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
-    },
-    "Brent": {
-     "sym": "BZ=F",
-     "preco": 88.21,
-     "var": 0.005700604264051945,
-     "taxa": false,
-     "z": 0.15518346339874958,
-     "hora": "2026-12-18 13:04"
-    },
-    "Ouro": {
-     "sym": "GC=F",
-     "preco": 3655.6,
-     "var": -0.02115353719273816,
-     "taxa": false,
-     "z": -1.1467918109988962,
-     "hora": "2026-12-18 13:05"
-    },
-    "Bitcoin": {
-     "sym": "BTC-USD",
-     "preco": 45150.95,
-     "var": 0.008520985394734337,
-     "taxa": false,
-     "z": 0.3467807208899019,
-     "hora": "2026-12-18 13:15"
-    },
-    "USD/JPY": {
-     "sym": "JPY=X",
-     "preco": 161.695,
-     "var": 0.0014864823015698914,
-     "taxa": false,
-     "z": 0.31778611249774286,
-     "hora": "2026-12-18 13:15"
-    }
-   }
-  },
-  {
-   "hora": "2026-12-18 13:30",
-   "disparos": [
-    "S&P 500 (fut)",
-    "VIX"
-   ],
-   "linhas": [
-    "S&P 500 +1.3% (1.3σ) · S&P 500 (fut) +1.2% (1.2σ) · VIX -10.4% (1.2σ) · Euro Stoxx 50 +1.2% (1.1σ) · Ouro -1.9% (1.0σ) · Nasdaq +1.3% (0.9σ)",
-    "<i>Amplitude:</i> S&P +1.3% x equal weight +1.6%, movimento espalhado",
-    "<i>Setores:</i> Saúde +0.6% · Utilities +0.8% · Tecnologia +0.8% · Consumo discr. +2.4% · Comunicação +2.5%",
-    "<i>Nomes:</i> MU -8.9% · TSLA +3.9% · AAPL +2.8% · MSFT +2.4% · AMZN +2.4% · XOM +2.3%",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +1 bp (0.2σ) · Treasury 5a +2 bp (0.3σ) · DXY +0.3% (0.8σ) · Brent +0.3% (0.1σ)"
-   ],
-   "porque": "<b>Bolsa americana sobe de forma ampla (S&P +1.3%, equal weight +1.6%, VIX -10.4%) com semis para trás; gatilho de dado ou de banco central não identificado.</b>\n<i>Sequência:</i> futuros caíram na madrugada com Micron -6% e semis em queda (Bloomberg Línea, imprensa, não verificado); a virada veio no pregão à vista, com MU ainda -8.9%, SMH -1.3%, NVDA -0.2%.\n<i>Amplitude:</i> 12 de 12 setores no positivo, liderança em Comunicação +2.5%, Consumo discr. +2.4% e Energia +2.2%; Tecnologia +0.8% e Saúde +0.6% atrás. Não é movimento de IA.\n<i>Juros:</i> Treasuries 10a +1 bp e 5a +2 bp com bolsa subindo e DXY +0.3%: precifica apetite a risco, não medo de crescimento nem choque de inflação. Euro Stoxx +1.2% acompanha.\n<i>Contexto:</i> hoje é o vencimento trimestral de US$ 7.6 tri em opções (\"triple witching\"), com posicionamento em derivativos ampliando o rali (Valor, imprensa, não verificado). Ouro -1.9%: gatilho não identificado.",
-   "medidores": {
-    "S&P 500 (fut)": {
-     "sym": "ES=F",
-     "preco": 7350.75,
-     "var": 0.0123954136969322,
-     "taxa": false,
-     "z": 1.240427923365388,
-     "hora": "2026-12-18 13:20"
-    },
-    "Nasdaq 100 (fut)": {
-     "sym": "NQ=F",
-     "preco": 27931.25,
-     "var": 0.009514601705941983,
-     "taxa": false,
-     "z": 0.6215630326928231,
-     "hora": "2026-12-18 13:20"
-    },
-    "S&P 500": {
-     "sym": "^GSPC",
-     "preco": 7293.68,
-     "var": 0.01348970347108347,
-     "taxa": false,
-     "z": 1.345587298472439,
-     "hora": "2026-12-18 13:30"
-    },
-    "Nasdaq": {
-     "sym": "^IXIC",
-     "preco": 24729.389,
-     "var": 0.012662193753230966,
-     "taxa": false,
-     "z": 0.8994591643968898,
-     "hora": "2026-12-18 13:30"
-    },
-    "Russell 2000": {
-     "sym": "^RUT",
-     "preco": 2691.9202,
-     "var": 0.009017480209252193,
-     "taxa": false,
-     "z": 0.7422622225873649,
-     "hora": "2026-12-18 13:15"
-    },
-    "Semis (SMH)": {
-     "sym": "SMH",
-     "preco": 462.14,
-     "var": -0.013111813444947384,
-     "taxa": false,
-     "z": -0.42408997056320374,
-     "hora": "2026-12-18 13:30"
-    },
-    "VIX": {
-     "sym": "^VIX",
-     "preco": 18.26,
-     "var": -0.10402355250245332,
-     "taxa": false,
-     "z": -1.2251024418848482,
-     "hora": "2026-12-18 13:15"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.979,
-     "var": 0.800029999999996,
-     "taxa": true,
-     "z": 0.1743005507911823,
-     "hora": "2026-12-18 13:14"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.82,
-     "var": 1.5000000000000568,
-     "taxa": true,
-     "z": 0.2975390434167606,
-     "hora": "2026-12-18 13:14"
-    },
-    "DXY": {
-     "sym": "DX-Y.NYB",
-     "preco": 106.34,
-     "var": 0.002781837899005213,
-     "taxa": false,
-     "z": 0.8185860416402881,
-     "hora": "2026-12-18 13:20"
-    },
-    "Euro Stoxx 50": {
-     "sym": "^STOXX50E",
-     "preco": 6121.19,
-     "var": 0.011552927645060107,
-     "taxa": false,
-     "z": 1.1013837724272966,
-     "hora": "2026-12-18 13:15"
-    },
-    "Nikkei": {
-     "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
-     "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
-    },
-    "Kospi": {
-     "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
-     "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
-    },
-    "Hang Seng": {
-     "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
-     "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
-    },
-    "Brent": {
-     "sym": "BZ=F",
-     "preco": 88.01,
-     "var": 0.003420362558431256,
-     "taxa": false,
-     "z": 0.09321589310672741,
-     "hora": "2026-12-18 13:20"
-    },
-    "Ouro": {
-     "sym": "GC=F",
-     "preco": 3662.5,
-     "var": -0.01930594976704325,
-     "taxa": false,
-     "z": -1.0456459723125822,
-     "hora": "2026-12-18 13:20"
-    },
-    "Bitcoin": {
-     "sym": "BTC-USD",
-     "preco": 45622.38,
-     "var": 0.019051152492982393,
-     "taxa": false,
-     "z": 0.7713042297443726,
-     "hora": "2026-12-18 13:30"
-    },
-    "USD/JPY": {
-     "sym": "JPY=X",
-     "preco": 161.636,
-     "var": 0.0011210554024339014,
-     "taxa": false,
-     "z": 0.2397074394272037,
-     "hora": "2026-12-18 13:30"
-    }
-   }
-  },
-  {
-   "hora": "2026-12-18 14:15",
-   "disparos": [
-    "Nasdaq 100 (fut)",
-    "Nasdaq"
-   ],
-   "linhas": [
-    "S&P 500 (fut) +1.6% (1.6σ) · S&P 500 +1.6% (1.6σ) · VIX -11.5% (1.4σ) · Nasdaq +1.6% (1.1σ) · Euro Stoxx 50 +1.1% (1.1σ) · Russell 2000 +1.2% (1.0σ)",
-    "<i>Amplitude:</i> S&P +1.6% x equal weight +1.7%, movimento espalhado",
-    "<i>Setores:</i> Saúde +0.5% · Utilities +0.9% · Imobiliário +1.2% · Energia +2.4% · Consumo discr. +2.5%",
-    "<i>Nomes:</i> MU -7.9% · TSLA +4.3% · AAPL +2.8% · AMZN +2.6% · XOM +2.5% · MSFT +2.3%",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +1 bp (0.3σ) · Treasury 5a +2 bp (0.3σ) · DXY +0.2% (0.6σ) · Brent +0.1% (0.0σ)"
-   ],
-   "porque": "<b>Alta ampla na bolsa americana fora dos semis, sem gatilho macro primário identificado</b>: S&P +1.6% (1.6σ), equal weight +1.7%, VIX -11.5%. Valor cita o \"triple witching\" recorde de US$ 7.6 tri com dealers em gamma negativo <i>(imprensa, não verificado)</i>.\n<i>Não é juro nem dólar:</i> Treasury 10a +1 bp e 5a +2 bp, DXY +0.2%, Brent +0.1%. Bolsa sobe com juro estável, então o preço é de prêmio de risco caindo, não de inflação ou corte do Fed.\n<i>Fora da IA:</i> semis ficam parados (SMH -0.1%) e MU cai 7.9%, depois do guidance que a Bloomberg Línea chamou de fraco <i>(imprensa, não verificado)</i>. A alta vem de Consumo discr. +2.5%, Energia +2.4%, Comunicação +2.4% e de TSLA, AAPL, AMZN e MSFT.\n<i>Sequência:</i> segundo a Bloomberg Línea, os futuros estavam no negativo antes da abertura, com a Micron <i>(imprensa, não verificado)</i>. A virada para cima saiu no pregão de Nova York, sem dado americano identificado como causa. Euro Stoxx +1.1% acompanhou.\n<i>Ásia antes:</i> Nikkei +1.2% mesmo com a alta de juros do BoJ citada pela imprensa <i>(não verificado)</i>. Kospi -0.1% e Hang Seng +0.2% não deram direção.",
-   "medidores": {
-    "S&P 500 (fut)": {
-     "sym": "ES=F",
-     "preco": 7380.5,
-     "var": 0.01649278655786257,
-     "taxa": false,
-     "z": 1.6471205467738237,
-     "hora": "2026-12-18 14:05"
-    },
-    "Nasdaq 100 (fut)": {
-     "sym": "NQ=F",
-     "preco": 28090.0,
-     "var": 0.01525227699869891,
-     "taxa": false,
-     "z": 0.9935644431003463,
-     "hora": "2026-12-18 14:05"
-    },
-    "S&P 500": {
-     "sym": "^GSPC",
-     "preco": 7310.23,
-     "var": 0.01578940055025968,
-     "taxa": false,
-     "z": 1.5731921039081775,
-     "hora": "2026-12-18 14:15"
-    },
-    "Nasdaq": {
-     "sym": "^IXIC",
-     "preco": 24798.938,
-     "var": 0.015510207625039074,
-     "taxa": false,
-     "z": 1.1002182330847732,
-     "hora": "2026-12-18 14:15"
-    },
-    "Russell 2000": {
-     "sym": "^RUT",
-     "preco": 2700.7922,
-     "var": 0.012342988552484835,
-     "taxa": false,
-     "z": 1.0143240584557036,
-     "hora": "2026-12-18 14:00"
-    },
-    "Semis (SMH)": {
-     "sym": "SMH",
-     "preco": 467.698,
-     "var": -0.0012428461604168106,
-     "taxa": false,
-     "z": -0.03995947403761469,
-     "hora": "2026-12-18 14:15"
-    },
-    "VIX": {
-     "sym": "^VIX",
-     "preco": 18.04,
-     "var": -0.1148184494602551,
-     "taxa": false,
-     "z": -1.3602968388106298,
-     "hora": "2026-12-18 14:00"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.9830003,
-     "var": 1.2000599999999473,
-     "taxa": true,
-     "z": 0.26145409419954013,
-     "hora": "2026-12-18 13:59"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.822,
-     "var": 1.7000000000000348,
-     "taxa": true,
-     "z": 0.33721091587232277,
-     "hora": "2026-12-18 13:59"
-    },
-    "DXY": {
-     "sym": "DX-Y.NYB",
-     "preco": 106.271,
-     "var": 0.0021311707294073834,
-     "taxa": false,
-     "z": 0.6273237935116255,
-     "hora": "2026-12-18 14:05"
-    },
-    "Euro Stoxx 50": {
-     "sym": "^STOXX50E",
-     "preco": 6120.59,
-     "var": 0.01145377506907641,
-     "taxa": false,
-     "z": 1.091984808360736,
-     "hora": "2026-12-18 14:00"
-    },
-    "Nikkei": {
-     "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
-     "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
-    },
-    "Kospi": {
-     "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
-     "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
-    },
-    "Hang Seng": {
-     "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
-     "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
-    },
-    "Brent": {
-     "sym": "BZ=F",
-     "preco": 87.83,
-     "var": 0.001368145023372458,
-     "taxa": false,
-     "z": 0.03732456049637844,
-     "hora": "2026-12-18 14:04"
-    },
-    "Ouro": {
-     "sym": "GC=F",
-     "preco": 3666.5,
-     "var": -0.018234884592727485,
-     "taxa": false,
-     "z": -0.9870979199068818,
-     "hora": "2026-12-18 14:05"
-    },
-    "Bitcoin": {
-     "sym": "BTC-USD",
-     "preco": 45259.5,
-     "var": 0.010945628795694828,
-     "taxa": false,
-     "z": 0.44492168000301385,
-     "hora": "2026-12-18 14:15"
-    },
-    "USD/JPY": {
-     "sym": "JPY=X",
-     "preco": 161.667,
-     "var": 0.001313059366386815,
-     "taxa": false,
-     "z": 0.28073537960382106,
-     "hora": "2026-12-18 14:15"
-    }
-   }
-  },
-  {
-   "hora": "2026-12-18 18:15",
-   "disparos": [
-    "VIX"
-   ],
-   "linhas": [
-    "VIX -15.6% (1.9σ) · S&P 500 (fut) +1.5% (1.5σ) · S&P 500 +1.5% (1.5σ) · Nasdaq +1.9% (1.4σ) · Euro Stoxx 50 +1.1% (1.1σ) · DXY +0.4% (1.1σ)",
-    "<i>Amplitude:</i> S&P +1.5% x equal weight +1.2%, movimento espalhado",
-    "<i>Setores:</i> Saúde +0.1% · Imobiliário +0.2% · Utilities +0.6% · Energia +2.3% · Comunicação +2.6%",
-    "<i>Nomes:</i> MU -6.2% · TSLA +4.6% · MSFT +2.9% · XOM +2.8% · AAPL +2.7% · NVDA +2.5%",
-    "<i>Ásia hoje:</i> Nikkei +1.2% · Kospi -0.1% · Hang Seng +0.2%",
-    "<i>Juros, dólar e petróleo:</i> Treasury 10a +1 bp (0.2σ) · Treasury 5a +1 bp (0.3σ) · DXY +0.4% (1.1σ) · Brent +0.5% (0.1σ)"
-   ],
-   "porque": "<b>Bolsa americana estende o rali de ontem no dia do vencimento trimestral de opções; sem dado oficial ou 8-K identificado como gatilho.</b>\n<i>Imprensa, não verificado (Valor):</i> hoje vencem US$ 7.6 tri em opções (triple witching), após Nasdaq +4.14% ontem; dealers com gamma negativo amplificam o movimento e a saída de puts reduz hedge.\n<i>Não é juros:</i> Treasury 10a +1 bp e 5a +1 bp (0.2σ–0.3σ) com S&P +1.5% e VIX −15.6% (−1.9σ): o preço é de menos risco, não de mudança na inflação ou no Fed.\n<i>Amplo, com tech na frente:</i> S&P +1.5% x equal weight +1.2%; Comunicação +2.6%, Energia +2.3%, Tecnologia +1.7%; defensivos parados (Saúde +0.1%, Imobiliário +0.2%). MU −6.2% contra a mão, causa não identificada.\n<i>Sequência:</i> Ásia já subiu antes de NY (Nikkei +1.2% com BoJ a 1.50%, alta esperada, segundo Valor, imprensa, não verificado) e Euro Stoxx +1.1%; DXY +0.4%.",
-   "medidores": {
-    "S&P 500 (fut)": {
-     "sym": "ES=F",
-     "preco": 7373.25,
-     "var": 0.015494267121165084,
-     "taxa": false,
-     "z": 1.5481618525607304,
-     "hora": "2026-12-18 18:05"
-    },
-    "Nasdaq 100 (fut)": {
-     "sym": "NQ=F",
-     "preco": 28116.25,
-     "var": 0.01620102645655641,
-     "taxa": false,
-     "z": 1.0548738639398088,
-     "hora": "2026-12-18 18:05"
-    },
-    "S&P 500": {
-     "sym": "^GSPC",
-     "preco": 7301.33,
-     "var": 0.01455270544423759,
-     "taxa": false,
-     "z": 1.4508584731226453,
-     "hora": "2026-12-18 18:15"
-    },
-    "Nasdaq": {
-     "sym": "^IXIC",
-     "preco": 24888.18,
-     "var": 0.019164644841216605,
-     "taxa": false,
-     "z": 1.3569996611837694,
-     "hora": "2026-12-18 18:15"
-    },
-    "Russell 2000": {
-     "sym": "^RUT",
-     "preco": 2687.6914,
-     "var": 0.007432391200926869,
-     "taxa": false,
-     "z": 0.6122694302866,
-     "hora": "2026-12-18 18:00"
-    },
-    "Semis (SMH)": {
-     "sym": "SMH",
-     "preco": 470.61,
-     "var": 0.004975655590672368,
-     "taxa": false,
-     "z": 0.1594793520756107,
-     "hora": "2026-12-18 18:00"
-    },
-    "VIX": {
-     "sym": "^VIX",
-     "preco": 17.2,
-     "var": -0.1560353287536801,
-     "taxa": false,
-     "z": -1.8921147731487853,
-     "hora": "2026-12-18 18:00"
-    },
-    "Treasury 10a": {
-     "sym": "^TNX",
-     "preco": 4.979,
-     "var": 0.800029999999996,
-     "taxa": true,
-     "z": 0.1743005507911823,
-     "hora": "2026-12-18 16:59"
-    },
-    "Treasury 5a": {
-     "sym": "^FVX",
-     "preco": 4.818,
-     "var": 1.29999999999999,
-     "taxa": true,
-     "z": 0.2578671709611807,
-     "hora": "2026-12-18 16:59"
-    },
-    "DXY": {
-     "sym": "DX-Y.NYB",
-     "preco": 106.438,
-     "var": 0.003705973879013724,
-     "taxa": false,
-     "z": 1.0900206776643282,
-     "hora": "2026-12-18 18:05"
-    },
-    "Euro Stoxx 50": {
-     "sym": "^STOXX50E",
-     "preco": 6120.59,
-     "var": 0.01145377506907641,
-     "taxa": false,
-     "z": 1.091984808360736,
-     "hora": "2026-12-18 14:00"
-    },
-    "Nikkei": {
-     "sym": "^N225",
-     "preco": 60482.35,
-     "var": 0.011986589021576899,
-     "taxa": false,
-     "z": 0.6211057944103769,
-     "hora": "2026-12-18 03:45"
-    },
-    "Kospi": {
-     "sym": "^KS11",
-     "preco": 5150.48,
-     "var": -0.0006170372123889267,
-     "taxa": false,
-     "z": -0.016862311755491514,
-     "hora": "2026-12-18 08:05"
-    },
-    "Hang Seng": {
-     "sym": "^HSI",
-     "preco": 22006.64,
-     "var": 0.0022699118268600937,
-     "taxa": false,
-     "z": 0.19334297850162657,
-     "hora": "2026-12-18 05:09"
-    },
-    "Brent": {
-     "sym": "BZ=F",
-     "preco": 88.11,
-     "var": 0.0045604834112416,
-     "taxa": false,
-     "z": 0.12421726070183492,
-     "hora": "2026-12-18 18:04"
-    },
-    "Ouro": {
-     "sym": "GC=F",
-     "preco": 3669.3,
-     "var": -0.01748513897070625,
-     "taxa": false,
-     "z": -0.9461522755300217,
-     "hora": "2026-12-18 18:05"
-    },
-    "Bitcoin": {
-     "sym": "BTC-USD",
-     "preco": 45511.67,
-     "var": 0.016578261927157056,
-     "taxa": false,
-     "z": 0.6720051357573378,
-     "hora": "2026-12-18 18:15"
-    },
-    "USD/JPY": {
-     "sym": "JPY=X",
-     "preco": 161.798,
-     "var": 0.0021244309559937946,
-     "taxa": false,
-     "z": 0.4540246913952597,
-     "hora": "2026-12-18 18:15"
+     "preco": 161.542,
+     "var": -0.001464961459769154,
+     "taxa": false,
+     "z": -0.3138260093969809,
+     "hora": "2026-12-21 06:00"
     }
    }
   }
