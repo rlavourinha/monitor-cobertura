@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-21T18:04",
+"atualizado": "2026-12-21T18:44",
 "documentos": [
+{
+"id": "SEC:0001950047-26-012569",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-21",
+"hora": "18:38",
+"categoria": null,
+"form": "144",
+"titulo": "Aviso de venda de insider (144) · Chzj Family Trust: 490,899 ações (US$ 6.4 mi)",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000195004726012569/xsl144X01/primary_doc.xml",
+"visto_em": "2026-12-21T18:44"
+},
 {
 "id": "CVM:1603271",
 "ticker": "RENT3",
