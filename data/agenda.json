@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21 11:02",
+ "atualizado": "2026-12-21 19:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -283,6 +283,18 @@
    "link": "https://investors.inter.co/en/investor-updates/agenda/"
   },
   {
+   "data": "2027-01-20",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Conferência BofA (NYC), 20-21/01",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
+  },
+  {
    "data": "2027-01-21",
    "hora": "",
    "area": "micro",
@@ -361,6 +373,18 @@
    "pais": "EUA",
    "quem": "INTR",
    "evento": "Conferência UBS (SP), 26-27/jan",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
+  },
+  {
+   "data": "2027-01-26",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Conferência UBS (SP), 26-27/01",
    "status": "confirmada",
    "peso": 1,
    "fonte": "site de RI",
@@ -655,18 +679,6 @@
    "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
   },
   {
-   "data": "2027-02-10",
-   "hora": "",
-   "area": "micro",
-   "pais": "EUA",
-   "quem": "INTR",
-   "evento": "Resultado do trimestre",
-   "status": "estimada",
-   "peso": 2,
-   "fonte": "Yahoo (estimativa)",
-   "link": "https://finance.yahoo.com/quote/INTR/"
-  },
-  {
    "data": "2027-02-11",
    "hora": "10:30",
    "area": "macro",
@@ -863,6 +875,18 @@
    "hora": "",
    "area": "micro",
    "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Resultado 4T26 (após o fechamento)",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
+  },
+  {
+   "data": "2027-02-24",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
    "quem": "NU",
    "evento": "Resultado do trimestre",
    "status": "estimada",
@@ -967,6 +991,18 @@
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
+   "data": "2027-02-25",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Teleconferência do 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
+  },
+  {
    "data": "2027-02-26",
    "hora": "08:30",
    "area": "macro",
@@ -1049,6 +1085,18 @@
    "peso": 2,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599203"
+  },
+  {
+   "data": "2027-03-02",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Reunião virtual com investidores (organizada pelo GS)",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
   },
   {
    "data": "2027-03-02",
@@ -1241,6 +1289,18 @@
    "peso": 0,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-03-17",
+   "hora": "10:00",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Reunião virtual com investidores (organizada pelo BofA), 10h-11h, fuso não informado",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
   },
   {
    "data": "2027-03-17",
