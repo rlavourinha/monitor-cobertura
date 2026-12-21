@@ -198,7 +198,7 @@
 "BRBI11": {
 "data": "2026-09-30",
 "pl": 831.34,
-"acoes": 104995706.52173914,
+"acoes": 104995706.46221247,
 "doc": "ITR",
 "acoes_fonte": "guia BTG (mcap ÷ preço)",
 "vpa": 7.9178
@@ -1088,7 +1088,7 @@
 "TFCO4": {
 "data": "2026-09-30",
 "pl": 634.99,
-"acoes": 153217995.59471366,
+"acoes": 153218002.21975583,
 "doc": "ITR",
 "acoes_fonte": "guia BTG (mcap ÷ preço)",
 "vpa": 4.1444
