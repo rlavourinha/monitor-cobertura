@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21 06:10",
+ "atualizado": "2026-12-21 11:02",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-18",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas do setor externo",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
   {
    "data": "2026-12-21",
    "hora": "08:30",
@@ -281,6 +269,18 @@
    "peso": 1,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-01-20",
+   "hora": "",
+   "area": "micro",
+   "pais": "EUA",
+   "quem": "INTR",
+   "evento": "Conferência BofA (NYC), 20-21/jan",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://investors.inter.co/en/investor-updates/agenda/"
   },
   {
    "data": "2027-01-21",
