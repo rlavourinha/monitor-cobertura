@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T18:54",
+"atualizado": "2026-12-22T19:34",
 "documentos": [
+{
+"id": "SEC:0002070979-26-000341",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-22",
+"hora": "19:32",
+"categoria": null,
+"form": "144",
+"titulo": "Aviso de venda de insider (144) · ",
+"link": "https://www.sec.gov/Archives/edgar/data/1864163/000207097926000341/xsl144X01/primary_doc.xml",
+"visto_em": "2026-12-22T19:34"
+},
 {
 "id": "CVM:1604039",
 "ticker": "MATD3",
