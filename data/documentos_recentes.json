@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T10:04",
+"atualizado": "2026-12-22T12:04",
 "documentos": [
+{
+"id": "CVM:1603704",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-22",
+"hora": "11:57",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio; Aprovação do Orçamento Auditoria Interna 2027; Aprovação do Plano de trabalho e Orçamento do Comitê de Auditoria; Aprovação da Revisão da Política de Prevenção e Combate à Lavagem de Dinheiro, ao Financiamento do Terrorismo e ao Financiamento da Proliferação de Armas de Destruição em Massa (“PLD/FTP”); Aprovação da Revisão da Política de Prevenção e Combate à Corrupção; Aprovação da Revisão da Política Controles Internos, Conformidade (Compliance) e Integridade; Aprovação da manifestação de interesse na manutenção da KPMG Auditores Independentes para a prestação de serviços de auditoria contábil, relativos ao exercício 2027",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603704",
+"visto_em": "2026-12-22T12:04"
+},
 {
 "id": "CVM:1603660",
 "ticker": "RENT3",
