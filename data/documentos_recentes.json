@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T13:04",
+"atualizado": "2026-12-22T17:34",
 "documentos": [
+{
+"id": "CVM:1603932",
+"ticker": "BBSE3",
+"nome": "BB Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-22",
+"hora": "17:34",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Eleição de membro do Conselho de Administração",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603932",
+"visto_em": "2026-12-22T17:34"
+},
 {
 "id": "CVM:SEQ:163257",
 "ticker": "BBSE3",
