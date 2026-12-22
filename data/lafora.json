@@ -419,6 +419,167 @@
      "hora": "2026-12-22 14:15"
     }
    }
+  },
+  {
+   "hora": "2026-12-22 14:30",
+   "disparos": [
+    "NVDA"
+   ],
+   "linhas": [
+    "Semis (SMH) -6.1% (2.0σ) · Nasdaq 100 (fut) -2.0% (1.3σ) · Nasdaq -1.8% (1.3σ) · S&P 500 -1.0% (1.0σ) · S&P 500 (fut) -0.9% (0.9σ) · Hang Seng +1.0% (0.9σ)",
+    "<i>Amplitude:</i> S&P -1.0% x equal weight -0.5%, movimento espalhado",
+    "<i>Setores:</i> Tecnologia -3.2% · Indústria -0.6% · Consumo discr. -0.1% · Consumo básico +0.6% · Energia +1.2%",
+    "<i>Nomes:</i> AMD -7.7% · NVDA -5.2% · TSM -4.6% · MU -4.3% · AVGO -4.2% · ORCL -4.0%",
+    "<i>Ásia hoje:</i> Nikkei -0.7% · Kospi -2.2% · Hang Seng +1.0%",
+    "<i>Juros, dólar e petróleo:</i> Treasury 10a +0 bp (0.0σ) · Treasury 5a -0 bp (0.1σ) · DXY +0.0% (0.0σ) · Brent +2.6% (0.7σ)"
+   ],
+   "porque": "<b>Queda concentrada em semicondutores:</b> mercado precifica perda de receita na China com novo controle de exportação de chips de IA nos EUA (imprensa, não verificado).\n<i>Gatilho:</i> Câmara aprovou na segunda (21) por 331 a 0 o pacote AI Overwatch/Chip Security/Match Act, já aprovado no Senado, que segue para Trump; veta chips classe Blackwell da Nvidia/AMD na China por 18 meses e restringe equipamentos (Bloomberg Línea, imprensa, não verificado).\n<i>Concentração:</i> SMH -6.1% (2.0σ), Tecnologia -3.2%; AMD -7.7%, NVDA -5.2%, TSM -4.6%, MU -4.3%, AVGO -4.2%; Energia +1.2%, Consumo básico +0.6%; equal weight -0.5% contra S&P -1.0%.\n<i>Sequência:</i> Kospi -2.2% já na Ásia, após a votação e antes da abertura americana, coerente com o tema chips; Hang Seng +1.0% não acompanhou.\n<i>Não é macro:</i> Treasury 10a +0 bp, 5a -0 bp, DXY 0.0%, VIX 17.9; sem sinal de dado de inflação ou crescimento, sem fuga para juros.",
+   "medidores": {
+    "S&P 500 (fut)": {
+     "sym": "ES=F",
+     "preco": 7350.5,
+     "var": -0.008665160659496296,
+     "taxa": false,
+     "z": -0.8666788657591069,
+     "hora": "2026-12-22 14:20"
+    },
+    "Nasdaq 100 (fut)": {
+     "sym": "NQ=F",
+     "preco": 27617.25,
+     "var": -0.01988288528080917,
+     "taxa": false,
+     "z": -1.3153743605877208,
+     "hora": "2026-12-22 14:20"
+    },
+    "S&P 500": {
+     "sym": "^GSPC",
+     "preco": 7278.75,
+     "var": -0.009580686772365787,
+     "taxa": false,
+     "z": -0.9659712390125287,
+     "hora": "2026-12-22 14:30"
+    },
+    "Nasdaq": {
+     "sym": "^IXIC",
+     "preco": 24563.074,
+     "var": -0.01815580852644949,
+     "taxa": false,
+     "z": -1.311773580092177,
+     "hora": "2026-12-22 14:30"
+    },
+    "Russell 2000": {
+     "sym": "^RUT",
+     "preco": 2670.607,
+     "var": -0.006163733593334331,
+     "taxa": false,
+     "z": -0.5119228170279015,
+     "hora": "2026-12-22 14:15"
+    },
+    "Semis (SMH)": {
+     "sym": "SMH",
+     "preco": 437.685,
+     "var": -0.060620694095679606,
+     "taxa": false,
+     "z": -2.016818836726325,
+     "hora": "2026-12-22 14:30"
+    },
+    "VIX": {
+     "sym": "^VIX",
+     "preco": 17.91,
+     "var": 0.029902242668200074,
+     "taxa": false,
+     "z": 0.3267965017668649,
+     "hora": "2026-12-22 14:15"
+    },
+    "Treasury 10a": {
+     "sym": "^TNX",
+     "preco": 5.011,
+     "var": 0.10002000000000066,
+     "taxa": true,
+     "z": 0.021805428659238044,
+     "hora": "2026-12-22 14:14"
+    },
+    "Treasury 5a": {
+     "sym": "^FVX",
+     "preco": 4.849,
+     "var": -0.49999999999998934,
+     "taxa": true,
+     "z": -0.09921969022245411,
+     "hora": "2026-12-22 14:14"
+    },
+    "DXY": {
+     "sym": "DX-Y.NYB",
+     "preco": 106.164,
+     "var": 7.536078978098715e-05,
+     "taxa": false,
+     "z": 0.022196807340326967,
+     "hora": "2026-12-22 14:20"
+    },
+    "Euro Stoxx 50": {
+     "sym": "^STOXX50E",
+     "preco": 6173.03,
+     "var": 0.002072964452799031,
+     "taxa": false,
+     "z": 0.1982710867324921,
+     "hora": "2026-12-22 14:00"
+    },
+    "Nikkei": {
+     "sym": "^N225",
+     "preco": 61013.6,
+     "var": -0.006920061537700417,
+     "taxa": false,
+     "z": -0.36167108635776823,
+     "hora": "2026-12-22 03:45"
+    },
+    "Kospi": {
+     "sym": "^KS11",
+     "preco": 5173.41,
+     "var": -0.022102549174533248,
+     "taxa": false,
+     "z": -0.609525154485218,
+     "hora": "2026-12-22 08:05"
+    },
+    "Hang Seng": {
+     "sym": "^HSI",
+     "preco": 22230.68,
+     "var": 0.01018239982550706,
+     "taxa": false,
+     "z": 0.8666539560731876,
+     "hora": "2026-12-22 05:08"
+    },
+    "Brent": {
+     "sym": "BZ=F",
+     "preco": 90.88,
+     "var": 0.02584941867027868,
+     "taxa": false,
+     "z": 0.6968164439626657,
+     "hora": "2026-12-22 14:20"
+    },
+    "Ouro": {
+     "sym": "GC=F",
+     "preco": 3607.3,
+     "var": -0.00786600291537165,
+     "taxa": false,
+     "z": -0.4230341631515427,
+     "hora": "2026-12-22 14:20"
+    },
+    "Bitcoin": {
+     "sym": "BTC-USD",
+     "preco": 44940.43,
+     "var": -0.0009622371118080952,
+     "taxa": false,
+     "z": -0.03949593308547612,
+     "hora": "2026-12-22 14:30"
+    },
+    "USD/JPY": {
+     "sym": "JPY=X",
+     "preco": 161.666,
+     "var": 7.423262028782851e-05,
+     "taxa": false,
+     "z": 0.015897015132216582,
+     "hora": "2026-12-22 14:30"
+    }
+   }
   }
  ]
 }
