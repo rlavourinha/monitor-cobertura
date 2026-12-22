@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T00:04",
+"atualizado": "2026-12-22T07:05",
 "documentos": [
 {
 "id": "SEC:0001950047-26-012569",
@@ -1155,13 +1155,13 @@
 "ticker": "MATD3",
 "nome": "Mater Dei",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "23:37",
 "categoria": "Comunicação sobre Transação entre Partes Relacionadas",
 "form": null,
 "titulo": "Transações entre Partes Relacionadas com a JSS",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600284",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600284&numSequencia=1124990&numVersao=1",
 "visto_em": "2026-12-11T23:44"
 },
 {
@@ -1169,13 +1169,13 @@
 "ticker": "MATD3",
 "nome": "Mater Dei",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "23:30",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Cancelamento de ações em Tesouraria",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600283",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600283&numSequencia=1124989&numVersao=1",
 "visto_em": "2026-12-11T23:34"
 },
 {
@@ -1183,13 +1183,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "19:49",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Complemento ao Comunicado ao Mercado de 10.12.2026",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600219",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600219&numSequencia=1124925&numVersao=1",
 "visto_em": "2026-12-11T19:54"
 },
 {
@@ -1197,13 +1197,13 @@
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "18:06",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600100",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600100&numSequencia=1124806&numVersao=1",
 "visto_em": "2026-12-11T18:14"
 },
 {
@@ -1211,13 +1211,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "18:02",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Eleição Ouvidor",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600097",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600097&numSequencia=1124803&numVersao=1",
 "visto_em": "2026-12-11T18:04"
 },
 {
@@ -1225,13 +1225,13 @@
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "18:01",
 "categoria": "Aviso aos Acionistas",
 "form": null,
 "titulo": "Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600093",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1600093&numSequencia=1124799&numVersao=1",
 "visto_em": "2026-12-11T18:04"
 },
 {
@@ -1253,13 +1253,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-11",
 "hora": "13:29",
 "categoria": "Resultado / Dados Econ.-Financeiros",
 "form": null,
 "titulo": "Relatório Credit Opinion Moody´s",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599957",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1599957&numSequencia=1124663&numVersao=1",
 "visto_em": "2026-12-11T13:34"
 },
 {
