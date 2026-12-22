@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T17:34",
+"atualizado": "2026-12-22T18:24",
 "documentos": [
+{
+"id": "CVM:1604012",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-22",
+"hora": "18:15",
+"categoria": "Política de Negociação de Valores Mobiliários",
+"form": null,
+"titulo": "Política de Negociação de Valores Mobiliários",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604012",
+"visto_em": "2026-12-22T18:24"
+},
 {
 "id": "CVM:1603932",
 "ticker": "BBSE3",
