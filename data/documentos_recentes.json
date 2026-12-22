@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T18:44",
+"atualizado": "2026-12-22T18:54",
 "documentos": [
+{
+"id": "CVM:1604039",
+"ticker": "MATD3",
+"nome": "Mater Dei",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-22",
+"hora": "18:45",
+"categoria": "Calendário de Eventos Corporativos",
+"form": null,
+"titulo": "Calendário de Eventos Corporativos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039",
+"visto_em": "2026-12-22T18:54"
+},
 {
 "id": "SEC:0001950047-26-012611",
 "ticker": "NU",
