@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-22T07:05",
+"atualizado": "2026-12-22T09:24",
 "documentos": [
+{
+"id": "CVM:1603649",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-22",
+"hora": "09:22",
+"categoria": "Documentos de Oferta de Distribuição Pública",
+"form": null,
+"titulo": "Anúncio de Encerramento da 41ª Emissão de Debêntures da Rede DOr São Luiz",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603649",
+"visto_em": "2026-12-22T09:24"
+},
 {
 "id": "SEC:0001950047-26-012569",
 "ticker": "NU",
