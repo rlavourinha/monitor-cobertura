@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22 18:10",
+ "atualizado": "2026-12-23 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -1195,6 +1195,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1598942"
   },
   {
+   "data": "2027-03-08",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "MATD3",
+   "evento": "Resultado 4T26",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039"
+  },
+  {
    "data": "2027-03-09",
    "hora": "12:00",
    "area": "macro",
@@ -1205,6 +1217,18 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-03-09",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "MATD3",
+   "evento": "Apresentação pública do resultado 4T26",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039"
   },
   {
    "data": "2027-03-10",
@@ -1739,6 +1763,18 @@
    "hora": "",
    "area": "micro",
    "pais": "BR",
+   "quem": "MATD3",
+   "evento": "AGO",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039"
+  },
+  {
+   "data": "2027-04-22",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
    "quem": "RADL3",
    "evento": "AGO",
    "status": "confirmada",
@@ -2227,6 +2263,18 @@
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
   },
   {
+   "data": "2027-05-10",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "MATD3",
+   "evento": "Resultado 1T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039"
+  },
+  {
    "data": "2027-05-11",
    "hora": "",
    "area": "micro",
@@ -2249,6 +2297,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599439"
+  },
+  {
+   "data": "2027-05-11",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "MATD3",
+   "evento": "Apresentação pública do resultado 1T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "documento da empresa",
+   "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039"
   },
   {
    "data": "2027-05-12",
