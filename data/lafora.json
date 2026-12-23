@@ -110,6 +110,116 @@
      "hora": "2026-12-23 06:00"
     }
    }
+  },
+  {
+   "hora": "2026-12-23 06:45",
+   "disparos": [
+    "Brent"
+   ],
+   "linhas": [
+    "Hang Seng +2.7% (2.2σ) · Brent -3.0% (0.8σ) · Euro Stoxx 50 +0.9% (0.8σ) · Bitcoin -1.8% (0.7σ) · Nikkei -1.3% (0.7σ) · DXY +0.1% (0.4σ)",
+    "<i>Ásia hoje:</i> Nikkei -1.3% · Kospi +1.0% · Hang Seng +2.7%",
+    "<i>Juros, dólar e petróleo:</i> DXY +0.1% (0.4σ) · Brent -3.0% (0.8σ)"
+   ],
+   "porque": "<b>Movimento concentrado em Hong Kong (Hang Seng +2.7%, 2.2σ): gatilho não identificado.</b>\n<i>Contexto:</i> Ásia dividida (Nikkei -1.3%, Kospi +1.0%) e S&P fut +0.1%, VIX -0.3%: a alta ficou em Hong Kong, não foi um ganho de risco no mundo todo.\n<b>Brent -3.0% (0.8σ):</b> Trump e Eisenkot descartam ação militar imediata contra o Irã após reunião em 22/12 (Estadão, imprensa, não verificado). Leitura: o mercado tira prêmio de risco geopolítico do petróleo.\n<i>Sem dado oficial</i> (BLS, BEA, Fed, ECB, BoJ) antes das 06:45 que explique os dois movimentos; DXY +0.1% e ouro +0.4%, sem sinal de juros ou de dólar por trás.",
+   "medidores": {
+    "S&P 500 (fut)": {
+     "sym": "ES=F",
+     "preco": 7389.5,
+     "var": 0.0008126227398930208,
+     "taxa": false,
+     "z": 0.08086756434597679,
+     "hora": "2026-12-23 06:35"
+    },
+    "Nasdaq 100 (fut)": {
+     "sym": "NQ=F",
+     "preco": 27798.25,
+     "var": -0.000584227651045266,
+     "taxa": false,
+     "z": -0.03822180239198849,
+     "hora": "2026-12-23 06:35"
+    },
+    "VIX": {
+     "sym": "^VIX",
+     "preco": 17.3,
+     "var": -0.0028818443804035088,
+     "taxa": false,
+     "z": -0.032009906881555215,
+     "hora": "2026-12-23 06:30"
+    },
+    "DXY": {
+     "sym": "DX-Y.NYB",
+     "preco": 106.241,
+     "var": 0.001244003807405747,
+     "taxa": false,
+     "z": 0.36619562608131445,
+     "hora": "2026-12-23 06:35"
+    },
+    "Euro Stoxx 50": {
+     "sym": "^STOXX50E",
+     "preco": 6226.42,
+     "var": 0.008648913094541966,
+     "taxa": false,
+     "z": 0.8245318973165234,
+     "hora": "2026-12-23 06:30"
+    },
+    "Nikkei": {
+     "sym": "^N225",
+     "preco": 60196.63,
+     "var": -0.013389965515885005,
+     "taxa": false,
+     "z": -0.7006335135622755,
+     "hora": "2026-12-23 03:45"
+    },
+    "Kospi": {
+     "sym": "^KS11",
+     "preco": 5223.44,
+     "var": 0.00967060410831544,
+     "taxa": false,
+     "z": 0.26260053623720814,
+     "hora": "2026-12-23 03:32"
+    },
+    "Hang Seng": {
+     "sym": "^HSI",
+     "preco": 22593.49,
+     "var": 0.026668817536557254,
+     "taxa": false,
+     "z": 2.241589805348486,
+     "hora": "2026-12-23 05:08"
+    },
+    "Brent": {
+     "sym": "BZ=F",
+     "preco": 88.58,
+     "var": -0.030216772498357858,
+     "taxa": false,
+     "z": -0.8364218055984857,
+     "hora": "2026-12-23 06:34"
+    },
+    "Ouro": {
+     "sym": "GC=F",
+     "preco": 3620.8,
+     "var": 0.003742411221689279,
+     "taxa": false,
+     "z": 0.20008253824279615,
+     "hora": "2026-12-23 06:35"
+    },
+    "Bitcoin": {
+     "sym": "BTC-USD",
+     "preco": 47119.47,
+     "var": -0.017802324657920643,
+     "taxa": false,
+     "z": -0.7264679654215215,
+     "hora": "2026-12-23 06:45"
+    },
+    "USD/JPY": {
+     "sym": "JPY=X",
+     "preco": 161.75,
+     "var": 0.0009901602821955624,
+     "taxa": false,
+     "z": 0.2120584841795934,
+     "hora": "2026-12-23 06:45"
+    }
+   }
   }
  ]
 }
