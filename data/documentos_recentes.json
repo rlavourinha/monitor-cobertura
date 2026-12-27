@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-27T00:04",
+"atualizado": "2026-12-27T07:05",
 "documentos": [
 {
 "id": "CVM:1604662",
@@ -651,13 +651,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "20:08",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Constituição do Conselho Consultivo e nomeação de seus membros",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601727",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601727&numSequencia=1126433&numVersao=1",
 "visto_em": "2026-12-16T20:14"
 },
 {
@@ -693,13 +693,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:46",
 "categoria": "Aviso aos Acionistas",
 "form": null,
 "titulo": "Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601471",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601471&numSequencia=1126177&numVersao=1",
 "visto_em": "2026-12-16T18:54"
 },
 {
@@ -707,13 +707,13 @@
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:34",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Investimento IFC - Porto Saúde",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601462",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601462&numSequencia=1126168&numVersao=1",
 "visto_em": "2026-12-16T18:44"
 },
 {
@@ -721,13 +721,13 @@
 "ticker": "BBDC4",
 "nome": "Bradesco",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:31",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Pagamento de juros sobre o capital próprio complementares",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601458",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601458&numSequencia=1126164&numVersao=1",
 "visto_em": "2026-12-16T18:34"
 },
 {
@@ -735,13 +735,13 @@
 "ticker": "IRBR3",
 "nome": "IRB (Re)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:29",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Autoridade suíça aprova licença do IRB(Re)",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601457",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601457&numSequencia=1126163&numVersao=1",
 "visto_em": "2026-12-16T18:34"
 },
 {
@@ -749,13 +749,13 @@
 "ticker": "RDOR3",
 "nome": "Rede D'Or São Luiz",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:11",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
-"titulo": "Examinar, discutir e deliberar sobre os seguintes assuntos: (i) o orçamento anual da Companhia para o exercício social de 2027;; (ii) autorizar os diretores da Companhia a praticar todos os atos necessários para efetivar o quanto aprovado na presente reunião.",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601437",
+"titulo": "(ii) autorizar os diretores da Companhia a praticar todos os atos necessários para efetivar o quanto aprovado na presente reunião.||Examinar, discutir e deliberar sobre os seguintes assuntos: (i) o orçamento anual da Companhia para o exercício social de 2027",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601437&numSequencia=1126143&numVersao=1",
 "visto_em": "2026-12-16T18:14"
 },
 {
@@ -763,13 +763,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "18:07",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Deliberar sobre a aprovação de captação de recursos financeiros junto ao International Finance Corporation",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601430",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601430&numSequencia=1126136&numVersao=1",
 "visto_em": "2026-12-16T18:14"
 },
 {
@@ -791,13 +791,13 @@
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "15:53",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Mapa Final de Votação Detalhado",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601404",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601404&numSequencia=1126110&numVersao=1",
 "visto_em": "2026-12-16T15:54"
 },
 {
@@ -805,13 +805,13 @@
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "15:47",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Eleição de Membros dos Conselhos de Administração e Fiscal",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601403",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601403&numSequencia=1126109&numVersao=1",
 "visto_em": "2026-12-16T15:54"
 },
 {
@@ -819,13 +819,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "15:31",
 "categoria": "Política de Gerenciamento de Riscos",
 "form": null,
 "titulo": "Política de Gerenciamento de Riscos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601395",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601395&numSequencia=1126101&numVersao=1",
 "visto_em": "2026-12-16T15:44"
 },
 {
@@ -833,13 +833,13 @@
 "ticker": "SAUD3",
 "nome": "Bradsaúde (Bradesco Saúde + Odontoprev)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "15:12",
 "categoria": "Relatório Proventos",
 "form": null,
 "titulo": "Relatório Proventos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601393",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601393&numSequencia=1126099&numVersao=1",
 "visto_em": "2026-12-16T15:14"
 },
 {
@@ -847,13 +847,13 @@
 "ticker": "VIVT3",
 "nome": "Telefônica Brasil (Vivo)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "13:54",
 "categoria": "Relatório Proventos",
 "form": null,
 "titulo": "Relatório Proventos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601366",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601366&numSequencia=1126072&numVersao=1",
 "visto_em": "2026-12-16T13:54"
 },
 {
@@ -861,13 +861,13 @@
 "ticker": "RDOR3",
 "nome": "Rede D'Or São Luiz",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "10:22",
 "categoria": "Relatório Proventos",
 "form": null,
 "titulo": "Relatório Proventos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601315",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601315&numSequencia=1126021&numVersao=1",
 "visto_em": "2026-12-16T10:24"
 },
 {
@@ -875,13 +875,13 @@
 "ticker": "PSSA3",
 "nome": "Porto Seguro",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-16",
 "hora": "09:28",
 "categoria": "Comunicado ao Mercado",
 "form": null,
 "titulo": "Mudança na Diretoria Executiva",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601297",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1601297&numSequencia=1126003&numVersao=1",
 "visto_em": "2026-12-16T09:34"
 },
 {
