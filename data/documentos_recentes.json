@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T09:04",
+"atualizado": "2026-12-28T11:04",
 "documentos": [
+{
+"id": "SEC:0001950047-26-012652",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-28",
+"hora": "10:58",
+"categoria": null,
+"form": "144",
+"titulo": "Aviso de venda de insider (144) · Cristina Helena Zingaretti Junqueira: 250,000 ações (US$ 3.4 mi)",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000195004726012652/xsl144X01/primary_doc.xml",
+"visto_em": "2026-12-28T11:04"
+},
 {
 "id": "CVM:SEQ:163313",
 "ticker": "BBAS3",
