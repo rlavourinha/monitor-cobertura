@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T00:04",
+"atualizado": "2026-12-28T07:05",
 "documentos": [
 {
 "id": "CVM:1604662",
@@ -595,13 +595,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-17",
 "hora": "18:52",
 "categoria": "Regimento interno de Comitês",
 "form": null,
 "titulo": "Regimento interno do conselho consultivo dos acionistas de referência da Localiza",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602111",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602111&numSequencia=1126817&numVersao=1",
 "visto_em": "2026-12-17T18:54"
 },
 {
@@ -609,13 +609,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-17",
 "hora": "18:41",
 "categoria": "Documentos de Oferta de Distribuição Pública",
 "form": null,
 "titulo": "Oferta Pública da 12ª Emissão - Anuncio de Encerramento",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602103",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602103&numSequencia=1126809&numVersao=1",
 "visto_em": "2026-12-17T18:44"
 },
 {
@@ -623,13 +623,13 @@
 "ticker": "IRBR3",
 "nome": "IRB (Re)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-17",
 "hora": "18:02",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Deliberar acerca da eleição de membro suplente do Presidente do CA, conforme voto da União Federal, titular da golden share, para completar o mandato unificado em curso.",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602039",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602039&numSequencia=1126745&numVersao=1",
 "visto_em": "2026-12-17T18:04"
 },
 {
@@ -637,13 +637,13 @@
 "ticker": "IRBR3",
 "nome": "IRB (Re)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-17",
 "hora": "18:01",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Mapa Final de Votação Detalhado.",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1602038",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602038&numSequencia=1126744&numVersao=1",
 "visto_em": "2026-12-17T18:04"
 },
 {
