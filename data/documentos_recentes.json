@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T18:44",
+"atualizado": "2026-12-28T18:54",
 "documentos": [
+{
+"id": "CVM:1605054",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "18:48",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Extratos das atas das reuniões extraordinárias do Conselho de Administração do BB de 16.12.2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605054",
+"visto_em": "2026-12-28T18:54"
+},
 {
 "id": "CVM:1605049",
 "ticker": "RADL3",
