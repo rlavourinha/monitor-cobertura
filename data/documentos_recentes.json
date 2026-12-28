@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T18:14",
+"atualizado": "2026-12-28T18:34",
 "documentos": [
+{
+"id": "CVM:1605021",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "18:29",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Mapa Final de Votação Resumido - AGE",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605021",
+"visto_em": "2026-12-28T18:34"
+},
+{
+"id": "CVM:1605020",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "18:27",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Extrato da ata da reunião extraordinária do Conselho de Administração do BB de 16.12.2026",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605020",
+"visto_em": "2026-12-28T18:34"
+},
+{
+"id": "CVM:1605019",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "18:27",
+"categoria": "Plano de Remuneração Baseado em Ações (exceto Plano de Opções)",
+"form": null,
+"titulo": "Plano de Remuneração Baseado em Ações (exceto Plano de Opções)",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605019",
+"visto_em": "2026-12-28T18:34"
+},
 {
 "id": "CVM:1605008",
 "ticker": "RADL3",
