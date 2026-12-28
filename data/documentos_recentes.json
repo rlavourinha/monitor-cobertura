@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T15:14",
+"atualizado": "2026-12-28T17:34",
 "documentos": [
+{
+"id": "CVM:1604889",
+"ticker": "RENT3",
+"nome": "Localiza Rent a Car",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "17:30",
+"categoria": "Comunicado ao Mercado",
+"form": null,
+"titulo": "Juros sobre o capital próprio valor por ação",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604889",
+"visto_em": "2026-12-28T17:34"
+},
 {
 "id": "CVM:1604856",
 "ticker": "BBDC4",
