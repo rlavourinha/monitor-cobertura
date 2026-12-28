@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-28T07:05",
+"atualizado": "2026-12-28T09:04",
 "documentos": [
+{
+"id": "CVM:SEQ:163313",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-28",
+"hora": "08:56",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 10",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=163313&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-28T09:04"
+},
 {
 "id": "CVM:1604662",
 "ticker": "RADL3",
