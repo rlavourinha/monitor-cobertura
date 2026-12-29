@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T14:54",
+"atualizado": "2026-12-29T16:04",
 "documentos": [
+{
+"id": "CVM:1605321",
+"ticker": "BBAS3",
+"nome": "Banco do Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-29",
+"hora": "15:54",
+"categoria": "Fato Relevante",
+"form": null,
+"titulo": "Nomeação Presidente Banco do Brasil",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605321",
+"visto_em": "2026-12-29T16:04"
+},
 {
 "id": "CVM:SEQ:163336",
 "ticker": "BBDC4",
