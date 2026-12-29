@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T18:44",
+"atualizado": "2026-12-29T19:24",
 "documentos": [
+{
+"id": "CVM:1605461",
+"ticker": "CXSE3",
+"nome": "Caixa Seguridade",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-29",
+"hora": "19:22",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Ciência das Atas do COAUD relativas ao 3º Trimestre/2026 e deliberação sobre a divulgação; Plano Anual de Atividades de Auditoria Interna (PAINT) 2027",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605461",
+"visto_em": "2026-12-29T19:24"
+},
 {
 "id": "CVM:SEQ:163348",
 "ticker": "RDOR3",
