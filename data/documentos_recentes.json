@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T19:24",
+"atualizado": "2026-12-29T20:44",
 "documentos": [
+{
+"id": "SEC:0000950103-26-019946",
+"ticker": "NU",
+"nome": "Nubank (Nu Holdings)",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-29",
+"hora": "20:40",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Junqueira Cristina Helena Zingaretti (US CEO & Chief Growth Officer): venda de 250,000 ações a US$ 13.45; doação de 420,000 ações",
+"link": "https://www.sec.gov/Archives/edgar/data/1691493/000095010326019946/xslF345X06/ownership.xml",
+"visto_em": "2026-12-29T20:44"
+},
 {
 "id": "CVM:1605461",
 "ticker": "CXSE3",
