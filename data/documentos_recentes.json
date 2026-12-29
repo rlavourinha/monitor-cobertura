@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T18:24",
+"atualizado": "2026-12-29T18:44",
 "documentos": [
+{
+"id": "CVM:SEQ:163348",
+"ticker": "RDOR3",
+"nome": "Rede D'Or São Luiz",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-29",
+"hora": "18:42",
+"categoria": "FRE - Formulário de Referência",
+"form": null,
+"titulo": "FRE · ref. 2026 · versão 7",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=163348&CodigoTipoInstituicao=1",
+"visto_em": "2026-12-29T18:44"
+},
 {
 "id": "CVM:SEQ:163347",
 "ticker": "SAUD3",
