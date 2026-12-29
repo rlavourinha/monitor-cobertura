@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T07:05",
+"atualizado": "2026-12-29T13:14",
 "documentos": [
+{
+"id": "CVM:1605218",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-29",
+"hora": "13:14",
+"categoria": "Relatório Proventos",
+"form": null,
+"titulo": "Relatório Proventos",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605218",
+"visto_em": "2026-12-29T13:14"
+},
 {
 "id": "CVM:1605054",
 "ticker": "BBAS3",
