@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T17:24",
+"atualizado": "2026-12-29T17:34",
 "documentos": [
+{
+"id": "CVM:1605374",
+"ticker": "BBDC4",
+"nome": "Bradesco",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-29",
+"hora": "17:30",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605374",
+"visto_em": "2026-12-29T17:34"
+},
 {
 "id": "SEC:0001104659-26-141342",
 "ticker": "INTR",
