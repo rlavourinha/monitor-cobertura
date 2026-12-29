@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T16:04",
+"atualizado": "2026-12-29T17:24",
 "documentos": [
+{
+"id": "SEC:0001104659-26-141342",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-29",
+"hora": "17:21",
+"categoria": null,
+"form": "144",
+"titulo": "Aviso de venda de insider (144) · De Souza Maia Maria Fernanda Nazareth Teixeira: 1,369,949 ações (US$ 5.5 mi)",
+"link": "https://www.sec.gov/Archives/edgar/data/1864163/000110465926141342/xsl144X01/primary_doc.xml",
+"visto_em": "2026-12-29T17:24"
+},
 {
 "id": "CVM:1605321",
 "ticker": "BBAS3",
