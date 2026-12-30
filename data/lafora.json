@@ -1,113 +1,113 @@
 {
- "dia": "2026-12-28",
+ "dia": "2026-12-30",
  "episodios": [
   {
-   "hora": "2026-12-28 06:00",
+   "hora": "2026-12-30 08:45",
    "disparos": [
-    "VIX"
+    "Brent"
    ],
    "linhas": [
-    "VIX +14.6% (1.5σ) · USD/JPY +0.7% (1.4σ) · Hang Seng -1.4% (1.2σ) · DXY +0.3% (1.0σ) · Bitcoin -2.2% (0.9σ) · Nasdaq 100 (fut) -1.0% (0.6σ)",
-    "<i>Ásia hoje:</i> Nikkei -0.5% · Kospi -2.0% · Hang Seng -1.4%",
-    "<i>Juros, dólar e petróleo:</i> DXY +0.3% (1.0σ) · Brent +0.3% (0.1σ)"
+    "Hang Seng +1.5% (1.3σ) · Brent -3.1% (0.9σ) · Bitcoin +1.6% (0.7σ) · DXY +0.1% (0.3σ) · Kospi -1.2% (0.3σ) · USD/JPY -0.1% (0.3σ)",
+    "<i>Ásia hoje:</i> Nikkei +0.5% · Kospi -1.2% · Hang Seng +1.5%",
+    "<i>Juros, dólar e petróleo:</i> DXY +0.1% (0.3σ) · Brent -3.1% (0.9σ)"
    ],
-   "porque": "<b>Aversão a risco moderada puxada pelo VIX (+14.6%, 1.5σ); gatilho provável: ataque dos EUA a Cuba anunciado de madrugada (imprensa, não verificado).</b>\nEstadão (imprensa, não verificado): Trump disse na Truth Social, na madrugada de hoje (horário de Brasília), que um \"ataque de precisão\" destruiu instalação militar e estaleiro no porto de Havana.\nSequência: Ásia caiu antes da abertura europeia (Kospi -2.0%, Hang Seng -1.4% (1.2σ), Nikkei -0.5%); não há dado oficial americano nesse horário, então dado macro não é a causa.\nNão é fuga clássica para proteção: ouro -0.9% e iene mais fraco (USD/JPY +0.7%, 1.4σ); o movimento é de dólar (DXY +0.3%, 1.0σ) contra ativos de risco, com Brent estável (+0.3%, 0.1σ).\nQueda concentrada em tecnologia/risco: Nasdaq fut -1.0% vs S&P fut -0.5%, Bitcoin -2.2%; Euro Stoxx +0.1% mostra que não é venda ampla. Retomada pós-feriado com liquidez baixa pode inflar o VIX.",
+   "porque": "<b>Brent -3.1% (0.9σ): gatilho não identificado.</b>\n<i>Só no petróleo:</i> S&amp;P fut +0.03%, VIX 15.66, ouro -0.4%, DXY +0.1%, sem movimento amplo de risco; última cotação do Brent é das 08:02, antes dos demais (08:34).",
    "medidores": {
     "S&P 500 (fut)": {
      "sym": "ES=F",
-     "preco": 7460.0,
-     "var": -0.004570170464022416,
+     "preco": 7457.5,
+     "var": 0.0003353454057679617,
      "taxa": false,
-     "z": -0.4585891342063473,
-     "hora": "2026-12-28 05:49"
+     "z": 0.033560906377288764,
+     "hora": "2026-12-30 08:34"
     },
     "Nasdaq 100 (fut)": {
      "sym": "NQ=F",
-     "preco": 27999.5,
-     "var": -0.009656026173843868,
+     "preco": 28113.75,
+     "var": 0.0033189689783463816,
      "taxa": false,
-     "z": -0.6364542293979824,
-     "hora": "2026-12-28 05:49"
+     "z": 0.2172622604121286,
+     "hora": "2026-12-30 08:34"
     },
     "VIX": {
      "sym": "^VIX",
-     "preco": 16.99,
-     "var": 0.14642375168690935,
+     "preco": 15.66,
+     "var": 0.0070739549839227145,
      "taxa": false,
-     "z": 1.5117150065394265,
-     "hora": "2026-12-28 05:44"
+     "z": 0.07798651960753812,
+     "hora": "2026-12-30 08:29"
     },
     "DXY": {
      "sym": "DX-Y.NYB",
-     "preco": 106.422,
-     "var": 0.003375320561170625,
+     "preco": 106.924,
+     "var": 0.0011048068460575156,
      "taxa": false,
-     "z": 0.9948358738116765,
-     "hora": "2026-12-28 05:49"
+     "z": 0.3248375912705463,
+     "hora": "2026-12-30 08:34"
     },
     "Euro Stoxx 50": {
      "sym": "^STOXX50E",
-     "preco": 6266.05,
-     "var": 0.0014159710668848469,
+     "preco": 6310.61,
+     "var": 0.0021804449187532438,
      "taxa": false,
-     "z": 0.13546332299840422,
-     "hora": "2026-12-28 05:44"
+     "z": 0.20834521646460746,
+     "hora": "2026-12-30 08:29"
     },
     "Nikkei": {
      "sym": "^N225",
-     "preco": 59947.27,
-     "var": -0.004942647560695512,
+     "preco": 61060.46,
+     "var": 0.005014335254521329,
      "taxa": false,
-     "z": -0.2579918751306863,
-     "hora": "2026-12-28 03:45"
+     "z": 0.2608431662913698,
+     "hora": "2026-12-30 03:45"
     },
     "Kospi": {
      "sym": "^KS11",
-     "preco": 5139.09,
-     "var": -0.02045962683196001,
+     "preco": 5177.8,
+     "var": -0.011575965363734175,
      "taxa": false,
-     "z": -0.5637745511005888,
-     "hora": "2026-12-28 03:32"
+     "z": -0.31766181480249756,
+     "hora": "2026-12-30 08:05"
     },
     "Hang Seng": {
      "sym": "^HSI",
-     "preco": 22383.55,
-     "var": -0.013828009451298695,
+     "preco": 22723.81,
+     "var": 0.015199074322271855,
      "taxa": false,
-     "z": -1.1911589564695397,
-     "hora": "2026-12-28 05:08"
+     "z": 1.2889970890129214,
+     "hora": "2026-12-30 05:09"
     },
     "Brent": {
      "sym": "BZ=F",
-     "preco": 88.45,
-     "var": 0.0026071185672182917,
+     "preco": 85.26,
+     "var": -0.031026252983293423,
      "taxa": false,
-     "z": 0.07090026790620285,
-     "hora": "2026-12-28 05:48"
+     "z": -0.858992128735233,
+     "hora": "2026-12-30 08:02"
     },
     "Ouro": {
      "sym": "GC=F",
-     "preco": 3614.4,
-     "var": -0.00885732305920417,
+     "preco": 3551.4,
+     "var": -0.0035912687279051614,
      "taxa": false,
-     "z": -0.47754025226138147,
-     "hora": "2026-12-28 05:49"
+     "z": -0.1930214722392282,
+     "hora": "2026-12-30 08:34"
     },
     "Bitcoin": {
      "sym": "BTC-USD",
-     "preco": 48170.27,
-     "var": -0.021749968816805132,
+     "preco": 48817.12,
+     "var": 0.016309312521954666,
      "taxa": false,
-     "z": -0.8873680162140442,
-     "hora": "2026-12-28 05:59"
+     "z": 0.6539532723408719,
+     "hora": "2026-12-30 08:44"
     },
     "USD/JPY": {
      "sym": "JPY=X",
-     "preco": 162.865,
-     "var": 0.0065822002472186725,
+     "preco": 162.457,
+     "var": -0.0013953431191758847,
      "taxa": false,
-     "z": 1.4063204914503444,
-     "hora": "2026-12-28 05:59"
+     "z": -0.2988685004905492,
+     "hora": "2026-12-30 08:44"
     }
    }
   }
