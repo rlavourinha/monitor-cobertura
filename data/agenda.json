@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27 03:29",
+ "atualizado": "2026-12-30 12:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -31,30 +31,6 @@
  },
  "eventos": [
   {
-   "data": "2026-12-28",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Estatísticas monetárias e de crédito",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
-   "data": "2026-12-28",
-   "hora": "08:30",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "BCB",
-   "evento": "Relatório Focus",
-   "status": "oficial",
-   "peso": 0,
-   "fonte": "BCB",
-   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
-  },
-  {
    "data": "2026-12-29",
    "hora": "09:00",
    "area": "macro",
@@ -75,6 +51,18 @@
    "evento": "Estatísticas fiscais",
    "status": "oficial",
    "peso": 1,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-01-04",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
@@ -113,6 +101,18 @@
    "peso": 2,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-01-11",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-01-12",
@@ -185,6 +185,18 @@
    "peso": 1,
    "fonte": "IBGE",
    "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
+  },
+  {
+   "data": "2027-01-18",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-01-18",
@@ -291,6 +303,18 @@
    "evento": "Estatísticas do setor externo",
    "status": "oficial",
    "peso": 1,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-01-25",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
    "fonte": "BCB",
    "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
@@ -464,6 +488,18 @@
   },
   {
    "data": "2027-02-01",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
+   "data": "2027-02-01",
    "hora": "",
    "area": "micro",
    "pais": "BR",
@@ -631,6 +667,18 @@
    "link": "https://www.bradescori.com.br/informacoes-ao-mercado/calendario-de-eventos/"
   },
   {
+   "data": "2027-02-10",
+   "hora": "14:00",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
+  },
+  {
    "data": "2027-02-11",
    "hora": "10:30",
    "area": "macro",
@@ -665,6 +713,18 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-02-15",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-15",
@@ -785,6 +845,18 @@
    "peso": 1,
    "fonte": "documento da empresa",
    "link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599080"
+  },
+  {
+   "data": "2027-02-22",
+   "hora": "08:30",
+   "area": "macro",
+   "pais": "BR",
+   "quem": "BCB",
+   "evento": "Relatório Focus",
+   "status": "oficial",
+   "peso": 0,
+   "fonte": "BCB",
+   "link": "https://www.bcb.gov.br/acessoinformacao/calendario"
   },
   {
    "data": "2027-02-22",
