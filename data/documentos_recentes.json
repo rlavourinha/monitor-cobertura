@@ -1,7 +1,49 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-29T20:44",
+"atualizado": "2026-12-30T18:04",
 "documentos": [
+{
+"id": "SEC:0001104659-26-141662",
+"ticker": "INTR",
+"nome": "Inter & Co",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-30",
+"hora": "18:00",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · De Souza Maia Maria Fernanda Nazareth Teixeira (Conselheiro): venda de 1,369,949 ações a US$ 3.95",
+"link": "https://www.sec.gov/Archives/edgar/data/1864163/000110465926141662/xslF345X06/tm2632888-1_4seq1.xml",
+"visto_em": "2026-12-30T18:04"
+},
+{
+"id": "CVM:1605819",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-30",
+"hora": "18:00",
+"categoria": "Reunião da Administração (ata)",
+"form": null,
+"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605819",
+"visto_em": "2026-12-30T18:04"
+},
+{
+"id": "CVM:1605818",
+"ticker": "SANB11",
+"nome": "Santander Brasil",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-30",
+"hora": "18:00",
+"categoria": "Aviso aos Acionistas",
+"form": null,
+"titulo": "Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605818",
+"visto_em": "2026-12-30T18:04"
+},
 {
 "id": "SEC:0000950103-26-019946",
 "ticker": "NU",
