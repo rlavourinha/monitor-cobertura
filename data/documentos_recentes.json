@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-30T21:34",
+"atualizado": "2026-12-31T13:44",
 "documentos": [
+{
+"id": "SEC:0001950027-26-000063",
+"ticker": "VZ",
+"nome": "Verizon",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-31",
+"hora": "13:43",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Venkatesh Vandana (EVP and Chief Legal Officer): só derivativos (opções)",
+"link": "https://www.sec.gov/Archives/edgar/data/732712/000195002726000063/xslF345X06/wk-form4_1798735398.xml",
+"visto_em": "2026-12-31T13:44"
+},
+{
+"id": "SEC:0001760581-26-000093",
+"ticker": "VZ",
+"nome": "Verizon",
+"ambiente": "SEC",
+"fonte": "sec",
+"data": "2026-12-31",
+"hora": "13:41",
+"categoria": null,
+"form": "4",
+"titulo": "Insider · Malady Kyle (EVP and Group CEO-VZ Business): só derivativos (opções)",
+"link": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000093/xslF345X06/wk-form4_1798735282.xml",
+"visto_em": "2026-12-31T13:44"
+},
 {
 "id": "CVM:1606046",
 "ticker": "RADL3",
