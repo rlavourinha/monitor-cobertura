@@ -1,7 +1,21 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-30T19:04",
+"atualizado": "2026-12-30T21:34",
 "documentos": [
+{
+"id": "CVM:1606046",
+"ticker": "RADL3",
+"nome": "RD Saúde (Raia Drogasil)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-30",
+"hora": "21:27",
+"categoria": "Assembleia (ata/edital)",
+"form": null,
+"titulo": "Mapa Final de Votação Detalhado - AGE",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1606046",
+"visto_em": "2026-12-30T21:34"
+},
 {
 "id": "CVM:1605976",
 "ticker": "SANB11",
