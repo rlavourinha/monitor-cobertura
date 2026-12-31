@@ -1,7 +1,35 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2026-12-31T13:54",
+"atualizado": "2026-12-31T19:44",
 "documentos": [
+{
+"id": "CVM:1606183",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-31",
+"hora": "19:42",
+"categoria": "Aviso aos Debenturistas",
+"form": null,
+"titulo": "celebração do 2° Aditamento à Escritura da 3ª Emissão de Debêntures da Fibrasil, para refletir a incorporação da Fibrasil pela Companhia",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1606183",
+"visto_em": "2026-12-31T19:44"
+},
+{
+"id": "CVM:1606182",
+"ticker": "VIVT3",
+"nome": "Telefônica Brasil (Vivo)",
+"ambiente": "CVM",
+"fonte": "rad",
+"data": "2026-12-31",
+"hora": "19:41",
+"categoria": "Escrituras e aditamentos de debêntures",
+"form": null,
+"titulo": "celebração do 2° Aditamento à Escritura da 3ª Emissão de Debêntures da Fibrasil, para refletir a incorporação da Fibrasil pela Companhia",
+"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1606182",
+"visto_em": "2026-12-31T19:44"
+},
 {
 "id": "SEC:0001215315-26-000056",
 "ticker": "VZ",
