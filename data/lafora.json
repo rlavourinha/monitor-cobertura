@@ -188,6 +188,117 @@
      "hora": "2026-12-31 10:30"
     }
    }
+  },
+  {
+   "hora": "2026-12-31 10:45",
+   "disparos": [
+    "Treasury 10a",
+    "Treasury 5a"
+   ],
+   "linhas": [
+    "Treasury 10a +9 bp (2.0σ) · Treasury 5a +9 bp (1.7σ) · Brent +5.6% (1.5σ) · Hang Seng +1.2% (1.0σ) · VIX +6.7% (0.7σ) · Bitcoin +1.7% (0.7σ)",
+    "<i>Ásia hoje:</i> Hang Seng +1.2%",
+    "<i>Juros, dólar e petróleo:</i> Treasury 10a +9 bp (2.0σ) · Treasury 5a +9 bp (1.7σ) · DXY +0.2% (0.5σ) · Brent +5.6% (1.5σ)"
+   ],
+   "porque": "<b>Treasuries abrindo (10a +9.2 bp, 2.0σ; 5a +8.7 bp, 1.7σ) junto com Brent +5.6% (1.5σ): o mercado precifica mais inflação e juros nos EUA, não perda de crescimento.</b>\nJuros sobem com bolsa caindo pouco (S&P fut -0.6%, 0.6σ; Nasdaq fut -0.8%, 0.5σ) e DXY +0.2%: movimento puxado por taxa e petróleo, não aversão a risco ampla (VIX +6.7%, 0.7σ).\nOrdem: Brent já +5.6% às 10:04 e 10a às 10:29, antes dos dados americanos das 8:30 ET (10:30); dado do dia não é a causa. Hang Seng +1.2% de madrugada não mostra choque vindo da Ásia.\nPano de fundo: ata do Fomc de ontem lida como sinal de alta em janeiro, com dirigentes discutindo 0.5 pp (Valor, imprensa, não verificado).\n<i>Gatilho do petróleo e dos juros de hoje não identificado.</i>",
+   "medidores": {
+    "S&P 500 (fut)": {
+     "sym": "ES=F",
+     "preco": 7349.25,
+     "var": -0.005716025164039795,
+     "taxa": false,
+     "z": -0.5730621903270432,
+     "hora": "2026-12-31 10:04"
+    },
+    "Nasdaq 100 (fut)": {
+     "sym": "NQ=F",
+     "preco": 27601.5,
+     "var": -0.007827313820466086,
+     "taxa": false,
+     "z": -0.5151155476339427,
+     "hora": "2026-12-31 10:04"
+    },
+    "VIX": {
+     "sym": "^VIX",
+     "preco": 17.95,
+     "var": 0.06718192627824005,
+     "taxa": false,
+     "z": 0.7184500870040121,
+     "hora": "2026-12-31 10:30"
+    },
+    "Treasury 10a": {
+     "sym": "^TNX",
+     "preco": 5.148,
+     "var": 9.199999999999964,
+     "taxa": true,
+     "z": 2.0098332847187503,
+     "hora": "2026-12-31 10:29"
+    },
+    "Treasury 5a": {
+     "sym": "^FVX",
+     "preco": 4.957,
+     "var": 8.699999999999974,
+     "taxa": true,
+     "z": 1.7282232286098418,
+     "hora": "2026-12-31 10:30"
+    },
+    "DXY": {
+     "sym": "DX-Y.NYB",
+     "preco": 107.181,
+     "var": 0.001691588785046605,
+     "taxa": false,
+     "z": 0.49704435253501233,
+     "hora": "2026-12-31 10:35"
+    },
+    "Euro Stoxx 50": {
+     "sym": "^STOXX50E",
+     "preco": 6311.32,
+     "var": 0.0022931991716532707,
+     "taxa": false,
+     "z": 0.21909195002150392,
+     "hora": "2026-12-31 10:30"
+    },
+    "Hang Seng": {
+     "sym": "^HSI",
+     "preco": 22773.48,
+     "var": 0.012330137223785398,
+     "taxa": false,
+     "z": 1.0474172655414973,
+     "hora": "2026-12-31 01:08"
+    },
+    "Brent": {
+     "sym": "BZ=F",
+     "preco": 89.03,
+     "var": 0.05585863377609113,
+     "taxa": false,
+     "z": 1.4805261313605278,
+     "hora": "2026-12-31 10:04"
+    },
+    "Ouro": {
+     "sym": "GC=F",
+     "preco": 3564.0,
+     "var": 0.008603124292506203,
+     "taxa": false,
+     "z": 0.46513815233247924,
+     "hora": "2026-12-31 10:04"
+    },
+    "Bitcoin": {
+     "sym": "BTC-USD",
+     "preco": 50814.39,
+     "var": 0.017485176555770643,
+     "taxa": false,
+     "z": 0.6965306028702926,
+     "hora": "2026-12-31 10:45"
+    },
+    "USD/JPY": {
+     "sym": "JPY=X",
+     "preco": 162.715,
+     "var": 0.002075404303538697,
+     "taxa": false,
+     "z": 0.44623614348865664,
+     "hora": "2026-12-31 10:45"
+    }
+   }
   }
  ]
 }
