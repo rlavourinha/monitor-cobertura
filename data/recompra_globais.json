@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-30",
+ "gerado": "2026-12-31",
  "empresas": {
   "NU": {
    "moeda": "USD",
@@ -18,7 +18,7 @@
      "saldo_valor": 0,
      "saldo_em": "2026-12-08",
      "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426003326/nu20260604_6k.htm",
-     "nota": "6-K de 08/12/2026 informa uso integral (US$1,0 bi). Até 30/09/2026: 40.659.600 ações por US$500,4 mi."
+     "nota": "6-K de 08/12/2026 informa que o programa foi totalmente utilizado (US$1,0 bi)"
     },
     {
      "anuncio": "2026-12-08",
@@ -34,21 +34,10 @@
      "saldo_valor": null,
      "saldo_em": null,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005470/nu20261208_6k.htm",
-     "nota": "Novo programa após esgotar o de jun/2026."
+     "nota": null
     }
    ],
    "execucao": [
-    {
-     "ini": "2023-01-01",
-     "fim": "2023-12-31",
-     "granularidade": "ano",
-     "acoes": 290676,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "USD",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281424001464/nuform20f_2023.htm"
-    },
     {
      "ini": "2024-01-01",
      "fim": "2024-12-31",
@@ -57,13 +46,35 @@
      "preco_medio": null,
      "valor": 0,
      "moeda_valor": "USD",
-     "so_programa": false,
+     "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281425000480/nufs4q24_6k.htm"
     },
     {
+     "ini": "2025-01-01",
+     "fim": "2025-12-31",
+     "granularidade": "ano",
+     "acoes": 0,
+     "preco_medio": null,
+     "valor": 0,
+     "moeda_valor": "USD",
+     "so_programa": true,
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426000499/nufs4q25_6k.htm"
+    },
+    {
      "ini": "2026-01-01",
+     "fim": "2026-03-31",
+     "granularidade": "trimestre",
+     "acoes": 0,
+     "preco_medio": null,
+     "valor": 0,
+     "moeda_valor": "USD",
+     "so_programa": true,
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426003053/nufs1q26_6k.htm"
+    },
+    {
+     "ini": "2026-04-01",
      "fim": "2026-06-30",
-     "granularidade": "semestre",
+     "granularidade": "trimestre",
      "acoes": 40659600,
      "preco_medio": 12.31,
      "valor": 500393000,
@@ -83,7 +94,7 @@
      "fonte": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005272/nufs3q26_6k.htm"
     }
    ],
-   "nota": "2023: 290.676 ações recompradas de ex-funcionários (contratos de aquisição), valor zero, fora de programa. 2025: notas só mostram ações retidas para IR (RSU), sem recompra. 1S26 em semestre porque o 6-K do 1T26 no material não traz a DMPL (programa começou em 04/06/2026, então a compra deve ser de junho); preço médio calculado (valor/ações). 9M26 = 6M26 (US$500.393 mil), logo 3T26 = zero. 4T26 (até 08/12) ~US$500 mi implícito pelo esgotamento do programa, ainda sem documento trimestral. Demonstrações em US$ mil."
+   "nota": "Execução vem da nota de patrimônio dos 6-K (US$ mil). 2T26 = 1S26 (1T26 sem recompra; 9M26 igual ao 1S26, logo 3T26 zero); preço médio calculado (valor/ações), não informado. As compras do 2T26 ocorreram dentro do programa de jun/2026 (iniciado em 04/06). 4T26 ainda sem documento: pelo 6-K de 08/12/2026 o programa de US$1,0 bi se esgotou, o que implica cerca de US$0,5 bi recomprados entre out e dez/2026 (sem quantidade). 2024 e 2025: só retenção de ações para imposto de RSU (8.860.778 e 11.660.076 ações), sem recompra de programa. Em 2023, 290.676 ações foram recompradas de ex-funcionários (fora de programa). Os 20-F não trazem a tabela do Item 16E no material."
   },
   "XP": {
    "moeda": "USD",
@@ -101,8 +112,8 @@
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324002853/dp207409_6k.htm",
-     "nota": "Programa anual para neutralizar diluição de RSUs (até 2,5 mi ações Classe A em 2024)."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324002853/dp207409_ex9901.htm",
+     "nota": "Programa anual para neutralizar diluição de RSUs (até 2,5 mi de ações Classe A em 2024)"
     },
     {
      "anuncio": "2024-05-23",
@@ -117,8 +128,8 @@
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324007030/dp211564_6k.htm",
-     "nota": "Valor em US$ equivalente a R$1,0 bi."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324007030/dp211564_ex9901.htm",
+     "nota": "Valor em dólares equivalente a R$1,0 bi"
     },
     {
      "anuncio": "2024-11-19",
@@ -133,8 +144,8 @@
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324016520/dp220822_6k.htm",
-     "nota": "Valor em US$ equivalente a R$1,0 bi."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324016520/dp220822_ex9901.htm",
+     "nota": "Valor em dólares equivalente a R$1,0 bi"
     },
     {
      "anuncio": "2025-05-20",
@@ -143,14 +154,14 @@
      "valor_max": 1000000000,
      "qtd_max": null,
      "moeda_valor": "BRL",
-     "status": "esgotado",
+     "status": "encerrado",
      "executado_valor": null,
      "executado_acoes": null,
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325006244/dp229050_6k-buyback.htm",
-     "nota": "Status inferido: release do 2T26 diz que o programa anterior foi fechado e resta só um aberto de R$1 bi (execução acumulada desde mai/25 ~R$2 bi)."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325006244/dp229050_ex9901.htm",
+     "nota": "Status inferido: o release do 2T26 cita só um programa de R$1 bi em aberto (o de mai/2026); o documento não diz quando este acabou"
     },
     {
      "anuncio": "2025-11-17",
@@ -159,14 +170,14 @@
      "valor_max": 1000000000,
      "qtd_max": null,
      "moeda_valor": "BRL",
-     "status": "esgotado",
+     "status": "encerrado",
      "executado_valor": null,
      "executado_acoes": null,
-     "executado_ate": "2026-06-30",
+     "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325014854/dp237494_6k-buyback.htm",
-     "nota": "Release do 2T26: ~R$1 bi recomprado no 1S26, 'we closed the previous buyback program'."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325014854/dp237494_ex9901.htm",
+     "nota": "Release do 2T26: com ~R$1 bi recomprados no 1S26 'we closed the previous buyback program' (provavelmente este; não está escrito qual)"
     },
     {
      "anuncio": "2026-05-18",
@@ -181,8 +192,8 @@
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326007333/dp246817_6k-dividends.htm",
-     "nota": "Provavelmente o 'open program of R$1 billion' citado no 2T26; 3T26 executou ~R$254 mi."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326007333/dp246817_ex9901.htm",
+     "nota": "Programa em aberto citado no release do 2T26; os ~R$254 mi do 3T26 provavelmente saíram dele (não está escrito)"
     },
     {
      "anuncio": "2026-11-16",
@@ -197,8 +208,8 @@
      "executado_ate": null,
      "saldo_valor": null,
      "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326017560/dp256942_6k-pr.htm",
-     "nota": "Anunciado junto com cancelamento de 11.691.109 ações em tesouraria."
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326017560/dp256942_ex9901.htm",
+     "nota": "Anunciado junto com o cancelamento de 11.691.109 ações em tesouraria"
     }
    ],
    "execucao": [
@@ -211,40 +222,7 @@
      "valor": 915859000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324008522/dp213068_ex9901.htm"
-    },
-    {
-     "ini": "2023-04-01",
-     "fim": "2023-06-30",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324012169/dp216601_ex9901.htm"
-    },
-    {
-     "ini": "2023-07-01",
-     "fim": "2023-09-30",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324016517/dp220739_ex9901.htm"
-    },
-    {
-     "ini": "2023-10-01",
-     "fim": "2023-12-31",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325002120/dp225026_ex9901.htm"
     },
     {
      "ini": "2024-01-01",
@@ -266,13 +244,13 @@
      "valor": 1238211000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010324012169/dp216601_ex9901.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325010411/dp233156_ex9901.htm"
     },
     {
      "ini": "2024-07-01",
      "fim": "2024-09-30",
      "granularidade": "trimestre",
-     "acoes": null,
+     "acoes": 0,
      "preco_medio": null,
      "valor": 0,
      "moeda_valor": "BRL",
@@ -288,7 +266,7 @@
      "valor": 105063000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010325002120/dp225026_ex9901.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326002051/dp241504_ex9901.htm"
     },
     {
      "ini": "2025-01-01",
@@ -351,10 +329,10 @@
      "granularidade": "trimestre",
      "acoes": null,
      "preco_medio": null,
-     "valor": 798469000,
+     "valor": 798105000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326012482/dp251887_ex9901.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326017562/dp256944_ex9901.htm"
     },
     {
      "ini": "2026-07-01",
@@ -362,13 +340,13 @@
      "granularidade": "trimestre",
      "acoes": null,
      "preco_medio": null,
-     "valor": 253636000,
+     "valor": 254000000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326017562/dp256944_ex9901.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1787425/000095010326017561/dp256943_ex9901.htm"
     }
    ],
-   "nota": "Execução = 'Acquisition of treasury shares' da DMPL (R$ mil), trimestre isolado por subtração do acumulado (3M/6M/9M/ano); pode incluir recompras para RSU (2T24 de R$1,24 bi supera o programa de R$1 bi). Documentos não trazem quantidade de ações nem preço médio por período. 4T25 aproximado: R$1.899 mi (total 2025 do release 4T25, arredondado) menos 9M25 de R$1.048,4 mi. 1T23 = R$915,9 mi (6M23 = 9M23 = ano 2023; 6-K cita R$916 mi no 1T23). Cancelamentos: 11.791.755 ações em 17/08/2026 e 11.691.109 em 16/11/2026. Programas anteriores a 2024 não estão no material."
+   "nota": "Valores em R$ vêm da linha 'Acquisition of treasury shares' da DMPL (R$ mil); trimestre isolado obtido por subtração dos acumulados: 1T24 10.337; 1S24 = 9M24 = 1.248.548; 2024 = 1.353.611; 1T25 497.772; 1S25 914.825; 9M25 1.048.397; 1T26 197.482; 9M26 1.249.587. 1T23 = 9M23 = 2023 = 915.859 (release: R$916 mi no 1T23); 2T23 a 4T23 sem recompra. Aproximados: 4T25 = R$1.899 mi do ano (release, em milhões) menos 9M25 (a apresentação mostra cerca de R$842 mi só em out/25); 3T26 = 'approximately R$254 million' (release); 2T26 = 9M26 menos 1T26 menos 254 mi. Sem quantidade de ações nem preço médio por período (a DMPL não traz). Os 20-F não trazem a tabela do Item 16E no material, e falta a DMPL completa de 2025 e a do 1S26. A ação é negociada em USD na Nasdaq; os programas são fixados em R$. Cancelamentos: 11.791.755 ações (17/08/2026) e 11.691.109 ações (16/11/2026)."
   },
   "INTR": {
    "moeda": "USD",
@@ -383,40 +361,7 @@
      "valor": 16409000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024021950/a032024_en.htm"
-    },
-    {
-     "ini": "2023-04-01",
-     "fim": "2023-06-30",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024035350/a062024_en12.htm"
-    },
-    {
-     "ini": "2023-07-01",
-     "fim": "2023-09-30",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024001376/intr-20230930.htm"
-    },
-    {
-     "ini": "2023-10-01",
-     "fim": "2023-12-31",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024003715/intercoinc_122023xenx.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024022687/a032024_en2.htm"
     },
     {
      "ini": "2024-01-01",
@@ -427,7 +372,7 @@
      "valor": 16409000,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024021950/a032024_en.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024022687/a032024_en2.htm"
     },
     {
      "ini": "2024-04-01",
@@ -446,7 +391,7 @@
      "granularidade": "trimestre",
      "acoes": null,
      "preco_medio": null,
-     "valor": 1000,
+     "valor": 0,
      "moeda_valor": "BRL",
      "so_programa": false,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828024047735/a092024_en.htm"
@@ -460,7 +405,7 @@
      "valor": 0,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828025004182/a122024_en-isa.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000162828025020965/intr-20241231.htm"
     },
     {
      "ini": "2025-01-01",
@@ -475,25 +420,14 @@
     },
     {
      "ini": "2025-07-01",
-     "fim": "2025-09-30",
-     "granularidade": "trimestre",
-     "acoes": null,
-     "preco_medio": null,
-     "valor": 0,
-     "moeda_valor": "BRL",
-     "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000207097925000074/a092025_en-isa.htm"
-    },
-    {
-     "ini": "2025-10-01",
      "fim": "2025-12-31",
-     "granularidade": "trimestre",
+     "granularidade": "semestre",
      "acoes": null,
      "preco_medio": null,
      "valor": 0,
      "moeda_valor": "BRL",
      "so_programa": false,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000186416326000028/a122025_en-isa1.htm"
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000207097926000185/intr-20251231.htm"
     },
     {
      "ini": "2026-01-01",
@@ -529,7 +463,7 @@
      "fonte": "https://www.sec.gov/Archives/edgar/data/1864163/000207097926000296/a092026_en-isa.htm"
     }
    ],
-   "nota": "Nenhum programa de recompra anunciado no material. Execução = 'Repurchase of treasury shares' do fluxo de caixa/DMPL (R$ mil): valores pequenos, compensados por 'Share-based payment transactions' (ações para remuneração), sem quantidade nem preço. 2025 em semestre: no 1T25 o caixa mostra +R$121 mil (DMPL: -28.729 tesouraria, +28.850 reservas) e 6M25 = -R$27.110 mil. 3T24 = R$1 mil (arredondamento 18.954 - 18.953). Sem ações em tesouraria em 2025-2026."
+   "nota": "Nenhum programa de recompra (anúncio, valor ou prazo) aparece no material. Execução vem da linha 'Repurchase of treasury shares' do fluxo de caixa e da DMPL (R$ mil), sem quantidade de ações. 2023: 16.409 só no 1T23 (o ano é igual). 2024: 1T24 16.409; 1S24 18.953; 9M24 e ano 18.954 (a diferença de 1 no 3T24 foi tratada como arredondamento, valor 0). 2025: 1T25 tem fluxo de +121 (DMPL: -28.729 na tesouraria e +28.850 em reservas), mas 1S25 = 9M25 = ano = -27.110; por isso foi usado o semestre. 2026: sem recompra até 9M26 ('As of June 30, 2026, there were no treasury shares'). As recompras parecem ligadas a planos de remuneração em ações (so_programa=false). A ação é negociada em USD na Nasdaq; valores em R$."
   },
   "V": {
    "moeda": "USD",
@@ -538,23 +472,7 @@
      "anuncio": null,
      "inicio": null,
      "fim": null,
-     "valor_max": 30000000000,
-     "qtd_max": null,
-     "moeda_valor": "USD",
-     "status": "vigente",
-     "executado_valor": null,
-     "executado_acoes": null,
-     "executado_ate": null,
-     "saldo_valor": null,
-     "saldo_em": null,
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000052/v-20250630.htm",
-     "nota": "Inferido: saldo autorizado salta de US$4.662 mi (mar/25) para US$32.833 mi (abr/25), coerente com nova autorização de ~US$30 bi em abr/2025; documento do anúncio não está no material."
-    },
-    {
-     "anuncio": null,
-     "inicio": null,
-     "fim": null,
-     "valor_max": 20000000000,
+     "valor_max": null,
      "qtd_max": null,
      "moeda_valor": "USD",
      "status": "vigente",
@@ -564,7 +482,7 @@
      "saldo_valor": 28352000000,
      "saldo_em": "2026-06-30",
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm",
-     "nota": "Inferido: saldo salta de US$13.230 mi (mar/26) para US$33.230 mi (abr/26, sem compras no mês) = +US$20 bi. Saldo informado é agregado de todos os programas."
+     "nota": "Agregado dos programas autorizados: os termos estão na Nota de Stockholders' Equity, que não consta do material. Saltos no saldo sugerem novas autorizações entre mar e abr/2025 (US$4,662 bi -> US$32,833 bi) e entre mar e abr/2026 (US$13,23 bi -> US$33,23 bi)"
     }
    ],
    "execucao": [
@@ -575,7 +493,7 @@
      "acoes": 12000000,
      "preco_medio": 237.17,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000016/v-20231231.htm"
     },
@@ -586,7 +504,7 @@
      "acoes": 1000000,
      "preco_medio": 239.85,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000016/v-20231231.htm"
     },
@@ -597,7 +515,7 @@
      "acoes": 1000000,
      "preco_medio": 260.48,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000016/v-20231231.htm"
     },
@@ -608,7 +526,7 @@
      "acoes": 2000000,
      "preco_medio": 269.75,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000030/v-20240331.htm"
     },
@@ -619,7 +537,7 @@
      "acoes": 3000000,
      "preco_medio": 281.09,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000030/v-20240331.htm"
     },
@@ -630,7 +548,7 @@
      "acoes": 5000000,
      "preco_medio": 286.26,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000030/v-20240331.htm"
     },
@@ -652,7 +570,7 @@
      "acoes": 8000000,
      "preco_medio": 278.69,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000041/v-20240630.htm"
     },
@@ -663,7 +581,7 @@
      "acoes": 9000000,
      "preco_medio": 275.11,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316124000041/v-20240630.htm"
     },
@@ -674,7 +592,7 @@
      "acoes": 6000000,
      "preco_medio": 284.19,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000017/v-20241231.htm"
     },
@@ -685,7 +603,7 @@
      "acoes": 3000000,
      "preco_medio": 308.07,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000017/v-20241231.htm"
     },
@@ -696,7 +614,7 @@
      "acoes": 4000000,
      "preco_medio": 318.28,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000017/v-20241231.htm"
     },
@@ -707,7 +625,7 @@
      "acoes": 4000000,
      "preco_medio": 324.36,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000037/v-20250331.htm"
     },
@@ -718,7 +636,7 @@
      "acoes": 4000000,
      "preco_medio": 354.11,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000037/v-20250331.htm"
     },
@@ -729,7 +647,7 @@
      "acoes": 5000000,
      "preco_medio": 343.99,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000037/v-20250331.htm"
     },
@@ -740,7 +658,7 @@
      "acoes": 5000000,
      "preco_medio": 333.49,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000052/v-20250630.htm"
     },
@@ -751,7 +669,7 @@
      "acoes": 4000000,
      "preco_medio": 359.75,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000052/v-20250630.htm"
     },
@@ -762,7 +680,7 @@
      "acoes": 5000000,
      "preco_medio": 359.45,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000052/v-20250630.htm"
     },
@@ -773,7 +691,7 @@
      "acoes": 4000000,
      "preco_medio": 349.48,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000045/v-20251231.htm"
     },
@@ -784,7 +702,7 @@
      "acoes": 4000000,
      "preco_medio": 334.2,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000045/v-20251231.htm"
     },
@@ -795,7 +713,7 @@
      "acoes": 3000000,
      "preco_medio": 342.79,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000045/v-20251231.htm"
     },
@@ -806,7 +724,7 @@
      "acoes": 4000000,
      "preco_medio": 336.11,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000079/v-20260331.htm"
     },
@@ -817,7 +735,7 @@
      "acoes": 12000000,
      "preco_medio": 322.96,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000079/v-20260331.htm"
     },
@@ -828,7 +746,7 @@
      "acoes": 9000000,
      "preco_medio": 311.56,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000079/v-20260331.htm"
     },
@@ -850,7 +768,7 @@
      "acoes": 4000000,
      "preco_medio": 330.47,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm"
     },
@@ -861,12 +779,12 @@
      "acoes": 10000000,
      "preco_medio": 330.82,
      "valor": null,
-     "moeda_valor": "USD",
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm"
     }
    ],
-   "nota": "Tabelas mensais do 10-Q com ações em milhões arredondados (por isso valor = null; ações x preço é só aproximação). Preço médio inclui impostos. Faltam jul-set de 2024, 2025 e 2026: os trechos dos 10-K no material não trazem a tabela do 4º tri fiscal (ano fiscal termina em 30/set). Saldo agregado ainda autorizado em 30/06/2026: US$28.352 mi."
+   "nota": "Tabelas do 10-Q em milhões de ações, arredondadas (ex.: 4 = 4.000.000); preço médio inclui impostos aplicáveis; datas de negociação (trade date). Lacunas: os trimestres jul-set de 2024, 2025 e 2026 (4º trimestre fiscal, que sai no 10-K) não aparecem no material, porque os trechos de 10-K não trazem a tabela do Item 5. Ano fiscal termina em 30/09."
   },
   "MA": {
    "moeda": "USD",
@@ -879,13 +797,13 @@
      "qtd_max": null,
      "moeda_valor": "USD",
      "status": "esgotado",
-     "executado_valor": 9000000000,
+     "executado_valor": null,
      "executado_acoes": null,
-     "executado_ate": "2024-05-31",
-     "saldo_valor": 0,
-     "saldo_em": "2024-05-31",
+     "executado_ate": null,
+     "saldo_valor": null,
+     "saldo_em": null,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000161/ma-20240630.htm",
-     "nota": "Aprovado em dez/2022. Esgotamento inferido (FIFO): saldo agregado cai abaixo dos US$11 bi do programa seguinte em mai/2024."
+     "nota": "Aprovado em dez/2022. 'Esgotado' é inferência: o saldo combinado em 30/06/2024 (US$9,51 bi) já era menor que o programa de US$11 bi"
     },
     {
      "anuncio": null,
@@ -895,13 +813,13 @@
      "qtd_max": null,
      "moeda_valor": "USD",
      "status": "esgotado",
-     "executado_valor": 11000000000,
+     "executado_valor": null,
      "executado_acoes": null,
-     "executado_ate": "2025-04-30",
-     "saldo_valor": 0,
-     "saldo_em": "2025-04-30",
-     "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000172/ma-20250630.htm",
-     "nota": "Aprovado em dez/2023. Esgotamento inferido (FIFO): saldo agregado de US$11.670 mi em abr/2025 < US$12 bi do programa seguinte."
+     "executado_ate": null,
+     "saldo_valor": null,
+     "saldo_em": null,
+     "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000090/ma-20250331.htm",
+     "nota": "Aprovado em dez/2023. 'Esgotado' é inferência: o saldo combinado em 30/06/2025 (US$10,35 bi) já era menor que o programa de US$12 bi"
     },
     {
      "anuncio": null,
@@ -911,13 +829,13 @@
      "qtd_max": null,
      "moeda_valor": "USD",
      "status": "esgotado",
-     "executado_valor": 12000000000,
+     "executado_valor": null,
      "executado_acoes": null,
-     "executado_ate": "2026-03-31",
-     "saldo_valor": 0,
-     "saldo_em": "2026-03-31",
+     "executado_ate": null,
+     "saldo_valor": null,
+     "saldo_em": null,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000031/ma-20260331.htm",
-     "nota": "Aprovado em dez/2024. Esgotamento inferido (FIFO): saldo agregado de US$13.427 mi em mar/2026 < US$14 bi."
+     "nota": "Aprovado em dez/2024. 'Esgotado' é inferência: o saldo combinado em 31/03/2026 (US$13,43 bi) já era menor que o programa de US$14 bi"
     },
     {
      "anuncio": null,
@@ -927,13 +845,13 @@
      "qtd_max": null,
      "moeda_valor": "USD",
      "status": "vigente",
-     "executado_valor": 8431713675,
+     "executado_valor": null,
      "executado_acoes": null,
-     "executado_ate": "2026-09-30",
+     "executado_ate": null,
      "saldo_valor": 5568286325,
      "saldo_em": "2026-09-30",
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
-     "nota": "Aprovado em dez/2025. Saldo = valor ainda disponível no 10-Q do 3T26 (agregado; programas anteriores já esgotados); executado = US$14 bi - saldo."
+     "nota": "Aprovado em dez/2025; o saldo informado é o combinado de todos os programas"
     }
    ],
    "execucao": [
@@ -943,8 +861,8 @@
      "granularidade": "mes",
      "acoes": 1937163,
      "preco_medio": 467.51,
-     "valor": 905643074,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000161/ma-20240630.htm"
     },
@@ -954,8 +872,8 @@
      "granularidade": "mes",
      "acoes": 2162315,
      "preco_medio": 450.74,
-     "valor": 974641863,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000161/ma-20240630.htm"
     },
@@ -965,8 +883,8 @@
      "granularidade": "mes",
      "acoes": 1693708,
      "preco_medio": 447.67,
-     "valor": 758222260,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000161/ma-20240630.htm"
     },
@@ -976,8 +894,8 @@
      "granularidade": "mes",
      "acoes": 2135827,
      "preco_medio": 441.76,
-     "valor": 943522936,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000202/ma-20240930.htm"
     },
@@ -987,8 +905,8 @@
      "granularidade": "mes",
      "acoes": 2206410,
      "preco_medio": 463.0,
-     "valor": 1021567830,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000202/ma-20240930.htm"
     },
@@ -998,8 +916,8 @@
      "granularidade": "mes",
      "acoes": 1982409,
      "preco_medio": 488.76,
-     "valor": 968922223,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000202/ma-20240930.htm"
     },
@@ -1009,8 +927,8 @@
      "granularidade": "mes",
      "acoes": 1493075,
      "preco_medio": 525.1,
-     "valor": 784013683,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000090/ma-20250331.htm"
     },
@@ -1020,8 +938,8 @@
      "granularidade": "mes",
      "acoes": 1252051,
      "preco_medio": 563.52,
-     "valor": 705555780,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000090/ma-20250331.htm"
     },
@@ -1031,8 +949,8 @@
      "granularidade": "mes",
      "acoes": 1964102,
      "preco_medio": 539.65,
-     "valor": 1059927644,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000090/ma-20250331.htm"
     },
@@ -1042,8 +960,8 @@
      "granularidade": "mes",
      "acoes": 1871420,
      "preco_medio": 517.89,
-     "valor": 969189704,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000172/ma-20250630.htm"
     },
@@ -1053,8 +971,8 @@
      "granularidade": "mes",
      "acoes": 950934,
      "preco_medio": 566.86,
-     "valor": 539046447,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000172/ma-20250630.htm"
     },
@@ -1064,8 +982,8 @@
      "granularidade": "mes",
      "acoes": 1391056,
      "preco_medio": 561.23,
-     "valor": 780702359,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000172/ma-20250630.htm"
     },
@@ -1075,8 +993,8 @@
      "granularidade": "mes",
      "acoes": 2069191,
      "preco_medio": 559.89,
-     "valor": 1158519349,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000193/ma-20250930.htm"
     },
@@ -1086,8 +1004,8 @@
      "granularidade": "mes",
      "acoes": 1764987,
      "preco_medio": 579.13,
-     "valor": 1022156921,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000193/ma-20250930.htm"
     },
@@ -1097,8 +1015,8 @@
      "granularidade": "mes",
      "acoes": 1976853,
      "preco_medio": 581.88,
-     "valor": 1150291224,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000193/ma-20250930.htm"
     },
@@ -1108,8 +1026,8 @@
      "granularidade": "mes",
      "acoes": 1707648,
      "preco_medio": 545.69,
-     "valor": 931846437,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000031/ma-20260331.htm"
     },
@@ -1119,8 +1037,8 @@
      "granularidade": "mes",
      "acoes": 1952299,
      "preco_medio": 526.63,
-     "valor": 1028139222,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000031/ma-20260331.htm"
     },
@@ -1130,8 +1048,8 @@
      "granularidade": "mes",
      "acoes": 4103972,
      "preco_medio": 505.54,
-     "valor": 2074722005,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000031/ma-20260331.htm"
     },
@@ -1141,8 +1059,8 @@
      "granularidade": "mes",
      "acoes": 3876573,
      "preco_medio": 507.43,
-     "valor": 1967089437,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000083/ma-20260630.htm"
     },
@@ -1152,8 +1070,8 @@
      "granularidade": "mes",
      "acoes": 2573846,
      "preco_medio": 498.9,
-     "valor": 1284091769,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000083/ma-20260630.htm"
     },
@@ -1163,8 +1081,8 @@
      "granularidade": "mes",
      "acoes": 3366485,
      "preco_medio": 489.28,
-     "valor": 1647153781,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000083/ma-20260630.htm"
     },
@@ -1174,8 +1092,8 @@
      "granularidade": "mes",
      "acoes": 1535124,
      "preco_medio": 535.77,
-     "valor": 822473385,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
     },
@@ -1185,8 +1103,8 @@
      "granularidade": "mes",
      "acoes": 1912572,
      "preco_medio": 574.86,
-     "valor": 1099461140,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
     },
@@ -1196,13 +1114,13 @@
      "granularidade": "mes",
      "acoes": 1814761,
      "preco_medio": 572.08,
-     "valor": 1038188473,
-     "moeda_valor": "USD",
+     "valor": null,
+     "moeda_valor": null,
      "so_programa": true,
      "fonte": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
     }
    ],
-   "nota": "Tabelas mensais do 10-Q (base caixa); valor calculado = ações x preço médio (inclui comissão). Faltam 4T23, 1T24, 4T24 e 4T25: os trechos dos 10-K e do 10-Q do 1T24 no material não trazem a tabela. Datas exatas de aprovação dos programas não constam (só o mês: dezembro de cada ano); status/esgotamento dos antigos inferido do saldo agregado."
+   "nota": "Tabelas em regime de caixa, com preço médio incluindo comissão. Totais trimestrais citados no texto: 2T24 US$2,6 bi; 3T24 US$2,9 bi; 1T25 US$2,5 bi; 2T25 US$2,3 bi; 3T25 US$3,3 bi. Lacunas: o 1T24 (a tabela não aparece no trecho do 10-Q) e os 4T de 2023, 2024 e 2025 (os trechos de 10-K não trazem o Item 5) não estão no material. Datas de aprovação dos programas só com mês (dezembro), por isso anuncio = null."
   },
   "VZ": {
    "moeda": "USD",
@@ -1221,7 +1139,7 @@
      "saldo_valor": 21000000000,
      "saldo_em": "2026-09-30",
      "fonte": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
-     "nota": "Executado via três ASRs (US$2,5 bi fev-mar/26; US$1,0 bi abr-jun/26; US$0,5 bi jul-set/26). Termina ao atingir US$25 bi ou se substituído por novo plano."
+     "nota": "Termina quando o total pago chegar a US$25 bi ou se um novo plano o substituir. Execução via ASR: US$2,5 bi (fev/26), US$1,0 bi (abr/26) e US$0,5 bi (jul/26)"
     }
    ],
    "execucao": [
@@ -1259,15 +1177,15 @@
      "fonte": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm"
     }
    ],
-   "nota": "Recompras por ASR: a tabela mensal mostra só entregas de ações (fev 45.116.772 + mar 5.641.251; abr 17.993.226 + jun 3.296.217; jul 8.981.403 + set 1.402.033; jan/mai/ago zero), sem preço por mês; por isso a execução está por trimestre, com o preço médio final do ASR e o pagamento antecipado como valor. 2024-2025: os trechos dos 10-K no material não trazem a tabela de recompra nem programa anterior."
+   "nota": "Usada a granularidade trimestral porque cada trimestre é um único ASR (preço médio e valor só existem por ASR). Entregas mensais: fev/26 45.116.772 e mar/26 5.641.251 ações; abr/26 17.993.226 e jun/26 3.296.217; jul/26 8.981.403 e set/26 1.402.033; jan, mai e ago/26 zero. O preço médio exclui o imposto sobre recompra (excise tax). Os 10-K de 2024 e 2025 no material não trazem a tabela do Item 5, então não há dado de 2024–2025."
   },
   "TEF": {
    "moeda": "EUR",
    "programas": [],
    "execucao": [],
-   "nota": "Material só traz o índice e o aviso de forward-looking statements dos 20-F de 2023 e 2024 (sem Item 16E nem nota de ações próprias) e nenhum 6-K: nenhum dado de programa ou execução extraível."
+   "nota": "O material só tem o início dos 20-F de 2023 e 2024 (sumário e avisos sobre projeções). Não há Item 16E, nota de ações em tesouraria nem 6-K, então não há dado de programa nem de execução."
   }
  },
- "_hash": "49e6c76b69cc481f1c16f6e4f5c526b1bcd39b9b02dd281a31b05c2c3f923897",
+ "_hash": "c006ea35ead68a9df113e660416a7acd18990bd4837df80dfb3cbea468077860",
  "_doc": "Recompra das globais (SEC: 10-Q/10-K mensal, 20-F Item 16E, 6-K), lida pelo Opus em recompra_globais.py. Programas e execução por período, com o link do arquivamento."
 }
