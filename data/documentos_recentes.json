@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2027-01-01T00:04",
+"atualizado": "2027-01-01T07:05",
 "documentos": [
 {
 "id": "CVM:1606183",
@@ -777,13 +777,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-21",
 "hora": "18:01",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Declaração de juros sobre capital próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603271",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603271&numSequencia=1127977&numVersao=1",
 "visto_em": "2026-12-21T18:04"
 },
 {
@@ -791,13 +791,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-21",
 "hora": "18:01",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Juros sobre capital próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603270",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603270&numSequencia=1127976&numVersao=1",
 "visto_em": "2026-12-21T18:04"
 },
 {
@@ -805,13 +805,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-21",
 "hora": "18:00",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
 "titulo": "Alteração da Diretoria",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603269",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603269&numSequencia=1127975&numVersao=1",
 "visto_em": "2026-12-21T18:04"
 },
 {

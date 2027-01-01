@@ -1,10 +1,10 @@
 {
 "_doc": "Recompra da cobertura: documentos de programa (IPE/PDF) e ações em tesouraria por trimestre (ITR/DFP, composição do capital). recompra_cobertura.py; programa vigente lido pelo Opus em recompra_programas.py.",
-"atualizado": "2026-12-14T07:05",
+"atualizado": "2027-01-01T07:05",
 "anos": [
-2024,
 2025,
-2026
+2026,
+2027
 ],
 "empresas": {
 "RDOR3": "Rede D'Or São Luiz",
@@ -55,42 +55,6 @@
 "pct_float": null,
 "prazo_meses": 12.0,
 "data_aprovacao": "2014-10-07",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "BBDC4",
-"data": "2024-01-19",
-"tipo": "aprovacao",
-"assunto": "Renovação do mandato de membro do Comitê de Auditoria||Renovação do Programa de Recompra de Ações em Tesouraria",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1184629&numSequencia=709355&numVersao=2",
-"qtd_autorizada": 106584881.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "BBDC4",
-"data": "2024-02-02",
-"tipo": "aprovacao",
-"assunto": "Renovação do Programa de Recompra de Ações em Tesouraria",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1189025&numSequencia=713751&numVersao=2",
-"qtd_autorizada": 106584881.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
 "acoes_circulacao": null,
 "acoes_tesouraria": null,
 "valor_autorizado": null,
@@ -298,24 +262,6 @@
 },
 {
 "tk": "BPAC11",
-"data": "2024-11-12",
-"tipo": "aprovacao",
-"assunto": "Aquisição de Ações de Emissão da Própria Companhia",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1302461&numSequencia=827187&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": 2000000000.0,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "BPAC11",
 "data": "2026-11-12",
 "tipo": "aprovacao",
 "assunto": "Aquisição de Ações de Emissão da Própria Companhia",
@@ -460,42 +406,6 @@
 },
 {
 "tk": "ITUB4",
-"data": "2024-02-05",
-"tipo": "encerramento",
-"assunto": "Programa de Recompra de Ações.",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1189773&numSequencia=714499&numVersao=1",
-"qtd_autorizada": 75000000.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "ITUB4",
-"data": "2024-02-05",
-"tipo": "encerramento",
-"assunto": "Aprovação do novo programa de recompra de ações.",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1189770&numSequencia=714496&numVersao=1",
-"qtd_autorizada": 75000000.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "ITUB4",
 "data": "2025-02-05",
 "tipo": "encerramento",
 "assunto": "Programa de Recompra de Ações",
@@ -577,150 +487,6 @@
 "pct_float": null,
 "prazo_meses": null,
 "data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-04-05",
-"tipo": "aprovacao",
-"assunto": "Novo Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1218505&numSequencia=743231&numVersao=2",
-"qtd_autorizada": 9613168.0,
-"pct_float": 2.51,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": 286400.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-04-05",
-"tipo": "aprovacao",
-"assunto": "Aprovação do Segundo Programa de Recompra de Ações de emissão da Companhia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1218701&numSequencia=743427&numVersao=1",
-"qtd_autorizada": 9613168.0,
-"pct_float": null,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-04-04",
-"acoes_circulacao": null,
-"acoes_tesouraria": 286400.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-11-07",
-"tipo": "cancelamento",
-"assunto": "(i) Cancelamento de ações em tesouraria (ii) Waiver B3 para redução temporária free float",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1300436&numSequencia=825162&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-11-07",
-"tipo": "encerramento",
-"assunto": "(i) ITR 3T23 (ii) cancelamento das ações em tesouraria (iii) report dos comitês (iv) outros assuntos de direcionamento estratégico da Companhia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1300435&numSequencia=825161&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-11-07",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-11-08",
-"tipo": "cancelamento",
-"assunto": "(i) Cancelamento de ações em tesouraria (ii) Waiver B3 para redução temporária free float",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1301044&numSequencia=825770&numVersao=2",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-11-08",
-"tipo": "encerramento",
-"assunto": "(i) ITR 3T24 (ii) cancelamento das ações em tesouraria (iii) report dos comitês (iv) outros assuntos de direcionamento estratégico da Companhia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1301040&numSequencia=825766&numVersao=2",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-11-07",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-12-09",
-"tipo": "cancelamento",
-"assunto": "Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1312641&numSequencia=837367&numVersao=1",
-"qtd_autorizada": 22996645.0,
-"pct_float": 6.66,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "MATD3",
-"data": "2024-12-09",
-"tipo": "cancelamento",
-"assunto": "Calendário temático do Conselho de Administração e dos Comitês da Companhia para o ano de 2025||Cancelamento de Ações em Tesouraria||Nova política interna da Co",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1312642&numSequencia=837368&numVersao=1",
-"qtd_autorizada": 22996645.0,
-"pct_float": null,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-12-06",
 "acoes_circulacao": null,
 "acoes_tesouraria": null,
 "valor_autorizado": null,
@@ -849,42 +615,6 @@
 "data_aprovacao": null,
 "acoes_circulacao": null,
 "acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "PSSA3",
-"data": "2024-02-22",
-"tipo": "aprovacao",
-"assunto": "Aprovação da Renovação do Programa de Recompra de Ações de Emissão da Companhia",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1197875&numSequencia=722601&numVersao=1",
-"qtd_autorizada": 18725623.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": 6211939.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "PSSA3",
-"data": "2024-02-22",
-"tipo": "encerramento",
-"assunto": "Aprovar a emissão de Letras Financeiras pela Portoseg S.A. - Crédito, Financiamento e Investimento||Aprovar na íntegra a proposta da Diretoria para a destinação",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1197872&numSequencia=722598&numVersao=1",
-"qtd_autorizada": 18725623.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-02-22",
-"acoes_circulacao": null,
-"acoes_tesouraria": 6211939.0,
 "valor_autorizado": null,
 "qtd_executada": null,
 "valor_executado": null,
@@ -1036,42 +766,6 @@
 },
 {
 "tk": "RADL3",
-"data": "2024-11-05",
-"tipo": "aprovacao",
-"assunto": "Aprovação de Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1298673&numSequencia=823399&numVersao=1",
-"qtd_autorizada": 3230000.0,
-"pct_float": 0.25,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-11-05",
-"acoes_circulacao": 1275421434.0,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RADL3",
-"data": "2024-11-05",
-"tipo": "encerramento",
-"assunto": "Aprovação de Programa de Recompra de Ações||Aprovação dos Resultados 3T24||Rodízio Auditor Independente",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1298669&numSequencia=823395&numVersao=1",
-"qtd_autorizada": 3230000.0,
-"pct_float": 0.25,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-11-05",
-"acoes_circulacao": 1275421434.0,
-"acoes_tesouraria": 2782572.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RADL3",
 "data": "2026-11-23",
 "tipo": "aprovacao",
 "assunto": "Aquisição de Ações de Emissão da Própria Companhia",
@@ -1120,78 +814,6 @@
 "acoes_circulacao": 1314212102.0,
 "acoes_tesouraria": 3831107.0,
 "valor_autorizado": 600000000.0,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RDOR3",
-"data": "2024-06-11",
-"tipo": "aprovacao",
-"assunto": "Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1249058&numSequencia=773784&numVersao=1",
-"qtd_autorizada": 30000000.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": 1000000000.0,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RDOR3",
-"data": "2024-06-11",
-"tipo": "aprovacao",
-"assunto": "Deliberar sobre a aprovação de programa de recompra de ações de emissão da própria Companhia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1249048&numSequencia=773774&numVersao=1",
-"qtd_autorizada": 30000000.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": "2024-06-11",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": 1000000000.0,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RDOR3",
-"data": "2024-12-13",
-"tipo": "encerramento",
-"assunto": "Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1315621&numSequencia=840347&numVersao=1",
-"qtd_autorizada": 30000000.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": 1000000000.0,
-"qtd_executada": 30000000.0,
-"valor_executado": 817800000.0,
-"texto_ok": true
-},
-{
-"tk": "RDOR3",
-"data": "2024-12-13",
-"tipo": "aprovacao",
-"assunto": "(i) aprovar a atualização da Política de Sustentabilidade da Companhia||(ii) aprovar a atualização da Política de Mudanças Climáticas da Companhia||(iii) aprova",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1315609&numSequencia=840335&numVersao=1",
-"qtd_autorizada": 30000000.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": "2024-12-13",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": 1000000000.0,
 "qtd_executada": null,
 "valor_executado": null,
 "texto_ok": true
@@ -1270,42 +892,6 @@
 },
 {
 "tk": "RENT3",
-"data": "2024-07-19",
-"tipo": "aprovacao",
-"assunto": "16º Programa de Recompra de Ações",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1261294&numSequencia=786020&numVersao=1",
-"qtd_autorizada": 87000000.0,
-"pct_float": 8.93,
-"prazo_meses": null,
-"data_aprovacao": "2024-07-19",
-"acoes_circulacao": 974210965.0,
-"acoes_tesouraria": 9862405.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RENT3",
-"data": "2024-07-22",
-"tipo": "aprovacao",
-"assunto": "Programa de Recompra de Ações",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1261674&numSequencia=786400&numVersao=1",
-"qtd_autorizada": 87000000.0,
-"pct_float": 8.93,
-"prazo_meses": null,
-"data_aprovacao": "2024-07-18",
-"acoes_circulacao": 974210965.0,
-"acoes_tesouraria": 9862405.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "RENT3",
 "data": "2025-12-12",
 "tipo": "aprovacao",
 "assunto": "Juros sobre o capital próprio e 17º programa de recompra de ações",
@@ -1335,42 +921,6 @@
 "data_aprovacao": "2025-12-12",
 "acoes_circulacao": 1003702555.0,
 "acoes_tesouraria": 28136325.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SANB11",
-"data": "2024-01-24",
-"tipo": "aprovacao",
-"assunto": "Programa de recompra de ações",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1185798&numSequencia=710524&numVersao=1",
-"qtd_autorizada": 36205005.0,
-"pct_float": null,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-01-24",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SANB11",
-"data": "2024-02-05",
-"tipo": "aprovacao",
-"assunto": "Aquisição de Ações de Emissão da Própria Companhia",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1189730&numSequencia=714456&numVersao=1",
-"qtd_autorizada": 36205005.0,
-"pct_float": null,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
 "valor_autorizado": null,
 "qtd_executada": null,
 "valor_executado": null,
@@ -1432,42 +982,6 @@
 },
 {
 "tk": "SAUD3",
-"data": "2024-02-28",
-"tipo": "aprovacao",
-"assunto": "Aprovação de novo Programa de Recompra",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1200540&numSequencia=725266&numVersao=1",
-"qtd_autorizada": 10000000.0,
-"pct_float": 3.9,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SAUD3",
-"data": "2024-02-28",
-"tipo": "encerramento",
-"assunto": "apreciar a proposta da administração acerca dos candidatos aos cargos de membros efetivos e suplentes do Conselho de Administração da Companhia||apreciar a prop",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1200522&numSequencia=725248&numVersao=1",
-"qtd_autorizada": 10000000.0,
-"pct_float": 3.9,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-02-28",
-"acoes_circulacao": 258860067.0,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SAUD3",
 "data": "2025-02-26",
 "tipo": "cancelamento",
 "assunto": "Cancelamento de ações em Tesouraria||Destinação dos Resultados||Eleição dos membros do Conselho Fiscal||Reforma Estatutária||Remuneração dos Administradores e C",
@@ -1497,42 +1011,6 @@
 "data_aprovacao": null,
 "acoes_circulacao": null,
 "acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SMFT3",
-"data": "2024-11-19",
-"tipo": "aprovacao",
-"assunto": "Programa de Recompra de Ações",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1306136&numSequencia=830862&numVersao=1",
-"qtd_autorizada": 16130245.0,
-"pct_float": 5.0,
-"prazo_meses": 18.0,
-"data_aprovacao": null,
-"acoes_circulacao": 322604918.0,
-"acoes_tesouraria": 0.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "SMFT3",
-"data": "2024-11-19",
-"tipo": "aprovacao",
-"assunto": "(ii) a autorização para a Diretoria da Companhia tomar as providências e  praticar todos os atos necessários à implementação das deliberações aqui consubstancia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1306133&numSequencia=830859&numVersao=1",
-"qtd_autorizada": 16130245.0,
-"pct_float": 5.0,
-"prazo_meses": 18.0,
-"data_aprovacao": "2024-11-19",
-"acoes_circulacao": 322604918.0,
-"acoes_tesouraria": 0.0,
 "valor_autorizado": null,
 "qtd_executada": null,
 "valor_executado": null,
@@ -1571,60 +1049,6 @@
 "acoes_tesouraria": 2292560.0,
 "valor_autorizado": null,
 "qtd_executada": 2487400.0,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "TIMS3",
-"data": "2024-07-30",
-"tipo": "encerramento",
-"assunto": "Encerramento de Programa de Recompra de Ações e Aprovação de um Novo Programa",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1264394&numSequencia=789120&numVersao=1",
-"qtd_autorizada": 4672400.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": 4672400.0,
-"valor_executado": 76814256.0,
-"texto_ok": true
-},
-{
-"tk": "TIMS3",
-"data": "2024-07-30",
-"tipo": "encerramento",
-"assunto": "Encerramento de Programa de Recompra de Ações e Aprovação de um Novo Programa - Inglês",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1264395&numSequencia=789121&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "TIMS3",
-"data": "2024-07-30",
-"tipo": "encerramento",
-"assunto": "(1) Tomar conhecimento sobre as atividades desenvolvidas pelo Comitê de Remuneração||(2) Tomar conhecimento sobre as atividades desenvolvidas pelo Comitê de Aud",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1264386&numSequencia=789112&numVersao=1",
-"qtd_autorizada": 5040044.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-07-30",
-"acoes_circulacao": null,
-"acoes_tesouraria": 869282.0,
-"valor_autorizado": null,
-"qtd_executada": null,
 "valor_executado": null,
 "texto_ok": true
 },
@@ -1810,168 +1234,6 @@
 },
 {
 "tk": "VIVT3",
-"data": "2024-03-05",
-"tipo": "aprovacao",
-"assunto": "Aquisição de Ações de Emissão da Própria Companhia",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1202887&numSequencia=727613&numVersao=1",
-"qtd_autorizada": 40827672.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-03-05",
-"tipo": "aprovacao",
-"assunto": "Aprovação da proposta de alteração da Política de Divulgação de Ato ou Fato Relevante e de Negociação de Valores Mobiliários da Companhia (\"Política\")||Programa",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1202886&numSequencia=727612&numVersao=1",
-"qtd_autorizada": 40827672.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": "2024-03-04",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-06-26",
-"tipo": "aprovacao",
-"assunto": "Recálculo do valor por ação em função do programa de recompras - JSCP",
-"categoria": "Comunicado ao Mercado",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1253766&numSequencia=778492&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-08-30",
-"tipo": "aprovacao",
-"assunto": "Aditamento ao Programa de Recompra de Ações de Emissão da Companhia",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1277471&numSequencia=802197&numVersao=1",
-"qtd_autorizada": 30332692.0,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": 10499456.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-08-30",
-"tipo": "aprovacao",
-"assunto": "Aditamento ao Programa de Recompra de Ações de Emissão da Companhia",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1277470&numSequencia=802196&numVersao=1",
-"qtd_autorizada": 2025.0,
-"pct_float": null,
-"prazo_meses": 12.0,
-"data_aprovacao": "2024-08-30",
-"acoes_circulacao": null,
-"acoes_tesouraria": 10499456.0,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-12-20",
-"tipo": "cancelamento",
-"assunto": "Cancelamento de Ações em Tesouraria",
-"categoria": "Fato Relevante",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1318175&numSequencia=842901&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": null,
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-12-20",
-"tipo": "cancelamento",
-"assunto": "Cancelamento de ações em tesouraria",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1318174&numSequencia=842900&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-12-20",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-12-20",
-"tipo": "cancelamento",
-"assunto": "Cancelamento de Ações em Tesouraria",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1318173&numSequencia=842899&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-12-20",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
-"data": "2024-12-20",
-"tipo": "cancelamento",
-"assunto": "Cancelamento de Ações em Tesouraria",
-"categoria": "Reunião da Administração",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1318172&numSequencia=842898&numVersao=1",
-"qtd_autorizada": null,
-"pct_float": null,
-"prazo_meses": null,
-"data_aprovacao": "2024-12-19",
-"acoes_circulacao": null,
-"acoes_tesouraria": null,
-"valor_autorizado": null,
-"qtd_executada": null,
-"valor_executado": null,
-"texto_ok": true
-},
-{
-"tk": "VIVT3",
 "data": "2025-02-25",
 "tipo": "encerramento",
 "assunto": "Criação de um novo programa de recompra de ações de emissão da  Companhia, para os anos de 2025 e 2026||Encerramento, nesta data, do programa de recompra de açõ",
@@ -2118,38 +1380,6 @@
 "tesouraria": {
 "BBAS3": [
 [
-"2024-03-31",
-11446282.0,
-11446282.0,
-0.0,
-2865417020.0,
-"ITR"
-],
-[
-"2024-06-30",
-22892564.0,
-22892564.0,
-0.0,
-5730834040.0,
-"ITR"
-],
-[
-"2024-09-30",
-22876034.0,
-22876034.0,
-0.0,
-5730834040.0,
-"ITR"
-],
-[
-"2024-12-31",
-22786568.0,
-22786568.0,
-0.0,
-5730834040.0,
-"DFP"
-],
-[
 "2025-03-31",
 22370429.0,
 22370429.0,
@@ -2207,38 +1437,6 @@
 ]
 ],
 "BBDC4": [
-[
-"2024-03-31",
--22560.0,
--11971.0,
--10589.0,
-10642170.0,
-"ITR"
-],
-[
-"2024-06-30",
-34078.0,
-18046.0,
-16032.0,
-10608093.0,
-"ITR"
-],
-[
-"2024-09-30",
-34078.0,
-18046.0,
-16032.0,
-10642170.0,
-"ITR"
-],
-[
-"2024-12-31",
-45187300.0,
-23843100.0,
-21344200.0,
-10642170228.0,
-"DFP"
-],
 [
 "2025-03-31",
 15000000.0,
@@ -2298,38 +1496,6 @@
 ],
 "BBSE3": [
 [
-"2024-03-31",
-31926181.0,
-31926181.0,
-0.0,
-2000000000.0,
-"ITR"
-],
-[
-"2024-06-30",
-58813981.0,
-58813981.0,
-0.0,
-2000000000.0,
-"ITR"
-],
-[
-"2024-09-30",
-58813981.0,
-58813981.0,
-0.0,
-2000000000.0,
-"ITR"
-],
-[
-"2024-12-31",
-58813981.0,
-58813981.0,
-0.0,
-2000000000.0,
-"DFP"
-],
-[
 "2025-03-31",
 58785091.0,
 58785091.0,
@@ -2387,38 +1553,6 @@
 ]
 ],
 "BPAC11": [
-[
-"2024-03-31",
-0.0,
-0.0,
-0.0,
-11506119928.0,
-"ITR"
-],
-[
-"2024-06-30",
-72358800.0,
-24119600.0,
-48239200.0,
-11506119928.0,
-"ITR"
-],
-[
-"2024-09-30",
-72358800.0,
-24119600.0,
-48239200.0,
-11506119928.0,
-"ITR"
-],
-[
-"2024-12-31",
-82408800.0,
-27469600.0,
-54939200.0,
-11506119929.0,
-"DFP"
-],
 [
 "2025-03-31",
 82408800.0,
@@ -2478,38 +1612,6 @@
 ],
 "CXSE3": [
 [
-"2024-03-31",
-0.0,
-0.0,
-0.0,
-3000000.0,
-"ITR"
-],
-[
-"2024-06-30",
-0.0,
-0.0,
-0.0,
-3000000.0,
-"ITR"
-],
-[
-"2024-09-30",
-0.0,
-0.0,
-0.0,
-3000000.0,
-"ITR"
-],
-[
-"2024-12-31",
-0.0,
-0.0,
-0.0,
-3000000.0,
-"DFP"
-],
-[
 "2025-03-31",
 0.0,
 0.0,
@@ -2567,38 +1669,6 @@
 ]
 ],
 "IRBR3": [
-[
-"2024-03-31",
-420125.0,
-420125.0,
-0.0,
-82263012.0,
-"ITR"
-],
-[
-"2024-06-30",
-420125.0,
-420125.0,
-0.0,
-82263012.0,
-"ITR"
-],
-[
-"2024-09-30",
-420125.0,
-420125.0,
-0.0,
-82263012.0,
-"ITR"
-],
-[
-"2024-12-31",
-420125.0,
-420125.0,
-0.0,
-82263012.0,
-"DFP"
-],
 [
 "2025-03-31",
 0.0,
@@ -2658,38 +1728,6 @@
 ],
 "ITUB4": [
 [
-"2024-03-31",
-2053.0,
-0.0,
-2053.0,
-9804135.0,
-"ITR"
-],
-[
-"2024-06-30",
-11688.0,
-0.0,
-11688.0,
-9804135.0,
-"ITR"
-],
-[
-"2024-09-30",
-11452.0,
-0.0,
-11452.0,
-9804135.0,
-"ITR"
-],
-[
-"2024-12-31",
-28031.0,
-0.0,
-28031.0,
-9776104.0,
-"DFP"
-],
-[
 "2025-03-31",
 954.0,
 0.0,
@@ -2747,38 +1785,6 @@
 ]
 ],
 "MATD3": [
-[
-"2024-03-31",
-286400.0,
-286400.0,
-0.0,
-382329821.0,
-"ITR"
-],
-[
-"2024-06-30",
-2722834.0,
-2722834.0,
-0.0,
-382329821.0,
-"ITR"
-],
-[
-"2024-09-30",
-5334935.0,
-5334935.0,
-0.0,
-357669194.0,
-"ITR"
-],
-[
-"2024-12-31",
-3686100.0,
-3686100.0,
-0.0,
-345157525.0,
-"DFP"
-],
 [
 "2025-03-31",
 1322000.0,
@@ -2838,38 +1844,6 @@
 ],
 "PSSA3": [
 [
-"2024-03-31",
-4824.0,
-4824.0,
-0.0,
-646586.0,
-"ITR"
-],
-[
-"2024-06-30",
-4880128.0,
-4880128.0,
-0.0,
-646586060.0,
-"ITR"
-],
-[
-"2024-09-30",
-4846.0,
-4846.0,
-0.0,
-646586.0,
-"ITR"
-],
-[
-"2024-12-31",
-6118.0,
-6118.0,
-0.0,
-646586.0,
-"DFP"
-],
-[
 "2025-03-31",
 4602.0,
 4602.0,
@@ -2927,38 +1901,6 @@
 ]
 ],
 "RADL3": [
-[
-"2024-03-31",
-2883339.0,
-2883339.0,
-0.0,
-1718007200.0,
-"ITR"
-],
-[
-"2024-06-30",
-2880891.0,
-2880891.0,
-0.0,
-1718007200.0,
-"ITR"
-],
-[
-"2024-09-30",
-2880891.0,
-2880891.0,
-0.0,
-1718007200.0,
-"ITR"
-],
-[
-"2024-12-31",
-6012572.0,
-6012572.0,
-0.0,
-1718007200.0,
-"DFP"
-],
 [
 "2025-03-31",
 5006657.0,
@@ -3018,38 +1960,6 @@
 ],
 "RDOR3": [
 [
-"2024-03-31",
-34173654.0,
-34173654.0,
-0.0,
-2289292590.0,
-"ITR"
-],
-[
-"2024-06-30",
-45611854.0,
-45611854.0,
-0.0,
-2289292590.0,
-"ITR"
-],
-[
-"2024-09-30",
-47208463.0,
-47208463.0,
-0.0,
-2289292590.0,
-"ITR"
-],
-[
-"2024-12-31",
-69172994.0,
-69172994.0,
-0.0,
-2289292590.0,
-"DFP"
-],
-[
 "2025-03-31",
 80624182.0,
 80624182.0,
@@ -3107,38 +2017,6 @@
 ]
 ],
 "RENT3": [
-[
-"2024-03-31",
-10498869.0,
-10498869.0,
-0.0,
-1071889858.0,
-"ITR"
-],
-[
-"2024-06-30",
-9862405.0,
-9862405.0,
-0.0,
-1071889858.0,
-"ITR"
-],
-[
-"2024-09-30",
-21940484.0,
-21940484.0,
-0.0,
-1082620720.0,
-"ITR"
-],
-[
-"2024-12-31",
-28869532.0,
-28869532.0,
-0.0,
-1082620720.0,
-"DFP"
-],
 [
 "2025-03-31",
 28869532.0,
@@ -3198,38 +2076,6 @@
 ],
 "SANB11": [
 [
-"2024-03-31",
-36634.0,
-18317.0,
-18317.0,
-7498531.0,
-"ITR"
-],
-[
-"2024-06-30",
-38540.0,
-19270.0,
-19270.0,
-7498531.0,
-"ITR"
-],
-[
-"2024-09-30",
-38062.0,
-19031.0,
-19031.0,
-7498531.0,
-"ITR"
-],
-[
-"2024-12-31",
-38904.0,
-19452.0,
-19452.0,
-7498531.0,
-"DFP"
-],
-[
 "2025-03-31",
 27660.0,
 13830.0,
@@ -3287,38 +2133,6 @@
 ]
 ],
 "SAUD3": [
-[
-"2024-03-31",
-1854600.0,
-1854600.0,
-0.0,
-552495663.0,
-"ITR"
-],
-[
-"2024-06-30",
-5069100.0,
-5069100.0,
-0.0,
-552495663.0,
-"ITR"
-],
-[
-"2024-09-30",
-5069100.0,
-5069100.0,
-0.0,
-552495663.0,
-"ITR"
-],
-[
-"2024-12-31",
-6188777.0,
-6188777.0,
-0.0,
-552495663.0,
-"DFP"
-],
 [
 "2025-03-31",
 6930377.0,
@@ -3378,38 +2192,6 @@
 ],
 "SMFT3": [
 [
-"2024-03-31",
-0.0,
-0.0,
-0.0,
-586242289.0,
-"ITR"
-],
-[
-"2024-06-30",
-0.0,
-0.0,
-0.0,
-586242289.0,
-"ITR"
-],
-[
-"2024-09-30",
-0.0,
-0.0,
-0.0,
-586242289.0,
-"ITR"
-],
-[
-"2024-12-31",
-0.0,
-0.0,
-0.0,
-586242289.0,
-"DFP"
-],
-[
 "2025-03-31",
 0.0,
 0.0,
@@ -3468,38 +2250,6 @@
 ],
 "TIMS3": [
 [
-"2024-03-31",
-555362.0,
-555362.0,
-0.0,
-2420804398.0,
-"ITR"
-],
-[
-"2024-06-30",
-2799762.0,
-2799762.0,
-0.0,
-2420804398.0,
-"ITR"
-],
-[
-"2024-09-30",
-393762.0,
-393762.0,
-0.0,
-2420804398.0,
-"ITR"
-],
-[
-"2024-12-31",
-201320.0,
-201320.0,
-0.0,
-2420804398.0,
-"DFP"
-],
-[
 "2025-03-31",
 1000120.0,
 1000120.0,
@@ -3557,38 +2307,6 @@
 ]
 ],
 "VIVT3": [
-[
-"2024-03-31",
-4356.0,
-4356.0,
-0.0,
-1652588360.0,
-"ITR"
-],
-[
-"2024-06-30",
-5647956.0,
-5647956.0,
-0.0,
-1652588360.0,
-"ITR"
-],
-[
-"2024-09-30",
-19971856.0,
-19971856.0,
-0.0,
-1652588360.0,
-"ITR"
-],
-[
-"2024-12-31",
-3961092.0,
-3961092.0,
-0.0,
-1630643696.0,
-"DFP"
-],
 [
 "2025-03-31",
 10601892.0,
