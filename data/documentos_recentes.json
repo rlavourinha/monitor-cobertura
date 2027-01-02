@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2027-01-02T00:04",
+"atualizado": "2027-01-02T07:05",
 "documentos": [
 {
 "id": "CVM:1606183",
@@ -497,13 +497,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-26",
 "hora": "10:54",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Mapa Sintético Consolidado da AGE de 28.12.2026",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604662",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604662&numSequencia=1129368&numVersao=1",
 "visto_em": "2026-12-26T15:24"
 },
 {
@@ -553,13 +553,13 @@
 "ticker": "RADL3",
 "nome": "RD Saúde (Raia Drogasil)",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-23",
 "hora": "18:28",
 "categoria": "Aviso aos Acionistas",
 "form": null,
 "titulo": "Dividendos/Juros sobre Capital Próprio",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604457",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604457&numSequencia=1129163&numVersao=1",
 "visto_em": "2026-12-26T15:24"
 },
 {
@@ -567,13 +567,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-23",
 "hora": "09:07",
 "categoria": "Fato Relevante",
 "form": null,
 "titulo": "Lançamento da Oferta Pública de Ações",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604221",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604221&numSequencia=1128927&numVersao=1",
 "visto_em": "2026-12-23T09:14"
 },
 {
@@ -581,13 +581,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-23",
 "hora": "09:07",
 "categoria": "Aviso aos Acionistas",
 "form": null,
 "titulo": "Formulário de Habilitação - OPA",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604220",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604220&numSequencia=1128926&numVersao=1",
 "visto_em": "2026-12-23T09:14"
 },
 {
@@ -595,13 +595,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-23",
 "hora": "09:06",
 "categoria": "Resultado / Dados Econ.-Financeiros",
 "form": null,
 "titulo": "Laudo de Avaliação para OPA",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604219",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604219&numSequencia=1128925&numVersao=1",
 "visto_em": "2026-12-23T09:14"
 },
 {
@@ -609,13 +609,13 @@
 "ticker": "SANB11",
 "nome": "Santander Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-23",
 "hora": "09:06",
 "categoria": "OPA - Edital de Oferta Pública de Ações",
 "form": null,
 "titulo": "OPA - Edital de Oferta Pública de Ações",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604218",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604218&numSequencia=1128924&numVersao=1",
 "visto_em": "2026-12-23T09:14"
 },
 {
@@ -651,13 +651,13 @@
 "ticker": "MATD3",
 "nome": "Mater Dei",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "18:45",
 "categoria": "Calendário de Eventos Corporativos",
 "form": null,
 "titulo": "Calendário de Eventos Corporativos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604039",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604039&numSequencia=1128745&numVersao=1",
 "visto_em": "2026-12-22T18:54"
 },
 {
@@ -679,13 +679,13 @@
 "ticker": "BBAS3",
 "nome": "Banco do Brasil",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "18:15",
 "categoria": "Política de Negociação de Valores Mobiliários",
 "form": null,
 "titulo": "Política de Negociação de Valores Mobiliários",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604012",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604012&numSequencia=1128718&numVersao=1",
 "visto_em": "2026-12-22T18:24"
 },
 {
@@ -693,13 +693,13 @@
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "17:34",
 "categoria": "Assembleia (ata/edital)",
 "form": null,
 "titulo": "Eleição de membro do Conselho de Administração",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603932",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603932&numSequencia=1128638&numVersao=1",
 "visto_em": "2026-12-22T17:34"
 },
 {
@@ -721,13 +721,13 @@
 "ticker": "BBSE3",
 "nome": "BB Seguridade",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "11:57",
 "categoria": "Reunião da Administração (ata)",
 "form": null,
-"titulo": "Distribuição de Dividendos/Juros sobre Capital Próprio; Aprovação do Orçamento Auditoria Interna 2027; Aprovação do Plano de trabalho e Orçamento do Comitê de Auditoria; Aprovação da Revisão da Política de Prevenção e Combate à Lavagem de Dinheiro, ao Financiamento do Terrorismo e ao Financiamento da Proliferação de Armas de Destruição em Massa (“PLD/FTP”); Aprovação da Revisão da Política de Prevenção e Combate à Corrupção; Aprovação da Revisão da Política Controles Internos, Conformidade (Compliance) e Integridade; Aprovação da manifestação de interesse na manutenção da KPMG Auditores Independentes para a prestação de serviços de auditoria contábil, relativos ao exercício 2027",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603704",
+"titulo": "Aprovação da manifestação de interesse na manutenção da KPMG Auditores Independentes para a prestação de serviços de auditoria contábil, relativos ao exercício 2027||Aprovação da Revisão da Política Controles Internos, Conformidade (Compliance) e Integridade||Aprovação da Revisão da Política de Prevenção e Combate à Corrupção||Aprovação da Revisão da Política de Prevenção e Combate à Lavagem de Dinheiro, ao Financiamento do Terrorismo e ao Financiamento da Proliferação de Armas de Destruição em Massa (\"PLD/FTP\")||Aprovação do Orçamento Auditoria Interna 2027||Aprovação do Plano de trabalho e Orçamento do Comitê de Auditoria||Distribuição de Dividendos/Juros sobre Capital Próprio",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603704&numSequencia=1128410&numVersao=1",
 "visto_em": "2026-12-22T12:04"
 },
 {
@@ -735,13 +735,13 @@
 "ticker": "RENT3",
 "nome": "Localiza Rent a Car",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "10:02",
 "categoria": "Relatório Proventos",
 "form": null,
 "titulo": "Relatório Proventos",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603660",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603660&numSequencia=1128366&numVersao=1",
 "visto_em": "2026-12-22T10:04"
 },
 {
@@ -749,13 +749,13 @@
 "ticker": "RDOR3",
 "nome": "Rede D'Or São Luiz",
 "ambiente": "CVM",
-"fonte": "rad",
+"fonte": "ipe",
 "data": "2026-12-22",
 "hora": "09:22",
 "categoria": "Documentos de Oferta de Distribuição Pública",
 "form": null,
 "titulo": "Anúncio de Encerramento da 41ª Emissão de Debêntures da Rede DOr São Luiz",
-"link": "https://www.rad.cvm.gov.br/ENETWeb/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1603649",
+"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1603649&numSequencia=1128355&numVersao=1",
 "visto_em": "2026-12-22T09:24"
 },
 {
