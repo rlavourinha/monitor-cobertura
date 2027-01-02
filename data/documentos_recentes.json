@@ -1,6 +1,6 @@
 {
 "_doc": "Documentos CVM/SEC da cobertura, últimos 45 dias (fontes/documentos.py).",
-"atualizado": "2027-01-01T07:05",
+"atualizado": "2027-01-02T00:04",
 "documentos": [
 {
 "id": "CVM:1606183",
@@ -5222,76 +5222,6 @@
 "form": null,
 "titulo": "Anúncio de Alienação SAMI",
 "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590908&numSequencia=1115614&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "CVM:1590733",
-"ticker": "PSSA3",
-"nome": "Porto Seguro",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-11-17",
-"hora": "19:05",
-"categoria": "Fato Relevante",
-"form": null,
-"titulo": "Deferimento de pedido de cancelamento voluntário do registro da controlada Porto Serviço S.A.",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590733&numSequencia=1115439&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "SEC:0001950047-26-011204",
-"ticker": "NU",
-"nome": "Nubank (Nu Holdings)",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-17",
-"hora": "18:02",
-"categoria": null,
-"form": "144",
-"titulo": "Aviso de venda de insider (144) · Young Family Community Trust: 80,845 ações (US$ 1.0 mi)",
-"link": "https://www.sec.gov/Archives/edgar/data/1691493/000195004726011204/xsl144X01/primary_doc.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "CVM:1590565",
-"ticker": "BBAS3",
-"nome": "Banco do Brasil",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-11-17",
-"hora": "16:06",
-"categoria": "Reunião da Administração (ata)",
-"form": null,
-"titulo": "Extrato da ata da reunião ordinária do Conselho de Administração do BB de 10.11.2026",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590565&numSequencia=1115271&numVersao=1",
-"visto_em": "2026-11-30T09:53"
-},
-{
-"id": "SEC:0001959173-26-008080",
-"ticker": "VZ",
-"nome": "Verizon",
-"ambiente": "SEC",
-"fonte": "sec",
-"data": "2026-11-17",
-"hora": "13:03",
-"categoria": null,
-"form": "144",
-"titulo": "Aviso de venda de insider (144) · Malady Kyle: 1,100 ações (US$ 0.1 mi)",
-"link": "https://www.sec.gov/Archives/edgar/data/732712/000195917326008080/xsl144X01/primary_doc.xml",
-"visto_em": "2026-11-30T12:31"
-},
-{
-"id": "CVM:1590465",
-"ticker": "RENT3",
-"nome": "Localiza Rent a Car",
-"ambiente": "CVM",
-"fonte": "ipe",
-"data": "2026-11-17",
-"hora": "10:23",
-"categoria": "Resultado / Dados Econ.-Financeiros",
-"form": null,
-"titulo": "Free translation ITR 3Q26 Localiza",
-"link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1590465&numSequencia=1115171&numVersao=1",
 "visto_em": "2026-11-30T09:53"
 }
 ]
