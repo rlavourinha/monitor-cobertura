@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30 18:10",
+ "atualizado": "2027-01-02 06:10",
  "falhas": [],
  "nomes": {
   "RDOR3": "Rede D'Or São Luiz",
@@ -30,18 +30,6 @@
   "TIT": "Telecom Italia"
  },
  "eventos": [
-  {
-   "data": "2026-12-29",
-   "hora": "09:00",
-   "area": "macro",
-   "pais": "BR",
-   "quem": "IBGE",
-   "evento": "PNAD (desemprego) de nov/26",
-   "status": "oficial",
-   "peso": 1,
-   "fonte": "IBGE",
-   "link": "https://www.ibge.gov.br/calendario-indicadores-novoportal.html"
-  },
   {
    "data": "2026-12-30",
    "hora": "08:30",
@@ -3233,6 +3221,30 @@
    "peso": 1,
    "fonte": "BLS",
    "link": "https://www.bls.gov/schedule/news_release/"
+  },
+  {
+   "data": "2027-07-21",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Resultado 2T27",
+   "status": "confirmada",
+   "peso": 2,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
+  },
+  {
+   "data": "2027-07-21",
+   "hora": "",
+   "area": "micro",
+   "pais": "BR",
+   "quem": "SANB11",
+   "evento": "Teleconferência do 2T27",
+   "status": "confirmada",
+   "peso": 1,
+   "fonte": "site de RI",
+   "link": "https://www.santander.com.br/ri/informacoes-corporativas/calendario-de-eventos/"
   }
  ]
 }
